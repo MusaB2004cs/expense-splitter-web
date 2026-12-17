@@ -1,0 +1,4 @@
+# Keep LF line endings on checkout, whatever core.autocrlf says
+* text=auto eol=lf
+# Vendor intro: never convert; check out byte-for-byte
+gatta-intro/** -text

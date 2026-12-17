@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، صوّتوا على الطلعة، وزّعوا الأغراض، وسجّل ذممك.">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10181a" media="(prefers-color-scheme: dark)">
+<!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
+     Laravel server (http://127.0.0.1:8000/api/v1); leave content empty to use this site's own /api/v1. -->
+<meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
+<title>قطّة | Gatta — قسّم المصاريف مع شلّتك</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2316c6b3'/%3E%3Cstop offset='1' stop-color='%2308806f'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe3a3'/%3E%3Cstop offset='1' stop-color='%23ff8a45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10.5 22L13.4 11.6Q13.9 10 15.6 10H32.4Q34.1 10 34.6 11.6L37.5 22Z' fill='%23075d52' stroke='%23ffb347' stroke-width='1'/%3E%3Ccircle cx='24' cy='15.6' r='5.2' fill='%23ffc061' stroke='%23e07a2c' stroke-width='0.9'/%3E%3Cpath d='M9 24H39V36.5Q39 41 34.5 41H13.5Q9 41 9 36.5Z' fill='url(%23g)'/%3E%3Cpath d='M14 25H17.6L14.8 40.6H11.8Z' fill='%23fff' opacity='0.3'/%3E%3Crect x='20.4' y='28.8' width='7.2' height='7.8' rx='2' fill='url(%23o)'/%3E%3Ccircle cx='24' cy='31.9' r='1.3' fill='%23075d52'/%3E%3Crect x='7.5' y='20.6' width='33' height='4.4' rx='2.2' fill='url(%23o)'/%3E%3Cpath d='M40 4.5L41 7.5L44 8.5L41 9.5L40 12.5L39 9.5L36 8.5L39 7.5Z' fill='%23ffb347'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script>
+  /* Apply theme + language before first paint (avoids a light→dark / RTL→LTR flash) */
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('gatta_theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', theme);
+      if (localStorage.getItem('gatta_lang') === 'en') {
+        root.lang = 'en';
+        root.dir = 'ltr';
+      }
+    } catch (e) {
+      root.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="quick-calc.css">
+<link rel="stylesheet" href="forgot-password.css">
+<link rel="stylesheet" href="group-tools.css">
+<link rel="stylesheet" href="hub.css">
+<!-- Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). Plays once per browser session. -->
+<script src="gatta-intro/gatta-intro.js?v=2" defer data-theme="auto" data-dir="auto" data-once="session"></script>
+</head>
+<body>
+
+<!-- Shared, theme-aware gradients for the brand mark (header, auth card and
+     empty states all reference these, so the logo SVGs carry no ids of their own).
+     Kept rendered at 0×0 (not display:none) so the url(#…) references always paint. -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="qg-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="qg-glass-a"/>
+      <stop offset="1" class="qg-glass-b"/>
+    </linearGradient>
+    <linearGradient id="qg-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="qg-gold-a"/>
+      <stop offset="0.55" class="qg-gold-b"/>
+      <stop offset="1" class="qg-gold-c"/>
+    </linearGradient>
+    <radialGradient id="qg-coin" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" class="qg-coin-a"/>
+      <stop offset="0.5" class="qg-coin-b"/>
+      <stop offset="1" class="qg-coin-c"/>
+    </radialGradient>
+    <radialGradient id="qg-halo">
+      <stop offset="0" class="qg-halo-a"/>
+      <stop offset="1" class="qg-halo-b"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- Toast notifications -->
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<div id="app">
+
+  <!-- ============================================================ -->
+  <!-- AUTH VIEW -->
+  <!-- ============================================================ -->
+  <section id="view-auth" class="view view-auth view-home">
+    <header class="app-header home-header">
+      <div class="app-header-inner">
+        <div class="app-header-brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+              <circle class="lm-halo" cx="24" cy="27" r="21" fill="url(#qg-halo)"/>
+              <ellipse cx="24" cy="44.2" rx="13" ry="1.6" fill="var(--accent)" opacity="0.18"/>
+              <path class="lm-lid" d="M10.5 22 L13.4 11.6 Q13.9 10 15.6 10 H32.4 Q34.1 10 34.6 11.6 L37.5 22 Z" fill="var(--accent-strong)" stroke="url(#qg-gold)" stroke-width="1" stroke-linejoin="round"/>
+              <g class="lm-coin">
+                <circle cx="24" cy="15.6" r="5.2" fill="url(#qg-coin)" stroke="var(--gold-deep)" stroke-width="0.8"/>
+                <circle cx="24" cy="15.6" r="3.1" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/>
+              </g>
+              <path d="M9 24 H39 V36.5 Q39 41 34.5 41 H13.5 Q9 41 9 36.5 Z" fill="url(#qg-glass)"/>
+              <path d="M14 25 H17.6 L14.8 40.6 H11.8 Z" fill="#fff" opacity="0.26"/>
+              <rect x="20.4" y="28.8" width="7.2" height="7.8" rx="2" fill="url(#qg-gold)"/>
+              <circle cx="24" cy="31.9" r="1.3" fill="var(--accent-strong)"/>
+              <path d="M23.3 32.6 L22.9 34.9 H25.1 L24.7 32.6 Z" fill="var(--accent-strong)"/>
+              <rect x="7.5" y="20.6" width="33" height="4.4" rx="2.2" fill="url(#qg-gold)"/>
+              <path class="lm-spark" d="M40 4.5 L41 7.5 L44 8.5 L41 9.5 L40 12.5 L39 9.5 L36 8.5 L39 7.5 Z" fill="var(--gold)"/>
+              <path class="lm-spark lm-spark-2" d="M7 9 L7.6 10.9 L9.5 11.5 L7.6 12.1 L7 14 L6.4 12.1 L4.5 11.5 L6.4 10.9 Z" fill="var(--gold)"/>
+            </svg>
+          </span>
+          <span class="app-header-title">قطّة</span>
+          <span class="app-header-subtitle" lang="en">Gatta</span>
+        </div>
+        <div class="app-header-actions">
+          <button class="icon-toggle theme-toggle" id="theme-toggle-auth" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="lang-toggle" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي" data-i18n-aria-label="switchLangLabel">
+            <span class="lang-toggle-option" data-lang="ar">AR</span>
+            <span class="lang-toggle-sep" aria-hidden="true">/</span>
+            <span class="lang-toggle-option" data-lang="en">EN</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm home-auth-btn" data-open-auth="login" data-i18n="loginTab">تسجيل الدخول</button>
+          <button type="button" class="btn btn-primary btn-sm home-auth-btn home-signup-btn" data-open-auth="register" data-i18n="registerTab">حساب جديد</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <div id="home-hub">
+        <!-- Intro restored from the pre-hub home page (brand, tagline, calculator link) -->
+        <div class="auth-card home-intro">
+          <div class="auth-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none">
+                <circle class="lm-halo" cx="24" cy="27" r="21" fill="url(#qg-halo)"/>
+                <ellipse cx="24" cy="44.2" rx="13" ry="1.6" fill="var(--accent)" opacity="0.18"/>
+                <path class="lm-lid" d="M10.5 22 L13.4 11.6 Q13.9 10 15.6 10 H32.4 Q34.1 10 34.6 11.6 L37.5 22 Z" fill="var(--accent-strong)" stroke="url(#qg-gold)" stroke-width="1" stroke-linejoin="round"/>
+                <g class="lm-coin">
+                  <circle cx="24" cy="15.6" r="5.2" fill="url(#qg-coin)" stroke="var(--gold-deep)" stroke-width="0.8"/>
+                  <circle cx="24" cy="15.6" r="3.1" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/>
+                </g>
+                <path d="M9 24 H39 V36.5 Q39 41 34.5 41 H13.5 Q9 41 9 36.5 Z" fill="url(#qg-glass)"/>
+                <path d="M14 25 H17.6 L14.8 40.6 H11.8 Z" fill="#fff" opacity="0.26"/>
+                <rect x="20.4" y="28.8" width="7.2" height="7.8" rx="2" fill="url(#qg-gold)"/>
+                <circle cx="24" cy="31.9" r="1.3" fill="var(--accent-strong)"/>
+                <path d="M23.3 32.6 L22.9 34.9 H25.1 L24.7 32.6 Z" fill="var(--accent-strong)"/>
+                <rect x="7.5" y="20.6" width="33" height="4.4" rx="2.2" fill="url(#qg-gold)"/>
+                <path class="lm-spark" d="M40 4.5 L41 7.5 L44 8.5 L41 9.5 L40 12.5 L39 9.5 L36 8.5 L39 7.5 Z" fill="var(--gold)"/>
+                <path class="lm-spark lm-spark-2" d="M7 9 L7.6 10.9 L9.5 11.5 L7.6 12.1 L7 14 L6.4 12.1 L4.5 11.5 L6.4 10.9 Z" fill="var(--gold)"/>
+              </svg>
+            </span>
+            <h1 class="brand-title">قطّة</h1>
+            <p class="brand-subtitle" lang="en">Gatta</p>
+            <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
+            <a href="#quick-calc" class="btn qc-jump" id="qc-jump">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
+              <span data-i18n="qcJumpCta">احسب القطّة الحين</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- The four tools; guests keep their data in localStorage (hub.js) -->
+        <section class="home-tools" aria-labelledby="home-tools-title">
+          <div class="home-tools-head">
+            <h2 id="home-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+            <p class="view-subtitle" data-i18n="toolsSubtitle">جرّبها الحين، ما تحتاج حساب.</p>
+          </div>
+          <div class="hub-grid" id="home-tools-grid"></div>
+          <p class="hub-guest-note" id="home-guest-note"></p>
+        </section>
+
+    <!-- Quick Gatta calculator: no account needed, runs entirely in the browser (quick-calc.js) -->
+    <section id="quick-calc" class="qc" aria-labelledby="qc-title">
+      <header class="qc-header">
+        <h2 id="qc-title" class="qc-title" tabindex="-1" data-i18n="qcTitle">حاسبة قطّة السريعة</h2>
+        <p class="qc-lead" data-i18n="qcLead">قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.</p>
+        <p class="qc-privacy">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          <span data-i18n="qcPrivacy">بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات</span>
+        </p>
+      </header>
+
+      <div class="qc-card">
+        <div class="auth-tabs qc-tabs" role="tablist" aria-label="نوع الحسبة" data-i18n-aria-label="qcModesLabel">
+          <button type="button" class="auth-tab active" id="qc-tab-equal" role="tab" aria-selected="true" aria-controls="qc-panel-equal" data-qc-mode="equal" data-i18n="qcTabEqual">قسمة بالتساوي</button>
+          <button type="button" class="auth-tab" id="qc-tab-paid" role="tab" aria-selected="false" aria-controls="qc-panel-paid" data-qc-mode="paid" tabindex="-1" data-i18n="qcTabPaid">مين دفع كم</button>
+        </div>
+
+        <div class="qc-grid">
+          <div class="qc-inputs">
+            <!-- Mode 1: equal split -->
+            <div class="qc-panel" id="qc-panel-equal" role="tabpanel" aria-labelledby="qc-tab-equal" data-qc-mode="equal">
+              <div class="field">
+                <label for="qc-total" data-i18n="qcTotalLabel">مبلغ الفاتورة (ر.س)</label>
+                <!-- text + inputmode (not type=number) so Arabic-Indic digits, "٫" and commas are accepted -->
+                <input type="text" id="qc-total" class="input-ltr" data-qc-field="total" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="0.00" aria-describedby="qc-total-error">
+                <p class="qc-error" id="qc-total-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="qc-people" data-i18n="qcPeopleLabel">كم شخص؟</label>
+                <div class="qc-stepper">
+                  <button type="button" class="qc-step" data-qc-action="people-dec" aria-controls="qc-people" aria-label="نقّص شخص" data-i18n-aria-label="qcPeopleDec">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+                  </button>
+                  <input type="text" id="qc-people" data-qc-field="people" inputmode="numeric" autocomplete="off" maxlength="3" value="2" aria-describedby="qc-people-hint qc-people-error">
+                  <button type="button" class="qc-step" data-qc-action="people-inc" aria-controls="qc-people" aria-label="زوّد شخص" data-i18n-aria-label="qcPeopleInc">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+                <p class="field-hint" id="qc-people-hint" data-i18n="qcPeopleHint">من 2 إلى 50 شخص</p>
+                <p class="qc-error" id="qc-people-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="qc-tip" data-i18n="qcTipLabel">الخدمة / البقشيش % (اختياري)</label>
+                <input type="text" id="qc-tip" class="input-ltr" data-qc-field="tip" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" aria-describedby="qc-tip-hint qc-tip-error">
+                <p class="field-hint" id="qc-tip-hint" data-i18n="qcTipHint">من 0 إلى 30%</p>
+                <p class="qc-error" id="qc-tip-error" aria-live="polite"></p>
+              </div>
+              <fieldset class="qc-fieldset">
+                <legend data-i18n="qcRoundLegend">التقريب (اختياري)</legend>
+                <div class="qc-segment">
+                  <label class="qc-seg"><input type="radio" name="qc-rounding" value="none" checked><span data-i18n="qcRoundNone">بدون</span></label>
+                  <label class="qc-seg"><input type="radio" name="qc-rounding" value="1"><span data-i18n="qcRound1">لأقرب 1 ر.س</span></label>
+                  <label class="qc-seg"><input type="radio" name="qc-rounding" value="5"><span data-i18n="qcRound5">لأقرب 5 ر.س</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Mode 2: who paid what, then settle up -->
+            <div class="qc-panel" id="qc-panel-paid" role="tabpanel" aria-labelledby="qc-tab-paid" data-qc-mode="paid" hidden>
+              <div class="qc-people-head" aria-hidden="true">
+                <span data-i18n="qcColName">الاسم</span>
+                <span data-i18n="qcColPaid">دفع (ر.س)</span>
+                <span class="qc-col-weight" data-i18n="qcColWeight">الحصة</span>
+              </div>
+              <ol class="qc-people" id="qc-people-list"></ol>
+              <p class="qc-error" id="qc-weights-error" aria-live="polite"></p>
+              <button type="button" class="btn btn-ghost btn-block qc-add" id="qc-add-person" data-qc-action="add-person">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span data-i18n="qcAddPerson">إضافة شخص</span>
+              </button>
+              <p class="field-hint" id="qc-max-note" data-i18n="qcMaxPeople" hidden>وصلت للحد الأقصى: 50 شخص</p>
+              <fieldset class="qc-fieldset">
+                <legend data-i18n="qcSplitLegend">كيف نقسم المجموع؟</legend>
+                <div class="qc-segment">
+                  <label class="qc-seg"><input type="radio" name="qc-split" value="equal" checked><span data-i18n="qcSplitEqual">بالتساوي</span></label>
+                  <label class="qc-seg"><input type="radio" name="qc-split" value="custom" aria-describedby="qc-weights-hint"><span data-i18n="qcSplitCustom">حصص مختلفة</span></label>
+                </div>
+                <p class="field-hint" id="qc-weights-hint" data-i18n="qcWeightsHint" hidden>مثلاً: 1، 1، 2، يعني صاحب الـ 2 يدفع ضعف الباقين.</p>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="qc-output">
+            <!-- The summary is re-announced politely on each change; the long lists are not -->
+            <div class="qc-results" id="qc-results" aria-live="polite">
+              <div class="qc-summary is-empty" id="qc-summary" aria-atomic="true">
+                <p class="qc-headline" data-i18n="qcEqualPrompt">اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول.</p>
+              </div>
+              <div class="qc-details" id="qc-details" aria-live="off"></div>
+            </div>
+            <div class="qc-actions">
+              <button type="button" class="btn btn-primary" id="qc-copy" data-qc-action="copy" disabled>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="qcCopy">نسخ النتيجة</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="qc-share" data-qc-action="share" disabled>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                <span data-i18n="qcShare">مشاركة</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="qc-save-month" disabled>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5V13z"/><path d="M14.5 3.3A8.5 8.5 0 0 1 20.7 9.5h-6.2z"/></svg>
+                <span data-i18n="qcSaveMonth">أضفها لقطّاتي</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="qc-reset" data-qc-action="reset">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                <span data-i18n="qcReset">ابدأ من جديد</span>
+              </button>
+            </div>
+            <p class="qc-cta">
+              <span data-i18n="qcCtaText">تبي تحفظ القطّة وتتابع مين دفع؟</span>
+              <a href="#tab-register" class="qc-cta-link" id="qc-signup" data-qc-action="signup" data-i18n="qcCtaLink">سجّل مجاناً</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+      </div>
+
+      <!-- A tool opened from the home page (#/tools/<id>), guest mode -->
+      <section id="guest-tool-view" class="guest-tool-view hidden">
+        <button class="btn-back" id="btn-back-home" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-back" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="backToHome">رجوع للرئيسية</span>
+        </button>
+        <div id="guest-tool-content"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- APP SHELL (Dashboard + Group Detail) -->
+  <!-- ============================================================ -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-header-brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+              <circle class="lm-halo" cx="24" cy="27" r="21" fill="url(#qg-halo)"/>
+              <ellipse cx="24" cy="44.2" rx="13" ry="1.6" fill="var(--accent)" opacity="0.18"/>
+              <path class="lm-lid" d="M10.5 22 L13.4 11.6 Q13.9 10 15.6 10 H32.4 Q34.1 10 34.6 11.6 L37.5 22 Z" fill="var(--accent-strong)" stroke="url(#qg-gold)" stroke-width="1" stroke-linejoin="round"/>
+              <g class="lm-coin">
+                <circle cx="24" cy="15.6" r="5.2" fill="url(#qg-coin)" stroke="var(--gold-deep)" stroke-width="0.8"/>
+                <circle cx="24" cy="15.6" r="3.1" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/>
+              </g>
+              <path d="M9 24 H39 V36.5 Q39 41 34.5 41 H13.5 Q9 41 9 36.5 Z" fill="url(#qg-glass)"/>
+              <path d="M14 25 H17.6 L14.8 40.6 H11.8 Z" fill="#fff" opacity="0.26"/>
+              <rect x="20.4" y="28.8" width="7.2" height="7.8" rx="2" fill="url(#qg-gold)"/>
+              <circle cx="24" cy="31.9" r="1.3" fill="var(--accent-strong)"/>
+              <path d="M23.3 32.6 L22.9 34.9 H25.1 L24.7 32.6 Z" fill="var(--accent-strong)"/>
+              <rect x="7.5" y="20.6" width="33" height="4.4" rx="2.2" fill="url(#qg-gold)"/>
+              <path class="lm-spark" d="M40 4.5 L41 7.5 L44 8.5 L41 9.5 L40 12.5 L39 9.5 L36 8.5 L39 7.5 Z" fill="var(--gold)"/>
+              <path class="lm-spark lm-spark-2" d="M7 9 L7.6 10.9 L9.5 11.5 L7.6 12.1 L7 14 L6.4 12.1 L4.5 11.5 L6.4 10.9 Z" fill="var(--gold)"/>
+            </svg>
+          </span>
+          <span class="app-header-title">قطّة</span>
+          <span class="app-header-subtitle" lang="en">Gatta</span>
+        </div>
+
+        <div class="app-header-actions">
+          <button class="icon-toggle theme-toggle" id="theme-toggle-app" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="lang-toggle" id="lang-toggle-app" type="button" aria-label="غيّر اللغة للإنجليزي" data-i18n-aria-label="switchLangLabel">
+            <span class="lang-toggle-option" data-lang="ar">AR</span>
+            <span class="lang-toggle-sep" aria-hidden="true">/</span>
+            <span class="lang-toggle-option" data-lang="en">EN</span>
+          </button>
+          <div class="user-chip">
+            <span class="user-avatar" id="user-avatar" aria-hidden="true">م</span>
+            <span class="user-name" id="user-name-label" dir="auto">—</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm btn-logout" id="btn-logout" aria-label="تسجيل الخروج" data-i18n-aria-label="logout">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="btn-label" data-i18n="logout">تسجيل الخروج</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view">
+        <section class="dash-tools" aria-labelledby="dash-tools-title">
+          <h2 class="dash-tools-title" id="dash-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+          <div id="dashboard-sync-slot"></div>
+          <div class="hub-grid hub-grid-compact" id="dashboard-tools"></div>
+        </section>
+
+        <div class="view-header">
+          <div>
+            <h2 data-i18n="myGroups">قطّاتي</h2>
+            <p class="view-subtitle" data-i18n="myGroupsSubtitle">تابع مصاريفك المشتركة مع شلّتك</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-new-group">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="newGroup">قطّة جديدة</span>
+          </button>
+        </div>
+
+        <div id="dashboard-content">
+          <!-- groups grid / empty state / skeleton rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TOOL VIEW (#/tools/<id>): IOU ledger, monthly Qattat, or a group picker for polls / checklist -->
+      <section id="view-tool" class="view hidden">
+        <button class="btn-back" id="btn-back-tool" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-back" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="backToDashboard">رجوع للرئيسية</span>
+        </button>
+        <div id="tool-content"></div>
+      </section>
+
+      <!-- GROUP DETAIL VIEW -->
+      <section id="view-group" class="view hidden">
+        <button class="btn-back" id="btn-back-dashboard" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-back" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="backToGroups">رجوع لقطّاتي</span>
+        </button>
+
+        <div id="group-detail-content">
+          <!-- group header + tabs rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODALS -->
+  <!-- ============================================================ -->
+
+  <div class="modal-overlay hidden" id="modal-new-group">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-new-group-title">
+      <div class="modal-header">
+        <h3 id="modal-new-group-title" data-i18n="newGroupTitle">قطّة جديدة</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-new-group" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-new-group" class="modal-form" novalidate>
+        <div class="form-error" id="new-group-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="new-group-name" data-i18n="groupNameLabel">اسم القطّة</label>
+          <input type="text" id="new-group-name" maxlength="100" autocomplete="off" placeholder="رحلة جدة" data-i18n-placeholder="phGroupName">
+        </div>
+        <div class="field">
+          <label for="new-group-desc" data-i18n="groupDescLabel">الوصف (اختياري)</label>
+          <textarea id="new-group-desc" rows="3" maxlength="255" placeholder="السكن والأكل والبنزين" data-i18n-placeholder="phGroupDesc"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-new-group" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="create">إنشاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-add-member">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-member-title">
+      <div class="modal-header">
+        <h3 id="modal-add-member-title" data-i18n="addMemberTitle">إضافة عضو</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-add-member" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-add-member" class="modal-form" novalidate>
+        <div class="form-error" id="add-member-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="add-member-email" data-i18n="memberEmailLabel">إيميل العضو</label>
+          <input type="email" id="add-member-email" inputmode="email" maxlength="255" autocomplete="off" placeholder="friend@example.com">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-add-member" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-add-expense">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-expense-title">
+      <div class="modal-header">
+        <h3 id="modal-add-expense-title" data-i18n="addExpenseTitle">إضافة مصروف</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-add-expense" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-add-expense" class="modal-form" novalidate>
+        <div class="form-error" id="add-expense-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="expense-desc" data-i18n="expenseDescLabel">اسم المصروف</label>
+          <input type="text" id="expense-desc" maxlength="255" autocomplete="off" placeholder="عشاء الخميس" data-i18n-placeholder="phExpenseDesc">
+        </div>
+        <div class="field">
+          <label for="expense-amount" data-i18n="expenseAmountLabel">المبلغ (ر.س)</label>
+          <!-- text + inputmode (not type=number) so Arabic-Indic digits and "٫" are accepted -->
+          <input type="text" id="expense-amount" class="input-ltr" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="expense-paidby" data-i18n="expensePaidByLabel">مين دفع؟</label>
+          <select id="expense-paidby"></select>
+        </div>
+        <div class="split-hint">
+          <p class="field-hint" data-i18n="splitEquallyHint">المبلغ ينقسم بالتساوي على كل الأعضاء</p>
+          <p class="share-preview" id="expense-share-preview" aria-live="polite" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-add-expense" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-settle">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-settle-title" aria-describedby="settle-description">
+      <div class="modal-header">
+        <h3 id="modal-settle-title" data-i18n="settleTitle">أكّد التحويل</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-settle" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-error" id="settle-error" role="alert" hidden></div>
+        <p id="settle-description" class="settle-description"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-settle" data-i18n="cancel">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-settle" data-i18n="confirmSettle">سجّل التحويل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group tools (group-tools.js): «فكّنا من الحيرة» + «مين بيجيب وش؟» -->
+  <div class="modal-overlay hidden" id="modal-new-poll">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-new-poll-title">
+      <div class="modal-header">
+        <h3 id="modal-new-poll-title" data-i18n="newPollTitle">تصويت جديد</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-new-poll" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-new-poll" class="modal-form" novalidate>
+        <div class="form-error" id="new-poll-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="poll-title" data-i18n="pollTitleLabel">على وش نصوّت؟</label>
+          <input type="text" id="poll-title" maxlength="120" autocomplete="off" placeholder="وين نتعشى الليلة؟" data-i18n-placeholder="phPollTitle">
+        </div>
+        <fieldset class="field gt-options-field">
+          <legend data-i18n="pollOptionsLabel">الخيارات</legend>
+          <div class="gt-option-inputs" id="poll-option-inputs"></div>
+          <button type="button" class="btn btn-ghost btn-sm gt-add-option-row" id="btn-poll-add-row" data-i18n="addOptionBtn">أضف خيار</button>
+          <p class="field-hint" data-i18n="pollOptionsHint">خيارين على الأقل، وأي أحد في القطّة يقدر يضيف بعدين.</p>
+        </fieldset>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-new-poll" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="startPollBtn">ابدأ التصويت</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-add-item">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+      <div class="modal-header">
+        <h3 id="modal-add-item-title" data-i18n="addItemTitle">غرض جديد</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-add-item" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-add-item" class="modal-form" novalidate>
+        <div class="form-error" id="add-item-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="item-name" data-i18n="itemNameLabel">وش نحتاج؟</label>
+          <input type="text" id="item-name" maxlength="120" autocomplete="off" placeholder="فحم" data-i18n-placeholder="phItemName">
+        </div>
+        <div class="field">
+          <label for="item-note" data-i18n="itemNoteLabel">ملاحظة (اختياري)</label>
+          <input type="text" id="item-note" maxlength="255" autocomplete="off" placeholder="كيسين كبار" data-i18n-placeholder="phItemNote">
+        </div>
+        <div class="field" id="item-who-field" hidden>
+          <label for="item-who" data-i18n="itemWhoLabel">مين بيجيبه؟ (اختياري)</label>
+          <input type="text" id="item-who" maxlength="40" autocomplete="off" placeholder="سعود" data-i18n-placeholder="phItemWho">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-add-item" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-tool-expense">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-tool-expense-title" aria-describedby="tool-expense-what">
+      <div class="modal-header">
+        <h3 id="modal-tool-expense-title" data-i18n="toolExpenseTitle">أضفه للقطّة</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-tool-expense" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-tool-expense" class="modal-form" novalidate>
+        <div class="form-error" id="tool-expense-error" role="alert" hidden></div>
+        <p class="gt-expense-what" id="tool-expense-what"></p>
+        <div class="field">
+          <label for="tool-expense-amount" data-i18n="expenseAmountLabel">المبلغ (ر.س)</label>
+          <input type="text" id="tool-expense-amount" class="input-ltr" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0.00">
+        </div>
+        <div class="field" id="tool-expense-paidby-field">
+          <label for="tool-expense-paidby" data-i18n="expensePaidByLabel">مين دفع؟</label>
+          <select id="tool-expense-paidby"></select>
+        </div>
+        <div class="split-hint">
+          <p class="field-hint" data-i18n="splitEquallyHint">المبلغ ينقسم بالتساوي على كل الأعضاء</p>
+          <p class="share-preview" id="tool-expense-share-preview" aria-live="polite" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-tool-expense" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="addToGattaBtn">أضفه للقطّة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sign in / register / forgot password (the former home card, opened from the header) -->
+  <div class="modal-overlay hidden" id="modal-auth">
+    <div class="auth-card auth-card-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="modal-close auth-modal-close" data-close-modal="modal-auth" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="52" height="52" fill="none">
+            <circle class="lm-halo" cx="24" cy="27" r="21" fill="url(#qg-halo)"/>
+            <ellipse cx="24" cy="44.2" rx="13" ry="1.6" fill="var(--accent)" opacity="0.18"/>
+            <path class="lm-lid" d="M10.5 22 L13.4 11.6 Q13.9 10 15.6 10 H32.4 Q34.1 10 34.6 11.6 L37.5 22 Z" fill="var(--accent-strong)" stroke="url(#qg-gold)" stroke-width="1" stroke-linejoin="round"/>
+            <g class="lm-coin">
+              <circle cx="24" cy="15.6" r="5.2" fill="url(#qg-coin)" stroke="var(--gold-deep)" stroke-width="0.8"/>
+              <circle cx="24" cy="15.6" r="3.1" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/>
+            </g>
+            <path d="M9 24 H39 V36.5 Q39 41 34.5 41 H13.5 Q9 41 9 36.5 Z" fill="url(#qg-glass)"/>
+            <path d="M14 25 H17.6 L14.8 40.6 H11.8 Z" fill="#fff" opacity="0.26"/>
+            <rect x="20.4" y="28.8" width="7.2" height="7.8" rx="2" fill="url(#qg-gold)"/>
+            <circle cx="24" cy="31.9" r="1.3" fill="var(--accent-strong)"/>
+            <path d="M23.3 32.6 L22.9 34.9 H25.1 L24.7 32.6 Z" fill="var(--accent-strong)"/>
+            <rect x="7.5" y="20.6" width="33" height="4.4" rx="2.2" fill="url(#qg-gold)"/>
+            <path class="lm-spark" d="M40 4.5 L41 7.5 L44 8.5 L41 9.5 L40 12.5 L39 9.5 L36 8.5 L39 7.5 Z" fill="var(--gold)"/>
+            <path class="lm-spark lm-spark-2" d="M7 9 L7.6 10.9 L9.5 11.5 L7.6 12.1 L7 14 L6.4 12.1 L4.5 11.5 L6.4 10.9 Z" fill="var(--gold)"/>
+          </svg>
+        </span>
+        <h2 class="brand-title" id="auth-modal-title">قطّة</h2>
+        <p class="brand-subtitle" lang="en">Gatta</p>
+        <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
+      </div>
+
+      <button type="button" class="btn btn-guest" id="btn-guest-login">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
+        <span data-i18n="tryGuest">جرّب الحساب التجريبي</span>
+      </button>
+
+      <div class="auth-divider"><span data-i18n="orDivider">أو</span></div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login" data-i18n="loginTab">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="form-register" data-i18n="registerTab">حساب جديد</button>
+      </div>
+
+      <form id="form-login" class="auth-form" novalidate>
+        <div class="form-error" id="login-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="login-email" data-i18n="emailLabel">الإيميل</label>
+          <input type="email" id="login-email" autocomplete="email" inputmode="email" maxlength="255" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="login-password" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••">
+          <button type="button" class="fp-link fp-forgot-link" id="btn-forgot-password" data-i18n="fpForgotLink">نسيت كلمة المرور؟</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="loginSubmit">دخول</button>
+      </form>
+
+      <form id="form-register" class="auth-form hidden" novalidate>
+        <div class="form-error" id="register-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="register-name" data-i18n="nameLabel">اسمك</label>
+          <input type="text" id="register-name" autocomplete="name" maxlength="100" placeholder="سارة أحمد" data-i18n-placeholder="phName">
+        </div>
+        <div class="field">
+          <label for="register-email" data-i18n="emailLabel">الإيميل</label>
+          <input type="email" id="register-email" autocomplete="email" inputmode="email" maxlength="255" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="register-password" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="password" id="register-password" autocomplete="new-password" placeholder="••••••••">
+        </div>
+        <div class="field">
+          <label for="register-confirm" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
+          <input type="password" id="register-confirm" autocomplete="new-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="registerSubmit">أنشئ حسابي</button>
+      </form>
+
+      <!-- Forgot password: 3 steps shown in place of the login form (forgot-password.js) -->
+      <section id="fp-view" class="fp hidden" aria-label="استعادة كلمة المرور" data-i18n-aria-label="fpRegionLabel">
+        <button type="button" class="btn-back fp-back" id="fp-back">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-back" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="fpBackToLogin">رجوع لتسجيل الدخول</span>
+        </button>
+
+        <ol class="fp-steps" aria-label="خطوات استعادة كلمة المرور" data-i18n-aria-label="fpStepsLabel">
+          <li class="fp-step is-current" aria-current="step">
+            <span class="fp-step-dot" aria-hidden="true"><span class="fp-step-num">1</span><svg class="fp-step-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="fp-step-label" data-i18n="fpStepEmail">الإيميل</span>
+            <span class="fp-sr-only fp-step-state"></span>
+          </li>
+          <li class="fp-step">
+            <span class="fp-step-dot" aria-hidden="true"><span class="fp-step-num">2</span><svg class="fp-step-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="fp-step-label" data-i18n="fpStepCode">الرمز</span>
+            <span class="fp-sr-only fp-step-state"></span>
+          </li>
+          <li class="fp-step">
+            <span class="fp-step-dot" aria-hidden="true"><span class="fp-step-num">3</span><svg class="fp-step-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="fp-step-label" data-i18n="fpStepPassword">كلمة المرور الجديدة</span>
+            <span class="fp-sr-only fp-step-state"></span>
+          </li>
+        </ol>
+
+        <!-- Announces step changes and "code sent" to screen readers -->
+        <p class="fp-sr-only" id="fp-status" role="status"></p>
+
+        <!-- Step 1: email -->
+        <form id="fp-step-email" class="auth-form fp-pane" novalidate>
+          <div class="fp-head">
+            <h2 class="fp-title" tabindex="-1" data-i18n="fpEmailTitle">استعادة كلمة المرور</h2>
+            <p class="fp-lead" data-i18n="fpEmailLead">اكتب الإيميل اللي سجّلت فيه، ونرسل لك رمز تحقق من 6 أرقام.</p>
+          </div>
+          <div class="form-error" id="fp-email-error" role="alert" hidden></div>
+          <div class="field">
+            <label for="fp-email" data-i18n="emailLabel">الإيميل</label>
+            <input type="email" id="fp-email" autocomplete="email" inputmode="email" maxlength="255" placeholder="you@example.com" aria-describedby="fp-email-error">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="fpSendCode">أرسل لي الرمز</button>
+        </form>
+
+        <!-- Step 2: the 6-digit code -->
+        <form id="fp-step-code" class="auth-form fp-pane hidden" novalidate>
+          <div class="fp-head">
+            <h2 class="fp-title" tabindex="-1" data-i18n="fpCodeTitle">اكتب الرمز</h2>
+            <p class="fp-lead" id="fp-code-note" data-i18n="fpCodeSentNote">إذا كان الإيميل مسجّل عندنا، بيوصلك رمز من 6 أرقام</p>
+            <p class="fp-sent-to">
+              <span data-i18n="fpSentTo">الإيميل:</span>
+              <bdi class="fp-email-chip" id="fp-sent-email" dir="ltr"></bdi>
+              <button type="button" class="fp-link" id="fp-change-email" data-i18n="fpChangeEmail">تغيير الإيميل</button>
+            </p>
+          </div>
+          <div class="form-error" id="fp-code-error" role="alert" hidden></div>
+          <button type="button" class="btn btn-ghost btn-block fp-request-new hidden" id="fp-code-request-new" data-i18n="fpRequestNew">اطلب رمز جديد</button>
+          <fieldset class="fp-otp-field">
+            <legend class="fp-otp-legend" data-i18n="fpCodeLabel">رمز التحقق</legend>
+            <div class="fp-otp" dir="ltr">
+              <input class="fp-otp-box" id="fp-code-1" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <input class="fp-otp-box" id="fp-code-2" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <input class="fp-otp-box" id="fp-code-3" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <input class="fp-otp-box" id="fp-code-4" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <input class="fp-otp-box" id="fp-code-5" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <input class="fp-otp-box" id="fp-code-6" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+            </div>
+            <p class="field-hint fp-otp-hint" id="fp-code-hint" data-i18n="fpCodeHint">الرمز صالح 10 دقائق، وتقدر تلصقه كامل مرة وحدة.</p>
+          </fieldset>
+          <button type="submit" class="btn btn-primary btn-block" id="fp-verify" data-i18n="fpVerify">تأكيد الرمز</button>
+          <div class="fp-resend-row">
+            <button type="button" class="fp-link" id="fp-resend" disabled>أرسل الرمز مرة ثانية</button>
+          </div>
+        </form>
+
+        <!-- Step 3: new password -->
+        <form id="fp-step-password" class="auth-form fp-pane hidden" novalidate>
+          <div class="fp-head">
+            <h2 class="fp-title" tabindex="-1" data-i18n="fpPasswordTitle">كلمة مرور جديدة</h2>
+            <p class="fp-lead" data-i18n="fpPasswordLead">اختر كلمة مرور غير اللي تستخدمها الحين.</p>
+          </div>
+          <div class="form-error" id="fp-password-error" role="alert" hidden></div>
+          <button type="button" class="btn btn-ghost btn-block fp-request-new hidden" id="fp-password-request-new" data-i18n="fpRequestNew">اطلب رمز جديد</button>
+          <!-- Lets password managers save the new password for the right account -->
+          <input type="text" id="fp-username" autocomplete="username" hidden>
+          <div class="field">
+            <label for="fp-new-password" data-i18n="fpNewPasswordLabel">كلمة المرور الجديدة</label>
+            <div class="fp-password">
+              <input type="password" class="input-ltr" id="fp-new-password" autocomplete="new-password" placeholder="••••••••" aria-describedby="fp-rule-length fp-rule-letters fp-rule-numbers fp-strength-label fp-password-error">
+              <button type="button" class="fp-reveal" aria-controls="fp-new-password" aria-pressed="false" aria-label="إظهار كلمة المرور" data-i18n-aria-label="fpShowPassword">
+                <svg class="fp-icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="fp-icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="fp-strength" id="fp-strength" data-level="0">
+            <div class="fp-strength-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="fp-strength-label" id="fp-strength-label">قوة كلمة المرور</p>
+          </div>
+          <div class="field">
+            <label for="fp-confirm-password" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
+            <div class="fp-password">
+              <input type="password" class="input-ltr" id="fp-confirm-password" autocomplete="new-password" placeholder="••••••••" aria-describedby="fp-rule-match fp-password-error">
+              <button type="button" class="fp-reveal" aria-controls="fp-confirm-password" aria-pressed="false" aria-label="إظهار كلمة المرور" data-i18n-aria-label="fpShowPassword">
+                <svg class="fp-icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="fp-icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+          <ul class="fp-rules" aria-label="شروط كلمة المرور" data-i18n-aria-label="fpRulesLabel">
+            <li class="fp-rule" id="fp-rule-length" data-rule="length"><span class="fp-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="fpRuleLength">8 خانات على الأقل</span><span class="fp-sr-only fp-rule-state"></span></li>
+            <li class="fp-rule" id="fp-rule-letters" data-rule="letters"><span class="fp-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="fpRuleLetters">فيها حروف</span><span class="fp-sr-only fp-rule-state"></span></li>
+            <li class="fp-rule" id="fp-rule-numbers" data-rule="numbers"><span class="fp-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="fpRuleNumbers">فيها أرقام</span><span class="fp-sr-only fp-rule-state"></span></li>
+            <li class="fp-rule" id="fp-rule-match" data-rule="match"><span class="fp-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="fpRuleMatch">التأكيد يطابق كلمة المرور</span><span class="fp-sr-only fp-rule-state"></span></li>
+          </ul>
+          <button type="submit" class="btn btn-primary btn-block" id="fp-save" data-i18n="fpSavePassword">حفظ كلمة المرور</button>
+        </form>
+
+        <!-- Done -->
+        <div id="fp-step-done" class="fp-pane fp-done hidden">
+          <span class="fp-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h2 class="fp-title" tabindex="-1" data-i18n="fpDoneTitle">تغيّرت كلمة المرور</h2>
+          <p class="fp-lead" data-i18n="fpDoneLead">سجّلنا خروجك من كل الأجهزة. ادخل الحين بكلمة المرور الجديدة.</p>
+          <p class="fp-redirect" data-i18n="fpRedirecting">بنرجعك لتسجيل الدخول خلال لحظات…</p>
+          <button type="button" class="btn btn-primary btn-block" id="fp-go-login" data-i18n="fpGoToLogin">سجّل دخولك الحين</button>
+        </div>
+      </section>
+
+      <p class="auth-footnote" data-i18n="demoNote">مشروع للعرض فقط، وكل البيانات فيه وهمية</p>
+    </div>
+  </div>
+
+  <!-- Personal tools (hub.js): «دفتر الذمة» + «مصاريف قطّاتي هالشهر», and moving guest data into an account -->
+  <div class="modal-overlay hidden" id="modal-ledger">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-ledger-title">
+      <div class="modal-header">
+        <h3 id="modal-ledger-title" data-i18n="ledgerModalTitle">ذمة جديدة</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-ledger" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-ledger" class="modal-form" novalidate>
+        <div class="form-error" id="ledger-error" role="alert" hidden></div>
+        <fieldset class="field hub-segmented-field">
+          <legend data-i18n="ledgerDirectionLabel">وش نوعها؟</legend>
+          <div class="hub-segmented">
+            <label class="hub-segment"><input type="radio" name="ledger-direction" value="owed_to_me" checked><span data-i18n="ledgerOwedToMe">لي عند الناس</span></label>
+            <label class="hub-segment"><input type="radio" name="ledger-direction" value="i_owe"><span data-i18n="ledgerIOwe">عليّ للناس</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="ledger-person" data-i18n="ledgerPersonLabel">الاسم</label>
+          <input type="text" id="ledger-person" maxlength="80" autocomplete="off" placeholder="أبو فهد" data-i18n-placeholder="phLedgerPerson">
+        </div>
+        <div class="field">
+          <label for="ledger-amount" data-i18n="expenseAmountLabel">المبلغ (ر.س)</label>
+          <input type="text" id="ledger-amount" class="input-ltr" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0.00">
+        </div>
+        <div class="field">
+          <label for="ledger-note" data-i18n="itemNoteLabel">ملاحظة (اختياري)</label>
+          <input type="text" id="ledger-note" maxlength="160" autocomplete="off" placeholder="سلفة عشاء الخميس" data-i18n-placeholder="phLedgerNote">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-ledger" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-budget">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-budget-title">
+      <div class="modal-header">
+        <h3 id="modal-budget-title" data-i18n="budgetModalTitle">ميزانية قطّاتك الشهرية</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-budget" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-budget" class="modal-form" novalidate>
+        <div class="form-error" id="budget-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="budget-amount" data-i18n="budgetAmountLabel">كم تبي تصرف بالشهر؟ (ر.س)</label>
+          <input type="text" id="budget-amount" class="input-ltr" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0.00">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="btn-budget-clear" data-i18n="budgetClearBtn">شيل الميزانية</button>
+          <button type="submit" class="btn btn-primary" data-i18n="saveBtn">احفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-sync">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title" aria-describedby="sync-lead">
+      <div class="modal-header">
+        <h3 id="modal-sync-title" data-i18n="syncTitle">عندك بيانات على هذا الجهاز</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-sync" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
+      </div>
+      <form id="form-sync" class="modal-form" novalidate>
+        <div class="form-error" id="sync-error" role="alert" hidden></div>
+        <p id="sync-lead" class="hub-sync-lead" data-i18n="syncLead">سجّلتها وأنت ضيف. تبي ننقلها لحسابك عشان تلقاها من أي جهاز؟</p>
+        <ul class="hub-sync-list" id="sync-list"></ul>
+        <div class="field" id="sync-group-field" hidden>
+          <label for="sync-group" data-i18n="syncGroupLabel">التصويتات والأغراض تروح لأي قطّة؟</label>
+          <select id="sync-group"></select>
+          <p class="field-hint" data-i18n="syncVotesNote">الأصوات ما تنتقل، بس الأسئلة والخيارات.</p>
+        </div>
+        <div class="modal-footer hub-sync-footer">
+          <button type="button" class="btn btn-ghost hub-sync-discard" id="btn-sync-discard" data-i18n="syncDiscard">احذفها من الجهاز</button>
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-sync" data-i18n="syncLater">بعدين</button>
+          <button type="submit" class="btn btn-primary" data-i18n="syncConfirm">انقلها لحسابي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
+<script src="quick-calc-core.js" defer></script>
+<script src="quick-calc.js" defer></script>
+<!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
+<script src="forgot-password.js" defer></script>
+<!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
+<script src="group-tools.js" defer></script>
+<!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
+<script src="hub.js" defer></script>
+</body>
+</html>

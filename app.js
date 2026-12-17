@@ -1,0 +1,2589 @@
+'use strict';
+
+/* ==========================================================================
+   قطّة / Gatta — front-end
+   --------------------------------------------------------------------------
+    1. Translations
+    2. Config, storage & session
+    3. Data normalisation
+    4. API layer
+    5. State
+    6. Helpers (i18n, formatting, validation, markup)
+    7. UI primitives (toasts, modals, forms, loading buttons)
+    8. Auth view
+    9. Language + theme
+   10. Routing
+   11. Dashboard
+   12. Group detail
+   13. Init
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TRANSLATIONS
+   ========================================================================== */
+
+const translations = {
+  ar: {
+    authTagline: 'قسّم المصاريف مع شلّتك بدون إحراج',
+    tryGuest: 'جرّب الحساب التجريبي',
+    orDivider: 'أو',
+    loginTab: 'تسجيل الدخول',
+    registerTab: 'حساب جديد',
+    emailLabel: 'الإيميل',
+    passwordLabel: 'كلمة المرور',
+    loginSubmit: 'دخول',
+    nameLabel: 'اسمك',
+    confirmPasswordLabel: 'تأكيد كلمة المرور',
+    registerSubmit: 'أنشئ حسابي',
+    demoNote: 'مشروع للعرض فقط، وكل البيانات فيه وهمية',
+    logout: 'تسجيل الخروج',
+    myGroups: 'قطّاتي',
+    myGroupsSubtitle: 'تابع مصاريفك المشتركة مع شلّتك',
+    newGroup: 'قطّة جديدة',
+    backToGroups: 'رجوع لقطّاتي',
+    newGroupTitle: 'قطّة جديدة',
+    groupNameLabel: 'اسم القطّة',
+    groupDescLabel: 'الوصف (اختياري)',
+    cancel: 'إلغاء',
+    create: 'إنشاء',
+    addMemberTitle: 'إضافة عضو',
+    memberEmailLabel: 'إيميل العضو',
+    add: 'إضافة',
+    addExpenseTitle: 'إضافة مصروف',
+    expenseDescLabel: 'اسم المصروف',
+    expenseAmountLabel: 'المبلغ (ر.س)',
+    expensePaidByLabel: 'مين دفع؟',
+    splitEquallyHint: 'المبلغ ينقسم بالتساوي على كل الأعضاء',
+    settleTitle: 'أكّد التحويل',
+    confirmSettle: 'سجّل التحويل',
+
+    currency: 'ر.س',
+    membersWord: 'أعضاء',
+    youAreOwedLabel: 'لك',
+    youOweLabel: 'عليك',
+    getsBackLabel: 'له',
+    owesLabel: 'عليه',
+    settledUpLabel: 'خالص',
+    you: 'أنت',
+    creatorBadge: 'صاحب القطّة',
+    addMemberBtn: 'إضافة عضو',
+    addExpenseBtn: 'إضافة مصروف',
+    refresh: 'تحديث',
+    tabMembers: 'الأعضاء',
+    tabExpenses: 'المصاريف',
+    tabBalances: 'الأرصدة',
+    tabSettlements: 'مين يحوّل لمين',
+    paidWord: 'دفع',
+    paidByName: 'دفعها {name}',
+    shareWord: 'الحصة',
+    totalSpent: 'إجمالي المصاريف',
+    expensesCount: 'عدد المصاريف',
+    perMemberShare: 'على كل واحد: {amount}',
+    loading: 'لحظة…',
+    emptyGroupsTitle: 'ما عندك قطّة للحين',
+    emptyGroupsDesc: 'سوّ قطّة للرحلة أو العشاء أو الاستراحة، وتابع مين دفع ومين عليه',
+    emptyGroupsCta: 'ابدأ أول قطّة',
+    noExpensesTitle: 'القطّة لسه فاضية',
+    noExpensesDesc: 'سجّل أول مصروف، ونحسب لك مين له ومين عليه',
+    allSettledTitle: 'الكل خالص!',
+    allSettledDesc: 'ما فيه تحويلات مطلوبة، كل واحد دفع اللي عليه',
+    loadErrorTitle: 'ما قدرنا نحمّل البيانات',
+    retry: 'جرّب مرة ثانية',
+    settleBtn: 'سجّل التحويل',
+    settleSentence: 'بنسجّل تحويل {amount} من {from} لـ {to}، والأرصدة تتحدّث على طول.',
+    toastGroupCreated: 'القطّة جاهزة',
+    toastMemberAdded: 'أضفنا العضو للقطّة',
+    toastExpenseAdded: 'سجّلنا المصروف',
+    toastSettled: 'سجّلنا التحويل',
+    toastRefreshed: 'كل شي محدّث',
+    toastWelcome: 'هلا {name}!',
+    errRequired: 'كمّل كل الحقول',
+    errInvalidEmail: 'اكتب إيميل صحيح',
+    errInvalidCredentials: 'الإيميل أو كلمة المرور غلط',
+    errPasswordMismatch: 'التأكيد ما يطابق كلمة المرور',
+    errWeakPassword: 'كلمة المرور لازم تكون 8 خانات على الأقل',
+    errEmailInUse: 'هذا الإيميل مسجّل من قبل، جرّب تسجّل دخول',
+    errMemberNotFound: 'ما فيه حساب بهذا الإيميل، خلّه يسوّي حساب أول',
+    errMemberExists: 'هذا العضو موجود في القطّة من قبل',
+    errGroupNameRequired: 'اكتب اسم القطّة',
+    errInvalidAmount: 'اكتب مبلغ صحيح أكبر من صفر',
+    errAmountTooLarge: 'المبلغ كبير زيادة',
+    errExpenseDescRequired: 'اكتب اسم المصروف',
+    errForbidden: 'ما عندك صلاحية لهذا',
+    errNotFound: 'اللي تدوّر عليه ما عاد موجود، يمكن انحذف',
+    createdByYouSuffix: '(أنت)',
+    errNetwork: 'ما قدرنا نتصل بالسيرفر، تأكد إن الـ API شغّال.',
+    errSession: 'انتهت جلستك، سجّل دخولك مرة ثانية.',
+    errGeneric: 'صار خطأ، جرّب مرة ثانية.',
+
+    closeLabel: 'إغلاق',
+    toggleThemeLabel: 'تبديل الوضع الليلي',
+    switchLangLabel: 'غيّر اللغة للإنجليزي',
+    phName: 'سارة أحمد',
+    phGroupName: 'رحلة جدة',
+    phGroupDesc: 'السكن والأكل والبنزين',
+    phExpenseDesc: 'عشاء الخميس',
+
+    /* Quick Gatta calculator: home page section #quick-calc (quick-calc.js) */
+    qcJumpCta: 'احسب القطّة الحين',
+    qcTitle: 'حاسبة قطّة السريعة',
+    qcLead: 'قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.',
+    qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات',
+    qcModesLabel: 'نوع الحسبة',
+    qcTabEqual: 'قسمة بالتساوي',
+    qcTabPaid: 'مين دفع كم',
+    qcTotalLabel: 'مبلغ الفاتورة (ر.س)',
+    qcPeopleLabel: 'كم شخص؟',
+    qcPeopleHint: 'من 2 إلى 50 شخص',
+    qcPeopleDec: 'نقّص شخص',
+    qcPeopleInc: 'زوّد شخص',
+    qcTipLabel: 'الخدمة / البقشيش % (اختياري)',
+    qcTipHint: 'من 0 إلى 30%',
+    qcRoundLegend: 'التقريب (اختياري)',
+    qcRoundNone: 'بدون',
+    qcRound1: 'لأقرب 1 ر.س',
+    qcRound5: 'لأقرب 5 ر.س',
+    qcColName: 'الاسم',
+    qcColPaid: 'دفع (ر.س)',
+    qcColWeight: 'الحصة',
+    qcAddPerson: 'إضافة شخص',
+    qcMaxPeople: 'وصلت للحد الأقصى: 50 شخص',
+    qcSplitLegend: 'كيف نقسم المجموع؟',
+    qcSplitEqual: 'بالتساوي',
+    qcSplitCustom: 'حصص مختلفة',
+    qcWeightsHint: 'مثلاً: 1، 1، 2، يعني صاحب الـ 2 يدفع ضعف الباقين.',
+    qcCopy: 'نسخ النتيجة',
+    qcShare: 'مشاركة',
+    qcReset: 'ابدأ من جديد',
+    qcCtaText: 'تبي تحفظ القطّة وتتابع مين دفع؟',
+    qcCtaLink: 'سجّل مجاناً',
+    qcPersonDefault: 'شخص {n}',
+    qcNameAria: 'اسم الشخص {n}',
+    qcPaidAria: 'المبلغ اللي دفعه {name}',
+    qcWeightAria: 'حصة {name}',
+    qcRemoveAria: 'حذف {name}',
+    qcEqualPrompt: 'اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول.',
+    qcPaidPrompt: 'اكتب كم دفع كل شخص، وتطلع لك التحويلات هنا على طول.',
+    qcFixErrors: 'صحّح اللي بالأحمر عشان تطلع النتيجة.',
+    qcEachPays: 'كل واحد يدفع {amount}',
+    qcGroupPays_one: 'شخص واحد يدفع {amount}',
+    qcGroupPays_two: 'شخصين يدفعون {amount}',
+    qcGroupPays_few: '{n} أشخاص يدفعون {amount}',
+    qcGroupPays_many: '{n} شخص يدفعون {amount}',
+    qcGroupPays_other: '{n} شخص يدفعون {amount}',
+    qcGroupsJoin: '، و',
+    qcRemainderNote: 'المبلغ ما ينقسم بالتساوي، فوزّعنا الباقي ({amount}) هللة هللة على أول الأشخاص.',
+    qcBill: 'الفاتورة',
+    qcTipAmount: 'الخدمة / البقشيش ({pct}%)',
+    qcGrandTotal: 'الإجمالي مع البقشيش',
+    qcPeopleCount: 'عدد الأشخاص',
+    qcWithoutRounding: 'بدون تقريب: {text}',
+    qcRoundedNote: 'بعد التقريب {unit}',
+    qcUnit1: 'لأقرب 1 ر.س',
+    qcUnit5: 'لأقرب 5 ر.س',
+    qcRoundedTotal: 'المجموع {amount}',
+    qcExtra: 'زيادة {amount} عن الإجمالي',
+    qcShort: 'ناقص {amount} عن الإجمالي',
+    qcNoDiff: 'نفس الإجمالي بالضبط',
+    qcAllEven: 'الكل خالص! ما فيه تحويلات',
+    qcTransfers_one: 'تحويل واحد ويخلص الحساب',
+    qcTransfers_two: 'تحويلين ويخلص الحساب',
+    qcTransfers_few: '{n} تحويلات ويخلص الحساب',
+    qcTransfers_many: '{n} تحويل ويخلص الحساب',
+    qcTransfers_other: '{n} تحويل ويخلص الحساب',
+    qcTotalSpent: 'إجمالي المصاريف',
+    qcFairShare: 'على كل واحد',
+    qcTransfersTitle: 'التحويلات',
+    qcBalancesTitle: 'الأرصدة',
+    qcTransferSentence: 'على {from} تحويل {amount} لـ {to}',
+    qcCopied: 'نسخنا النتيجة',
+    qcCopyFailed: 'ما قدرنا ننسخها، حدّد النص وانسخه بنفسك',
+    qcResetDone: 'مسحنا الحسبة',
+    qcErrTotalEmpty: 'اكتب مبلغ الفاتورة',
+    qcErrAmountInvalid: 'اكتب رقم صحيح، مثل 150 أو 87.50',
+    qcErrAmountNegative: 'المبلغ ما يكون بالسالب',
+    qcErrAmountTooLarge: 'أكثر شي 1,000,000 ر.س',
+    qcErrAmountDecimals: 'خانتين بعد الفاصلة بالكثير (هللات)',
+    qcErrAmountZero: 'المبلغ لازم يكون أكبر من صفر',
+    qcErrPeopleEmpty: 'اكتب عدد الأشخاص',
+    qcErrPeopleInvalid: 'اكتب عدد صحيح بدون كسور',
+    qcErrPeopleTooFew: 'أقل شي شخصين',
+    qcErrPeopleTooMany: 'أكثر شي 50 شخص',
+    qcErrTipInvalid: 'اكتب نسبة صحيحة، مثل 10',
+    qcErrTipRange: 'النسبة من 0 إلى 30%',
+    qcErrWeightInvalid: 'اكتب حصة صحيحة، مثل 1 أو 2',
+    qcErrWeightRange: 'الحصة من 0 إلى 100',
+    qcErrDecimals: 'خانتين بعد الفاصلة بالكثير',
+    qcErrWeightsZero: 'لازم شخص واحد على الأقل تكون حصته أكبر من صفر',
+
+    /* Forgot password: 3-step flow in the auth card (forgot-password.js) */
+    fpForgotLink: 'نسيت كلمة المرور؟',
+    fpRegionLabel: 'استعادة كلمة المرور',
+    fpBackToLogin: 'رجوع لتسجيل الدخول',
+    fpStepsLabel: 'خطوات استعادة كلمة المرور',
+    fpStepEmail: 'الإيميل',
+    fpStepCode: 'الرمز',
+    fpStepPassword: 'كلمة المرور الجديدة',
+    fpStepDone: '(تم)',
+    fpEmailTitle: 'استعادة كلمة المرور',
+    fpEmailLead: 'اكتب الإيميل اللي سجّلت فيه، ونرسل لك رمز تحقق من 6 أرقام.',
+    fpSendCode: 'أرسل لي الرمز',
+    fpCodeTitle: 'اكتب الرمز',
+    fpCodeSentNote: 'إذا كان الإيميل مسجّل عندنا، بيوصلك رمز من 6 أرقام',
+    fpCodeResent: 'إذا كان الإيميل مسجّل عندنا، بيوصلك رمز جديد من 6 أرقام',
+    fpCodeStillValid: 'الرمز اللي أرسلناه قبل شوي لسه شغّال، اكتبه هنا.',
+    fpSentTo: 'الإيميل:',
+    fpChangeEmail: 'تغيير الإيميل',
+    fpCodeLabel: 'رمز التحقق',
+    fpDigitLabel: 'الرقم {n} من {total}',
+    fpCodeHint: 'الرمز صالح 10 دقائق، وتقدر تلصقه كامل مرة وحدة.',
+    fpVerify: 'تأكيد الرمز',
+    fpResend: 'أرسل الرمز مرة ثانية',
+    fpResendIn: 'تقدر تعيد الإرسال بعد {time}',
+    fpRequestNew: 'اطلب رمز جديد',
+    fpPasswordTitle: 'كلمة مرور جديدة',
+    fpPasswordLead: 'اختر كلمة مرور غير اللي تستخدمها الحين.',
+    fpNewPasswordLabel: 'كلمة المرور الجديدة',
+    fpShowPassword: 'إظهار كلمة المرور',
+    fpRulesLabel: 'شروط كلمة المرور',
+    fpRuleLength: '8 خانات على الأقل',
+    fpRuleLetters: 'فيها حروف',
+    fpRuleNumbers: 'فيها أرقام',
+    fpRuleMatch: 'التأكيد يطابق كلمة المرور',
+    fpRuleMet: 'تمام',
+    fpRuleUnmet: 'لسه',
+    fpStrengthEmpty: 'قوة كلمة المرور',
+    fpStrengthLabel: 'قوة كلمة المرور: {level}',
+    fpStrength1: 'ضعيفة',
+    fpStrength2: 'مقبولة',
+    fpStrength3: 'جيدة',
+    fpStrength4: 'قوية',
+    fpSavePassword: 'حفظ كلمة المرور',
+    fpDoneTitle: 'تغيّرت كلمة المرور',
+    fpDoneLead: 'سجّلنا خروجك من كل الأجهزة. ادخل الحين بكلمة المرور الجديدة.',
+    fpRedirecting: 'بنرجعك لتسجيل الدخول خلال لحظات…',
+    fpGoToLogin: 'سجّل دخولك الحين',
+    fpErrCodeIncomplete: 'اكتب الرمز كامل (6 أرقام).',
+    fpErrWrongCode_one: 'الرمز غلط. باقي لك محاولة وحدة.',
+    fpErrWrongCode_two: 'الرمز غلط. باقي لك محاولتين.',
+    fpErrWrongCode_few: 'الرمز غلط. باقي لك {n} محاولات.',
+    fpErrWrongCode_other: 'الرمز غلط. باقي لك {n} محاولة.',
+    fpErrCodeLocked: 'خلصت محاولاتك لهذا الرمز، اطلب رمز جديد.',
+    fpErrCodeExpired: 'الرمز انتهى، اطلب رمز جديد.',
+    fpErrTokenExpired: 'انتهى وقت تغيير كلمة المرور، اطلب رمز جديد وابدأ من أول.',
+    fpErrTooMany: 'محاولات كثيرة، جرّب بعد {time}.',
+    fpErrWeakPassword: 'كلمة المرور لازم تكون 8 خانات على الأقل، وفيها حروف وأرقام.',
+    fpErrSamePassword: 'هذي نفس كلمة المرور الحالية، اختر وحدة جديدة.',
+
+    /* Group tools (group-tools.js): polls + checklist */
+    tabPolls: 'فكّنا من الحيرة',
+    tabChecklist: 'مين بيجيب وش؟',
+    deleteLabel: 'حذف',
+    addToGattaBtn: 'أضفه للقطّة',
+    toolExpenseTitle: 'أضفه للقطّة',
+    errAlreadyLogged: 'انضاف للقطّة من قبل.',
+
+    newPollBtn: 'تصويت جديد',
+    newPollTitle: 'تصويت جديد',
+    pollTitleLabel: 'على وش نصوّت؟',
+    phPollTitle: 'وين نتعشى الليلة؟',
+    pollOptionsLabel: 'الخيارات',
+    phPollOption: 'خيار {n}',
+    pollOptionsHint: 'خيارين على الأقل، وأي أحد في القطّة يقدر يضيف بعدين.',
+    addOptionBtn: 'أضف خيار',
+    removeOptionLabel: 'شيل الخيار',
+    phNewOption: 'عندك فكرة ثانية؟',
+    startPollBtn: 'ابدأ التصويت',
+    noPollsTitle: 'ما فيه تصويت للحين',
+    noPollsDesc: 'محتارين؟ افتحوا تصويت وخلّوا الأغلبية تقرر.',
+    pollOpenBadge: 'مفتوح',
+    pollClosedBadge: 'مقفول',
+    pollByName: 'فتحه {name}',
+    pollVotes_zero: 'محد صوّت للحين',
+    pollVotes_one: 'صوت واحد',
+    pollVotes_two: 'صوتين',
+    pollVotes_few: '{n} أصوات',
+    pollVotes_other: '{n} صوت',
+    yourVoteTag: 'صوتك',
+    pollVoteHint: 'اضغط على خيار عشان تصوّت، ولو غيّرت رأيك اضغطه مرة ثانية.',
+    closePollBtn: 'اقفل التصويت',
+    drawBtn: 'قرّع لنا',
+    pollTieNote: 'تعادل! خلّوا القرعة تحسمها.',
+    pollNoVotesNote: 'محد صوّت، خلّوا القرعة تختار.',
+    pollWinner: 'الفايز: {label}',
+    byDrawBadge: 'بالقرعة',
+    toExpenseBtn: 'حوّلها لمصروف',
+    loggedBadge: 'انضافت للقطّة',
+    confirmDeletePoll: 'أكيد تبي تحذف التصويت؟',
+    toastPollCreated: 'فتحنا التصويت',
+    toastOptionAdded: 'أضفنا الخيار',
+    toastPollClosed: 'قفلنا التصويت',
+    toastDrawResult: 'القرعة اختارت: {label}',
+    toastPollDeleted: 'حذفنا التصويت',
+    errPollTitleRequired: 'اكتب على وش تصوّتون.',
+    errPollOptionsMin: 'لازم خيارين على الأقل.',
+    errPollOptionDuplicate: 'فيه خيار مكرر.',
+    errOptionRequired: 'اكتب الخيار أول.',
+    errOptionExists: 'هذا الخيار موجود.',
+    errTooManyOptions: 'الخيارات كثيرة، ما يمديك تضيف أكثر.',
+    errPollClosed: 'التصويت انقفل.',
+    errAlreadyDecided: 'الخيار محسوم.',
+    errNoTie: 'فيه خيار فايز، ما يحتاج قرعة.',
+    errNoWinner: 'حدّدوا الفايز أول.',
+
+    addItemBtn: 'أضف غرض',
+    addItemTitle: 'غرض جديد',
+    itemNameLabel: 'وش نحتاج؟',
+    phItemName: 'فحم',
+    itemNoteLabel: 'ملاحظة (اختياري)',
+    phItemNote: 'كيسين كبار',
+    noItemsTitle: 'القائمة فاضية',
+    noItemsDesc: 'اكتبوا اللي تحتاجونه، وكل واحد يختار وش بيجيب.',
+    itemOpen: 'محد أخذه',
+    itemClaimed: 'على {name}',
+    itemClaimedYou: 'عليك',
+    itemBought: 'جابه {name} بـ {amount}',
+    claimBtn: 'عليّ',
+    unclaimBtn: 'مو عليّ',
+    confirmDeleteItem: 'أكيد تبي تحذف «{name}»؟',
+    toastItemAdded: 'أضفنا الغرض',
+    toastClaimed: 'صار عليك',
+    toastUnclaimed: 'رجع للقائمة',
+    toastItemDeleted: 'حذفنا الغرض',
+    errItemNameRequired: 'اكتب وش الغرض.',
+    errAlreadyClaimed: 'أحد سبقك عليه.',
+    errNotYours: 'هذا الغرض مو عليك.',
+
+    /* Home hub + personal tools (hub.js) */
+    guestBannerText: 'بياناتك محفوظة في هذا الجهاز بس.',
+    guestBannerCta: 'سجّل دخول واحفظها في حسابك',
+    toolsTitle: 'قائمة الأدوات',
+    toolsSubtitle: 'جرّبها الحين، ما تحتاج حساب.',
+    backToHome: 'رجوع للرئيسية',
+    backToDashboard: 'رجوع للرئيسية',
+    toolLedger: 'دفتر الذمة',
+    toolBudget: 'مصاريف قطّاتي هالشهر',
+    descPolls: 'محتارين وين تروحون؟ صوّتوا، ولو تعادلتوا القرعة تحسمها.',
+    descChecklist: 'وزّعوا أغراض الطلعة وكل واحد يعرف وش عليه.',
+    descLedger: 'سجّل وش لك عند الناس ووش عليك لهم، لين يصير كله خالص.',
+    descBudget: 'كم طلع عليك من قطّاتك هالشهر، وحط لك ميزانية تمشي عليها.',
+    statPollsOpen_zero: 'ما فيه تصويت مفتوح',
+    statPollsOpen_one: 'تصويت واحد مفتوح',
+    statPollsOpen_two: 'تصويتين مفتوحين',
+    statPollsOpen_few: '{n} تصويتات مفتوحة',
+    statPollsOpen_other: '{n} تصويت مفتوح',
+    statItemsLeft_one: 'باقي غرض واحد',
+    statItemsLeft_two: 'باقي غرضين',
+    statItemsLeft_few: 'باقي {n} أغراض',
+    statItemsLeft_other: 'باقي {n} غرض',
+    statAllReady: 'كل شي جاهز',
+    youWord: 'أنت',
+    statLedger: 'لك {owed} · عليك {owe}',
+    statBudget: 'طلع عليك {amount} هالشهر',
+    statBudgetOf: 'طلع عليك {amount} من {budget}',
+    statPickGroup: 'اختار قطّة وابدأ',
+    statEmpty: 'ابدأ الحين',
+
+    ledgerSubtitle: 'للسلف الصغيرة اللي تنسى مين أخذها',
+    ledgerOwedToMe: 'لي عند الناس',
+    ledgerIOwe: 'عليّ للناس',
+    addLedgerBtn: 'أضف ذمة',
+    ledgerRemainingOwed: 'باقي لك {amount}',
+    ledgerRemainingOwe: 'باقي عليك {amount}',
+    ledgerPending: 'باقي',
+    ledgerSettled: 'خالص',
+    markSettledLabel: 'علّمها خالص: {name}',
+    markPendingLabel: 'رجّعها باقي: {name}',
+    noLedgerOwedTitle: 'محد عنده لك شي',
+    noLedgerOwedDesc: 'لو سلّفت أحد، سجّلها هنا عشان ما تنساها.',
+    noLedgerOweTitle: 'ما عليك لأحد شي',
+    noLedgerOweDesc: 'لو تسلّفت من أحد، سجّلها وردّها على راحتك.',
+    ledgerModalTitle: 'ذمة جديدة',
+    ledgerDirectionLabel: 'وش نوعها؟',
+    ledgerPersonLabel: 'الاسم',
+    phLedgerPerson: 'أبو فهد',
+    phLedgerNote: 'سلفة عشاء الخميس',
+    errLedgerPersonRequired: 'اكتب الاسم.',
+    confirmDeleteLedger: 'أكيد تبي تحذف ذمة {name}؟',
+    toastLedgerAdded: 'سجّلناها في الدفتر',
+    toastLedgerSettled: 'صارت خالص',
+    toastLedgerPending: 'رجعت باقي',
+    toastLedgerDeleted: 'حذفناها من الدفتر',
+
+    budgetSubtitle: 'نجمع حصتك من كل قطّاتك هالشهر تلقائياً',
+    budgetSpentLabel: 'طلع عليك هالشهر',
+    budgetTargetOf: 'من ميزانية {amount}',
+    budgetLeft: 'باقي لك {amount}',
+    budgetOver: 'تعدّيت الميزانية بـ {amount}',
+    budgetNone: 'ما حددت ميزانية للحين',
+    setBudgetBtn: 'حدد ميزانية',
+    editBudgetBtn: 'عدّل الميزانية',
+    lastMonthLabel: 'الشهر الماضي: {amount}',
+    compareLess: 'أقل من الشهر الماضي بـ {amount}',
+    compareMore: 'أكثر من الشهر الماضي بـ {amount}',
+    compareSame: 'نفس الشهر الماضي',
+    compareNoLast: 'ما كان عندك قطّات الشهر الماضي',
+    budgetQattatCount_zero: 'ما شاركت في قطّات هالشهر',
+    budgetQattatCount_one: 'من قطّة وحدة',
+    budgetQattatCount_two: 'من قطّتين',
+    budgetQattatCount_few: 'من {n} قطّات',
+    budgetQattatCount_other: 'من {n} قطّة',
+    qattatListTitle: 'قطّاتك في {month}',
+    qattaExpenses_one: 'مصروف واحد',
+    qattaExpenses_two: 'مصروفين',
+    qattaExpenses_few: '{n} مصاريف',
+    qattaExpenses_other: '{n} مصروف',
+    qattaDefaultTitle: 'قطّة بين {n}',
+    qattaOfTotal: 'من فاتورة {total}',
+    noQattatTitle: 'ما فيه قطّات هالشهر',
+    noQattatDesc: 'أي مصروف ينضاف في قطّاتك ينحسب هنا تلقائياً.',
+    noQattatDescGuest: 'احسب قطّة بالحاسبة واضغط «أضفها لقطّاتي».',
+    openCalcBtn: 'احسب قطّة',
+    qcSaveMonth: 'أضفها لقطّاتي',
+    toastQattaSaved: 'أضفنا حصتك ({amount}) لقطّاتك هالشهر',
+    toastQattaDeleted: 'شلناها من قطّاتك',
+    budgetModalTitle: 'ميزانية قطّاتك الشهرية',
+    budgetAmountLabel: 'كم تبي تصرف بالشهر؟ (ر.س)',
+    budgetClearBtn: 'شيل الميزانية',
+    saveBtn: 'احفظ',
+    toastBudgetSaved: 'حفظنا الميزانية',
+    toastBudgetCleared: 'شلنا الميزانية',
+
+    localPollHint: 'صوّتوا من نفس الجوال: كل واحد يضغط خياره ويعطيه اللي بعده.',
+    undoVoteBtn: 'تراجع عن آخر صوت',
+    itemWhoLabel: 'مين بيجيبه؟ (اختياري)',
+    phItemWho: 'سعود',
+    markDoneBtn: 'جاهز',
+    undoDoneBtn: 'رجّعه',
+    itemDoneYou: 'جبته',
+    itemDoneBy: 'جابه {name}',
+    itemDoneAnon: 'جاهز',
+    toastItemDone: 'تمام، جاهز',
+
+    pickGroupTitle: 'اختار القطّة',
+    pickGroupPolls: 'التصويت يكون داخل القطّة عشان كل الشلّة تصوّت.',
+    pickGroupChecklist: 'القائمة تكون داخل القطّة عشان كل واحد يختار وش بيجيب.',
+
+    syncTitle: 'عندك بيانات على هذا الجهاز',
+    syncLead: 'سجّلتها وأنت ضيف. تبي ننقلها لحسابك عشان تلقاها من أي جهاز؟',
+    syncLedger: 'دفتر الذمة: {n}',
+    syncBudget: 'ميزانية القطّات',
+    syncPolls: 'تصويتات مفتوحة: {n}',
+    syncItems: 'أغراض القائمة: {n}',
+    syncGroupLabel: 'التصويتات والأغراض تروح لأي قطّة؟',
+    syncNewGroupOption: 'قطّة جديدة',
+    syncNewGroupName: 'طلعتنا الجاية',
+    syncVotesNote: 'الأصوات ما تنتقل، بس الأسئلة والخيارات.',
+    syncConfirm: 'انقلها لحسابي',
+    syncLater: 'بعدين',
+    syncDiscard: 'احذفها من الجهاز',
+    confirmDiscard: 'أكيد؟ بتنحذف من هذا الجهاز وما ترجع.',
+    toastSynced: 'نقلنا بياناتك لحسابك',
+    toastSyncPartial: 'نقلنا جزء منها، والباقي محفوظ في الجهاز. جرّب مرة ثانية بعدين.',
+    toastDiscarded: 'حذفناها من الجهاز',
+    syncBannerText: 'عندك بيانات من وقت ما كنت ضيف، ما انتقلت لحسابك.',
+    syncBannerCta: 'انقلها',
+  },
+  en: {
+    authTagline: 'Split expenses with friends, effortlessly',
+    tryGuest: 'Try the demo account',
+    orDivider: 'or',
+    loginTab: 'Log In',
+    registerTab: 'Register',
+    emailLabel: 'Email',
+    passwordLabel: 'Password',
+    loginSubmit: 'Log In',
+    nameLabel: 'Full Name',
+    confirmPasswordLabel: 'Confirm Password',
+    registerSubmit: 'Create Account',
+    demoNote: 'This is a portfolio demo — all data is mock',
+    logout: 'Log Out',
+    myGroups: 'My Groups',
+    myGroupsSubtitle: 'Track shared expenses with your friends',
+    newGroup: 'New Group',
+    backToGroups: 'Back to Groups',
+    newGroupTitle: 'Create New Group',
+    groupNameLabel: 'Group Name',
+    groupDescLabel: 'Description (optional)',
+    cancel: 'Cancel',
+    create: 'Create',
+    addMemberTitle: 'Add Member',
+    memberEmailLabel: "Member's Email",
+    add: 'Add',
+    addExpenseTitle: 'Add Expense',
+    expenseDescLabel: 'Description',
+    expenseAmountLabel: 'Amount (SAR)',
+    expensePaidByLabel: 'Paid By',
+    splitEquallyHint: 'Amount will be split equally among all members',
+    settleTitle: 'Record Settlement',
+    confirmSettle: 'Confirm Settlement',
+
+    currency: 'SAR',
+    membersWord: 'members',
+    youAreOwedLabel: 'owed to you',
+    youOweLabel: 'you owe',
+    getsBackLabel: 'gets back',
+    owesLabel: 'owes',
+    settledUpLabel: 'settled up',
+    you: 'you',
+    creatorBadge: 'Creator',
+    addMemberBtn: 'Add Member',
+    addExpenseBtn: 'Add Expense',
+    refresh: 'Refresh',
+    tabMembers: 'Members',
+    tabExpenses: 'Expenses',
+    tabBalances: 'Balances',
+    tabSettlements: 'Who Pays Whom',
+    paidWord: 'paid',
+    paidByName: 'Paid by {name}',
+    shareWord: 'share',
+    totalSpent: 'Total spent',
+    expensesCount: 'Expenses',
+    perMemberShare: "Each member's share: {amount}",
+    loading: 'Loading…',
+    emptyGroupsTitle: 'No pot yet',
+    emptyGroupsDesc: 'Start your first Gatta and begin pooling expenses with friends',
+    emptyGroupsCta: 'Start your first pot',
+    noExpensesTitle: 'The pot is empty',
+    noExpensesDesc: 'Add the first expense to get everyone chipping in',
+    allSettledTitle: 'The pot is all settled!',
+    allSettledDesc: 'No transfers are needed right now — everyone paid their share',
+    loadErrorTitle: 'Something went wrong while loading',
+    retry: 'Retry',
+    settleBtn: 'Record',
+    settleSentence: '{from} will pay {to} {amount}. Confirm this settlement?',
+    toastGroupCreated: 'Group created',
+    toastMemberAdded: 'Member added',
+    toastExpenseAdded: 'Expense added',
+    toastSettled: 'Settlement recorded',
+    toastRefreshed: 'Data refreshed',
+    toastWelcome: 'Welcome, {name}',
+    errRequired: 'Please fill in all fields',
+    errInvalidEmail: 'Please enter a valid email address',
+    errInvalidCredentials: 'Invalid email or password',
+    errPasswordMismatch: 'Passwords do not match',
+    errWeakPassword: 'Password not accepted — use at least 8 characters',
+    errEmailInUse: 'This email is already registered',
+    errMemberNotFound: 'No registered user found with this email',
+    errMemberExists: 'This member is already in the group',
+    errGroupNameRequired: 'Please enter a group name',
+    errInvalidAmount: 'Please enter a valid amount greater than zero',
+    errAmountTooLarge: 'That amount is too large',
+    errExpenseDescRequired: 'Please enter an expense description',
+    errForbidden: "You don't have permission to do that",
+    errNotFound: "We couldn't find that group or item",
+    createdByYouSuffix: '(you)',
+    errNetwork: 'Cannot reach the server. Make sure the API is running.',
+    errSession: 'Your session expired. Please sign in again.',
+    errGeneric: 'Something went wrong. Please try again.',
+
+    closeLabel: 'Close',
+    toggleThemeLabel: 'Toggle dark mode',
+    switchLangLabel: 'Switch to Arabic',
+    phName: 'Sara Ahmed',
+    phGroupName: 'Trip to Jeddah',
+    phGroupDesc: 'Travel and accommodation costs',
+    phExpenseDesc: 'Group dinner',
+
+    /* Quick Gatta calculator: home page section #quick-calc (quick-calc.js) */
+    qcJumpCta: 'Split a bill now',
+    qcTitle: 'Quick Gatta calculator',
+    qcLead: 'Split a bill or settle up with friends in seconds.',
+    qcPrivacy: 'No sign-up: everything is calculated in your browser and nothing is sent anywhere',
+    qcModesLabel: 'Calculator mode',
+    qcTabEqual: 'Equal split',
+    qcTabPaid: 'Who paid what',
+    qcTotalLabel: 'Total amount (SAR)',
+    qcPeopleLabel: 'Number of people',
+    qcPeopleHint: '2 to 50 people',
+    qcPeopleDec: 'Fewer people',
+    qcPeopleInc: 'More people',
+    qcTipLabel: 'Service / tip % (optional)',
+    qcTipHint: '0 to 30%',
+    qcRoundLegend: 'Rounding (optional)',
+    qcRoundNone: 'None',
+    qcRound1: 'Nearest 1 SAR',
+    qcRound5: 'Nearest 5 SAR',
+    qcColName: 'Name',
+    qcColPaid: 'Paid (SAR)',
+    qcColWeight: 'Share',
+    qcAddPerson: 'Add person',
+    qcMaxPeople: "That's the maximum: 50 people",
+    qcSplitLegend: 'How to split the total',
+    qcSplitEqual: 'Equally',
+    qcSplitCustom: 'Custom shares',
+    qcWeightsHint: 'Example: 1, 1, 2, where a share of 2 pays twice as much as the others.',
+    qcCopy: 'Copy result',
+    qcShare: 'Share',
+    qcReset: 'Reset',
+    qcCtaText: 'Want to save the pot and track who paid?',
+    qcCtaLink: 'Sign up free',
+    qcPersonDefault: 'Person {n}',
+    qcNameAria: 'Name of person {n}',
+    qcPaidAria: 'Amount {name} paid',
+    qcWeightAria: "{name}'s share",
+    qcRemoveAria: 'Remove {name}',
+    qcEqualPrompt: 'Enter the total and the number of people to see the result here instantly.',
+    qcPaidPrompt: 'Enter what each person paid to see who owes whom.',
+    qcFixErrors: 'Fix the highlighted fields to see the result.',
+    qcEachPays: 'Each person pays {amount}',
+    qcGroupPays_one: '1 person pays {amount}',
+    qcGroupPays_other: '{n} people pay {amount}',
+    qcGroupsJoin: ', ',
+    qcRemainderNote: "It doesn't divide evenly, so the leftover {amount} goes one halala at a time to the first people.",
+    qcBill: 'Bill',
+    qcTipAmount: 'Service / tip ({pct}%)',
+    qcGrandTotal: 'Total with tip',
+    qcPeopleCount: 'People',
+    qcWithoutRounding: 'Without rounding: {text}',
+    qcRoundedNote: 'Rounded {unit}',
+    qcUnit1: 'to the nearest 1 SAR',
+    qcUnit5: 'to the nearest 5 SAR',
+    qcRoundedTotal: 'collects {amount}',
+    qcExtra: '{amount} more than the total',
+    qcShort: '{amount} short of the total',
+    qcNoDiff: 'matches the total exactly',
+    qcAllEven: "Everyone's even! No transfers needed",
+    qcTransfers_one: 'One transfer settles everyone',
+    qcTransfers_other: '{n} transfers settle everyone',
+    qcTotalSpent: 'Total spent',
+    qcFairShare: "Each person's share",
+    qcTransfersTitle: 'Transfers',
+    qcBalancesTitle: 'Balances',
+    qcTransferSentence: '{from} pays {to} {amount}',
+    qcCopied: 'Result copied',
+    qcCopyFailed: "Couldn't copy automatically. Select the text and copy it yourself",
+    qcResetDone: 'Calculator reset',
+    qcErrTotalEmpty: 'Enter the total amount',
+    qcErrAmountInvalid: 'Enter a number, like 150 or 87.50',
+    qcErrAmountNegative: "Amounts can't be negative",
+    qcErrAmountTooLarge: 'The maximum is 1,000,000 SAR',
+    qcErrAmountDecimals: 'Use at most 2 decimal places (halalas)',
+    qcErrAmountZero: 'The amount must be more than zero',
+    qcErrPeopleEmpty: 'Enter the number of people',
+    qcErrPeopleInvalid: 'Enter a whole number',
+    qcErrPeopleTooFew: 'At least 2 people',
+    qcErrPeopleTooMany: 'At most 50 people',
+    qcErrTipInvalid: 'Enter a percentage, like 10',
+    qcErrTipRange: 'Between 0% and 30%',
+    qcErrWeightInvalid: 'Enter a share, like 1 or 2',
+    qcErrWeightRange: 'Between 0 and 100',
+    qcErrDecimals: 'Use at most 2 decimal places',
+    qcErrWeightsZero: 'At least one person needs a share above zero',
+
+    /* Forgot password: 3-step flow in the auth card (forgot-password.js) */
+    fpForgotLink: 'Forgot password?',
+    fpRegionLabel: 'Reset your password',
+    fpBackToLogin: 'Back to sign in',
+    fpStepsLabel: 'Password reset steps',
+    fpStepEmail: 'Email',
+    fpStepCode: 'Code',
+    fpStepPassword: 'New password',
+    fpStepDone: '(done)',
+    fpEmailTitle: 'Reset your password',
+    fpEmailLead: "Enter the email you signed up with and we'll send you a 6-digit code.",
+    fpSendCode: 'Send code',
+    fpCodeTitle: 'Enter the code',
+    fpCodeSentNote: "If this email is registered with us, you'll get a 6-digit code",
+    fpCodeResent: "If this email is registered with us, you'll get a new 6-digit code",
+    fpCodeStillValid: 'The code we just sent is still valid. Enter it here.',
+    fpSentTo: 'Email:',
+    fpChangeEmail: 'Change email',
+    fpCodeLabel: 'Verification code',
+    fpDigitLabel: 'Digit {n} of {total}',
+    fpCodeHint: 'The code is valid for 10 minutes. You can paste it in one go.',
+    fpVerify: 'Verify code',
+    fpResend: 'Resend code',
+    fpResendIn: 'Resend code in {time}',
+    fpRequestNew: 'Send a new code',
+    fpPasswordTitle: 'New password',
+    fpPasswordLead: "Choose a password you haven't used for this account before.",
+    fpNewPasswordLabel: 'New password',
+    fpShowPassword: 'Show password',
+    fpRulesLabel: 'Password requirements',
+    fpRuleLength: 'At least 8 characters',
+    fpRuleLetters: 'Has letters',
+    fpRuleNumbers: 'Has numbers',
+    fpRuleMatch: 'Passwords match',
+    fpRuleMet: 'done',
+    fpRuleUnmet: 'not yet',
+    fpStrengthEmpty: 'Password strength',
+    fpStrengthLabel: 'Password strength: {level}',
+    fpStrength1: 'Weak',
+    fpStrength2: 'Fair',
+    fpStrength3: 'Good',
+    fpStrength4: 'Strong',
+    fpSavePassword: 'Save password',
+    fpDoneTitle: 'Your password has been changed',
+    fpDoneLead: "We've signed you out on all devices. Sign in with your new password.",
+    fpRedirecting: 'Taking you back to sign in…',
+    fpGoToLogin: 'Sign in now',
+    fpErrCodeIncomplete: 'Enter the full 6-digit code.',
+    fpErrWrongCode_one: "That code isn't right. 1 attempt left.",
+    fpErrWrongCode_other: "That code isn't right. {n} attempts left.",
+    fpErrCodeLocked: 'Too many wrong tries for this code. Request a new one.',
+    fpErrCodeExpired: 'This code has expired. Request a new one.',
+    fpErrTokenExpired: 'Your reset session expired. Request a new code and start again.',
+    fpErrTooMany: 'Too many attempts. Try again in {time}.',
+    fpErrWeakPassword: 'Use at least 8 characters with letters and numbers.',
+    fpErrSamePassword: 'Your new password must be different from your current one.',
+
+    /* Group tools (group-tools.js): polls + checklist */
+    tabPolls: 'Help us decide',
+    tabChecklist: "Who's bringing what?",
+    deleteLabel: 'Delete',
+    addToGattaBtn: 'Add to expenses',
+    toolExpenseTitle: 'Add to expenses',
+    errAlreadyLogged: 'This was already added to expenses.',
+
+    newPollBtn: 'New poll',
+    newPollTitle: 'New poll',
+    pollTitleLabel: 'What are we deciding?',
+    phPollTitle: 'Where are we eating tonight?',
+    pollOptionsLabel: 'Options',
+    phPollOption: 'Option {n}',
+    pollOptionsHint: 'At least two. Anyone in the group can add more later.',
+    addOptionBtn: 'Add option',
+    removeOptionLabel: 'Remove option',
+    phNewOption: 'Another idea?',
+    startPollBtn: 'Start poll',
+    noPollsTitle: 'No polls yet',
+    noPollsDesc: "Can't decide? Start a poll and let the group pick.",
+    pollOpenBadge: 'Open',
+    pollClosedBadge: 'Closed',
+    pollByName: 'Started by {name}',
+    pollVotes_zero: 'No votes yet',
+    pollVotes_one: '1 vote',
+    pollVotes_other: '{n} votes',
+    yourVoteTag: 'Your vote',
+    pollVoteHint: 'Tap an option to vote. Tap it again to take your vote back.',
+    closePollBtn: 'Close poll',
+    drawBtn: 'Pick for us',
+    pollTieNote: "It's a tie! Let a random draw settle it.",
+    pollNoVotesNote: 'No votes. Let a random draw pick.',
+    pollWinner: 'Winner: {label}',
+    byDrawBadge: 'By draw',
+    toExpenseBtn: 'Log as expense',
+    loggedBadge: 'Added to expenses',
+    confirmDeletePoll: 'Delete this poll?',
+    toastPollCreated: 'Poll started',
+    toastOptionAdded: 'Option added',
+    toastPollClosed: 'Poll closed',
+    toastDrawResult: 'The draw picked: {label}',
+    toastPollDeleted: 'Poll deleted',
+    errPollTitleRequired: "Write what you're deciding.",
+    errPollOptionsMin: 'Add at least two options.',
+    errPollOptionDuplicate: 'Two options are the same.',
+    errOptionRequired: 'Type an option first.',
+    errOptionExists: "That option's already there.",
+    errTooManyOptions: "That's the maximum number of options.",
+    errPollClosed: 'This poll is closed.',
+    errAlreadyDecided: 'This one is already decided.',
+    errNoTie: "One option is ahead, so there's nothing to draw.",
+    errNoWinner: 'Pick a winner first.',
+
+    addItemBtn: 'Add item',
+    addItemTitle: 'New item',
+    itemNameLabel: 'What do we need?',
+    phItemName: 'Charcoal',
+    itemNoteLabel: 'Note (optional)',
+    phItemNote: 'Two big bags',
+    noItemsTitle: 'The list is empty',
+    noItemsDesc: "List what you need and let everyone pick what they'll bring.",
+    itemOpen: 'Nobody yet',
+    itemClaimed: '{name} is on it',
+    itemClaimedYou: "You're on it",
+    itemBought: '{name} got it for {amount}',
+    claimBtn: "I'll get it",
+    unclaimBtn: 'Drop it',
+    confirmDeleteItem: 'Delete “{name}”?',
+    toastItemAdded: 'Item added',
+    toastClaimed: "It's yours",
+    toastUnclaimed: 'Back on the list',
+    toastItemDeleted: 'Item deleted',
+    errItemNameRequired: 'Write what the item is.',
+    errAlreadyClaimed: 'Someone already took it.',
+    errNotYours: "This item isn't yours.",
+
+    /* Home hub + personal tools (hub.js) */
+    guestBannerText: 'Your data is saved on this device only.',
+    guestBannerCta: 'Sign in to keep it in your account',
+    toolsTitle: 'Outing tools',
+    toolsSubtitle: 'Try them now, no account needed.',
+    backToHome: 'Back to home',
+    backToDashboard: 'Back to home',
+    toolLedger: 'IOU ledger',
+    toolBudget: 'My Qattat this month',
+    descPolls: "Can't agree where to go? Vote, and let a draw break any tie.",
+    descChecklist: 'Share out the shopping so everyone knows what to bring.',
+    descLedger: "Track who owes you and who you owe, until it's all settled.",
+    descBudget: "Your share of this month's Qattat, with an optional budget.",
+    statPollsOpen_zero: 'No open polls',
+    statPollsOpen_one: '1 open poll',
+    statPollsOpen_other: '{n} open polls',
+    statItemsLeft_one: '1 item left',
+    statItemsLeft_other: '{n} items left',
+    statAllReady: 'All set',
+    youWord: 'You',
+    statLedger: 'Owed to you {owed} · You owe {owe}',
+    statBudget: '{amount} this month',
+    statBudgetOf: '{amount} of {budget}',
+    statPickGroup: 'Pick a group to start',
+    statEmpty: 'Start now',
+
+    ledgerSubtitle: "For the small loans you'd otherwise forget",
+    ledgerOwedToMe: 'Owed to me',
+    ledgerIOwe: 'I owe',
+    addLedgerBtn: 'Add entry',
+    ledgerRemainingOwed: '{amount} still owed to you',
+    ledgerRemainingOwe: 'You still owe {amount}',
+    ledgerPending: 'Pending',
+    ledgerSettled: 'Settled',
+    markSettledLabel: 'Mark as settled: {name}',
+    markPendingLabel: 'Mark as pending: {name}',
+    noLedgerOwedTitle: 'Nobody owes you',
+    noLedgerOwedDesc: "Lent someone money? Note it here so you don't forget.",
+    noLedgerOweTitle: "You don't owe anyone",
+    noLedgerOweDesc: 'Borrowed from someone? Note it and pay it back when you can.',
+    ledgerModalTitle: 'New entry',
+    ledgerDirectionLabel: 'Type',
+    ledgerPersonLabel: 'Name',
+    phLedgerPerson: 'Fahad',
+    phLedgerNote: 'Thursday dinner',
+    errLedgerPersonRequired: 'Write the name.',
+    confirmDeleteLedger: 'Delete the entry for {name}?',
+    toastLedgerAdded: 'Added to the ledger',
+    toastLedgerSettled: 'Marked as settled',
+    toastLedgerPending: 'Back to pending',
+    toastLedgerDeleted: 'Removed from the ledger',
+
+    budgetSubtitle: 'Your share across all your Qattat this month, added up for you',
+    budgetSpentLabel: 'Your share this month',
+    budgetTargetOf: 'of a {amount} budget',
+    budgetLeft: '{amount} left',
+    budgetOver: 'Over budget by {amount}',
+    budgetNone: 'No budget set yet',
+    setBudgetBtn: 'Set a budget',
+    editBudgetBtn: 'Edit budget',
+    lastMonthLabel: 'Last month: {amount}',
+    compareLess: '{amount} less than last month',
+    compareMore: '{amount} more than last month',
+    compareSame: 'Same as last month',
+    compareNoLast: 'No Qattat last month',
+    budgetQattatCount_zero: 'No Qattat this month',
+    budgetQattatCount_one: 'From 1 Qatta',
+    budgetQattatCount_other: 'From {n} Qattat',
+    qattatListTitle: 'Your Qattat in {month}',
+    qattaExpenses_one: '1 expense',
+    qattaExpenses_other: '{n} expenses',
+    qattaDefaultTitle: 'Split between {n}',
+    qattaOfTotal: 'of a {total} bill',
+    noQattatTitle: 'No Qattat this month',
+    noQattatDesc: 'Every expense added in your Qattat shows up here automatically.',
+    noQattatDescGuest: 'Split a bill with the calculator and tap “Add to my Qattat”.',
+    openCalcBtn: 'Split a bill',
+    qcSaveMonth: 'Add to my Qattat',
+    toastQattaSaved: 'Added your share ({amount}) to this month',
+    toastQattaDeleted: 'Removed from your Qattat',
+    budgetModalTitle: 'Monthly Qattat budget',
+    budgetAmountLabel: 'How much per month? (SAR)',
+    budgetClearBtn: 'Remove budget',
+    saveBtn: 'Save',
+    toastBudgetSaved: 'Budget saved',
+    toastBudgetCleared: 'Budget removed',
+
+    localPollHint: 'Vote on one phone: tap your pick, then pass it on.',
+    undoVoteBtn: 'Undo last vote',
+    itemWhoLabel: "Who's bringing it? (optional)",
+    phItemWho: 'Saud',
+    markDoneBtn: 'Done',
+    undoDoneBtn: 'Undo',
+    itemDoneYou: 'You got it',
+    itemDoneBy: '{name} got it',
+    itemDoneAnon: 'Done',
+    toastItemDone: 'Marked as done',
+
+    pickGroupTitle: 'Pick a group',
+    pickGroupPolls: 'Polls live inside a group so everyone can vote.',
+    pickGroupChecklist: 'The list lives inside a group so everyone can pick what to bring.',
+
+    syncTitle: 'You have data on this device',
+    syncLead: "You added these as a guest. Move them to your account so they're on every device?",
+    syncLedger: 'IOU ledger: {n}',
+    syncBudget: 'Qattat budget',
+    syncPolls: 'Open polls: {n}',
+    syncItems: 'Checklist items: {n}',
+    syncGroupLabel: 'Which group gets the polls and items?',
+    syncNewGroupOption: 'New group',
+    syncNewGroupName: 'Our next outing',
+    syncVotesNote: "Votes don't move over, just the questions and options.",
+    syncConfirm: 'Move to my account',
+    syncLater: 'Later',
+    syncDiscard: 'Delete from this device',
+    confirmDiscard: "Sure? They'll be deleted from this device for good.",
+    toastSynced: 'Your data is now in your account',
+    toastSyncPartial: 'Some of it moved; the rest is still on this device. Try again later.',
+    toastDiscarded: 'Deleted from this device',
+    syncBannerText: "You have guest data that isn't in your account yet.",
+    syncBannerCta: 'Move it',
+  },
+};
+
+/* ==========================================================================
+   2. CONFIG, STORAGE & SESSION
+   ========================================================================== */
+
+/* Local development talks to the local Laravel server; the deployed site uses
+   <meta name="gatta-api-base"> from index.html (empty → this site's own /api/v1). */
+const API_BASE = (() => {
+  const LOCAL_API = 'http://127.0.0.1:8000/api/v1';
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return LOCAL_API;
+  const meta = document.querySelector('meta[name="gatta-api-base"]');
+  const configured = meta ? meta.content.trim().replace(/\/+$/, '') : '';
+  return configured || location.origin + '/api/v1';
+})();
+
+const REQUEST_TIMEOUT_MS = 15000;
+const MAX_AMOUNT = 99999999.99;   // fits a DECIMAL(10,2) column
+const BALANCE_EPSILON = 0.005;    // anything under half a halala counts as settled
+
+/* Demo account used by the "Try as Guest" button */
+const GUEST_EMAIL = 'guest@gatta.demo';
+const GUEST_PASSWORD = 'guest12345';
+const GUEST_NAME = 'ضيف';
+
+const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme' };
+const LEGACY_STORAGE_KEYS = ['gatta_user_id']; // left over from the mock-data build
+
+/* localStorage can throw (private mode, disabled storage) — never let that crash the app */
+const storage = {
+  get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* ignore */ } },
+  remove(key) { try { localStorage.removeItem(key); } catch (_) { /* ignore */ } },
+};
+
+const session = {
+  save(user, token) {
+    if (token) storage.set(STORAGE_KEYS.token, token);
+    storage.set(STORAGE_KEYS.user, JSON.stringify(user));
+  },
+  clear() {
+    storage.remove(STORAGE_KEYS.token);
+    storage.remove(STORAGE_KEYS.user);
+    LEGACY_STORAGE_KEYS.forEach((key) => storage.remove(key));
+  },
+  token() {
+    return storage.get(STORAGE_KEYS.token);
+  },
+  user() {
+    try {
+      const user = JSON.parse(storage.get(STORAGE_KEYS.user));
+      return user && user.id != null ? user : null;
+    } catch (_) {
+      return null;
+    }
+  },
+};
+
+/* ==========================================================================
+   3. DATA NORMALISATION
+   The API is monolingual and its shapes vary slightly between endpoints;
+   everything is funnelled through these helpers so the UI sees one shape.
+   ========================================================================== */
+
+/** Accepts either an id or an object with an id. */
+function idOf(value) {
+  return value !== null && typeof value === 'object' ? value.id : value;
+}
+/** Ids may arrive as numbers or strings (URL hash, <select> values) — compare loosely but safely. */
+function sameId(a, b) {
+  const x = idOf(a);
+  const y = idOf(b);
+  return x != null && y != null && String(x) === String(y);
+}
+function toNumber(value) {
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+/** Rounds half away from zero to 2 decimals (symmetrical for negative balances). */
+function round2(value) {
+  const n = toNumber(value);
+  return (Math.sign(n) * Math.round((Math.abs(n) + Number.EPSILON) * 100)) / 100;
+}
+function toCents(value) {
+  return Math.round(round2(value) * 100);
+}
+
+/* The UI expects { ar, en } text; the API returns one string, so mirror it. */
+const bilingual = (s) => ({ ar: s ?? '', en: s ?? '' });
+
+function unwrapList(body) {
+  if (Array.isArray(body)) return body;
+  if (body && Array.isArray(body.data)) return body.data;
+  return [];
+}
+function unwrapItem(body) {
+  if (body && body.data && typeof body.data === 'object' && !Array.isArray(body.data)) return body.data;
+  return body || {};
+}
+
+function normalizeUser(u) {
+  if (!u || typeof u !== 'object') return { id: u ?? null, name: '', nameEn: '', email: '' };
+  return { id: u.id, name: u.name ?? '', nameEn: u.name ?? '', email: u.email ?? '' };
+}
+
+function normalizeGroup(g) {
+  const members = Array.isArray(g.members) ? g.members.map(normalizeUser) : [];
+  return {
+    id: g.id,
+    name: bilingual(g.name),
+    description: bilingual(g.description),
+    created_by: idOf(g.created_by),
+    members,
+    member_count: g.members_count != null ? toNumber(g.members_count) : members.length,
+  };
+}
+
+function normalizeExpense(e, members = []) {
+  // paid_by may be a full user object or just an id — resolve ids against the member list
+  let payer = normalizeUser(e.paid_by);
+  if (!payer.name) payer = members.find((m) => sameId(m.id, payer.id)) || payer;
+  return {
+    id: e.id,
+    description: bilingual(e.description),
+    amount: round2(e.amount),
+    paid_by: payer,
+    created_at: e.created_at ?? null,
+  };
+}
+
+/* ==========================================================================
+   4. API LAYER
+   ========================================================================== */
+
+const STATUS_ERROR_KEYS = { 403: 'errForbidden', 404: 'errNotFound' };
+
+/** Errors carry a translation key as their message, plus the HTTP status and body. */
+function apiError(key, status, data) {
+  const err = new Error(key);
+  err.status = status ?? null;
+  err.data = data ?? null;
+  return err;
+}
+
+/**
+ * Every API call goes through here:
+ *  - attaches the Bearer token (or an explicit one, used by logout)
+ *  - times out instead of spinning forever
+ *  - on 401 with the stored token, ends the session globally
+ */
+async function request(method, path, body = null, { auth = true, token: explicitToken } = {}) {
+  const headers = { Accept: 'application/json' };
+  if (body) headers['Content-Type'] = 'application/json';
+  const usedToken = auth ? explicitToken || session.token() : null;
+  if (usedToken) headers.Authorization = 'Bearer ' + usedToken;
+
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
+
+  let res;
+  let text = '';
+  try {
+    res = await fetch(API_BASE + path, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : null,
+      signal: controller ? controller.signal : undefined,
+    });
+    text = await res.text();
+  } catch (_) {
+    throw apiError('errNetwork');
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch (_) { data = null; }
+  }
+
+  if (res.status === 401 && auth) {
+    // Only end the session if this response was for the token we still hold —
+    // a late 401 from a previous session must not log out a fresh one.
+    if (!explicitToken && usedToken && session.token() === usedToken) {
+      session.clear();
+      handleSessionExpired();
+    }
+    throw apiError('errSession', 401, data);
+  }
+  if (!res.ok) throw apiError(STATUS_ERROR_KEYS[res.status] || 'errGeneric', res.status, data);
+  return data;
+}
+
+const enc = encodeURIComponent;
+
+function startSession(data) {
+  if (!data || !data.token || !data.user) throw apiError('errGeneric');
+  const user = normalizeUser(data.user);
+  session.save(user, data.token);
+  return user;
+}
+
+/** Maps a Laravel 422 on /register to the most specific message we have. */
+function registerErrorKey(data) {
+  const errors = (data && data.errors) || {};
+  const first = (field) => String([].concat(errors[field] || [])[0] || '').toLowerCase();
+  if (errors.email) return /taken|already|exists/.test(first('email')) ? 'errEmailInUse' : 'errInvalidEmail';
+  if (errors.password) return /confirm|match/.test(first('password')) ? 'errPasswordMismatch' : 'errWeakPassword';
+  if (errors.name) return 'errRequired';
+  return 'errEmailInUse';
+}
+
+const api = {
+  /* ---- Auth ---- */
+  async login(email, password) {
+    try {
+      return startSession(await request('POST', '/login', { email, password }, { auth: false }));
+    } catch (e) {
+      if (e.status === 401 || e.status === 422) throw apiError('errInvalidCredentials', e.status, e.data);
+      throw e;
+    }
+  },
+
+  async register(name, email, password, confirm) {
+    try {
+      // Laravel's `confirmed` rule expects password_confirmation
+      const body = { name, email, password, password_confirmation: confirm };
+      return startSession(await request('POST', '/register', body, { auth: false }));
+    } catch (e) {
+      if (e.status === 422) throw apiError(registerErrorKey(e.data), 422, e.data);
+      throw e;
+    }
+  },
+
+  /* No guest endpoint: log in to the demo account, creating it the first time only. */
+  async guestLogin() {
+    try {
+      return await api.login(GUEST_EMAIL, GUEST_PASSWORD);
+    } catch (e) {
+      if (e.message !== 'errInvalidCredentials') throw e;
+      return api.register(GUEST_NAME, GUEST_EMAIL, GUEST_PASSWORD, GUEST_PASSWORD);
+    }
+  },
+
+  /* Clears the local session immediately, then revokes the token in the background. */
+  async logout() {
+    const token = session.token();
+    session.clear();
+    if (!token) return;
+    try { await request('POST', '/logout', null, { token }); } catch (_) { /* already logged out locally */ }
+  },
+
+  async me() {
+    const body = await request('GET', '/me');
+    return normalizeUser(body && body.user ? body.user : unwrapItem(body));
+  },
+
+  /* ---- Password reset (forgot-password.js): public endpoints, no token ---- */
+  forgotPassword(email) {
+    return request('POST', '/auth/password/forgot', { email }, { auth: false });
+  },
+  verifyResetCode(email, code) {
+    return request('POST', '/auth/password/verify-code', { email, code }, { auth: false });
+  },
+  resetPassword(email, resetToken, password, confirm) {
+    const body = { email, reset_token: resetToken, password, password_confirmation: confirm };
+    return request('POST', '/auth/password/reset', body, { auth: false });
+  },
+
+  /* ---- Groups ---- */
+  async getGroups(userId) {
+    const groups = unwrapList(await request('GET', '/groups'));
+    // GroupResource has no my_balance, so read it from each group's balances
+    return Promise.all(groups.map(async (raw) => {
+      const group = normalizeGroup(raw);
+      group.my_balance = null; // null = unknown (shown as "—"), never a misleading 0
+      try {
+        const mine = (await api.getBalances(raw.id)).find((b) => sameId(b.user_id, userId));
+        group.my_balance = mine ? mine.balance : 0;
+      } catch (e) {
+        if (e.message === 'errSession') throw e;
+      }
+      return group;
+    }));
+  },
+
+  async getGroupDetail(groupId) {
+    // GroupResource has no expenses, so fetch both in parallel
+    const [groupBody, expensesBody] = await Promise.all([
+      request('GET', `/groups/${enc(groupId)}`),
+      request('GET', `/groups/${enc(groupId)}/expenses`),
+    ]);
+    const group = normalizeGroup(unwrapItem(groupBody));
+    group.expenses = unwrapList(expensesBody).map((e) => normalizeExpense(e, group.members));
+    return group;
+  },
+
+  async createGroup(name, description) {
+    const body = await request('POST', '/groups', { name, description: description || '' });
+    return normalizeGroup(unwrapItem(body));
+  },
+
+  async addMember(groupId, email) {
+    try {
+      const body = await request('POST', `/groups/${enc(groupId)}/members`, { email });
+      const group = body && body.group ? body.group : unwrapItem(body);
+      return (Array.isArray(group.members) ? group.members : []).map(normalizeUser);
+    } catch (e) {
+      if (e.status === 422) {
+        // errors.email ⇒ unknown email | no field errors ⇒ already a member
+        const key = e.data && e.data.errors && e.data.errors.email ? 'errMemberNotFound' : 'errMemberExists';
+        throw apiError(key, 422, e.data);
+      }
+      throw e;
+    }
+  },
+
+  /* ---- Expenses ---- */
+  async addExpense(groupId, description, amount, paidById) {
+    const body = await request('POST', `/groups/${enc(groupId)}/expenses`, {
+      description,
+      amount: round2(amount),
+      paid_by: paidById,
+    });
+    return normalizeExpense(unwrapItem(body));
+  },
+
+  /* ---- Balances & settlements ---- */
+  async getBalances(groupId) {
+    const body = await request('GET', `/groups/${enc(groupId)}/balances`); // { group, balances }
+    return ((body && body.balances) || []).map((b) => ({
+      user_id: b.user_id,
+      name: b.name ?? '',
+      nameEn: b.name ?? '',
+      paid: round2(b.paid),
+      owed: round2(b.owed),
+      balance: round2(b.balance),
+    }));
+  },
+
+  /* "Who pays whom" comes from /simplify */
+  async getSettlements(groupId) {
+    const body = await request('GET', `/groups/${enc(groupId)}/simplify`); // { group, transactions }
+    return ((body && body.transactions) || [])
+      .map((tr) => ({
+        from: tr.from_id,
+        fromName: tr.from ?? '',
+        to: tr.to_id,
+        toName: tr.to ?? '',
+        amount: round2(tr.amount),
+      }))
+      .filter((tr) => tr.amount > BALANCE_EPSILON); // drop rounding dust
+  },
+
+  async recordSettlement(groupId, from, to, amount) {
+    await request('POST', `/groups/${enc(groupId)}/settlements`, {
+      payer_id: from,
+      receiver_id: to,
+      amount: round2(amount),
+    });
+  },
+
+  /* ---- Group tools (group-tools.js): polls & checklist. Raw API objects; the tool normalises them. ---- */
+  async getPolls(groupId) {
+    return unwrapList(await toolRequest('GET', `/groups/${enc(groupId)}/polls`));
+  },
+  async createPoll(groupId, title, options) {
+    return unwrapItem(await toolRequest('POST', `/groups/${enc(groupId)}/polls`, { title, options }));
+  },
+  async pollAction(groupId, pollId, action, body = null) { // options | vote | close | draw | expense
+    return unwrapItem(await toolRequest('POST', `/groups/${enc(groupId)}/polls/${enc(pollId)}/${action}`, body));
+  },
+  async deletePoll(groupId, pollId) {
+    await toolRequest('DELETE', `/groups/${enc(groupId)}/polls/${enc(pollId)}`);
+  },
+  async getChecklist(groupId) {
+    return unwrapList(await toolRequest('GET', `/groups/${enc(groupId)}/checklist`));
+  },
+  async addChecklistItem(groupId, name, note) {
+    return unwrapItem(await toolRequest('POST', `/groups/${enc(groupId)}/checklist`, { name, note: note || null }));
+  },
+  async checklistAction(groupId, itemId, method, action, body = null) { // POST|DELETE claim, POST expense
+    return unwrapItem(await toolRequest(method, `/groups/${enc(groupId)}/checklist/${enc(itemId)}/${action}`, body));
+  },
+  async deleteChecklistItem(groupId, itemId) {
+    await toolRequest('DELETE', `/groups/${enc(groupId)}/checklist/${enc(itemId)}`);
+  },
+
+  /* ---- Personal tools (hub.js): IOU ledger, monthly outings, guest-data sync ---- */
+  async getGroupList() { // groups only, without the per-group balance calls of getGroups()
+    return unwrapList(await request('GET', '/groups')).map(normalizeGroup);
+  },
+  async getLedger() {
+    return unwrapList(await request('GET', '/me/ledger'));
+  },
+  addLedgerEntry(direction, personName, amount, note) {
+    return request('POST', '/me/ledger', { direction, person_name: personName, amount: round2(amount), note: note || null });
+  },
+  setLedgerSettled(entryId, settled) {
+    return request('PATCH', `/me/ledger/${enc(entryId)}`, { settled });
+  },
+  async deleteLedgerEntry(entryId) {
+    await request('DELETE', `/me/ledger/${enc(entryId)}`);
+  },
+  getOutings(month, tzOffset) { // «مصاريف قطّاتي»: month = 'YYYY-MM' in the user's calendar
+    return request('GET', `/me/outings?month=${enc(month)}&tz_offset=${enc(tzOffset)}`);
+  },
+  setBudget(amount) { // null removes it
+    return request('PUT', '/me/budget', { amount: amount == null ? null : round2(amount) });
+  },
+  syncGuestData(payload) {
+    return request('POST', '/me/sync', payload);
+  },
+};
+
+/* Group-tool errors carry a stable `code`; map it to our own message, never the server's text. */
+const TOOL_ERROR_KEYS = {
+  poll_closed: 'errPollClosed',
+  duplicate_option: 'errOptionExists',
+  too_many_options: 'errTooManyOptions',
+  invalid_option: 'errNotFound',
+  already_decided: 'errAlreadyDecided',
+  no_tie: 'errNoTie',
+  no_winner: 'errNoWinner',
+  already_logged: 'errAlreadyLogged',
+  already_claimed: 'errAlreadyClaimed',
+  not_yours: 'errNotYours',
+};
+async function toolRequest(method, path, body = null) {
+  try {
+    return await request(method, path, body);
+  } catch (e) {
+    const key = e.data && TOOL_ERROR_KEYS[e.data.code];
+    if (key) throw apiError(key, e.status, e.data);
+    throw e;
+  }
+}
+
+/* ==========================================================================
+   5. STATE
+   ========================================================================== */
+
+const state = {
+  lang: storage.get(STORAGE_KEYS.lang) === 'en' ? 'en' : 'ar',
+  theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+  currentUser: null,
+  groups: null,              // cached dashboard list (null = must fetch)
+  dashboardRequest: 0,       // guards against out-of-order dashboard responses
+  currentGroupId: null,
+  currentGroupData: null,
+  groupVersion: 0,           // bumps on every group reload; invalidates in-flight tab loads
+  currentTab: 'members',
+  tabCache: {},              // { balances, settlements, polls, checklist } for the current group version
+  pendingSettlement: null,
+  currentTool: null,         // #/tools/<id> (hub.js)
+};
+
+/* ==========================================================================
+   6. HELPERS
+   ========================================================================== */
+
+const $ = (id) => document.getElementById(id);
+
+/* ---- i18n ---- */
+function t(key, vars) {
+  const dict = translations[state.lang] || translations.ar;
+  let str = dict[key] ?? translations.ar[key] ?? key;
+  if (vars) str = str.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+  return str;
+}
+function hasTranslation(key) {
+  return typeof key === 'string' && Object.prototype.hasOwnProperty.call(translations.ar, key);
+}
+/**
+ * Turns any thrown error into a translation key.
+ * `validationFallback` is used only for server-side validation (422) errors.
+ */
+function errorKey(err, validationFallback) {
+  const key = err && err.message;
+  if (hasTranslation(key) && key !== 'errGeneric') return key;
+  if (err && err.status === 422 && validationFallback) return validationFallback;
+  if (err && !hasTranslation(key)) console.error(err); // unexpected — surface it for debugging
+  return 'errGeneric';
+}
+
+function localizedName(user) {
+  if (!user) return '';
+  return state.lang === 'en' && user.nameEn ? user.nameEn : user.name || '';
+}
+function localizedField(field) {
+  if (!field) return '';
+  return field[state.lang] || field.ar || field.en || '';
+}
+
+/* ---- Formatting ---- */
+const amountFormatter = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** Absolute value with grouping — sign is conveyed by colour + label. */
+function fmtAmount(value) {
+  return amountFormatter.format(Math.abs(round2(value))) + ' ' + t('currency');
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  let s = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) s += 'T00:00:00';     // date-only → local midnight, not UTC
+  s = s.replace(/^(\d{4}-\d{2}-\d{2}) (\d)/, '$1T$2')       // "2026-07-10 12:00:00" (Safari)
+       .replace(/(\.\d{3})\d+/, '$1');                       // microseconds (Laravel)
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+function fmtDate(value) {
+  const d = parseDate(value);
+  if (!d) return '';
+  // Gregorian in both languages so the same expense shows the same date
+  const locale = state.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-US';
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+}
+
+function initials(name) {
+  const first = Array.from(String(name || '').trim())[0];
+  return first ? first.toUpperCase() : '?';
+}
+
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+/** Safe for both text and attribute contexts. */
+function escapeHtml(value) {
+  return value == null ? '' : String(value).replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
+}
+
+/* User-generated text (names, descriptions) can be Arabic inside an English UI or
+   vice versa. Isolating it stops punctuation/numbers from being reordered by bidi. */
+function bdi(value) {
+  return `<bdi>${escapeHtml(value)}</bdi>`;
+}
+/** Plain-text equivalent of <bdi> (FSI … PDI) for textContent / translated sentences. */
+function isolate(value) {
+  return '⁨' + (value ?? '') + '⁩';
+}
+
+function balanceStatus(balance, isYou = true) {
+  const n = round2(balance);
+  if (n > BALANCE_EPSILON) return { cls: 'balance-positive', label: t(isYou ? 'youAreOwedLabel' : 'getsBackLabel') };
+  if (n < -BALANCE_EPSILON) return { cls: 'balance-negative', label: t(isYou ? 'youOweLabel' : 'owesLabel') };
+  return { cls: 'balance-zero', label: t('settledUpLabel') };
+}
+
+/* ---- Validation ---- */
+class ValidationError extends Error {
+  constructor(key, fields) {
+    super(key);
+    this.fields = fields;
+  }
+}
+function assertValid(condition, key, ...fieldIds) {
+  if (!condition) throw new ValidationError(key, fieldIds);
+}
+function requireFields(...ids) {
+  const missing = ids.filter((id) => !$(id).value.trim());
+  assertValid(!missing.length, 'errRequired', ...missing);
+}
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/**
+ * Parses a user-typed amount. Accepts Arabic-Indic / Persian digits, the Arabic
+ * decimal separator (٫), "1,200.50" thousands separators and "10,5" decimal commas.
+ * Returns NaN for anything else (including negatives).
+ */
+function parseAmount(raw) {
+  let s = String(raw ?? '')
+    .trim()
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/٫/g, '.')
+    .replace(/[\s٬']/g, '');
+  if (s.includes(',')) {
+    s = !s.includes('.') && /^\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
+  }
+  return /^(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+function validateAmount(raw, fieldId) {
+  const n = parseAmount(raw);
+  assertValid(Number.isFinite(n) && round2(n) > 0, 'errInvalidAmount', fieldId);
+  assertValid(n <= MAX_AMOUNT, 'errAmountTooLarge', fieldId);
+  return round2(n);
+}
+
+/* ---- Markup ---- */
+const ICONS = {
+  plus: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+  users: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+};
+
+/** class + staggered entrance animation; pass index < 0 to skip the animation. */
+function animatedAttrs(baseClass, index, step = 40) {
+  if (index < 0) return `class="${baseClass}"`;
+  return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 10) * step}ms"`;
+}
+
+let brandMarkMarkup = null;
+/** The header logo, cloned once and reused as the empty-state illustration. */
+function getBrandMarkMarkup() {
+  if (brandMarkMarkup !== null) return brandMarkMarkup;
+  const svg = document.querySelector('.app-header .brand-mark svg') || document.querySelector('.auth-brand .brand-mark svg');
+  if (!svg) return '';
+  const clone = svg.cloneNode(true);
+  clone.removeAttribute('width');
+  clone.removeAttribute('height');
+  brandMarkMarkup = clone.outerHTML;
+  return brandMarkMarkup;
+}
+
+function renderSpinner() {
+  return `<div class="center-py"><span class="spinner spinner-accent" role="status" aria-label="${escapeHtml(t('loading'))}"></span></div>`;
+}
+
+function renderEmptyState(titleKey, descKey, actionHtml = '') {
+  return `
+    <div class="empty-state">
+      <div class="empty-illustration" aria-hidden="true">${getBrandMarkMarkup()}</div>
+      <h3>${t(titleKey)}</h3>
+      <p>${t(descKey)}</p>
+      ${actionHtml}
+    </div>`;
+}
+
+function renderErrorState(action, err) {
+  const key = errorKey(err);
+  return `
+    <div class="error-state" role="alert">
+      <p class="error-state-title">${t('loadErrorTitle')}</p>
+      ${key !== 'errGeneric' ? `<p class="error-state-detail">${escapeHtml(t(key))}</p>` : ''}
+      <button type="button" class="btn btn-primary btn-sm" data-action="${action}">${t('retry')}</button>
+    </div>`;
+}
+
+function renderAvatar(name, isYou) {
+  return `<span class="avatar-circle${isYou ? ' avatar-you' : ''}" aria-hidden="true">${escapeHtml(initials(name))}</span>`;
+}
+function renderYouTag(isYou) {
+  return isYou ? ` <span class="you-tag">${t('createdByYouSuffix')}</span>` : '';
+}
+
+/* ==========================================================================
+   7. UI PRIMITIVES
+   ========================================================================== */
+
+/* ---- Toasts ---- */
+const MAX_TOASTS = 3;
+
+function showToast(message, type, celebrate) {
+  const container = $('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast' + (type ? ' toast-' + type : '');
+  toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  toast.textContent = message;
+  container.appendChild(toast);
+  while (container.children.length > MAX_TOASTS) container.firstElementChild.remove();
+  if (celebrate) spawnCoinBurst(toast);
+  setTimeout(() => {
+    toast.classList.add('toast-leaving');
+    setTimeout(() => toast.remove(), 220);
+  }, type === 'error' ? 4200 : 2600);
+}
+
+/* A little coin-burst on the toast, echoing the "everyone chips into the pot" idea */
+function spawnCoinBurst(target) {
+  for (let i = 0; i < 6; i++) {
+    const coin = document.createElement('span');
+    coin.className = 'coin-particle';
+    coin.style.left = (8 + Math.random() * 84) + '%';
+    coin.style.animationDelay = Math.round(Math.random() * 140) + 'ms';
+    target.appendChild(coin);
+    coin.addEventListener('animationend', () => coin.remove());
+  }
+}
+
+/* ---- Translation of static markup ---- */
+function translateWithin(root) {
+  const nodes = [root, ...root.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-aria-label], [data-error-key]')];
+  nodes.forEach((el) => {
+    const d = el.dataset;
+    if (!d) return;
+    if (d.i18n) el.textContent = t(d.i18n);
+    if (d.i18nPlaceholder) el.setAttribute('placeholder', t(d.i18nPlaceholder));
+    if (d.i18nAriaLabel) el.setAttribute('aria-label', t(d.i18nAriaLabel));
+    if (d.errorKey) el.textContent = t(d.errorKey);
+  });
+}
+function applyStaticTranslations() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  translateWithin(document.body);
+}
+
+/* ---- Form errors & invalid fields ---- */
+function setFormError(elId, key) {
+  const el = $(elId);
+  if (!el) return;
+  el.dataset.errorKey = key; // re-translated if the language changes
+  el.textContent = t(key);
+  el.hidden = false;
+}
+function clearFormError(elId) {
+  const el = $(elId);
+  if (!el) return;
+  el.hidden = true;
+  el.textContent = '';
+  delete el.dataset.errorKey;
+}
+function markInvalid(fieldIds) {
+  const fields = fieldIds.map($).filter(Boolean);
+  fields.forEach((el) => {
+    el.classList.add('invalid');
+    el.setAttribute('aria-invalid', 'true');
+  });
+  if (fields[0]) fields[0].focus();
+}
+function clearInvalid(root) {
+  root.querySelectorAll('.invalid').forEach((el) => {
+    el.classList.remove('invalid');
+    el.removeAttribute('aria-invalid');
+  });
+}
+document.addEventListener('input', (e) => {
+  if (e.target.classList && e.target.classList.contains('invalid')) {
+    e.target.classList.remove('invalid');
+    e.target.removeAttribute('aria-invalid');
+  }
+});
+
+/* ---- Loading buttons ---- */
+/** Shows a spinner in `btn` (keeping its width) while `task` runs; always restores it. */
+async function withButtonLoading(btn, task) {
+  if (!btn) return task();
+  const original = btn.innerHTML;
+  btn.style.minWidth = btn.offsetWidth + 'px';
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+  try {
+    return await task();
+  } finally {
+    btn.innerHTML = original;
+    btn.disabled = false;
+    btn.style.minWidth = '';
+    btn.removeAttribute('aria-busy');
+    translateWithin(btn); // in case the language changed mid-request
+  }
+}
+
+/**
+ * Wires a form: prevents double submits, clears old errors, shows a loading
+ * button, and renders validation / API errors in `errorId`.
+ */
+function handleSubmit(formId, errorId, task, validationFallback) {
+  const form = $(formId);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.dataset.busy) return;
+    form.dataset.busy = 'true';
+    clearFormError(errorId);
+    clearInvalid(form);
+    try {
+      await withButtonLoading(form.querySelector('[type="submit"]'), task);
+    } catch (err) {
+      if (err.message !== 'errSession') {
+        setFormError(errorId, errorKey(err, validationFallback));
+        if (err.fields) markInvalid(err.fields);
+      }
+    } finally {
+      delete form.dataset.busy;
+    }
+  });
+}
+
+/* ---- Modals ---- */
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+let focusBeforeModal = null;
+
+function resetModal(modal) {
+  const form = modal.querySelector('form');
+  if (form) {
+    form.reset();
+    clearInvalid(form);
+  }
+  modal.querySelectorAll('.form-error').forEach((el) => clearFormError(el.id));
+  const preview = modal.querySelector('.share-preview');
+  if (preview) preview.hidden = true;
+}
+
+function openModal(id) {
+  const modal = $(id);
+  if (!modal) return;
+  focusBeforeModal = document.activeElement;
+  resetModal(modal); // also clears errors set after a previous close
+  modal.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  // Synchronous: focus() flushes the style change above, so no frame wait is needed
+  const target = modal.querySelector('.modal-form input, .modal-form select, .modal-form textarea, .modal-footer button');
+  if (target) target.focus();
+}
+
+function closeModal(id) {
+  const modal = $(id);
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  resetModal(modal);
+  if (id === 'modal-settle') state.pendingSettlement = null;
+  if (!document.querySelector('.modal-overlay:not(.hidden)')) document.body.classList.remove('modal-open');
+  if (focusBeforeModal && document.contains(focusBeforeModal)) focusBeforeModal.focus();
+  focusBeforeModal = null;
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay:not(.hidden)').forEach((m) => closeModal(m.id));
+}
+
+function topModal() {
+  const open = document.querySelectorAll('.modal-overlay:not(.hidden)');
+  return open[open.length - 1] || null;
+}
+
+/* Close only when the press both started and ended on the backdrop
+   (dragging a text selection out of an input must not close the modal). */
+let pointerDownTarget = null;
+document.addEventListener('pointerdown', (e) => { pointerDownTarget = e.target; });
+document.addEventListener('click', (e) => {
+  const closer = e.target.closest('[data-close-modal]');
+  if (closer) return closeModal(closer.getAttribute('data-close-modal'));
+  if (e.target.classList.contains('modal-overlay') && pointerDownTarget === e.target) closeModal(e.target.id);
+});
+
+/* Escape closes; Tab is trapped inside the open modal */
+document.addEventListener('keydown', (e) => {
+  const modal = topModal();
+  if (!modal) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeModal(modal.id);
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const items = [...modal.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (!modal.contains(document.activeElement)) {
+    e.preventDefault();
+    first.focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
+/* ==========================================================================
+   8. AUTH VIEW
+   ========================================================================== */
+
+function showAuthSection() {
+  $('view-auth').classList.remove('hidden');
+  $('app-shell').classList.add('hidden');
+}
+function showAppSection() {
+  $('view-auth').classList.add('hidden');
+  $('app-shell').classList.remove('hidden');
+}
+
+function switchAuthTab(which) {
+  const isLogin = which === 'login';
+  $('tab-login').classList.toggle('active', isLogin);
+  $('tab-register').classList.toggle('active', !isLogin);
+  $('tab-login').setAttribute('aria-selected', String(isLogin));
+  $('tab-register').setAttribute('aria-selected', String(!isLogin));
+  $('form-login').classList.toggle('hidden', !isLogin);
+  $('form-register').classList.toggle('hidden', isLogin);
+}
+$('tab-login').addEventListener('click', () => switchAuthTab('login'));
+$('tab-register').addEventListener('click', () => switchAuthTab('register'));
+
+/** The sign-in card lives in a modal on the home page; which = 'login' | 'register'. */
+function openAuthModal(which = 'login') {
+  if (state.currentUser) return;
+  openModal('modal-auth');
+  $(which === 'register' ? 'tab-register' : 'tab-login').click(); // also leaves a half-done password reset
+  const field = $(which === 'register' ? 'register-name' : 'login-email');
+  if (field) field.focus();
+}
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-open-auth]');
+  if (opener) openAuthModal(opener.dataset.openAuth);
+});
+
+function resetAuthForms() {
+  ['form-login', 'form-register'].forEach((id) => {
+    $(id).reset();
+    clearInvalid($(id));
+  });
+  clearFormError('login-error');
+  clearFormError('register-error');
+  switchAuthTab('login');
+}
+
+$('btn-guest-login').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  if (btn.disabled) return;
+  clearFormError('login-error');
+  clearFormError('register-error');
+  try {
+    const user = await withButtonLoading(btn, () => api.guestLogin());
+    onLoginSuccess(user);
+  } catch (err) {
+    showToast(t(errorKey(err)), 'error');
+  }
+});
+
+handleSubmit('form-login', 'login-error', async () => {
+  requireFields('login-email', 'login-password');
+  const email = $('login-email').value.trim();
+  const password = $('login-password').value;
+  assertValid(isValidEmail(email), 'errInvalidEmail', 'login-email');
+  onLoginSuccess(await api.login(email, password));
+}, 'errInvalidCredentials');
+
+handleSubmit('form-register', 'register-error', async () => {
+  requireFields('register-name', 'register-email', 'register-password', 'register-confirm');
+  const name = $('register-name').value.trim();
+  const email = $('register-email').value.trim();
+  const password = $('register-password').value;
+  const confirm = $('register-confirm').value;
+  assertValid(isValidEmail(email), 'errInvalidEmail', 'register-email');
+  assertValid(password === confirm, 'errPasswordMismatch', 'register-confirm');
+  onLoginSuccess(await api.register(name, email, password, confirm));
+}, 'errRequired');
+
+function onLoginSuccess(user) {
+  state.currentUser = user;
+  closeModal('modal-auth');
+  resetAuthForms(); // never leave a typed password in the DOM
+  renderUserChip();
+  showAppSection();
+  routeFromLocation('replace'); // honours a deep link (e.g. after a session expired)
+  showToast(t('toastWelcome', { name: isolate(localizedName(user)) }), 'success');
+  document.dispatchEvent(new CustomEvent('gatta:login', { detail: { user } }));
+}
+
+/** Drops every piece of per-user state; used by logout and session expiry. */
+function resetAppState() {
+  closeAllModals();
+  Object.assign(state, {
+    currentUser: null,
+    groups: null,
+    currentGroupId: null,
+    currentGroupData: null,
+    currentTab: 'members',
+    tabCache: {},
+    pendingSettlement: null,
+  });
+  state.dashboardRequest++;
+  state.groupVersion++;
+  $('dashboard-content').innerHTML = '';
+  $('group-detail-content').innerHTML = '';
+}
+
+/** Called by request() when the stored token is rejected. */
+function handleSessionExpired() {
+  if (!state.currentUser) return;
+  resetAppState();
+  showAuthSection();
+  showToast(t('errSession'), 'error');
+  document.dispatchEvent(new CustomEvent('gatta:logout'));
+}
+
+$('btn-logout').addEventListener('click', () => {
+  resetAppState();
+  showAuthSection();
+  history.replaceState(null, '', location.pathname + location.search);
+  api.logout(); // revokes the token in the background
+  document.dispatchEvent(new CustomEvent('gatta:logout'));
+});
+
+function renderUserChip() {
+  const user = state.currentUser;
+  if (!user) return;
+  const name = localizedName(user);
+  $('user-avatar').textContent = initials(name);
+  $('user-name-label').textContent = name;
+  document.querySelector('.user-chip').setAttribute('title', user.email ? `${name} — ${user.email}` : name);
+}
+
+/* ==========================================================================
+   9. LANGUAGE + THEME
+   ========================================================================== */
+
+function isDashboardVisible() {
+  return !$('view-dashboard').classList.contains('hidden');
+}
+function isModalOpen(id) {
+  return !$(id).classList.contains('hidden');
+}
+
+function setLang(lang) {
+  if (!translations[lang] || lang === state.lang) return;
+  state.lang = lang;
+  storage.set(STORAGE_KEYS.lang, lang);
+  applyStaticTranslations();
+  if (!state.currentUser) return;
+
+  renderUserChip();
+  // Re-render from cached data instead of re-fetching everything
+  if (isDashboardVisible()) {
+    if (state.groups) renderDashboard(state.groups, { animate: false });
+    else loadDashboard();
+  } else if (state.currentGroupData) {
+    renderGroupDetail();
+  } else if (state.currentGroupId) {
+    loadGroup(state.currentGroupId);
+  }
+
+  if (isModalOpen('modal-add-expense')) {
+    populatePaidBySelect($('expense-paidby').value);
+    updateSharePreview();
+  }
+  if (isModalOpen('modal-settle')) renderSettleDescription();
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  storage.set(STORAGE_KEYS.theme, theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  syncThemeColor(theme);
+}
+/* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
+function syncThemeColor(theme) {
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#10181a' : '#f6f2ea'; });
+}
+syncThemeColor(document.documentElement.getAttribute('data-theme'));
+
+document.querySelectorAll('.lang-toggle').forEach((el) =>
+  el.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar')));
+document.querySelectorAll('.theme-toggle').forEach((el) =>
+  el.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark')));
+
+/* ==========================================================================
+   10. ROUTING  (#/dashboard, #/group/:id, #/tools/:id)
+   ========================================================================== */
+
+/* Filled by hub.js: { [id]: { render(container) } } */
+const TOOL_VIEWS = {};
+const TOOL_IDS = ['polls', 'checklist', 'ledger', 'budget'];
+
+function parseRoute() {
+  const match = location.hash.match(/^#\/group\/([^/?#]+)\/?$/);
+  if (match) {
+    try { return { view: 'group', id: decodeURIComponent(match[1]) }; } catch (_) { /* malformed */ }
+  }
+  const tool = location.hash.match(/^#\/tools\/([a-z]+)\/?$/);
+  if (tool && TOOL_IDS.includes(tool[1])) return { view: 'tool', id: tool[1] };
+  return { view: 'dashboard' };
+}
+
+/** mode: 'push' | 'replace' | 'none' */
+function updateHistory(mode, route) {
+  if (mode !== 'push' && mode !== 'replace') return;
+  let hash = '#/dashboard';
+  if (route.view === 'group') hash = '#/group/' + encodeURIComponent(route.id);
+  else if (route.view === 'tool') hash = '#/tools/' + route.id;
+  // Absolute path keeps this working even if a <base href> is ever added
+  history[mode === 'push' ? 'pushState' : 'replaceState'](route, '', location.pathname + location.search + hash);
+}
+
+function showView(view) {
+  $('view-dashboard').classList.toggle('hidden', view !== 'dashboard');
+  $('view-group').classList.toggle('hidden', view !== 'group');
+  $('view-tool').classList.toggle('hidden', view !== 'tool');
+  window.scrollTo(0, 0);
+}
+
+function goToDashboard(historyMode) {
+  closeAllModals();
+  Object.assign(state, { currentGroupId: null, currentGroupData: null, tabCache: {}, pendingSettlement: null });
+  state.groupVersion++;
+  showView('dashboard');
+  updateHistory(historyMode, { view: 'dashboard' });
+  loadDashboard();
+}
+
+function goToGroup(id, historyMode) {
+  closeAllModals();
+  Object.assign(state, { currentGroupId: id, currentGroupData: null, currentTab: 'members', tabCache: {}, pendingSettlement: null });
+  state.groupVersion++;
+  showView('group');
+  updateHistory(historyMode, { view: 'group', id });
+  loadGroup(id);
+}
+
+function goToTool(id, historyMode) {
+  closeAllModals();
+  Object.assign(state, { currentGroupId: null, currentGroupData: null, tabCache: {}, pendingSettlement: null, currentTool: id });
+  state.groupVersion++;
+  showView('tool');
+  updateHistory(historyMode, { view: 'tool', id });
+  renderToolView();
+}
+
+/** Draws the current tool, or a spinner until hub.js (deferred) has registered it. */
+function renderToolView() {
+  const content = $('tool-content');
+  const view = TOOL_VIEWS[state.currentTool];
+  if (view) view.render(content);
+  else content.innerHTML = renderSpinner();
+}
+
+function routeFromLocation(historyMode) {
+  const route = parseRoute();
+  if (route.view === 'group') goToGroup(route.id, historyMode);
+  else if (route.view === 'tool') goToTool(route.id, historyMode);
+  else goToDashboard(historyMode);
+}
+
+window.addEventListener('popstate', (e) => {
+  if (!state.currentUser) return;
+  const route = e.state && e.state.view ? e.state : null;
+  if (!route) return routeFromLocation('replace'); // hand-edited hash
+  if (route.view === 'group') goToGroup(route.id, 'none');
+  else if (route.view === 'tool') goToTool(route.id, 'none');
+  else goToDashboard('none');
+});
+
+$('btn-back-dashboard').addEventListener('click', () => goToDashboard('push'));
+$('btn-back-tool').addEventListener('click', () => goToDashboard('push'));
+
+/* ==========================================================================
+   11. DASHBOARD
+   ========================================================================== */
+
+async function loadDashboard() {
+  const requestId = ++state.dashboardRequest;
+  const content = $('dashboard-content');
+  const cached = state.groups;
+  if (cached) renderDashboard(cached);
+  else content.innerHTML = renderSkeletonGrid();
+
+  try {
+    const groups = await api.getGroups(state.currentUser.id);
+    if (requestId !== state.dashboardRequest) return; // a newer load (or logout) superseded this one
+    state.groups = groups;
+    if (!cached || JSON.stringify(cached) !== JSON.stringify(groups)) {
+      renderDashboard(groups, { animate: !cached });
+    }
+  } catch (err) {
+    if (requestId !== state.dashboardRequest || err.message === 'errSession') return;
+    if (cached) showToast(t(errorKey(err)), 'error');
+    else content.innerHTML = renderErrorState('retry-dashboard', err);
+  }
+}
+
+function renderSkeletonGrid() {
+  return `<div class="skeleton-grid" aria-busy="true" aria-label="${escapeHtml(t('loading'))}">${'<div class="skeleton-card"></div>'.repeat(3)}</div>`;
+}
+
+function renderDashboard(groups, { animate = true } = {}) {
+  const content = $('dashboard-content');
+  if (!groups.length) {
+    content.innerHTML = renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
+      `<button type="button" class="btn btn-primary" data-action="open-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
+    return;
+  }
+  content.innerHTML = `<div class="groups-grid">${groups.map((g, i) => renderGroupCard(g, animate ? i : -1)).join('')}</div>`;
+}
+
+function renderGroupCard(g, index) {
+  const known = g.my_balance != null;
+  const status = known ? balanceStatus(g.my_balance, true) : { cls: 'balance-zero', label: '' };
+  const desc = localizedField(g.description);
+  return `
+    <article ${animatedAttrs('group-card', index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
+      <div class="group-card-top">
+        <h3 class="group-card-name">${bdi(localizedField(g.name))}</h3>
+        ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
+      </div>
+      ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
+      <div class="group-card-members">${ICONS.users}<span>${g.member_count} ${t('membersWord')}</span></div>
+      <div class="group-card-balance">
+        <span class="balance-label">${status.label}</span>
+        <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>
+      </div>
+    </article>`;
+}
+
+$('dashboard-content').addEventListener('click', (e) => {
+  const card = e.target.closest('[data-action="open-group"]');
+  if (card) return goToGroup(card.dataset.groupId, 'push');
+  if (e.target.closest('[data-action="open-new-group"]')) return openModal('modal-new-group');
+  if (e.target.closest('[data-action="retry-dashboard"]')) return loadDashboard();
+});
+$('dashboard-content').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('[data-action="open-group"]');
+  if (!card || e.target !== card) return;
+  e.preventDefault();
+  goToGroup(card.dataset.groupId, 'push');
+});
+
+$('btn-new-group').addEventListener('click', () => openModal('modal-new-group'));
+
+handleSubmit('form-new-group', 'new-group-error', async () => {
+  const name = $('new-group-name').value.trim();
+  const desc = $('new-group-desc').value.trim();
+  assertValid(name, 'errGroupNameRequired', 'new-group-name');
+  await api.createGroup(name, desc);
+  closeModal('modal-new-group');
+  showToast(t('toastGroupCreated'), 'success');
+  state.groups = null;
+  loadDashboard();
+}, 'errGroupNameRequired');
+
+/* ==========================================================================
+   12. GROUP DETAIL
+   ========================================================================== */
+
+const TABS = [
+  { id: 'members', labelKey: 'tabMembers' },
+  { id: 'expenses', labelKey: 'tabExpenses' },
+  { id: 'balances', labelKey: 'tabBalances' },
+  { id: 'settlements', labelKey: 'tabSettlements' },
+];
+
+/**
+ * Loads a group. With `silent`, keeps the current view on screen while fetching
+ * (used after mutations / refresh) instead of flashing a spinner.
+ * Resolves to true on success.
+ */
+async function loadGroup(groupId, { silent = false } = {}) {
+  const content = $('group-detail-content');
+  const keepContent = silent && state.currentGroupData && sameId(state.currentGroupData.id, groupId);
+  if (!keepContent) content.innerHTML = renderSpinner();
+  try {
+    const group = await api.getGroupDetail(groupId);
+    if (!sameId(state.currentGroupId, groupId)) return false; // user navigated away
+    state.currentGroupData = group;
+    state.tabCache = {};
+    state.groupVersion++;
+    renderGroupDetail();
+    return true;
+  } catch (err) {
+    if (!sameId(state.currentGroupId, groupId) || err.message === 'errSession') return false;
+    if (keepContent) showToast(t(errorKey(err)), 'error');
+    else content.innerHTML = renderErrorState('retry-group', err);
+    return false;
+  }
+}
+
+function renderGroupDetail() {
+  const g = state.currentGroupData;
+  const content = $('group-detail-content');
+  if (!g || !content || !state.currentUser) return;
+  const isCreator = sameId(g.created_by, state.currentUser.id);
+  const desc = localizedField(g.description);
+  const totalCents = g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0); // integer maths: no float drift
+
+  content.innerHTML = `
+    <div class="group-detail-header">
+      <div class="group-detail-info">
+        <h2 class="group-detail-title">${bdi(localizedField(g.name))}</h2>
+        ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
+        <div class="group-detail-meta">
+          <span class="badge badge-zero">${g.members.length} ${t('membersWord')}</span>
+          ${isCreator ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm btn-refresh" data-action="refresh-group" aria-label="${escapeHtml(t('refresh'))}">
+        ${ICONS.refresh}<span class="btn-label">${t('refresh')}</span>
+      </button>
+      <dl class="group-stats">
+        <div class="group-stat"><dt>${t('totalSpent')}</dt><dd>${fmtAmount(totalCents / 100)}</dd></div>
+        <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses.length}</dd></div>
+      </dl>
+    </div>
+
+    <div class="tabs-nav" role="tablist">${TABS.map(renderTabButton).join('')}</div>
+    <div id="tab-panel" role="tabpanel"></div>`;
+
+  revealActiveTab();
+  renderTabPanel();
+}
+
+/** After a re-render the tab bar starts scrolled to its beginning: bring the active tab back into view (horizontally only). */
+function revealActiveTab() {
+  const nav = document.querySelector('#group-detail-content .tabs-nav');
+  const btn = nav && nav.querySelector('.tab-btn.active');
+  if (!btn) return;
+  const n = nav.getBoundingClientRect();
+  const b = btn.getBoundingClientRect();
+  if (b.left < n.left) nav.scrollLeft -= n.left - b.left + 16;
+  else if (b.right > n.right) nav.scrollLeft += b.right - n.right + 16;
+}
+
+function renderTabButton(tab) {
+  const active = state.currentTab === tab.id;
+  return `<button type="button" class="tab-btn${active ? ' active' : ''}" role="tab" id="tab-btn-${tab.id}"
+    aria-selected="${active}" tabindex="${active ? 0 : -1}" data-tab="${tab.id}">${t(tab.labelKey)}</button>`;
+}
+
+function selectTab(tabId, { focus = false } = {}) {
+  if (!TABS.some((tab) => tab.id === tabId)) return;
+  state.currentTab = tabId;
+  document.querySelectorAll('#group-detail-content .tab-btn').forEach((btn) => {
+    const active = btn.dataset.tab === tabId;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
+    if (active) {
+      if (focus) btn.focus();
+      btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // keeps it visible on narrow screens
+    }
+  });
+  renderTabPanel();
+}
+
+function panelHeader(titleKey, actionHtml = '') {
+  return `<div class="tab-panel-header"><h3>${t(titleKey)}</h3>${actionHtml}</div>`;
+}
+
+function renderTabPanel() {
+  const panel = $('tab-panel');
+  const g = state.currentGroupData;
+  if (!panel || !g) return;
+  panel.setAttribute('aria-labelledby', 'tab-btn-' + state.currentTab);
+  if (state.currentTab === 'members') panel.innerHTML = renderMembersTab(g);
+  else if (state.currentTab === 'expenses') panel.innerHTML = renderExpensesTab(g);
+  else loadAsyncTab(state.currentTab);
+}
+
+/* ---- Members ---- */
+function renderMembersTab(g) {
+  const me = state.currentUser.id;
+  const action = sameId(g.created_by, me)
+    ? `<button type="button" class="btn btn-primary btn-sm" data-action="open-add-member">${ICONS.plus}<span>${t('addMemberBtn')}</span></button>`
+    : '';
+  const rows = g.members.map((m, i) => {
+    const isYou = sameId(m.id, me);
+    const name = localizedName(m);
+    return `
+      <div ${animatedAttrs('list-row', i)}>
+        <div class="list-row-main">
+          ${renderAvatar(name, isYou)}
+          <div class="list-row-text">
+            <div class="list-row-name">${bdi(name)}${renderYouTag(isYou)}</div>
+            ${m.email ? `<div class="list-row-sub"><span dir="ltr">${escapeHtml(m.email)}</span></div>` : ''}
+          </div>
+        </div>
+        ${sameId(m.id, g.created_by) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
+      </div>`;
+  }).join('');
+  return panelHeader('tabMembers', action) + `<div class="panel-card">${rows}</div>`;
+}
+
+/* ---- Expenses ---- */
+function renderExpensesTab(g) {
+  const header = panelHeader('tabExpenses',
+    `<button type="button" class="btn btn-primary btn-sm" data-action="open-add-expense">${ICONS.plus}<span>${t('addExpenseBtn')}</span></button>`);
+  if (!g.expenses.length) return header + renderEmptyState('noExpensesTitle', 'noExpensesDesc');
+
+  const rows = g.expenses.map((e, i) => {
+    const payer = localizedName(e.paid_by);
+    const date = fmtDate(e.created_at);
+    return `
+      <div ${animatedAttrs('list-row', i)}>
+        <div class="list-row-main">
+          ${renderAvatar(payer, sameId(e.paid_by.id, state.currentUser.id))}
+          <div class="list-row-text">
+            <div class="list-row-name">${bdi(localizedField(e.description))}</div>
+            <div class="list-row-sub">${escapeHtml(t('paidByName', { name: isolate(payer) }))}${date ? ` · <span class="nowrap">${escapeHtml(date)}</span>` : ''}</div>
+          </div>
+        </div>
+        <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
+      </div>`;
+  }).join('');
+  return header + `<div class="panel-card">${rows}</div>`;
+}
+
+/* ---- Balances & settlements (fetched on demand, cached per group version) ---- */
+const ASYNC_TABS = {
+  balances: { titleKey: 'tabBalances', load: (id) => api.getBalances(id), render: renderBalances },
+  settlements: { titleKey: 'tabSettlements', load: (id) => api.getSettlements(id), render: renderSettlements },
+};
+
+async function loadAsyncTab(tab) {
+  const config = ASYNC_TABS[tab];
+  const panel = $('tab-panel');
+  if (!config || !panel) return;
+  const header = panelHeader(config.titleKey, config.action ? config.action() : '');
+
+  const cached = state.tabCache[tab];
+  if (cached) {
+    panel.innerHTML = header + config.render(cached);
+    return;
+  }
+
+  panel.innerHTML = header + renderSpinner();
+  const groupId = state.currentGroupId;
+  const version = state.groupVersion;
+  const stillRelevant = () => state.groupVersion === version && state.currentTab === tab && $('tab-panel');
+  try {
+    const data = await config.load(groupId);
+    if (!stillRelevant()) return;
+    state.tabCache[tab] = data;
+    $('tab-panel').innerHTML = header + config.render(data);
+  } catch (err) {
+    if (!stillRelevant() || err.message === 'errSession') return;
+    $('tab-panel').innerHTML = header + renderErrorState('retry-tab', err);
+  }
+}
+
+function renderBalances(balances) {
+  if (!balances.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
+  const rows = balances.map((b, i) => {
+    const isYou = sameId(b.user_id, state.currentUser.id);
+    const status = balanceStatus(b.balance, isYou); // "you owe" only on your own row
+    const name = localizedName(b);
+    return `
+      <div ${animatedAttrs('list-row', i)}>
+        <div class="list-row-main">
+          ${renderAvatar(name, isYou)}
+          <div class="list-row-text">
+            <div class="list-row-name">${bdi(name)}${renderYouTag(isYou)}</div>
+            <div class="list-row-sub">
+              <span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span> ·
+              <span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="list-row-end">
+          <div class="balance-row-value ${status.cls}">${fmtAmount(b.balance)}</div>
+          <div class="list-row-sub">${status.label}</div>
+        </div>
+      </div>`;
+  }).join('');
+  return `<div class="panel-card">${rows}</div>`;
+}
+
+function renderSettlements(transfers) {
+  if (!transfers.length) return renderEmptyState('allSettledTitle', 'allSettledDesc');
+  const me = state.currentUser.id;
+  const arrow = state.lang === 'ar' ? '←' : '→';
+  const rows = transfers.map((tr, i) => `
+      <div ${animatedAttrs('list-row list-row-transfer', i)}>
+        <div class="transfer-row-text">
+          <span class="transfer-name">${bdi(tr.fromName)}${renderYouTag(sameId(tr.from, me))}</span>
+          <span class="transfer-arrow" aria-hidden="true">${arrow}</span>
+          <span class="transfer-name">${bdi(tr.toName)}${renderYouTag(sameId(tr.to, me))}</span>
+          <span class="transfer-amount">${fmtAmount(tr.amount)}</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>
+      </div>`).join('');
+  return `<div class="panel-card">${rows}</div>`;
+}
+
+/* ---- Group detail interactions ---- */
+async function refreshGroup(btn) {
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+  const ok = await loadGroup(state.currentGroupId, { silent: true });
+  if (ok) {
+    showToast(t('toastRefreshed'), 'success');
+  } else if (document.contains(btn)) {
+    btn.disabled = false;
+    btn.classList.remove('is-loading');
+  }
+}
+
+$('group-detail-content').addEventListener('click', (e) => {
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) return selectTab(tabBtn.dataset.tab);
+
+  const actionEl = e.target.closest('[data-action]');
+  if (!actionEl) return;
+  switch (actionEl.dataset.action) {
+    case 'refresh-group': return refreshGroup(actionEl);
+    case 'open-add-member': return openModal('modal-add-member');
+    case 'open-add-expense': return openAddExpenseModal();
+    case 'open-settle': return openSettleModal(Number(actionEl.dataset.index));
+    case 'retry-group': return loadGroup(state.currentGroupId);
+    case 'retry-tab':
+      delete state.tabCache[state.currentTab];
+      return renderTabPanel();
+    default: return undefined;
+  }
+});
+
+/* Arrow-key navigation between tabs (direction-aware) */
+$('group-detail-content').addEventListener('keydown', (e) => {
+  const tabBtn = e.target.closest('.tab-btn');
+  if (!tabBtn) return;
+  const ids = TABS.map((tab) => tab.id);
+  const rtl = document.documentElement.dir === 'rtl';
+  let index = ids.indexOf(tabBtn.dataset.tab);
+  if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) index = (index + 1) % ids.length;
+  else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) index = (index - 1 + ids.length) % ids.length;
+  else if (e.key === 'Home') index = 0;
+  else if (e.key === 'End') index = ids.length - 1;
+  else return;
+  e.preventDefault();
+  selectTab(ids[index], { focus: true });
+});
+
+/* ---- Add member ---- */
+handleSubmit('form-add-member', 'add-member-error', async () => {
+  const email = $('add-member-email').value.trim();
+  assertValid(email, 'errRequired', 'add-member-email');
+  assertValid(isValidEmail(email), 'errInvalidEmail', 'add-member-email');
+  const members = (state.currentGroupData && state.currentGroupData.members) || [];
+  const exists = members.some((m) => m.email && m.email.toLowerCase() === email.toLowerCase());
+  assertValid(!exists, 'errMemberExists', 'add-member-email');
+
+  const groupId = state.currentGroupId;
+  await api.addMember(groupId, email);
+  closeModal('modal-add-member');
+  showToast(t('toastMemberAdded'), 'success');
+  state.groups = null;
+  if (sameId(state.currentGroupId, groupId)) loadGroup(groupId, { silent: true });
+}, 'errMemberNotFound');
+
+/* ---- Add expense ---- */
+function populatePaidBySelect(selectedId) {
+  const members = (state.currentGroupData && state.currentGroupData.members) || [];
+  const me = state.currentUser.id;
+  const selected = selectedId != null && selectedId !== '' ? selectedId : me; // default: you paid
+  $('expense-paidby').innerHTML = members
+    .map((m) => `<option value="${escapeHtml(m.id)}"${sameId(m.id, selected) ? ' selected' : ''}>${escapeHtml(localizedName(m))}${sameId(m.id, me) ? ' ' + escapeHtml(t('createdByYouSuffix')) : ''}</option>`)
+    .join('');
+}
+
+function openAddExpenseModal() {
+  populatePaidBySelect();
+  openModal('modal-add-expense');
+}
+
+/** Live "each member's share" hint — shows ≈ when the split isn't exact to the halala. */
+function updateSharePreview() {
+  const el = $('expense-share-preview');
+  const count = state.currentGroupData ? state.currentGroupData.members.length : 0;
+  const amount = parseAmount($('expense-amount').value);
+  if (!count || !Number.isFinite(amount) || round2(amount) <= 0 || amount > MAX_AMOUNT) {
+    el.hidden = true;
+    return;
+  }
+  const cents = toCents(amount);
+  const prefix = cents % count === 0 ? '' : '≈ ';
+  el.textContent = t('perMemberShare', { amount: prefix + fmtAmount(cents / count / 100) });
+  el.hidden = false;
+}
+$('expense-amount').addEventListener('input', updateSharePreview);
+
+handleSubmit('form-add-expense', 'add-expense-error', async () => {
+  const desc = $('expense-desc').value.trim();
+  assertValid(desc, 'errExpenseDescRequired', 'expense-desc');
+  const amount = validateAmount($('expense-amount').value, 'expense-amount');
+  const members = (state.currentGroupData && state.currentGroupData.members) || [];
+  const payer = members.find((m) => sameId(m.id, $('expense-paidby').value));
+  assertValid(payer, 'errRequired', 'expense-paidby');
+
+  const groupId = state.currentGroupId;
+  await api.addExpense(groupId, desc, amount, payer.id);
+  closeModal('modal-add-expense');
+  showToast(t('toastExpenseAdded'), 'success', true);
+  state.groups = null;
+  if (sameId(state.currentGroupId, groupId)) loadGroup(groupId, { silent: true });
+}, 'errInvalidAmount');
+
+/* ---- Settle up ---- */
+function renderSettleDescription() {
+  const tr = state.pendingSettlement;
+  if (!tr) return;
+  $('settle-description').textContent = t('settleSentence', {
+    from: isolate(tr.fromName),
+    to: isolate(tr.toName),
+    amount: fmtAmount(tr.amount),
+  });
+}
+
+function openSettleModal(index) {
+  const tr = (state.tabCache.settlements || [])[index];
+  if (!tr) return;
+  openModal('modal-settle');
+  state.pendingSettlement = tr;
+  renderSettleDescription();
+}
+
+$('btn-confirm-settle').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  const tr = state.pendingSettlement;
+  if (!tr || btn.disabled) return;
+  clearFormError('settle-error');
+  const groupId = state.currentGroupId;
+  try {
+    await withButtonLoading(btn, () => api.recordSettlement(groupId, tr.from, tr.to, tr.amount));
+  } catch (err) {
+    if (err.message !== 'errSession') setFormError('settle-error', errorKey(err));
+    return;
+  }
+  closeModal('modal-settle');
+  showToast(t('toastSettled'), 'success', true);
+  state.groups = null;
+  if (sameId(state.currentGroupId, groupId)) {
+    state.currentTab = 'settlements';
+    loadGroup(groupId, { silent: true });
+  }
+});
+
+/* ==========================================================================
+   13. INIT
+   ========================================================================== */
+
+/** Refreshes the cached profile; a 401 here ends the session via request(). */
+async function refreshCurrentUser() {
+  try {
+    const fresh = await api.me();
+    const current = state.currentUser;
+    if (!current || !sameId(fresh.id, current.id)) return;
+    state.currentUser = {
+      ...current,
+      name: fresh.name || current.name,
+      nameEn: fresh.nameEn || current.nameEn,
+      email: fresh.email || current.email,
+    };
+    session.save(state.currentUser);
+    renderUserChip();
+  } catch (_) {
+    /* /me is optional — other failures are non-fatal */
+  }
+}
+
+function init() {
+  applyStaticTranslations();
+  LEGACY_STORAGE_KEYS.forEach((key) => storage.remove(key));
+
+  const user = session.user();
+  if (!user || !session.token()) {
+    session.clear();
+    showAuthSection();
+    return;
+  }
+  state.currentUser = user;
+  renderUserChip();
+  showAppSection();
+  routeFromLocation('replace');
+  refreshCurrentUser();
+}
+
+init();

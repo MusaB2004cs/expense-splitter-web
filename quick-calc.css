@@ -1,0 +1,513 @@
+/* ==========================================================================
+   Quick Gatta calculator (#quick-calc): home page only, loaded after styles.css.
+
+   Built from the design system in styles.css: its tokens, the .field inputs,
+   .btn / .btn-primary / .btn-ghost, the .auth-tabs pill tabs, .group-stat tiles,
+   .panel-card + .list-row lists, .avatar-circle and the .transfer-* row.
+   Logical properties only, so the layout mirrors between RTL (ar) and LTR (en).
+   ========================================================================== */
+
+/* Calculator-only text shades. The brand green / coral / red tokens are under
+   4.5:1 as text on light surfaces (3.4 / 2.8 / 4.2:1), so text uses deeper shades
+   of the same hues and the brand colours stay as tints and accents. The dark
+   theme tokens already pass. */
+.qc {
+  --qc-pos-text: #0a7038;   /* 6.2:1 on white, 5.5:1 on --positive-soft */
+  --qc-owe-text: #a83a1b;   /* 6.4:1 on white, 5.2:1 on --accent-2-soft */
+  --qc-error-text: #c0283c; /* 5.8:1 on white, 5.5:1 on --surface-2 */
+  --qc-arrow: #c94a26;      /* 4.7:1 on white (graphic) */
+}
+:root[data-theme="dark"] .qc {
+  --qc-pos-text: var(--positive);
+  --qc-owe-text: var(--accent-2);
+  --qc-error-text: var(--negative);
+  --qc-arrow: var(--accent-2);
+}
+
+/* Clip the background blobs as before, but without making .view-auth a scroll
+   container, so scrolling to the calculator can't shift its content and the
+   results column can stick while a long list of people is edited. */
+@supports (overflow: clip) {
+  .view-auth { overflow: clip; }
+}
+
+/* Hero link ("احسب القطّة الآن") under the tagline */
+.qc-jump {
+  margin-top: var(--space-4);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+:root[data-theme="dark"] .qc-jump { color: var(--accent); }
+@media (hover: hover) {
+  .qc-jump:hover { box-shadow: var(--shadow-accent); }
+}
+
+/* ---- Section ---- */
+
+.qc {
+  position: relative;
+  z-index: 1; /* above the background blobs, like .auth-card */
+  width: 100%;
+  max-width: 1040px;
+}
+
+.qc-header {
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+.qc-title {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 900;
+  color: var(--text);
+}
+.qc-title:focus { outline: none; }
+.qc-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+.qc-lead {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.qc-privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: start;
+}
+.qc-privacy svg { flex-shrink: 0; color: var(--accent-strong); }
+:root[data-theme="dark"] .qc-privacy svg { color: var(--accent); }
+
+.qc-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+  overflow: hidden;
+}
+@supports (overflow: clip) {
+  .qc-card { overflow: clip; } /* rounded clip without becoming a scroll container (sticky results) */
+}
+/* Brand ribbon, as on the auth card */
+.qc-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0.85;
+}
+
+/* Mode tabs reuse .auth-tabs / .auth-tab; 44px tall for touch */
+.qc-tabs {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.qc-tabs .auth-tab {
+  min-height: var(--control-h);
+  font-size: 0.95rem;
+}
+
+/* Inputs first (start side), results second; stacked below 900px */
+.qc-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+.qc-inputs,
+.qc-output { min-width: 0; }
+.qc-inputs {
+  container-type: inline-size;
+  container-name: qc-inputs;
+}
+@media (min-width: 900px) {
+  .qc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .qc-output {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.qc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---- Field messages ---- */
+
+.qc-error {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--qc-error-text);
+}
+/* Empty messages stay in the accessibility tree (so a new message is announced)
+   but take no room: cancel the flex gap they would otherwise add. */
+.field > .qc-error:empty { margin-block-start: -6px; }
+.qc-panel > .qc-error:empty { margin-block-start: calc(var(--space-4) * -1); }
+
+/* ---- Number of people stepper ---- */
+
+.qc-stepper {
+  display: flex;
+  gap: var(--space-2);
+}
+.qc-stepper input {
+  flex: 1 1 auto;
+  min-width: 0;
+  direction: ltr;
+  text-align: center;
+  font-weight: 700;
+}
+.qc-step {
+  flex: 0 0 auto;
+  width: var(--control-h);
+  height: var(--control-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.qc-step:disabled { cursor: not-allowed; opacity: 0.45; }
+@media (hover: hover) {
+  .qc-step:not(:disabled):hover { border-color: var(--accent); color: var(--accent-strong); }
+  :root[data-theme="dark"] .qc-step:not(:disabled):hover { color: var(--accent); }
+}
+
+/* ---- Segmented radio groups (rounding, split mode), styled like .auth-tabs ---- */
+
+.qc-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.qc-fieldset legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.qc-fieldset .field-hint { margin-top: 6px; }
+.qc-segment {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+}
+.qc-seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+.qc-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.qc-seg span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: var(--control-h);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.qc-seg input:checked + span {
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-sm);
+}
+:root[data-theme="dark"] .qc-seg input:checked + span { color: var(--accent); }
+.qc-seg input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .qc-seg input:not(:checked):hover + span { color: var(--text); }
+}
+
+/* ---- People list (who paid what) ---- */
+
+.qc-people-head,
+.qc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem var(--control-h);
+  column-gap: 6px;
+}
+.qc-people-head.is-weighted,
+.qc-people.is-weighted .qc-row {
+  grid-template-columns: minmax(0, 1fr) 5.25rem 3.25rem var(--control-h);
+}
+@container qc-inputs (min-width: 420px) {
+  .qc-people-head,
+  .qc-row { grid-template-columns: minmax(0, 1fr) 8.5rem var(--control-h); }
+  .qc-people-head.is-weighted,
+  .qc-people.is-weighted .qc-row { grid-template-columns: minmax(0, 1fr) 7.5rem 4.5rem var(--control-h); }
+}
+
+.qc-people-head {
+  padding-inline: 2px;
+  margin-bottom: calc(var(--space-2) * -1);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.qc-people-head .qc-col-weight { display: none; }
+.qc-people-head.is-weighted .qc-col-weight { display: block; }
+
+.qc-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.qc-row {
+  position: relative;
+  row-gap: 0;
+  align-items: start;
+}
+.qc-row .field input { padding-inline: 10px; }
+.qc-cell-weight { display: none; }
+.qc-people.is-weighted .qc-cell-weight { display: flex; }
+.qc-row-error { grid-column: 1 / -1; }
+.qc-row-error:not(:empty) { margin-top: 4px; }
+
+.qc-remove {
+  width: var(--control-h);
+  height: var(--control-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.qc-remove:disabled { cursor: not-allowed; opacity: 0.4; }
+@media (hover: hover) {
+  .qc-remove:not(:disabled):hover {
+    background: var(--negative-soft);
+    color: var(--qc-error-text);
+    border-color: transparent;
+  }
+}
+.qc-add { border-style: dashed; }
+
+/* ---- Results ---- */
+
+.qc-output,
+.qc-results,
+.qc-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.qc-details:empty { display: none; }
+
+.qc-summary {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  border: 1.5px solid transparent;
+}
+.qc-summary.is-empty {
+  background: var(--surface-2);
+  border: 1.5px dashed var(--border-strong);
+}
+.qc-headline {
+  font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--accent-strong);
+}
+:root[data-theme="dark"] .qc-headline { color: var(--accent); }
+.qc-summary.is-empty .qc-headline {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.qc-subline {
+  margin-top: var(--space-1);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--text);
+}
+.qc-amount { white-space: nowrap; }
+
+.qc-diff {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.qc-diff-extra { background: var(--positive-soft); color: var(--qc-pos-text); }
+.qc-diff-short { background: var(--accent-2-soft); color: var(--qc-owe-text); }
+.qc-diff-none { background: var(--surface); color: var(--text-muted); }
+/* Dark soft tints are translucent: lay them on the card colour so the chip reads
+   the same here as in the lists (contrast measured against that). */
+:root[data-theme="dark"] .qc-diff-extra { background: linear-gradient(var(--positive-soft), var(--positive-soft)), var(--surface); }
+:root[data-theme="dark"] .qc-diff-short { background: linear-gradient(var(--accent-2-soft), var(--accent-2-soft)), var(--surface); }
+
+.qc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+}
+.qc-stats .group-stat { padding: var(--space-2) var(--space-3); }
+.qc-stats .group-stat dd {
+  font-size: 1.02rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.qc-note {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.qc-subhead {
+  margin-bottom: calc(var(--space-2) * -1);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.qc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.qc-list .list-row {
+  padding: var(--space-3) var(--space-4);
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+.qc-list .list-row-end { margin-inline-start: auto; }
+.qc-list .avatar-circle { width: 36px; height: 36px; font-size: 0.85rem; }
+.qc .transfer-arrow { color: var(--qc-arrow); }
+
+.qc-balance {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.qc-balance-pos { background: var(--positive-soft); color: var(--qc-pos-text); }
+.qc-balance-owe { background: var(--accent-2-soft); color: var(--qc-owe-text); }
+.qc-balance-zero { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* ---- Actions + sign-up nudge ---- */
+
+.qc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.qc-actions .btn { flex: 1 1 auto; }
+/* Dark theme: white on --accent-solid is 3.7:1, so the calculator's primary
+   button uses a deeper teal (5.5:1, hover 6.4:1). */
+:root[data-theme="dark"] .qc .btn-primary { background: #0a766c; }
+@media (hover: hover) {
+  :root[data-theme="dark"] .qc .btn-primary:not(:disabled):hover { background: #0b6b62; }
+}
+
+.qc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.qc-cta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  font-weight: 800;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+:root[data-theme="dark"] .qc-cta-link { color: var(--accent); }
+@media (hover: hover) {
+  .qc-cta-link:hover { text-decoration-color: var(--accent-2); }
+}
+
+/* Screen-reader-only text (styles.css has no such utility) */
+.qc-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---- Small screens ---- */
+
+@media (max-width: 640px) {
+  .qc-header { margin-bottom: var(--space-4); }
+  .qc-card {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+  .qc-summary { padding: var(--space-3) var(--space-4); }
+}

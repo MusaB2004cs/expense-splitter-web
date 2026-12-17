@@ -1,0 +1,228 @@
+/* ==========================================================================
+   قطّة / Gatta — group tools: «فكّنا من الحيرة» (polls) + «مين بيجيب وش؟» (checklist)
+   Built on styles.css tokens and components (.panel-card, .list-row, .btn, .badge, .field).
+   Motion uses transform / opacity only.
+   ========================================================================== */
+
+.gt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gt-icon-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition-bounce);
+}
+.gt-icon-btn:not(:disabled):active { transform: scale(0.92); }
+.gt-icon-btn:disabled { opacity: 0.6; cursor: progress; }
+@media (hover: hover) {
+  .gt-icon-btn:not(:disabled):hover { background: var(--negative-soft); color: var(--negative); }
+}
+
+/* ---------- Polls ---------- */
+
+.gt-list { display: grid; gap: var(--space-4); }
+
+.gt-poll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+
+.gt-poll-head { display: flex; align-items: flex-start; gap: var(--space-2); }
+.gt-poll-heading { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.gt-poll-title { margin: 0 0 2px; font-size: 1.02rem; font-weight: 800; color: var(--text); }
+.gt-poll-head .badge { flex-shrink: 0; margin-top: 2px; }
+.gt-poll-head .gt-icon-btn { margin-top: -6px; margin-inline-end: -8px; }
+
+.gt-options { display: flex; flex-direction: column; gap: var(--space-2); transition: opacity var(--transition); }
+.gt-poll.is-busy .gt-options { opacity: 0.65; }
+
+.gt-option {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+}
+button.gt-option {
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition-bounce);
+}
+button.gt-option:active { transform: scale(0.99); }
+button.gt-option[aria-busy="true"] { cursor: progress; }
+@media (hover: hover) {
+  button.gt-option:hover { border-color: var(--border-strong); }
+}
+.gt-option.is-mine { border-color: var(--accent); }
+.gt-option.is-winner { border-color: var(--positive); }
+
+/* Share of the votes: a scaled layer behind the text (GPU-friendly) */
+.gt-option-bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-soft);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
+.gt-option.is-winner .gt-option-bar { background: var(--positive-soft); }
+
+/* «قرّع لنا» shuffle highlight: an outline layer that only fades in/out */
+.gt-option::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--accent-2-solid);
+  opacity: 0;
+  transition: opacity 90ms linear;
+  pointer-events: none;
+}
+.gt-option.is-drawing::after { opacity: 1; }
+
+.gt-option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.gt-option-label { font-weight: 700; }
+.gt-voters {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gt-mine {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .gt-mine { color: var(--accent); }
+.gt-option-count { flex-shrink: 0; min-width: 1.5em; font-weight: 800; text-align: center; }
+
+.gt-note { font-size: 0.9rem; font-weight: 700; color: var(--accent-2-strong); }
+.gt-winner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.gt-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.gt-add-option { display: flex; gap: var(--space-2); }
+.gt-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--control-h-sm);
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.gt-input::placeholder { color: var(--text-faint); opacity: 1; }
+.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.gt-input.invalid { border-color: var(--negative); box-shadow: 0 0 0 3px var(--negative-soft); }
+
+/* ---------- Checklist ---------- */
+
+.gt-item { flex-wrap: wrap; }
+.gt-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+.gt-avatar-empty {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 50%;
+}
+.gt-status { margin-top: 2px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+.gt-status-claimed { color: var(--accent-2-strong); }
+.gt-status-bought { color: var(--positive); }
+.gt-item-bought .list-row-name { color: var(--text-muted); }
+
+/* ---------- Modals ---------- */
+
+.gt-options-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.gt-options-field legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.gt-option-inputs { display: flex; flex-direction: column; gap: var(--space-2); }
+.gt-option-input { display: flex; align-items: center; gap: var(--space-2); }
+.gt-option-input input { flex: 1 1 auto; min-width: 0; }
+.gt-option-input .gt-icon-btn { margin-inline-end: -6px; }
+.gt-add-option-row { align-self: flex-start; }
+
+.gt-expense-what {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.gt-expense-payer { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .gt-poll { padding: var(--space-4); }
+  .gt-avatar-empty { width: 36px; height: 36px; }
+}

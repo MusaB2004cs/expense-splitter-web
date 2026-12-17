@@ -1,0 +1,23 @@
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# OS, editor, temp and backup files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.swp
+*~
