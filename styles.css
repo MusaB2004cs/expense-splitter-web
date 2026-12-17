@@ -12,8 +12,8 @@
   --surface-2: #fbf7f0;
   --surface-hover: #f1ead9;
   --text: #221f1b;
-  --text-muted: #6e6862;
-  --text-faint: #a29a8f;
+  --text-muted: #67615b;
+  --text-faint: #78706a;
   --border: #eae1d0;
   --border-strong: #d9cbae;
   --shadow-rgb: 48, 36, 20;
@@ -26,7 +26,7 @@
 
   --accent-2: #ff6a45;
   --accent-2-solid: #ff6a45;
-  --accent-2-strong: #e85430;
+  --accent-2-strong: #b03a18;
   --accent-2-soft: #ffe3d6;
   --on-accent-2: #331005;
 
@@ -35,9 +35,9 @@
   --gold: #ffb347;
   --gold-deep: #e07a2c;
 
-  --positive: #12a150;
+  --positive: #0b7a3b;
   --positive-soft: #dff6e7;
-  --negative: #e23b4e;
+  --negative: #c22a3c;
   --negative-soft: #fce3e7;
 
   --focus-ring: rgba(14, 169, 154, 0.30);
@@ -85,13 +85,13 @@
   --surface-hover: #26322f;
   --text: #f2f6f4;
   --text-muted: #9aaca7;
-  --text-faint: #63736f;
+  --text-faint: #869893;
   --border: #2a3634;
   --border-strong: #37453f;
   --shadow-rgb: 0, 0, 0;
 
   --accent: #34e4ce;
-  --accent-solid: #0d9488;
+  --accent-solid: #0b8276;
   --accent-strong: #14b8a6;
   --accent-soft: rgba(52, 228, 206, 0.14);
   --on-accent: #ffffff;
@@ -279,9 +279,11 @@ html[dir="rtl"] .icon-back { transform: scaleX(-1); }
 }
 .lang-toggle-sep { color: var(--border-strong); }
 .lang-toggle-option { padding: 2px 5px; border-radius: var(--radius-sm); transition: color var(--transition), background var(--transition); }
+:root[data-theme="dark"][lang="ar"] .lang-toggle-option[data-lang="ar"],
+:root[data-theme="dark"][lang="en"] .lang-toggle-option[data-lang="en"] { color: var(--accent); }
 html[lang="ar"] .lang-toggle-option[data-lang="ar"],
 html[lang="en"] .lang-toggle-option[data-lang="en"] {
-  color: var(--accent);
+  color: var(--accent-strong);
   background: var(--accent-soft);
 }
 
@@ -379,7 +381,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { display: none; }
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-size: 0.95rem;
-  color: var(--accent);
+  color: var(--accent-strong);
   letter-spacing: 0.06em;
 }
 .brand-tagline { color: var(--text-muted); font-size: 0.92rem; }
@@ -530,8 +532,10 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-size: 0.8rem;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
+:root[data-theme="dark"] .brand-subtitle,
+:root[data-theme="dark"] .app-header-subtitle { color: var(--accent); }
 
 .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
 
@@ -678,7 +682,6 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   line-height: 1.4;
 }
 .badge-positive { background: var(--positive-soft); color: var(--positive); }
-.badge-negative { background: var(--negative-soft); color: var(--negative); }
 .badge-zero { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
 .badge-creator { background: var(--accent-2-soft); color: var(--accent-2-strong); }
 
@@ -717,15 +720,24 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 .error-state .btn { margin-top: var(--space-3); }
 
 .skeleton-card {
+  position: relative;
+  overflow: hidden;
   height: 170px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-hover) 45%, var(--surface-2) 60%);
-  background-size: 250% 100%;
+  background: var(--surface-2);
+}
+/* The highlight moves with transform only, so the card itself is never repainted */
+.skeleton-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, var(--surface-hover) 45%, transparent 60%);
+  transform: translateX(-100%);
   animation: shimmer 1.3s infinite;
 }
+html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -50% 0; }
+  to { transform: translateX(100%); }
 }
 
 /* Spinner inherits the text colour of wherever it sits */
@@ -884,7 +896,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   color: var(--text);
 }
 .transfer-name { font-weight: 700; overflow-wrap: anywhere; }
-.transfer-arrow { color: var(--accent-2); font-weight: 800; }
+.transfer-arrow { color: var(--accent-2-strong); font-weight: 800; }
 .transfer-amount {
   font-weight: 800;
   color: var(--accent-strong);

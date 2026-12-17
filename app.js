@@ -35,7 +35,7 @@ const translations = {
     nameLabel: 'اسمك',
     confirmPasswordLabel: 'تأكيد كلمة المرور',
     registerSubmit: 'أنشئ حسابي',
-    demoNote: 'مشروع للعرض فقط، وكل البيانات فيه وهمية',
+    demoNote: 'مشروع للعرض بس، وكل البيانات فيه وهمية',
     logout: 'تسجيل الخروج',
     myGroups: 'قطّاتي',
     myGroupsSubtitle: 'تابع مصاريفك المشتركة مع شلّتك',

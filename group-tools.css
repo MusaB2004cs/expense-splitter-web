@@ -170,7 +170,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 .gt-input::placeholder { color: var(--text-faint); opacity: 1; }
-.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus-ring); }
 .gt-input.invalid { border-color: var(--negative); box-shadow: 0 0 0 3px var(--negative-soft); }
 
 /* ---------- Checklist ---------- */
