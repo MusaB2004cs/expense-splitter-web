@@ -58,7 +58,10 @@ const translations = {
     confirmSettle: 'سجّل التحويل',
 
     currency: 'ر.س',
-    membersWord: 'أعضاء',
+    memberCount_one: 'عضو واحد',
+    memberCount_two: 'عضوين',
+    memberCount_few: '{n} أعضاء',
+    memberCount_other: '{n} عضو',
     youAreOwedLabel: 'لك',
     youOweLabel: 'عليك',
     getsBackLabel: 'له',
@@ -129,6 +132,7 @@ const translations = {
     qcTitle: 'حاسبة قطّة السريعة',
     qcLead: 'قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.',
     qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات',
+    qcPrivacyMember: 'الحسبة هنا على جهازك بس، وما تنضاف لقطّاتك',
     qcModesLabel: 'نوع الحسبة',
     qcTabEqual: 'قسمة بالتساوي',
     qcTabPaid: 'مين دفع كم',
@@ -157,6 +161,8 @@ const translations = {
     qcReset: 'ابدأ من جديد',
     qcCtaText: 'تبي تحفظ القطّة وتتابع مين دفع؟',
     qcCtaLink: 'سجّل مجاناً',
+    qcCtaMemberText: 'تبي تسجّلها مع الشلّة وتتابع مين دفع؟',
+    qcCtaMemberLink: 'سوّ قطّة جديدة',
     qcPersonDefault: 'شخص {n}',
     qcNameAria: 'اسم الشخص {n}',
     qcPaidAria: 'المبلغ اللي دفعه {name}',
@@ -359,6 +365,10 @@ const translations = {
     guestBannerCta: 'سجّل دخول واحفظها في حسابك',
     toolsTitle: 'قائمة الأدوات',
     toolsSubtitle: 'جرّبها الحين، ما تحتاج حساب.',
+    toolsGroupShared: 'مع الشلّة',
+    toolsGroupPersonal: 'لك بروحك',
+    openCalc: 'الحاسبة',
+    openCalcLabel: 'الحاسبة السريعة',
     backToHome: 'رجوع للرئيسية',
     backToDashboard: 'رجوع للرئيسية',
     toolLedger: 'دفتر الذمة',
@@ -519,7 +529,8 @@ const translations = {
     confirmSettle: 'Confirm Settlement',
 
     currency: 'SAR',
-    membersWord: 'members',
+    memberCount_one: '1 member',
+    memberCount_other: '{n} members',
     youAreOwedLabel: 'owed to you',
     youOweLabel: 'you owe',
     getsBackLabel: 'gets back',
@@ -590,6 +601,7 @@ const translations = {
     qcTitle: 'Quick Gatta calculator',
     qcLead: 'Split a bill or settle up with friends in seconds.',
     qcPrivacy: 'No sign-up: everything is calculated in your browser and nothing is sent anywhere',
+    qcPrivacyMember: 'This stays on your device and isn’t added to your groups',
     qcModesLabel: 'Calculator mode',
     qcTabEqual: 'Equal split',
     qcTabPaid: 'Who paid what',
@@ -618,6 +630,8 @@ const translations = {
     qcReset: 'Reset',
     qcCtaText: 'Want to save the pot and track who paid?',
     qcCtaLink: 'Sign up free',
+    qcCtaMemberText: 'Want to log it with your group and track who paid?',
+    qcCtaMemberLink: 'Create a group',
     qcPersonDefault: 'Person {n}',
     qcNameAria: 'Name of person {n}',
     qcPaidAria: 'Amount {name} paid',
@@ -810,6 +824,10 @@ const translations = {
     guestBannerCta: 'Sign in to keep it in your account',
     toolsTitle: 'Outing tools',
     toolsSubtitle: 'Try them now, no account needed.',
+    toolsGroupShared: 'With your group',
+    toolsGroupPersonal: 'Just for you',
+    openCalc: 'Calculator',
+    openCalcLabel: 'Quick calculator',
     backToHome: 'Back to home',
     backToDashboard: 'Back to home',
     toolLedger: 'IOU ledger',
@@ -1400,6 +1418,13 @@ function t(key, vars) {
 function hasTranslation(key) {
   return typeof key === 'string' && Object.prototype.hasOwnProperty.call(translations.ar, key);
 }
+/** "{n} …" in the current language's plural form (key_one / _two / _few / … , falling back to _other) */
+function countLabel(base, n) {
+  let category = 'other';
+  try { category = new Intl.PluralRules(state.lang).select(n); } catch (_) { /* very old browser */ }
+  const key = `${base}_${category}`;
+  return t(hasTranslation(key) ? key : `${base}_other`, { n });
+}
 /**
  * Turns any thrown error into a translation key.
  * `validationFallback` is used only for server-side validation (422) errors.
@@ -1794,13 +1819,45 @@ document.addEventListener('keydown', (e) => {
    ========================================================================== */
 
 function showAuthSection() {
+  placeQuickCalc(false);
   $('view-auth').classList.remove('hidden');
   $('app-shell').classList.add('hidden');
 }
 function showAppSection() {
+  placeQuickCalc(true);
   $('view-auth').classList.add('hidden');
   $('app-shell').classList.remove('hidden');
 }
+
+/* The quick calculator is one element (quick-calc.js keeps its inputs): on the home page for
+   guests, on the dashboard once signed in. .is-member swaps the guest-only bits (the no-sign-up
+   note, «أضفها لقطّاتي», the sign-up link) for the signed-in ones. */
+const quickCalcHome = $('quick-calc') ? $('quick-calc').parentNode : null;
+function placeQuickCalc(signedIn) {
+  const calc = $('quick-calc');
+  const slot = $('dash-calc-slot');
+  if (!calc || !slot || !quickCalcHome) return;
+  const target = signedIn ? slot : quickCalcHome;
+  if (calc.parentNode !== target) target.appendChild(calc);
+  calc.classList.toggle('is-member', signedIn);
+}
+
+/* Header button: the calculator from any signed-in view, in one tap */
+function openQuickCalc() {
+  const calc = window.QuickCalc;
+  if (!state.currentUser || !calc) return;
+  if (isDashboardVisible()) return calc.reveal();
+  const cached = !!state.groups;
+  const loading = goToDashboard('push');
+  calc.reveal();
+  // On phones the calculator sits below the groups: a first load can move it, so line it up
+  // again unless the user has moved on (focus left its heading)
+  if (!cached) loading.then(() => {
+    if (document.activeElement === $('qc-title')) calc.reveal({ instant: true });
+  });
+}
+$('btn-open-calc').addEventListener('click', openQuickCalc);
+$('qc-new-group').addEventListener('click', () => openModal('modal-new-group'));
 
 function switchAuthTab(which) {
   const isLogin = which === 'login';
@@ -1896,6 +1953,7 @@ function resetAppState() {
   state.groupVersion++;
   $('dashboard-content').innerHTML = '';
   $('group-detail-content').innerHTML = '';
+  if (window.QuickCalc) window.QuickCalc.clear(); // the calculator was used signed in
 }
 
 /** Called by request() when the stored token is rejected. */
@@ -1968,7 +2026,7 @@ function setTheme(theme) {
 }
 /* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
 function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#10181a' : '#f6f2ea'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0b1016' : '#f6f2ea'; });
 }
 syncThemeColor(document.documentElement.getAttribute('data-theme'));
 
@@ -2018,7 +2076,7 @@ function goToDashboard(historyMode) {
   state.groupVersion++;
   showView('dashboard');
   updateHistory(historyMode, { view: 'dashboard' });
-  loadDashboard();
+  return loadDashboard();
 }
 
 function goToGroup(id, historyMode) {
@@ -2116,7 +2174,7 @@ function renderGroupCard(g, index) {
         ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
       </div>
       ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
-      <div class="group-card-members">${ICONS.users}<span>${g.member_count} ${t('membersWord')}</span></div>
+      <div class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></div>
       <div class="group-card-balance">
         <span class="balance-label">${status.label}</span>
         <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>
@@ -2201,7 +2259,7 @@ function renderGroupDetail() {
         <h2 class="group-detail-title">${bdi(localizedField(g.name))}</h2>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
         <div class="group-detail-meta">
-          <span class="badge badge-zero">${g.members.length} ${t('membersWord')}</span>
+          <span class="badge badge-zero">${countLabel('memberCount', g.members.length)}</span>
           ${isCreator ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
         </div>
       </div>

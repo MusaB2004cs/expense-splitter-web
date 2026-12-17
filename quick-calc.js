@@ -1,5 +1,6 @@
 /*
- * قطّة / Gatta: Quick calculator UI, the home page section #quick-calc.
+ * قطّة / Gatta: Quick calculator UI, the section #quick-calc (on the home page for guests;
+ * app.js moves the same element to the dashboard after sign-in).
  *
  * Works without an account and entirely in the browser: no fetch/XHR, nothing is
  * sent anywhere. The last inputs are kept only in localStorage ("gatta.quickcalc.v1").
@@ -661,8 +662,8 @@
     render();
   }
 
-  function resetAll() {
-    const mode = calc.mode;
+  /** Empty inputs and forget the saved ones; nothing is focused or announced */
+  function resetState(mode) {
     calc = defaults();
     calc.mode = mode;
     touched.clear();
@@ -671,17 +672,22 @@
     renderRows();
     setMode(mode);
     render();
+  }
+
+  function resetAll() {
+    const mode = calc.mode;
+    resetState(mode);
     const first = mode === 'equal' ? el.total : el.list.querySelector('input');
     if (first) first.focus();
     toast(tr('qcResetDone'), 'success');
   }
 
-  function scrollToElement(target) {
-    // Keep the target clear of the home page's sticky header
-    const bar = document.querySelector('.home-header');
-    const barHeight = bar && bar.offsetParent !== null ? bar.getBoundingClientRect().height : 0;
+  function scrollToElement(target, instant = false) {
+    // Keep the target clear of the sticky header that is showing (home page or signed-in app)
+    const bar = Array.from(document.querySelectorAll('.app-header')).find((b) => b.offsetParent !== null);
+    const barHeight = bar ? bar.getBoundingClientRect().height : 0;
     const top = target.getBoundingClientRect().top + window.pageYOffset - barHeight - 16;
-    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion() ? 'auto' : 'smooth' });
+    window.scrollTo({ top: Math.max(0, top), behavior: instant || reducedMotion() ? 'auto' : 'smooth' });
   }
 
   /** The CTA opens the register tab of the auth card (a modal on the home page since the hub redesign). */
@@ -827,9 +833,19 @@
   summaryKey = 'e|' + promptHtml('qcEqualPrompt');
   detailsKey = '';
 
-  /* The current result for «مصاريف قطّاتي هالشهر» (hub.js): the bill and your share of it.
+  /* Hooks for the other scripts: reveal() / clear() for app.js (signed-in dashboard), and
+     result() for «مصاريف قطّاتي هالشهر» (hub.js): the bill and your share of it.
      Equal split: one person's share (after rounding, if any); who-paid-what: the bill ÷ people. */
   window.QuickCalc = Object.freeze({
+    /** Scrolls to the calculator and moves focus to its heading (the signed-in header button, app.js) */
+    reveal({ instant = false } = {}) {
+      scrollToElement(root, instant);
+      el.title.focus({ preventScroll: true });
+    },
+    /** Log out / session expiry (app.js): what was typed while signed in (amounts, names) doesn't stay behind */
+    clear() {
+      resetState('equal');
+    },
     result() {
       if (!lastModel) return null;
       const { mode, r } = lastModel;

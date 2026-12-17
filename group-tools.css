@@ -161,9 +161,9 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   min-width: 0;
   min-height: var(--control-h-sm);
   padding: 8px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-full);
-  background: var(--surface);
+  background: var(--field-bg);
   color: var(--text);
   font: inherit;
   font-size: 0.9rem;

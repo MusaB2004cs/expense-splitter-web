@@ -20,6 +20,7 @@
 
   --accent: #0ea99a;
   --accent-solid: #08806f;
+  --accent-solid-hover: #075d52;
   --accent-strong: #075d52;
   --accent-soft: #d7f3ee;
   --on-accent: #ffffff;
@@ -38,7 +39,13 @@
   --positive: #0b7a3b;
   --positive-soft: #dff6e7;
   --negative: #c22a3c;
+  --negative-solid: #c22a3c; /* fill behind white text (error toast) */
   --negative-soft: #fce3e7;
+
+  /* Text inputs */
+  --field-bg: var(--surface-2);
+  --field-bg-focus: var(--surface);
+  --field-border: var(--border);
 
   --focus-ring: rgba(14, 169, 154, 0.30);
   --shadow-accent: 0 12px 26px rgba(14, 169, 154, 0.22);
@@ -76,49 +83,61 @@
   --control-h-sm: 38px;
 }
 
+/* Dark: a deep slate base with each layer one step lighter (page → cards → raised controls),
+   hairline borders, and teal / coral accents softened for the dark. Every text pair is
+   AA or better: --text-faint is the lowest at 5.0:1 on --surface-hover; white on
+   --accent-solid is 5.2:1 (6.5:1 on hover). */
 :root[data-theme="dark"] {
-  --bg: #10181a;
-  --bg-blob-1: rgba(52, 228, 206, 0.10);
-  --bg-blob-2: rgba(255, 155, 120, 0.10);
-  --surface: #1a2423;
-  --surface-2: #202b29;
-  --surface-hover: #26322f;
-  --text: #f2f6f4;
-  --text-muted: #9aaca7;
-  --text-faint: #869893;
-  --border: #2a3634;
-  --border-strong: #37453f;
-  --shadow-rgb: 0, 0, 0;
+  --bg: #0b1016;
+  --bg-blob-1: rgba(61, 219, 198, 0.08);
+  --bg-blob-2: rgba(255, 155, 120, 0.07);
+  --surface: #141b23;
+  --surface-2: #1a232d;
+  --surface-hover: #212c38;
+  --text: #e8edf3;
+  --text-muted: #a2b0be;
+  --text-faint: #8d9cab;
+  --border: #25303c;
+  --border-strong: #445366;
+  --shadow-rgb: 2, 6, 12;
 
-  --accent: #34e4ce;
-  --accent-solid: #0b8276;
+  --accent: #3ddbc6;
+  --accent-solid: #0b7a6f;
+  --accent-solid-hover: #096a60;
   --accent-strong: #14b8a6;
-  --accent-soft: rgba(52, 228, 206, 0.14);
+  --accent-soft: rgba(61, 219, 198, 0.14);
   --on-accent: #ffffff;
 
   --accent-2: #ff9b78;
   --accent-2-solid: #ff9b78;
   --accent-2-strong: #ffb196;
-  --accent-2-soft: rgba(255, 155, 120, 0.14);
+  --accent-2-soft: rgba(255, 155, 120, 0.15);
   --on-accent-2: #2a0d04;
 
   --gold-hi: #fff0c8;
   --gold: #ffc062;
   --gold-deep: #f08f45;
 
-  --positive: #3dd68c;
-  --positive-soft: rgba(61, 214, 140, 0.14);
-  --negative: #fb7185;
-  --negative-soft: rgba(251, 113, 133, 0.14);
+  --positive: #4ade94;
+  --positive-soft: rgba(74, 222, 148, 0.14);
+  --negative: #fb7d90;
+  --negative-solid: #c0283f;
+  --negative-soft: rgba(251, 125, 144, 0.14);
 
-  --focus-ring: rgba(52, 228, 206, 0.30);
-  --shadow-accent: 0 14px 30px rgba(52, 228, 206, 0.16);
-  --shadow-accent-2: 0 14px 30px rgba(255, 155, 120, 0.18);
+  /* Inputs sit below the card (recessed), with a border you can find */
+  --field-bg: #0f151c;
+  --field-bg-focus: #111922;
+  --field-border: #354252;
 
-  --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.08);
-  --shadow-md: 0 8px 20px rgba(var(--shadow-rgb), 0.10), 0 2px 6px rgba(var(--shadow-rgb), 0.06);
-  --shadow-lg: 0 26px 54px rgba(var(--shadow-rgb), 0.16), 0 8px 20px rgba(var(--shadow-rgb), 0.08);
-  --shadow-card: 0 1px 2px rgba(var(--shadow-rgb), 0.18), 0 6px 18px rgba(var(--shadow-rgb), 0.14);
+  --focus-ring: rgba(61, 219, 198, 0.32);
+  --shadow-accent: 0 14px 32px rgba(61, 219, 198, 0.14);
+  --shadow-accent-2: 0 14px 32px rgba(255, 155, 120, 0.16);
+
+  /* Shadows read faintly on a dark page, so cards also get a 1px top highlight */
+  --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.30);
+  --shadow-md: 0 10px 24px rgba(var(--shadow-rgb), 0.34), 0 2px 6px rgba(var(--shadow-rgb), 0.24);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 28px 60px rgba(var(--shadow-rgb), 0.50), 0 10px 24px rgba(var(--shadow-rgb), 0.30);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(var(--shadow-rgb), 0.40), 0 8px 24px rgba(var(--shadow-rgb), 0.28);
 }
 
 /* ==========================================================================
@@ -230,7 +249,7 @@ html[dir="rtl"] .icon-back { transform: scaleX(-1); }
 /* Hover effects only for devices that really hover (no "sticky" hover on touch) */
 @media (hover: hover) {
   .btn:not(:disabled):hover { transform: translateY(-2px); }
-  .btn-primary:not(:disabled):hover { background: var(--accent-strong); box-shadow: var(--shadow-accent); }
+  .btn-primary:not(:disabled):hover { background: var(--accent-solid-hover); box-shadow: var(--shadow-accent); }
   .btn-guest:not(:disabled):hover { filter: brightness(1.05); box-shadow: 0 16px 34px rgba(255, 122, 80, 0.34); }
   .btn-ghost:not(:disabled):hover { background: var(--surface-hover); color: var(--text); }
 }
@@ -457,8 +476,8 @@ html[data-theme="dark"] .icon-toggle .icon-moon { display: none; }
   font-size: 0.95rem;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
+  border: 1.5px solid var(--field-border);
+  background: var(--field-bg);
   color: var(--text);
   transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
 }
@@ -470,7 +489,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { display: none; }
 .field textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background: var(--surface);
+  background: var(--field-bg-focus);
   box-shadow: 0 0 0 4px var(--focus-ring);
 }
 .field textarea { resize: vertical; min-height: 84px; }
@@ -568,6 +587,16 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--text);
+}
+
+/* Quick calculator shortcut (signed in), tinted as the header's one quick action */
+.btn-open-calc {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+:root[data-theme="dark"] .btn-open-calc { color: var(--accent); }
+@media (hover: hover) {
+  .btn-open-calc:not(:disabled):hover { box-shadow: var(--shadow-accent); }
 }
 
 .app-main {
@@ -1007,7 +1036,7 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
   animation: toastIn 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
   transition: opacity 200ms ease, transform 200ms ease;
 }
-.toast-error { background: var(--negative); color: #fff; border-radius: var(--radius-lg); }
+.toast-error { background: var(--negative-solid); color: #fff; border-radius: var(--radius-lg); }
 .toast-success { background: var(--accent-solid); color: var(--on-accent); }
 .toast-leaving { opacity: 0; transform: translateY(-6px); }
 @keyframes toastIn {
@@ -1112,8 +1141,8 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 @media (max-width: 640px) {
   .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
   .user-name { display: none; }
-  .btn-logout { width: var(--control-h-sm); padding: 0; }
-  .btn-logout .btn-label { display: none; }
+  .btn-logout, .btn-open-calc { width: var(--control-h-sm); padding: 0; }
+  .btn-logout .btn-label, .btn-open-calc .btn-label { display: none; }
   .lang-toggle { padding: 6px 8px; }
 
   .app-main { padding: var(--space-4) var(--space-4) var(--space-7); }
@@ -1150,6 +1179,50 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
   .app-header-title { font-size: 1.15rem; }
   .group-card { padding: var(--space-4); }
 }
+/* 320–359px: five 44px controls + the name only fit with tighter spacing */
+@media (max-width: 359px) {
+  .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
+  .app-header-actions { gap: 4px; }
+  .app-header-brand { gap: 6px; }
+  .lang-toggle { padding: 6px; gap: 2px; }
+}
+
+/* ==========================================================================
+   Dark theme: layered surfaces
+   A faint teal glow at the top of the page, a frosted sticky header, recessed inputs,
+   a deeper backdrop behind dialogs, and toasts raised on a slate card instead of an
+   inverted white pill. Colours only; no motion.
+   ========================================================================== */
+
+:root[data-theme="dark"] .app-shell {
+  background:
+    radial-gradient(1100px 480px at 50% -180px, rgba(61, 219, 198, 0.07), transparent 70%),
+    var(--bg);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root[data-theme="dark"] .app-header {
+    background: rgba(17, 23, 30, 0.84);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+  }
+}
+:root[data-theme="dark"] .modal-overlay { background: rgba(3, 6, 10, 0.7); }
+:root[data-theme="dark"] .toast {
+  background: #26313d;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-strong), var(--shadow-md);
+}
+:root[data-theme="dark"] .toast-success { background: var(--accent-solid); color: var(--on-accent); box-shadow: var(--shadow-md); }
+:root[data-theme="dark"] .toast-error { background: var(--negative-solid); color: #fff; box-shadow: var(--shadow-md); }
+/* The selected segment sits above its track (one step lighter), as it does in the light theme */
+:root[data-theme="dark"] .auth-tab.active,
+:root[data-theme="dark"] .qc-seg input:checked + span {
+  background: var(--surface-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-sm);
+}
+/* Tinted badges get a hairline ring of their own colour so they don't melt into the card */
+:root[data-theme="dark"] .badge-creator { box-shadow: inset 0 0 0 1px rgba(255, 155, 120, 0.24); }
+:root[data-theme="dark"] .badge-positive { box-shadow: inset 0 0 0 1px rgba(74, 222, 148, 0.24); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

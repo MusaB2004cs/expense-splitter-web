@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Quick Gatta calculator (#quick-calc): home page only, loaded after styles.css.
+   Quick Gatta calculator (#quick-calc): on the home page for guests and on the
+   dashboard once signed in (see "Signed in" below). Loaded after styles.css.
 
    Built from the design system in styles.css: its tokens, the .field inputs,
    .btn / .btn-primary / .btn-ghost, the .auth-tabs pill tabs, .group-stat tiles,
@@ -141,7 +142,7 @@
   }
   .qc-output {
     position: sticky;
-    top: var(--space-4);
+    top: calc(70px + var(--space-4)); /* below the sticky page header (69px) */
   }
 }
 
@@ -451,12 +452,6 @@
   gap: var(--space-2);
 }
 .qc-actions .btn { flex: 1 1 auto; }
-/* Dark theme: white on --accent-solid is 3.7:1, so the calculator's primary
-   button uses a deeper teal (5.5:1, hover 6.4:1). */
-:root[data-theme="dark"] .qc .btn-primary { background: #0a766c; }
-@media (hover: hover) {
-  :root[data-theme="dark"] .qc .btn-primary:not(:disabled):hover { background: #0b6b62; }
-}
 
 .qc-cta {
   display: flex;
@@ -485,6 +480,42 @@
 :root[data-theme="dark"] .qc-cta-link { color: var(--accent); }
 @media (hover: hover) {
   .qc-cta-link:hover { text-decoration-color: var(--accent-2); }
+}
+button.qc-cta-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---- Signed in: the same calculator on the dashboard (app.js moves it into #dash-calc-slot) ---- */
+
+.qc:not(.is-member) .qc-member-only,
+.qc.is-member .qc-guest-only { display: none; }
+
+.dash-calc .qc { max-width: none; }
+.dash-calc .qc-header {
+  text-align: start;
+  margin-bottom: var(--space-4);
+}
+.dash-calc .qc-title { font-size: 1.25rem; font-weight: 800; }
+.dash-calc .qc-lead { margin-top: 4px; font-size: 0.92rem; }
+.dash-calc .qc-privacy { margin-top: var(--space-2); font-size: 0.8rem; }
+.dash-calc .qc-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+@media (max-width: 640px) {
+  .dash-calc .qc-card { padding: var(--space-5) var(--space-4) var(--space-4); }
+}
+/* A column of its own: inputs above the results */
+@media (min-width: 1080px) {
+  .dash-calc .qc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .dash-calc .qc-output { position: static; }
+  .dash-calc .qc-tabs { max-width: none; }
 }
 
 /* Screen-reader-only text (styles.css has no such utility) */

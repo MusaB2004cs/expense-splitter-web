@@ -271,8 +271,8 @@
       : t('statBudget', { amount: fmtAmount(s.thisMonth.total) });
   }
 
-  function cardsHtml(animate) {
-    return TOOL_ORDER.map((id, i) => {
+  function cardsHtml(animate, ids = TOOL_ORDER) {
+    return ids.map((id, i) => {
       const tool = TOOLS[id];
       const value = stat(id);
       return `
@@ -281,7 +281,7 @@
           <span class="hub-card-text">
             <span class="hub-card-title">${t(tool.titleKey)}</span>
             <span class="hub-card-desc">${t(tool.descKey)}</span>
-            ${value ? `<span class="hub-card-stat">${escapeHtml(value)}</span>` : ''}
+            <span class="hub-card-stat">${value ? escapeHtml(value) : ''}</span>
           </span>
         </a>`;
     }).join('');
@@ -292,17 +292,28 @@
     $('home-guest-note').innerHTML = guestNote();
   }
 
+  /* Dashboard: the same cards in two labelled groups (polls + checklist work inside a قطّة,
+     the ledger + monthly spending are yours alone) */
+  const TOOL_GROUPS = [['toolsGroupShared', ['polls', 'checklist']], ['toolsGroupPersonal', ['ledger', 'budget']]];
+  function dashboardCardsHtml() {
+    return TOOL_GROUPS.map(([labelKey, ids], g) => `
+      <div class="hub-group" role="group" aria-labelledby="hub-group-${g}">
+        <h3 class="hub-group-label" id="hub-group-${g}">${t(labelKey)}</h3>
+        <div class="hub-grid hub-grid-compact">${cardsHtml(false, ids)}</div>
+      </div>`).join('');
+  }
+
   let dashStatsAt = 0;
   function renderDashboardTools({ refresh = false } = {}) {
     if (isGuest()) return;
-    $('dashboard-tools').innerHTML = cardsHtml(false);
+    $('dashboard-tools').innerHTML = dashboardCardsHtml();
     renderSyncBanner();
     // Stats for the personal tools: from cache, refreshed in the background now and then
     if (!refresh && Date.now() - dashStatsAt < 30000 && remote.ledger && remote.budget) return;
     dashStatsAt = Date.now();
     const user = state.currentUser;
     Promise.allSettled([ledger.list(), budget.summary()]).then(() => {
-      if (state.currentUser === user && isDashboardVisible()) $('dashboard-tools').innerHTML = cardsHtml(false);
+      if (state.currentUser === user && isDashboardVisible()) $('dashboard-tools').innerHTML = dashboardCardsHtml();
     });
   }
 
@@ -584,7 +595,7 @@
       ? `<div class="groups-grid">${groups.map((g, i) => `
           <button type="button" ${rows('group-card hub-pick-card', i)} data-action="hub-open-group" data-group-id="${escapeHtml(g.id)}">
             <span class="group-card-name">${bdi(localizedField(g.name))}</span>
-            <span class="group-card-members">${ICONS.users}<span>${g.member_count} ${t('membersWord')}</span></span>
+            <span class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></span>
           </button>`).join('')}</div>`
       : renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
         `<button type="button" class="btn btn-primary" data-action="hub-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
@@ -1068,7 +1079,7 @@
     if (isGuest()) {
       if (!$('home-hub').classList.contains('hidden')) renderHomeCards(false);
     } else if (isDashboardVisible()) {
-      $('dashboard-tools').innerHTML = cardsHtml(false);
+      $('dashboard-tools').innerHTML = dashboardCardsHtml();
       renderSyncBanner();
     }
     if (current && current.container.offsetParent !== null) redraw();

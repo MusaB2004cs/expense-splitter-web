@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، صوّتوا على الطلعة، وزّعوا الأغراض، وسجّل ذممك.">
 <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10181a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
 <!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
      Laravel server (http://127.0.0.1:8000/api/v1); leave content empty to use this site's own /api/v1. -->
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
@@ -169,7 +169,8 @@
         <p class="qc-lead" data-i18n="qcLead">قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.</p>
         <p class="qc-privacy">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-          <span data-i18n="qcPrivacy">بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات</span>
+          <span class="qc-guest-only" data-i18n="qcPrivacy">بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات</span>
+          <span class="qc-member-only" data-i18n="qcPrivacyMember">الحسبة هنا على جهازك بس، وما تنضاف لقطّاتك</span>
         </p>
       </header>
 
@@ -261,7 +262,7 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
                 <span data-i18n="qcShare">مشاركة</span>
               </button>
-              <button type="button" class="btn btn-ghost" id="qc-save-month" disabled>
+              <button type="button" class="btn btn-ghost qc-guest-only" id="qc-save-month" disabled>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5V13z"/><path d="M14.5 3.3A8.5 8.5 0 0 1 20.7 9.5h-6.2z"/></svg>
                 <span data-i18n="qcSaveMonth">أضفها لقطّاتي</span>
               </button>
@@ -270,9 +271,14 @@
                 <span data-i18n="qcReset">ابدأ من جديد</span>
               </button>
             </div>
-            <p class="qc-cta">
+            <p class="qc-cta qc-guest-only">
               <span data-i18n="qcCtaText">تبي تحفظ القطّة وتتابع مين دفع؟</span>
               <a href="#tab-register" class="qc-cta-link" id="qc-signup" data-qc-action="signup" data-i18n="qcCtaLink">سجّل مجاناً</a>
+            </p>
+            <!-- Signed in: the next step is a real قطّة (app.js opens the new-group dialog) -->
+            <p class="qc-cta qc-member-only">
+              <span data-i18n="qcCtaMemberText">تبي تسجّلها مع الشلّة وتتابع مين دفع؟</span>
+              <button type="button" class="qc-cta-link" id="qc-new-group" data-i18n="qcCtaMemberLink">سوّ قطّة جديدة</button>
             </p>
           </div>
         </div>
@@ -323,6 +329,11 @@
         </div>
 
         <div class="app-header-actions">
+          <!-- The quick calculator lives on the dashboard; this reaches it from any view -->
+          <button type="button" class="btn btn-sm btn-open-calc" id="btn-open-calc" aria-label="الحاسبة السريعة" data-i18n-aria-label="openCalcLabel">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
+            <span class="btn-label" data-i18n="openCalc">الحاسبة</span>
+          </button>
           <button class="icon-toggle theme-toggle" id="theme-toggle-app" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel">
             <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -346,27 +357,38 @@
 
     <main class="app-main">
 
-      <!-- DASHBOARD VIEW -->
+      <!-- DASHBOARD VIEW: your groups, then the tools; the quick calculator (moved here from the
+           home page by app.js) gets a column of its own on wide screens and comes last on phones -->
       <section id="view-dashboard" class="view">
-        <section class="dash-tools" aria-labelledby="dash-tools-title">
-          <h2 class="dash-tools-title" id="dash-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
-          <div id="dashboard-sync-slot"></div>
-          <div class="hub-grid hub-grid-compact" id="dashboard-tools"></div>
-        </section>
+        <div id="dashboard-sync-slot"></div>
 
-        <div class="view-header">
-          <div>
-            <h2 data-i18n="myGroups">قطّاتي</h2>
-            <p class="view-subtitle" data-i18n="myGroupsSubtitle">تابع مصاريفك المشتركة مع شلّتك</p>
+        <div class="dash-layout">
+          <div class="dash-main">
+            <section class="dash-section dash-groups" aria-labelledby="dash-groups-title">
+              <div class="view-header">
+                <div>
+                  <h2 id="dash-groups-title" data-i18n="myGroups">قطّاتي</h2>
+                  <p class="view-subtitle" data-i18n="myGroupsSubtitle">تابع مصاريفك المشتركة مع شلّتك</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-new-group">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span data-i18n="newGroup">قطّة جديدة</span>
+                </button>
+              </div>
+
+              <div id="dashboard-content">
+                <!-- groups grid / empty state / skeleton rendered by JS -->
+              </div>
+            </section>
+
+            <section class="dash-section dash-tools" aria-labelledby="dash-tools-title">
+              <h2 class="dash-section-title" id="dash-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+              <!-- two labelled groups of tool cards (hub.js) -->
+              <div class="hub-groups" id="dashboard-tools"></div>
+            </section>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-new-group">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span data-i18n="newGroup">قطّة جديدة</span>
-          </button>
-        </div>
 
-        <div id="dashboard-content">
-          <!-- groups grid / empty state / skeleton rendered by JS -->
+          <div class="dash-calc" id="dash-calc-slot"></div>
         </div>
       </section>
 

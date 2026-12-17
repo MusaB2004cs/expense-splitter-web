@@ -88,10 +88,47 @@
 .hub-card-stat { margin-top: auto; padding-top: var(--space-2); font-size: 0.8rem; font-weight: 800; color: var(--accent-strong); }
 :root[data-theme="dark"] .hub-card-stat { color: var(--accent); }
 
-/* Dashboard: the same cards, a little tighter */
-.dash-tools { margin-bottom: var(--space-6); }
-.dash-tools-title { margin-bottom: var(--space-3); font-size: 1.1rem; font-weight: 800; }
-.hub-grid-compact .hub-card { padding: var(--space-4); }
+/* ---------- Signed-in dashboard ----------
+   Your groups, then the tools; the quick calculator (moved here by app.js) sits in a column
+   of its own on wide screens and comes last on narrower ones. */
+.dash-layout {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+.dash-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  min-width: 0;
+}
+.dash-calc { min-width: 0; }
+.dash-calc:empty { display: none; }
+@media (min-width: 1080px) {
+  .dash-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-6); }
+}
+
+.dash-groups .view-header { margin-bottom: var(--space-5); }
+.dash-section-title { margin-bottom: var(--space-4); font-size: 1.25rem; font-weight: 800; color: var(--text); }
+
+/* Tool cards in two labelled groups, two tiles a row at every width */
+.hub-groups { display: grid; gap: var(--space-5); }
+.hub-group-label {
+  margin-bottom: var(--space-2);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.hub-grid.hub-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.hub-grid-compact .hub-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+/* The stat line keeps its room while the signed-in stats load (one line; two on phones),
+   so the calculator below doesn't jump when they arrive */
+.hub-grid-compact .hub-card-stat { min-height: calc(var(--space-2) + 1.5em); }
 
 /* "Saved on this device only" + sign-in link */
 .hub-guest-note {
@@ -338,7 +375,13 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 @media (max-width: 560px) {
   .hub-grid { grid-template-columns: 1fr; gap: var(--space-3); }
   .hub-card { flex-direction: row; align-items: flex-start; padding: var(--space-4); }
+  /* Dashboard tiles stay two a row: icon, title and the one-line stat */
+  .hub-grid-compact .hub-card { padding: var(--space-3); border-radius: var(--radius-md); }
+  .hub-grid-compact .hub-card-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .hub-grid-compact .hub-card-title { font-size: 0.95rem; }
   .hub-grid-compact .hub-card-desc { display: none; }
+  .hub-grid-compact .hub-card-stat { min-height: calc(var(--space-2) + 3em); }
+  .dash-layout, .dash-main { gap: var(--space-6); }
   /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line */
   .hub-row:has(.hub-status) .hub-row-end { flex-basis: 100%; margin-inline-start: 0; }
   .hub-row:has(.hub-status) .expense-row-amount { margin-inline-end: auto; }
