@@ -4,6 +4,23 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Compression and caching (Apache)
+
+| | Before | Gzip | Brotli |
+|---|---|---|---|
+| `index.html` | 77 KB | 16 KB | 15 KB |
+| All HTML, CSS and JS | 593 KB | 152 KB | 143 KB |
+
+**Added**
+- **`.htaccess`** turns on Brotli where the server has it, and gzip otherwise, for HTML, CSS, JS, SVG and JSON. CSS, JS, SVG and font files with a `?v=` in their address are cached for a year; the page itself is checked on every load, so a new version shows up immediately. Every rule is wrapped in `<IfModule>`.
+- **`tools/stamp.php`** writes that `?v=` into every reference, as a hash of the file's content. Run it before every upload.
+- **`DEPLOY.md`**: how to upload, how to check it works, and what to do if the host ignores `.htaccess`.
+
+**Checked** on a local Apache 2.4:
+- Brotli, gzip, and neither, with each module missing in turn: the site always loads.
+- An unchanged page costs a 304 and no download.
+- With `AllowOverride None` the file is ignored and the site still works. If overrides are allowed but `FileInfo` isn't, Apache answers every page with error 500; `DEPLOY.md` says what to do.
+
 ### Step 1: loading fixes
 
 A first visit on a slow phone used to open on a blank screen for several seconds, because the page waited for Google's font styles, five stylesheets and `app.js` before it could paint or start the intro.

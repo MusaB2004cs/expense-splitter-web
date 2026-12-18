@@ -1,0 +1,43 @@
+# Gatta static site: compression and caching.
+#
+# Every rule sits inside <IfModule>, so a module the server doesn't have is skipped instead of breaking
+# the site. The file needs "AllowOverride FileInfo" (or All) for this folder: see DEPLOY.md.
+
+# ---- File types some servers don't know ----------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+</IfModule>
+
+# ---- Compression: Brotli when both the server and the browser have it, gzip otherwise --------------------
+# Brotli comes first on purpose: gzip leaves a response alone once it is already compressed.
+<IfModule mod_filter.c>
+  <IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+  </IfModule>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+  </IfModule>
+</IfModule>
+
+# ---- Caching -------------------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # index.html, and anything asked for without a version: the browser may keep its copy but has to check it
+  # every time. A new deploy shows up on the next load, and an unchanged file costs a tiny 304.
+  <FilesMatch "\.(?:html|css|js|json|svg|woff2)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # mod_authz_core only exists from Apache 2.4 on, and so do <If> and "edit*".
+  <IfModule mod_authz_core.c>
+    # ?v=… is a hash of the file's content, written by tools/stamp.php. The address changes whenever the
+    # file does, so this one can be kept for a year without asking again.
+    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9A-Za-z]+/ && %{REQUEST_URI} =~ /\.(?:css|js|svg|woff2)$/">
+      Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+
+    # Apache marks a compressed file's ETag with "-gzip" or "-br", then doesn't recognise it when the browser
+    # sends it back, so it would resend the whole page every time. Remove the mark before it compares.
+    RequestHeader edit* If-None-Match '-(?:gzip|br)"' '"'
+  </IfModule>
+</IfModule>

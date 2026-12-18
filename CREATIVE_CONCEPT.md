@@ -3,7 +3,7 @@
 This is Phase 2 of the redesign: the proposal, written before any site code changed. Work is on branch `creative-redesign`.
 
 **Decision (18 Dec 2026): B «سفرة القطّة», with A's living box and C's Sadu details** (the recommendation in section 7).
-- Both open questions use my defaults: site CSS may fade the intro's overlay, and compression rules wait for the host (section 8).
+- Both open questions use my defaults (section 8): site CSS may fade the intro's overlay, and compression waited for the host. The host runs Apache, so `.htaccess` now does it.
 - Order of work: first the loading fixes, as their own commit and measured with real Lighthouse before and after; then Phases 3 to 5. There is a review checkpoint after Phase 4 steps 1 and 2 (hero, hand-off and scroll story).
 
 - **Sketches:** open [`concept/index.html`](concept/index.html), the concept board.
@@ -120,7 +120,7 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
   - Springs are precomputed CSS `linear()` curves: no per-frame JavaScript.
   - Coins ride arcs on keyframes sampled from the path, which are still only transforms.
 - **Layout shift:** `scrollbar-gutter: stable`, and reserved space for the calculator and tool cards that JS renders today.
-- **Compression:** gzip or brotli on the production host, once the host's settings are confirmed.
+- **Compression and caching:** Brotli or gzip plus long caching for versioned files, through `.htaccess` (the host runs Apache; see `DEPLOY.md`).
 
 **Why the intro can stay.** Suppose FCP is 1.6 s, LCP 2.0 s, TBT about 0 and CLS about 0. Lighthouse's own scoring curves then give a mobile Performance score of **91 to 98**, even if the intro keeps Speed Index as high as 8 s.
 
@@ -470,7 +470,7 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 
 **Open questions: decided, both with my defaults (18 Dec 2026).**
 - Can site CSS fade the intro's overlay at the hand-off (no change to `gatta-intro.js`)? **Yes.** Site CSS fades `#gatta-intro` (opacity only) at the hand-off. The zero-intrusion fallback in 2.1 stays as the backup.
-- Does the production host for the static site compress files (gzip or brotli)? **Not known yet, so no compression rules are added for now.** They will be added once the host is known. Lighthouse is measured both uncompressed and gzipped so the effect is visible.
+- Does the production host for the static site compress files (gzip or brotli)? **Answered: it runs Apache, so `.htaccess` adds both, and long caching for versioned files. `DEPLOY.md` has the checks to run on the host.** Lighthouse is measured both uncompressed and gzipped.
 
 **Held back so far, and why:**
 
