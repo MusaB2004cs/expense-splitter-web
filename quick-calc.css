@@ -3,52 +3,45 @@
    dashboard once signed in (see "Signed in" below). Loaded after styles.css.
 
    Built from the design system in styles.css: its tokens, the .field inputs,
-   .btn / .btn-primary / .btn-ghost, the .auth-tabs pill tabs, .group-stat tiles,
-   .panel-card + .list-row lists, .avatar-circle and the .transfer-* row.
+   .btn / .btn-primary / .btn-ghost, the .auth-tabs segmented control, the
+   .ink-surface panel, .panel-card + .list-row lists, .avatar-circle and the
+   .transfer-* row. The answer sits on ink; the breakdown reads like a receipt.
    Logical properties only, so the layout mirrors between RTL (ar) and LTR (en).
    ========================================================================== */
 
-/* Calculator-only text shades. The brand green / coral / red tokens are under
-   4.5:1 as text on light surfaces (3.4 / 2.8 / 4.2:1), so text uses deeper shades
-   of the same hues and the brand colours stay as tints and accents. The dark
-   theme tokens already pass. */
+/* Calculator text shades: the shared money tokens (all AA on every surface they sit on) */
 .qc {
-  --qc-pos-text: #0a7038;   /* 6.2:1 on white, 5.5:1 on --positive-soft */
-  --qc-owe-text: #a83a1b;   /* 6.4:1 on white, 5.2:1 on --accent-2-soft */
-  --qc-error-text: #c0283c; /* 5.8:1 on white, 5.5:1 on --surface-2 */
-  --qc-arrow: #c94a26;      /* 4.7:1 on white (graphic) */
-}
-:root[data-theme="dark"] .qc {
   --qc-pos-text: var(--positive);
-  --qc-owe-text: var(--accent-2);
+  --qc-owe-text: var(--owe);
   --qc-error-text: var(--negative);
   --qc-arrow: var(--accent-2);
 }
 
-/* Clip the background blobs as before, but without making .view-auth a scroll
+/* Clip the background glows as before, but without making .view-auth a scroll
    container, so scrolling to the calculator can't shift its content and the
    results column can stick while a long list of people is edited. */
 @supports (overflow: clip) {
   .view-auth { overflow: clip; }
 }
 
-/* Hero link ("احسب القطّة الآن") under the tagline */
+/* Hero link ("احسب القطّة الحين") under the tagline: the page's primary action */
 .qc-jump {
-  margin-top: var(--space-4);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  --btn-glow: var(--shadow-accent);
+  --btn-layer: #000;
+  margin-top: var(--space-5);
+  min-height: 48px;
+  padding-inline: var(--space-5);
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm);
   text-decoration: none;
-}
-:root[data-theme="dark"] .qc-jump { color: var(--accent); }
-@media (hover: hover) {
-  .qc-jump:hover { box-shadow: var(--shadow-accent); }
 }
 
 /* ---- Section ---- */
 
 .qc {
   position: relative;
-  z-index: 1; /* above the background blobs, like .auth-card */
+  z-index: 1; /* above the background glows, like .auth-card */
   width: 100%;
   max-width: 1040px;
 }
@@ -87,33 +80,22 @@
   font-weight: 700;
   text-align: start;
 }
-.qc-privacy svg { flex-shrink: 0; color: var(--accent-strong); }
-:root[data-theme="dark"] .qc-privacy svg { color: var(--accent); }
+.qc-privacy svg { flex-shrink: 0; color: var(--accent-text); }
 
 .qc-card {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   padding: var(--space-6);
   overflow: hidden;
 }
 @supports (overflow: clip) {
   .qc-card { overflow: clip; } /* rounded clip without becoming a scroll container (sticky results) */
 }
-/* Brand ribbon, as on the auth card */
-.qc-card::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  opacity: 0.85;
-}
 
-/* Mode tabs reuse .auth-tabs / .auth-tab; 44px tall for touch */
+/* Mode tabs reuse the .auth-tabs segmented control; 44px tall for touch */
 .qc-tabs {
   max-width: 440px;
   margin-inline: auto;
@@ -142,7 +124,7 @@
   }
   .qc-output {
     position: sticky;
-    top: calc(70px + var(--space-4)); /* below the sticky page header (69px) */
+    top: calc(70px + var(--space-4)); /* below the sticky page header (~63px) */
   }
 }
 
@@ -185,17 +167,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--field-border);
+  background: var(--surface);
   color: var(--text);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  transition: transform var(--dur-1) var(--ease-out);
 }
+.qc-step:not(:disabled):active { transform: scale(0.92); }
 .qc-step:disabled { cursor: not-allowed; opacity: 0.45; }
 @media (hover: hover) {
-  .qc-step:not(:disabled):hover { border-color: var(--accent); color: var(--accent-strong); }
-  :root[data-theme="dark"] .qc-step:not(:disabled):hover { color: var(--accent); }
+  .qc-step:not(:disabled):hover { border-color: var(--accent); color: var(--accent-text); }
 }
 
 /* ---- Segmented radio groups (rounding, split mode), styled like .auth-tabs ---- */
@@ -211,16 +194,16 @@
   margin-bottom: 6px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text);
 }
 .qc-fieldset .field-hint { margin-top: 6px; }
 .qc-segment {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 2px;
+  padding: 3px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
 }
 .qc-seg {
   position: relative;
@@ -244,21 +227,22 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: var(--control-h);
+  min-height: calc(var(--control-h) - 2px);
   padding: 4px 8px;
-  border-radius: var(--radius-full);
+  border-radius: 9px;
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--text-muted);
-  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  transition: transform var(--dur-2) var(--ease-out);
 }
+.qc-seg input:active + span { transform: scale(0.97); }
 .qc-seg input:checked + span {
   background: var(--surface);
-  color: var(--accent-strong);
-  box-shadow: var(--shadow-sm);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  animation: seg-pop var(--dur-3) var(--ease-spring);
 }
-:root[data-theme="dark"] .qc-seg input:checked + span { color: var(--accent); }
 .qc-seg input:focus-visible + span {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -321,13 +305,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  transition: transform var(--dur-1) var(--ease-out);
 }
+.qc-remove:not(:disabled):active { transform: scale(0.92); }
 .qc-remove:disabled { cursor: not-allowed; opacity: 0.4; }
 @media (hover: hover) {
   .qc-remove:not(:disabled):hover {
@@ -349,36 +334,59 @@
 }
 .qc-details:empty { display: none; }
 
+/* The answer, on ink (the panel colours come from .ink-surface); a dashed prompt until there is one */
 .qc-summary {
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-5);
   border-radius: var(--radius-lg);
-  background: var(--accent-soft);
-  border: 1.5px solid transparent;
 }
 .qc-summary.is-empty {
+  padding: var(--space-4) var(--space-5);
   background: var(--surface-2);
-  border: 1.5px dashed var(--border-strong);
+  border: 1px dashed var(--border-strong);
+  box-shadow: none;
+  color: var(--text-muted);
 }
+.qc-summary.is-empty::before { display: none; }
 .qc-headline {
-  font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
   font-weight: 800;
-  line-height: 1.5;
-  color: var(--accent-strong);
+  line-height: 1.6;
+  color: var(--ink-text);
 }
-:root[data-theme="dark"] .qc-headline { color: var(--accent); }
 .qc-summary.is-empty .qc-headline {
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--text-muted);
 }
 .qc-subline {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--ink-line);
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.8;
-  color: var(--text);
+  color: var(--ink-muted);
 }
 .qc-amount { white-space: nowrap; }
+/* The amount itself is the headline: larger, in the ink accent */
+.qc-headline .qc-amount {
+  display: inline-block;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-accent);
+}
+/* Uneven split (quick-calc.js wraps each group in .qc-part): a line per group, figures a step
+   smaller so each line fits a phone */
+.qc-part { display: block; }
+.qc-part .qc-amount { font-size: 1.25em; }
+/* A fresh result settles into place (transform + opacity). quick-calc.js only rewrites the
+   summary when the answer changes, so the new headline animates on each change and never while idle. */
+.qc-summary:not(.is-empty) .qc-headline { animation: qc-tick 320ms var(--ease-out); }
+@keyframes qc-tick {
+  from { opacity: 0.4; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
 
 .qc-diff {
   display: inline-block;
@@ -386,25 +394,59 @@
   border-radius: var(--radius-full);
   font-weight: 800;
   white-space: nowrap;
+  background: var(--ink-chip);
+  border: 1px solid var(--ink-line);
 }
-.qc-diff-extra { background: var(--positive-soft); color: var(--qc-pos-text); }
-.qc-diff-short { background: var(--accent-2-soft); color: var(--qc-owe-text); }
-.qc-diff-none { background: var(--surface); color: var(--text-muted); }
-/* Dark soft tints are translucent: lay them on the card colour so the chip reads
-   the same here as in the lists (contrast measured against that). */
-:root[data-theme="dark"] .qc-diff-extra { background: linear-gradient(var(--positive-soft), var(--positive-soft)), var(--surface); }
-:root[data-theme="dark"] .qc-diff-short { background: linear-gradient(var(--accent-2-soft), var(--accent-2-soft)), var(--surface); }
+.qc-diff-extra { color: var(--ink-pos); }
+.qc-diff-short { color: var(--ink-owe); }
+.qc-diff-none { color: var(--ink-muted); }
 
+/* The breakdown: a receipt, one line per figure with dotted leaders, punched along the top */
 .qc-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--space-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
 }
-.qc-stats .group-stat { padding: var(--space-2) var(--space-3); }
+.qc-stats::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6px;
+  top: -6px;
+  height: 11px;
+  pointer-events: none;
+  background: radial-gradient(circle at 6px 5.5px, var(--surface) 4px, transparent 4.6px) 0 0 / 14px 11px repeat-x;
+}
+.qc-stats .group-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.qc-stats .group-stat::after {
+  content: '';
+  order: 1;
+  flex: 1 1 auto;
+  min-width: var(--space-4);
+  border-bottom: 1.5px dotted var(--border-strong);
+  transform: translateY(-4px);
+}
+.qc-stats .group-stat dt { flex: 0 1 auto; min-width: 0; font-size: 0.86rem; color: var(--text-muted); }
 .qc-stats .group-stat dd {
-  font-size: 1.02rem;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  order: 2;
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .qc-note {
   font-size: 0.86rem;
@@ -412,11 +454,15 @@
   color: var(--text-muted);
 }
 .qc-subhead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   margin-bottom: calc(var(--space-2) * -1);
   font-size: 0.95rem;
   font-weight: 800;
   color: var(--text);
 }
+.qc-subhead::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .qc-list {
   list-style: none;
   margin: 0;
@@ -441,8 +487,10 @@
   white-space: nowrap;
 }
 .qc-balance-pos { background: var(--positive-soft); color: var(--qc-pos-text); }
-.qc-balance-owe { background: var(--accent-2-soft); color: var(--qc-owe-text); }
-.qc-balance-zero { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.qc-balance-owe { background: var(--owe-soft); color: var(--qc-owe-text); }
+.qc-balance-zero { background: var(--surface-2); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border); }
+:root[data-theme="dark"] .qc-balance-pos,
+:root[data-theme="dark"] .qc-balance-owe { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); }
 
 /* ---- Actions + sign-up nudge ---- */
 
@@ -462,7 +510,7 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--surface-2);
-  border: 1px dashed var(--border-strong);
+  border: 1px solid var(--border);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--text);
@@ -472,12 +520,11 @@
   align-items: center;
   min-height: var(--control-h);
   font-weight: 800;
-  color: var(--accent-strong);
+  color: var(--accent-text);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-:root[data-theme="dark"] .qc-cta-link { color: var(--accent); }
 @media (hover: hover) {
   .qc-cta-link:hover { text-decoration-color: var(--accent-2); }
 }
@@ -500,7 +547,14 @@ button.qc-cta-link {
   text-align: start;
   margin-bottom: var(--space-4);
 }
-.dash-calc .qc-title { font-size: 1.25rem; font-weight: 800; }
+.dash-calc .qc-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.dash-calc .qc-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .dash-calc .qc-lead { margin-top: 4px; font-size: 0.92rem; }
 .dash-calc .qc-privacy { margin-top: var(--space-2); font-size: 0.8rem; }
 .dash-calc .qc-card {
@@ -540,5 +594,5 @@ button.qc-cta-link {
     padding: var(--space-5) var(--space-4) var(--space-4);
     border-radius: var(--radius-lg);
   }
-  .qc-summary { padding: var(--space-3) var(--space-4); }
+  .qc-summary { padding: var(--space-3) var(--space-4) var(--space-4); }
 }

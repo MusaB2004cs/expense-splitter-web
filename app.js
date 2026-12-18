@@ -62,6 +62,17 @@ const translations = {
     memberCount_two: 'عضوين',
     memberCount_few: '{n} أعضاء',
     memberCount_other: '{n} عضو',
+    groupCount_one: 'قطّة وحدة',
+    groupCount_two: 'قطّتين',
+    groupCount_few: '{n} قطّات',
+    groupCount_other: '{n} قطّة',
+    summaryTitle: 'خلاصة حسابك',
+    summaryNote: 'صافي حسابك في {groups}',
+    summaryOwedToYou: 'لك عند الشلّة',
+    summaryYouOwe: 'عليك للشلّة',
+    summaryStatePos: 'لك',
+    summaryStateNeg: 'عليك',
+    summaryStateZero: 'خالص',
     youAreOwedLabel: 'لك',
     youOweLabel: 'عليك',
     getsBackLabel: 'له',
@@ -531,6 +542,15 @@ const translations = {
     currency: 'SAR',
     memberCount_one: '1 member',
     memberCount_other: '{n} members',
+    groupCount_one: '1 group',
+    groupCount_other: '{n} groups',
+    summaryTitle: 'Your balance',
+    summaryNote: 'Net across {groups}',
+    summaryOwedToYou: 'Owed to you',
+    summaryYouOwe: 'You owe',
+    summaryStatePos: "You're owed",
+    summaryStateNeg: 'You owe',
+    summaryStateZero: 'All settled',
     youAreOwedLabel: 'owed to you',
     youOweLabel: 'you owe',
     getsBackLabel: 'gets back',
@@ -1453,6 +1473,11 @@ const amountFormatter = new Intl.NumberFormat('en-US', { minimumFractionDigits: 
 function fmtAmount(value) {
   return amountFormatter.format(Math.abs(round2(value))) + ' ' + t('currency');
 }
+/** The same amount as markup: the figure, then a smaller currency (for the large numbers on ink panels).
+    The space sits inside .amt-cur, so it shrinks with it but still reaches copy/paste and screen readers. */
+function amountHtml(value) {
+  return `<span class="amt">${amountFormatter.format(Math.abs(round2(value)))}<span class="amt-cur"> ${escapeHtml(t('currency'))}</span></span>`;
+}
 
 function parseDate(value) {
   if (!value) return null;
@@ -2026,14 +2051,21 @@ function setTheme(theme) {
 }
 /* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
 function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0b1016' : '#f6f2ea'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0a0f11' : '#f4f2ec'; });
 }
 syncThemeColor(document.documentElement.getAttribute('data-theme'));
 
 document.querySelectorAll('.lang-toggle').forEach((el) =>
   el.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar')));
+/* The theme switch is one composited crossfade of the whole page (View Transitions animate opacity
+   only) instead of dozens of colour transitions; instant where unsupported or with reduced motion.
+   The crossfade runs its callback a frame later, so the theme is read then: two quick clicks flip twice. */
+const flipTheme = () => setTheme(state.theme === 'dark' ? 'light' : 'dark');
 document.querySelectorAll('.theme-toggle').forEach((el) =>
-  el.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark')));
+  el.addEventListener('click', () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flipTheme();
+    document.startViewTransition(flipTheme).ready.catch(() => {}); // a skipped crossfade is harmless
+  }));
 
 /* ==========================================================================
    10. ROUTING  (#/dashboard, #/group/:id, #/tools/:id)
@@ -2160,7 +2192,45 @@ function renderDashboard(groups, { animate = true } = {}) {
       `<button type="button" class="btn btn-primary" data-action="open-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
     return;
   }
-  content.innerHTML = `<div class="groups-grid">${groups.map((g, i) => renderGroupCard(g, animate ? i : -1)).join('')}</div>`;
+  content.innerHTML = renderBalanceSummary(groups, animate) +
+    `<div class="groups-grid">${groups.map((g, i) => renderGroupCard(g, animate ? i : -1)).join('')}</div>`;
+}
+
+/** 'pos' (owed to you), 'owe' (you owe) or 'zero' (settled), from a signed balance. */
+function balanceState(balance) {
+  const cls = balanceStatus(balance, true).cls;
+  return cls === 'balance-positive' ? 'pos' : cls === 'balance-negative' ? 'owe' : 'zero';
+}
+
+/* Your balance across every group (what you're owed, what you owe, the net), on the dashboard's
+   ink panel. Groups whose balance didn't load (null) are left out; with none known there is no panel. */
+function renderBalanceSummary(groups, animate) {
+  const known = groups.filter((g) => g.my_balance != null);
+  if (!known.length) return '';
+  let owedCents = 0;
+  let oweCents = 0;
+  known.forEach((g) => {
+    const cents = toCents(g.my_balance);
+    if (cents > 0) owedCents += cents;
+    else oweCents -= cents;
+  });
+  const tone = balanceState((owedCents - oweCents) / 100);
+  const pill = { pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateZero' }[tone];
+  return `
+    <section class="dash-summary ink-surface${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
+      <div class="dash-summary-main">
+        <div class="dash-summary-head">
+          <h3 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h3>
+          <span class="ink-pill${tone === 'zero' ? '' : ' is-' + tone}">${t(pill)}</span>
+        </div>
+        <p class="dash-summary-amount">${amountHtml((owedCents - oweCents) / 100)}</p>
+        <p class="dash-summary-note">${escapeHtml(t('summaryNote', { groups: countLabel('groupCount', known.length) }))}</p>
+      </div>
+      <dl class="dash-summary-split">
+        <div><dt>${t('summaryOwedToYou')}</dt><dd${owedCents ? ' class="is-pos"' : ''}>${amountHtml(owedCents / 100)}</dd></div>
+        <div><dt>${t('summaryYouOwe')}</dt><dd${oweCents ? ' class="is-owe"' : ''}>${amountHtml(oweCents / 100)}</dd></div>
+      </dl>
+    </section>`;
 }
 
 function renderGroupCard(g, index) {
@@ -2168,7 +2238,7 @@ function renderGroupCard(g, index) {
   const status = known ? balanceStatus(g.my_balance, true) : { cls: 'balance-zero', label: '' };
   const desc = localizedField(g.description);
   return `
-    <article ${animatedAttrs('group-card', index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
+    <article ${animatedAttrs('group-card' + (known ? ' is-' + balanceState(g.my_balance) : ''), index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
       <div class="group-card-top">
         <h3 class="group-card-name">${bdi(localizedField(g.name))}</h3>
         ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
@@ -2258,17 +2328,15 @@ function renderGroupDetail() {
       <div class="group-detail-info">
         <h2 class="group-detail-title">${bdi(localizedField(g.name))}</h2>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
-        <div class="group-detail-meta">
-          <span class="badge badge-zero">${countLabel('memberCount', g.members.length)}</span>
-          ${isCreator ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
-        </div>
+        ${isCreator ? `<div class="group-detail-meta"><span class="badge badge-creator">${t('creatorBadge')}</span></div>` : ''}
       </div>
       <button type="button" class="btn btn-ghost btn-sm btn-refresh" data-action="refresh-group" aria-label="${escapeHtml(t('refresh'))}">
         ${ICONS.refresh}<span class="btn-label">${t('refresh')}</span>
       </button>
       <dl class="group-stats">
-        <div class="group-stat"><dt>${t('totalSpent')}</dt><dd>${fmtAmount(totalCents / 100)}</dd></div>
+        <div class="group-stat group-stat-ink ink-surface"><dt>${t('totalSpent')}</dt><dd>${amountHtml(totalCents / 100)}</dd></div>
         <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses.length}</dd></div>
+        <div class="group-stat"><dt>${t('tabMembers')}</dt><dd>${g.members.length}</dd></div>
       </dl>
     </div>
 

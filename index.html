@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، صوّتوا على الطلعة، وزّعوا الأغراض، وسجّل ذممك.">
-<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f11" media="(prefers-color-scheme: dark)">
 <!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
      Laravel server (http://127.0.0.1:8000/api/v1); leave content empty to use this site's own /api/v1. -->
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
@@ -14,7 +14,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2316c6b3'/%3E%3Cstop offset='1' stop-color='%2308806f'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe3a3'/%3E%3Cstop offset='1' stop-color='%23ff8a45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10.5 22L13.4 11.6Q13.9 10 15.6 10H32.4Q34.1 10 34.6 11.6L37.5 22Z' fill='%23075d52' stroke='%23ffb347' stroke-width='1'/%3E%3Ccircle cx='24' cy='15.6' r='5.2' fill='%23ffc061' stroke='%23e07a2c' stroke-width='0.9'/%3E%3Cpath d='M9 24H39V36.5Q39 41 34.5 41H13.5Q9 41 9 36.5Z' fill='url(%23g)'/%3E%3Cpath d='M14 25H17.6L14.8 40.6H11.8Z' fill='%23fff' opacity='0.3'/%3E%3Crect x='20.4' y='28.8' width='7.2' height='7.8' rx='2' fill='url(%23o)'/%3E%3Ccircle cx='24' cy='31.9' r='1.3' fill='%23075d52'/%3E%3Crect x='7.5' y='20.6' width='33' height='4.4' rx='2.2' fill='url(%23o)'/%3E%3Cpath d='M40 4.5L41 7.5L44 8.5L41 9.5L40 12.5L39 9.5L36 8.5L39 7.5Z' fill='%23ffb347'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<!-- Figures: only the digits and number signs of IBM Plex Sans Arabic (tabular by design), so amounts line up;
+     every other character falls through to Tajawal (see --font in styles.css) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;text=0123456789.%2C%25%2B%E2%88%92%E2%80%93-&amp;display=swap" rel="stylesheet">
+<!-- The "Gatta" wordmark: three letters of Instrument Serif italic -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;text=Gat&amp;display=swap" rel="stylesheet">
 <script>
   /* Apply theme + language before first paint (avoids a light→dark / RTL→LTR flash) */
   (function () {
@@ -248,7 +253,7 @@
           <div class="qc-output">
             <!-- The summary is re-announced politely on each change; the long lists are not -->
             <div class="qc-results" id="qc-results" aria-live="polite">
-              <div class="qc-summary is-empty" id="qc-summary" aria-atomic="true">
+              <div class="qc-summary ink-surface is-empty" id="qc-summary" aria-atomic="true">
                 <p class="qc-headline" data-i18n="qcEqualPrompt">اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول.</p>
               </div>
               <div class="qc-details" id="qc-details" aria-live="off"></div>

@@ -342,8 +342,15 @@
       return count == null ? tr(key, vars) : plural(key, count, vars);
     };
     if (r.even) return part('qcEachPays', r.groups[0].amountHalalas);
-    const join = asHtml ? esc(tr('qcGroupsJoin')) : tr('qcGroupsJoin');
-    return r.groups.map((g) => part('qcGroupPays', g.amountHalalas, g.count)).join(join);
+    const parts = r.groups.map((g) => part('qcGroupPays', g.amountHalalas, g.count));
+    const join = tr('qcGroupsJoin');
+    if (!asHtml) return parts.join(join);
+    // On screen each group gets a line of its own: the join's comma ends one line and the rest of it
+    // (the Arabic «و») opens the next, so the text is still the same sentence for copy and screen readers.
+    const comma = (join.match(/^\s*([,،])/) || ['', ''])[1];
+    const rest = join.replace(/^\s*[,،]\s*/, '');
+    const last = parts.length - 1;
+    return parts.map((p, i) => `<span class="qc-part">${i ? esc(rest) : ''}${p}${i < last ? `${esc(comma)} ` : ''}</span>`).join('');
   }
 
   function roundingUnitLabel(r) {

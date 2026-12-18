@@ -543,9 +543,9 @@
       : renderEmptyState('noQattatTitle', guest ? 'noQattatDescGuest' : 'noQattatDesc');
 
     return `
-      <div class="panel-card hub-budget-card">
+      <div class="panel-card ink-surface hub-budget-card">
         <p class="hub-budget-label">${t('budgetSpentLabel')} · <span class="nowrap">${escapeHtml(monthName(s.month))}</span></p>
-        <p class="hub-budget-total">${fmtAmount(total)}</p>
+        <p class="hub-budget-total">${amountHtml(total)}</p>
         <p class="hub-muted">${escapeHtml(GT ? GT.plural('budgetQattatCount', s.thisMonth.count) : '')}</p>
         <div class="hub-budget-target">${target}</div>
         <div class="hub-budget-compare">

@@ -25,13 +25,13 @@
   height: var(--control-h-sm);
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 50%;
+  border-radius: 10px;
   background: none;
   color: var(--text-muted);
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), transform var(--transition-bounce);
+  transition: transform var(--dur-2) var(--ease-spring);
 }
 .gt-icon-btn:not(:disabled):active { transform: scale(0.92); }
 .gt-icon-btn:disabled { opacity: 0.6; cursor: progress; }
@@ -75,12 +75,13 @@
   color: var(--text);
   font: inherit;
   text-align: start;
+  font-variant-numeric: tabular-nums;
 }
 button.gt-option {
   cursor: pointer;
-  transition: border-color var(--transition), transform var(--transition-bounce);
+  transition: transform var(--dur-2) var(--ease-out);
 }
-button.gt-option:active { transform: scale(0.99); }
+button.gt-option:active { transform: scale(0.985); }
 button.gt-option[aria-busy="true"] { cursor: progress; }
 @media (hover: hover) {
   button.gt-option:hover { border-color: var(--border-strong); }
@@ -134,16 +135,15 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   padding: 1px 8px;
   border-radius: var(--radius-full);
   background: var(--surface);
-  color: var(--accent-strong);
+  color: var(--accent-text);
   font-size: 0.72rem;
   font-weight: 800;
   white-space: nowrap;
   vertical-align: middle;
 }
-:root[data-theme="dark"] .gt-mine { color: var(--accent); }
-.gt-option-count { flex-shrink: 0; min-width: 1.5em; font-weight: 800; text-align: center; }
+.gt-option-count { flex-shrink: 0; min-width: 1.5em; font-weight: 700; text-align: center; }
 
-.gt-note { font-size: 0.9rem; font-weight: 700; color: var(--accent-2-strong); }
+.gt-note { font-size: 0.9rem; font-weight: 700; color: var(--owe); }
 .gt-winner {
   display: flex;
   flex-wrap: wrap;
@@ -162,15 +162,14 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   min-height: var(--control-h-sm);
   padding: 8px 14px;
   border: 1px solid var(--field-border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
   background: var(--field-bg);
   color: var(--text);
   font: inherit;
   font-size: 0.9rem;
-  transition: border-color var(--transition), box-shadow var(--transition);
 }
 .gt-input::placeholder { color: var(--text-faint); opacity: 1; }
-.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus-ring); }
+.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
 .gt-input.invalid { border-color: var(--negative); box-shadow: 0 0 0 3px var(--negative-soft); }
 
 /* ---------- Checklist ---------- */
@@ -192,7 +191,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   border-radius: 50%;
 }
 .gt-status { margin-top: 2px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
-.gt-status-claimed { color: var(--accent-2-strong); }
+.gt-status-claimed { color: var(--owe); }
 .gt-status-bought { color: var(--positive); }
 .gt-item-bought .list-row-name { color: var(--text-muted); }
 
@@ -204,7 +203,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   padding: 0;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text);
 }
 .gt-option-inputs { display: flex; flex-direction: column; gap: var(--space-2); }
 .gt-option-input { display: flex; align-items: center; gap: var(--space-2); }
