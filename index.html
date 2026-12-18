@@ -695,7 +695,7 @@
     gap: clamp(8px, 2.6vh, 30px);
     min-height: calc(100vh - var(--header));
     min-height: calc(100svh - var(--header));
-    padding: clamp(4px, 2vh, 28px) 0 clamp(16px, 4vh, 44px);
+    padding: clamp(4px, 1.6vh, 20px) 0 clamp(54px, 8vh, 76px); /* the cue sits in the bottom one */
   }
   .hero-table {
     --rx: min(50% - 60px, 410px);
@@ -750,8 +750,28 @@
     .hero-table .seat-tag { font-size: 0.86rem; line-height: 18px; }
   }
 
+  .hero-cue {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    min-height: 44px;
+    margin-inline: auto;
+    padding-inline: 14px;
+    border-radius: var(--radius-control);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (hover: hover) { .hero-cue svg { transition: transform var(--t-ui) var(--ease-out); } .hero-cue:hover { color: var(--accent-text); } .hero-cue:hover svg { transform: translateY(3px); } }
+
   /* Coming back (the intro has already played): the words are simply there, the box settles on the table */
-  html.is-back .pot { animation: pot-settle var(--t-arc) var(--spring-soft) backwards; }
+  html.is-back .hero .pot { animation: pot-settle var(--t-arc) var(--spring-soft) backwards; }
   html.is-back .hero .seat-av, html.is-back .hero .discs { animation: seat-in var(--t-scene) var(--spring-soft) calc(80ms + var(--i, 0) * 50ms) backwards; }
   @keyframes pot-settle { from { transform: translateY(-16px); } }
   @keyframes seat-in { from { opacity: 0; transform: scale(0.6); } }
@@ -896,7 +916,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, started = false, html = '';
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=0532f5fe2d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=61db4d5fd9', 1], ['scenes.css?v=b1607f7513', 1]].forEach(function (s) {
+    [['styles.css?v=0532f5fe2d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=61db4d5fd9', 1], ['scenes.css?v=53df0b5879', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (start.first ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -924,7 +944,7 @@
     setTimeout(load, 2500); /* a very slow intro download doesn't hold the page's styles back */
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=0532f5fe2d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=61db4d5fd9"><link rel="stylesheet" href="scenes.css?v=b1607f7513"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=0532f5fe2d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=61db4d5fd9"><link rel="stylesheet" href="scenes.css?v=53df0b5879"><style>.act-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -1018,6 +1038,7 @@
             <button type="button" class="btn btn-ghost" data-open-auth="register" data-i18n="heroSignup" data-en="Create an account">حساب جديد</button>
           </div>
         </div>
+        <a class="hero-cue" href="#story"><span data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
       </section>
       <script>
         /* In English the first screen is translated before it is painted; app.js does the rest of the page.
@@ -1026,6 +1047,32 @@
           if (el.hasAttribute('data-i18n-aria-label')) el.setAttribute('aria-label', el.getAttribute('data-en')); else el.textContent = el.getAttribute('data-en');
         });
       </script>
+
+      <!-- The story: one dinner in three acts at the same table. The words say everything; story.js draws the scenes -->
+      <div class="story needs-css" id="story" role="region" aria-label="كيف تشتغل قطّة" data-i18n-aria-label="storyLabel">
+        <section class="act" id="act-pool" aria-labelledby="act-pool-title">
+          <div class="act-text">
+            <h2 class="act-title" id="act-pool-title"><span class="act-name" data-i18n="act1Title">نجمع</span><svg class="act-word" viewBox="23 -730 2271 1200" aria-hidden="true" focusable="false"><path d="M433-179l-87-12q32-12 55-24q23-12 36-26q12-14 12-32q0-25-29-34q-29-9-70-9q-28 0-51 2q-23 2-44 5q18 18 47 43q29 25 64 48q34 24 67 39zM333-84l-74-41q-52-35-91-72q-40-36-81-77q-1-14-1-27q-1-13-1-20q0-35 3-59q3-24 10-52q48-18 118-31q69-13 134-13q134 0 199 47q65 47 65 126q0 37-15 63q-15 26-33 42q-18 16-29 25l-204 89zM441-78q-138 17-194 56q-56 39-56 97q0 55 49 83q49 28 127 28q65 0 113-16q47-17 90-49q20 19 35 41q15 22 15 59q0 35-22 61q-23 25-60 42q-38 17-83 25q-45 8-91 8q-107 0-180-34q-74-34-111-96q-38-63-38-148q0-84 45-151q44-67 132-100l229 94zM511-183q14 4 23 6q8 3 21 4q13 2 40 2h76v171h-59q-56 0-108-14q-52-13-93-39q-42-25-70-61l170-69zM671 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM655 0v-171h17q26 0 43-12q17-12 28-30q11-17 19-32q28-55 62-99q33-43 75-68q42-25 96-25q54 0 99 25q44 25 74 70q29 46 38 106q5 34 25 49q19 16 67 16h3v171h-6q-57 0-94-22q-38-22-57-62q-20-40-25-94l51 40q-11 57-52 97q-41 40-121 40q-46 0-86-14q-40-13-67-39q-27-26-35-64l28 26q-19 37-61 64q-43 28-98 28h-23zM1007-160q27 0 41-14q14-13 14-33q0-16-7-32q-8-15-22-25q-14-9-36-9q-32 0-54 22q-23 23-38 53q19 19 47 28q28 10 55 10zM1301 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM1989 0q-92 0-138-45q-47-44-49-114l118-66q0 20 8 32q8 12 24 17q16 5 40 5h16v171h-19zM2008 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM1802-268l24 48q-57-21-99-38q-43-16-84-26q-41-10-92-10q-46 0-84 13q-39 13-67 35q-21-11-40-37q-20-25-20-62q0-40 25-65q25-25 69-37q43-12 96-12q58 0 115 14q57 15 107 36q50 21 90 42q39 22 61 36q8 19 14 40q5 22 4 54q-1 25-4 42q-4 18-11 31q-41 22-97 50q-56 28-124 54q-68 26-145 43q-77 17-160 17h-95v-171h95q80 0 152-13q71-13 139-35q67-22 131-49zM1992 0v-171h24q20 0 42-4q22-3 41-9q18-6 25-12q3-24-2-64q-5-40-13-85q-9-44-17-79q12-8 34-17q22-8 46-8q40 0 63 19q23 19 35 73q5 20 8 44q2 24 3 46q1 22 1 38q0 65-16 109q-17 44-64 74q-31 19-81 32q-51 14-101 14h-28z"/><path class="act-dot" d="M1585 219q-37 0-59-22q-22-22-22-59q0-37 22-59q22-22 59-22q37 0 59 22q21 22 21 59q0 37-21 59q-22 22-59 22z"/><path class="act-dot" d="M2159-518q-37 0-59-22q-22-22-22-59q0-37 22-59q22-22 59-22q37 0 59 22q21 22 21 59q0 37-21 59q-22 22-59 22z"/></svg></h2>
+            <p data-i18n="act1Text">ريم دفعت المشاوي 240، ونواف الحلا 80، وسارة العصيرات 60، وفهد نسي محفظته. كله ينجمع في القطّة: 380 ر.س.</p>
+          </div>
+          <div class="table act-table" aria-hidden="true"></div>
+        </section>
+        <section class="act" id="act-count" aria-labelledby="act-count-title">
+          <div class="act-text">
+            <h2 class="act-title" id="act-count-title"><span class="act-name" data-i18n="act2Title">نحسب</span><svg class="act-word" viewBox="33 -730 2730 1200" aria-hidden="true" focusable="false"><path d="M450 16q-147 0-236-34q-89-34-129-99q-40-65-40-157q0-65 23-108q22-42 72-42q23 0 44 6q21 7 32 15q-3 16-6 43q-3 28-3 49q0 65 34 98q33 34 91 46q57 12 130 12q65 0 118-13q53-12 93-31q40-19 65-37l-51 67l5-197q15-5 32-9q16-3 38-3q29 0 52 15q23 15 25 55l4 64q3 46 30 59q26 14 58 14h10v171h-15q-85 0-138-34q-53-33-61-101l85 11q-38 49-98 80q-60 31-129 46q-69 14-135 14zM941 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM1339-131l26-3q0 33-14 63q-14 31-46 51q-32 20-85 20q-71 0-108-40q-38-40-40-95l18 1q2 54-36 94q-38 40-115 40h-14v-171h11q25 0 47-13q22-13 23-59l4-123q15-5 31-9q16-3 38-3q29 0 52 15q23 15 25 55l4 74q2 34 17 48q14 15 39 15q25 0 39-15q14-15 15-53l4-103q15-3 32-6q17-2 39-2q29 0 51 10q21 10 22 46l2 56q2 33 15 50q13 18 41 18q26 0 39-15q13-15 14-49l4-132q15-5 31-9q16-3 38-3q29 0 52 15q23 15 25 55l4 69q2 42 25 55q22 13 50 13h12v171h-17q-77 0-116-39q-40-38-42-93l15-2q0 61-32 98q-33 37-100 37q-69 0-102-35q-33-34-37-97zM1770 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM2458 0q-92 0-138-45q-47-44-49-114l118-66q0 20 8 32q8 12 24 17q16 5 40 5h16v171h-19zM2477 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM2271-268l24 48q-57-21-99-38q-43-16-84-26q-41-10-92-10q-46 0-84 13q-39 13-67 35q-21-11-40-37q-20-25-20-62q0-40 25-65q25-25 69-37q43-12 96-12q58 0 115 14q57 15 107 36q50 21 90 42q39 22 61 36q8 19 14 40q5 22 4 54q-1 25-4 42q-4 18-11 31q-41 22-97 50q-56 28-124 54q-68 26-145 43q-77 17-160 17h-95v-171h95q80 0 152-13q71-13 139-35q67-22 131-49zM2461 0v-171h24q20 0 42-4q22-3 41-9q18-6 25-12q3-24-2-64q-5-40-13-85q-9-44-17-79q12-8 34-17q22-8 46-8q40 0 63 19q23 19 35 73q5 20 8 44q2 24 3 46q1 22 1 38q0 65-16 109q-17 44-64 74q-31 19-81 32q-51 14-101 14h-28z"/><path class="act-dot" d="M432 235q-37 0-59-22q-22-22-22-59q0-37 22-59q22-22 59-22q37 0 59 22q21 22 21 59q0 37-21 59q-22 22-59 22z"/><path class="act-dot" d="M2628-518q-37 0-59-22q-22-22-22-59q0-37 22-59q22-22 59-22q37 0 59 22q21 22 21 59q0 37-21 59q-22 22-59 22z"/></svg></h2>
+            <p data-i18n="act2Text">نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95.</p>
+          </div>
+          <div class="table act-table" aria-hidden="true"></div>
+        </section>
+        <section class="act" id="act-settle" aria-labelledby="act-settle-title">
+          <div class="act-text">
+            <h2 class="act-title" id="act-settle-title"><span class="act-name" data-i18n="act3Title">نسوّي</span><svg class="act-word" viewBox="23 -730 2397 1200" aria-hidden="true" focusable="false"><path d="M35-48q0-99 30-140q30-41 79-41q23 0 43 7q20 8 34 19q-12 38-18 64q-6 26-6 63q0 77 51 114q50 37 136 37q57 0 99-13q42-13 65-32q23-20 23-41q0-17-14-28q-14-10-43-17l-40-9q-79-18-115-60q-37-41-37-109q0-47 20-89q20-42 55-74q34-32 78-50q44-18 92-18q55 0 93 15q38 15 58 41q20 27 20 62q0 24-11 48q-12 24-29 40q-25-25-52-37q-27-11-59-11q-24 0-46 10q-22 10-36 26q-15 17-15 37q0 16 16 22q15 7 34 12l53 15q40 11 74 30q34 19 55 52q21 34 21 90q0 57-25 105q-26 47-74 82q-48 34-114 53q-67 18-149 18q-158 0-250-72q-93-73-96-221zM1177 0v-171h128v171h-128zM1019-435q63 0 116 33q53 33 85 104q32 71 32 184l-137 108q-10 0-28 0q-18 0-34 0q-116 0-180-56q-65-55-65-156q0-70 29-118q29-48 78-74q48-25 104-25zM1016-287q-26 0-42 16q-17 16-17 42q0 34 24 50q24 17 67 17q12 0 24 0q12 0 23 0q0-71-24-98q-25-27-55-27zM952 253q-70 0-116-29q-46-29-46-97q0-20 10-41q9-22 22-35q24 14 52 23q27 8 55 8q80 0 126-42q45-43 47-128l150-26q0 116-39 198q-40 82-107 126q-68 43-154 43zM1305 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM1703-131l26-3q0 33-14 63q-14 31-46 51q-32 20-85 20q-71 0-108-40q-38-40-40-95l18 1q2 54-36 94q-38 40-115 40h-14v-171h11q25 0 47-13q22-13 23-59l4-123q15-5 31-9q16-3 38-3q29 0 52 15q23 15 25 55l4 74q2 34 17 48q14 15 39 15q25 0 39-15q14-15 15-53l4-103q15-3 32-6q17-2 39-2q29 0 51 10q21 10 22 46l2 56q2 33 15 50q13 18 41 18q26 0 39-15q13-15 14-49l4-132q15-5 31-9q16-3 38-3q29 0 52 15q23 15 25 55l4 69q2 42 25 55q22 13 50 13h12v171h-17q-77 0-116-39q-40-38-42-93l15-2q0 61-32 98q-33 37-100 37q-69 0-102-35q-33-34-37-97zM2134 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM2118 0v-171h24q20 0 42-4q22-3 41-9q18-6 25-12q3-24-2-64q-5-40-13-85q-9-44-17-79q12-8 34-17q22-8 46-8q40 0 63 19q23 19 35 73q5 20 8 44q2 24 3 46q1 22 1 38q0 65-16 109q-17 44-64 74q-31 19-81 32q-51 14-101 14h-28z"/><path class="act-dot" d="M306 454q-34 0-55-20q-21-21-21-56q0-35 21-55q21-21 55-21q35 0 56 21q20 20 20 55q0 35-20 56q-21 20-56 20z"/><path class="act-dot" d="M480 454q-35 0-55-20q-21-21-21-56q0-35 21-55q20-21 55-21q35 0 56 21q20 20 20 55q0 35-20 56q-21 20-56 20z"/><path class="act-dot" d="M2285-518q-37 0-59-22q-22-22-22-59q0-37 22-59q22-22 59-22q37 0 59 22q21 22 21 59q0 37-21 59q-22 22-59 22z"/><path class="act-dot" d="M945-501q-45 0-68-30q-24-30-24-78q0-39 14-60q14-21 44-21q11 0 18 2q6 2 13 7q-3 16-4 28q-2 13-2 32q0 23 7 33q6 10 16 10q9 0 14-6q5-6 4-18l-2-58q8-4 20-7q11-2 24-2q17 0 27 3l6 51q2 10 6 16q4 6 13 6q13 0 17-9q4-9 4-27q0-21-5-42q-5-20-10-34q5-4 16-8q10-3 22-3q32 0 46 26q14 27 14 71q0 50-24 77q-25 27-65 26q-31-1-49-16q-18-14-22-38l6 6q0 24-18 43q-19 20-58 20z"/></svg></h2>
+            <p data-i18n="act3Text">ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين.</p>
+          </div>
+          <div class="table act-table" aria-hidden="true"></div>
+        </section>
+        <div class="sadu story-end" aria-hidden="true"><span class="sadu-window"><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></div>
+      </div>
 
         <div class="home-wrap needs-css">
     <!-- Quick Gatta calculator: no account needed, runs entirely in the browser (quick-calc.js) -->
@@ -1740,10 +1787,10 @@
 <!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
      their order, so it still runs before the scripts below, which use its helpers. -->
 <!-- Motion, sound and the hero come first: they are small, and the hand-off from the intro needs them -->
-<script src="motion.js?v=df3401fb48" defer></script>
+<script src="motion.js?v=da2179acb7" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=1748e93508" defer></script>
-<script src="app.js?v=668829ca98" defer></script>
+<script src="app.js?v=25939cb5e4" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
 <script src="quick-calc.js?v=24849bb5bf" defer></script>
@@ -1753,5 +1800,8 @@
 <script src="group-tools.js?v=08cc7a00aa" defer></script>
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
 <script src="hub.js?v=0474305396" defer></script>
+<!-- The story on the home page: who sits where, and the three scenes -->
+<script src="table.js?v=ce4a2b8dbb" defer></script>
+<script src="story.js?v=242f818728" defer></script>
 </body>
 </html>

@@ -42,6 +42,82 @@ html[dir="rtl"] .loader svg { animation-direction: normal; }
 .coin { position: absolute; left: 0; top: 0; z-index: 5; width: 22px; height: 22px; pointer-events: none; }
 .coin svg { display: block; width: 100%; height: 100%; }
 
+/* ---- The story: one dinner in three acts, the table in the same place each time (story.js) ---- */
+.story { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
+.act { display: grid; gap: var(--space-4); padding-block: var(--space-6); }
+.act-text { text-align: center; }
+.act-text p { max-width: 34em; margin: var(--space-2) auto 0; font-size: clamp(1.04rem, 1rem + 0.25vw, 1.2rem); line-height: 1.85; color: var(--text-muted); text-wrap: pretty; }
+.act-title { font-family: var(--font-display); font-size: clamp(2.6rem, 2rem + 2.6vw, 4.2rem); line-height: 1.2; }
+.act-word { display: none; height: 1.2em; margin-inline: auto; fill: currentColor; overflow: visible; }
+#act-count .act-title { color: var(--accent-text); }
+#act-settle .act-title { color: var(--gold-text); }
+/* In Arabic the title is drawn, so its dots can drop into place; the text stays there for screen readers */
+html[lang="ar"] .act-word { display: block; }
+html[lang="ar"] .act-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.act-table { --rx: min(50% - 42px, 300px); --ry: 102px; --tilt: 0.46; --tag: 42px; --pot: clamp(140px, 41vw, 190px); }
+.act-table .stack { --in: 0.74; }
+.act-table .stack.is-back { --in: 0.86; }
+.act-table .pot > svg { position: absolute; }
+.act-table .seat-tag { line-height: 1.3; }
+.act-table .seat-amt { color: var(--text); }
+.seat-ring { position: absolute; inset: -2px; border: 2.5px solid var(--viz-pos); border-radius: 50%; }
+.seat-ring.is-owe { border-color: var(--viz-owe); }
+.act-table .coin { width: calc(var(--av) * 0.46); height: calc(var(--av) * 0.46); opacity: 0; }
+/* What's in the box, above it: an ink tag, so it reads over the arcs */
+.act-sum {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: calc(var(--cy) - var(--pot) * 0.366 - 12px);
+  translate: -50% -100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 14px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--ink-text);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.act-sum .is-sum { direction: ltr; }
+.arc-tag { position: absolute; z-index: 6; width: 0; height: 0; }
+.arc-tag > span { position: absolute; left: 0; top: 0; translate: -50% -50%; padding: 0 7px; white-space: nowrap; border-radius: var(--radius-full); background: var(--bg); color: var(--owe); font-size: 0.86rem; font-weight: 700; line-height: 22px; text-align: center; }
+/* The peak: pressed only when every balance is zero */
+.act-stamp {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: calc(var(--cy) + var(--ry) * 0.66);
+  translate: -50% -50%;
+  background: color-mix(in srgb, var(--table) 78%, transparent);
+  opacity: 0;
+}
+.is-settled .act-stamp { opacity: 1; }
+.story-end { max-width: 420px; margin: var(--space-6) auto 0; }
+
+@media (max-width: 639px) { /* between the two front seats, whatever the width or the language */
+  .act-stamp { padding-inline: min(22px, 4.4vw); font-size: min(1.5rem, 6.4vw); }
+  html[lang="en"] .act-stamp { padding-inline: min(12px, 2.6vw); font-size: min(0.95rem, 3.8vw); letter-spacing: 0.05em; }
+}
+@media (max-width: 350px) { .act-sum { padding-inline: 8px; font-size: 0.82rem; } }
+@media (min-width: 640px) {
+  .act-table { --rx: min(50% - 62px, 320px); --ry: 128px; --tilt: 0.4; --av: 52px; --tag: 46px; --tag-w: 92px; --pot: clamp(190px, 34%, 230px); --disc: 30px; --rim: 11px; }
+  .act-table .stack.is-back { --in: 0.7; }
+  .act-table .seat-tag { font-size: 0.95rem; }
+  .act-sum { font-size: 1.15rem; padding: 4px 18px; }
+}
+@media (min-width: 900px) {
+  .act { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 36px; min-height: min(74vh, 580px); padding-block: var(--space-5); }
+  .act-table { --rx: min(50% - 52px, 330px); --ry: 138px; --pot: clamp(200px, 36%, 250px); --disc: 32px; }
+  .act-text { text-align: start; }
+  .act-text p, .act-word { margin-inline: 0; }
+  .act-stamp { font-size: 1.9rem; }
+  html[lang="en"] .act-stamp { font-size: 1.4rem; }
+}
+
 .is-resting, .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {

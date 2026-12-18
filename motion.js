@@ -11,7 +11,8 @@
  *   play(el, frames, opts)          one animation; null when motion is off
  *   fade(el, opts)                  the calm stand-in: a 200 ms fade, allowed with reduced motion
  *   scene(el, tracks, opts)         a scene linked to the visitor's own scrolling
- *   arc(from, to, lift), ride(arc)  a coin's path, and the keyframes that carry something along it
+ *   arc(from, to, lift, aside)      a coin's path: rises `lift` px, and leans `aside` px to one side
+ *   ride(arc, opts)                 the keyframes that carry something along it
  *   reel(steps), odometer(el, text) numbers that roll
  *   inView(el, fn), rest(el)        run once when visible; pause loops while off screen
  */
@@ -74,8 +75,8 @@
   }
 
   /* ---- Arcs: a quadratic curve that rises `lift` px above its higher end ---- */
-  function arc(from, to, lift) {
-    const top = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - lift };
+  function arc(from, to, lift, aside = 0) {
+    const top = { x: (from.x + to.x) / 2 + aside, y: Math.min(from.y, to.y) - lift };
     const at = (t) => {
       const u = 1 - t;
       return { x: u * u * from.x + 2 * u * t * top.x + t * t * to.x, y: u * u * from.y + 2 * u * t * top.y + t * t * to.y };
@@ -107,7 +108,7 @@
      off the main thread; the others play it once, on a clock, when it comes into view. */
   const linked = typeof window.ViewTimeline === 'function';
 
-  function scene(el, tracks, { enter = 16, settle = 54, duration = 2600, onProgress = null } = {}) {
+  function scene(el, tracks, { enter = 24, settle = 58, duration = 2600, onProgress = null } = {}) {
     if (reduced() || !el.animate) {
       if (onProgress) onProgress(1);
       return { cancel() {} };

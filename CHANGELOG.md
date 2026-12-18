@@ -4,6 +4,17 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Scroll story
+
+Under the hero, one dinner shows how قطّة works: four friends pay, the shares are worked out, and three transfers settle it.
+
+**Added**
+- **Three acts** (`story.js`): نجمع, نحسب, نسوّي. Each is a real sentence beside a table that follows your scrolling. Nothing is pinned, and the scroll is never moved for you.
+- **The «خالصين» stamp** lands when the last transfer does, and only because the calculator's own functions say everyone is at zero.
+- The calm version, with reduced motion: finished pictures, and the stamp fades in when you reach it. Browsers without scroll timelines play each act once. Without JavaScript, the text tells the whole story.
+- «كيف تشتغل قطّة؟» at the bottom of the hero goes to the story.
+- `tests/story.test.js`: the numbers and names in the text match the calculator, in Arabic and English.
+
 ### Hero and hand-off
 
 The intro no longer cuts to a different page. Its box lands on a table, and the wordmark flies to its place in the header.

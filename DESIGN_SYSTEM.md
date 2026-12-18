@@ -12,12 +12,13 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 | `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">` |
 | `index.html`, first `<script>` | What to show first, and the hand-off from the intro |
 | `hero.js` | The landing on the table, the living box |
+| `story.js` | The three acts under the hero |
 | `styles.css` | Shared components |
 | `scenes.css` | Sadu weave, loader, rolling numbers, arcs, coins |
 | `motion.js` | The motion system (`Gatta.motion`) |
 | `table.js` | Who sits where at the table (`Gatta.table`) |
 | `sound.js` | Sounds and vibration (`Gatta.sound`) |
-| `tests/design-system.test.js`, `tests/table.test.js`, `tests/static-copy.test.js` | The rules below, checked |
+| `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js` | The rules below, checked |
 
 There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
 
@@ -95,7 +96,7 @@ Rules:
 | Coin rain | One coin |
 | The loader weaves | The whole band, still |
 
-`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift)` and `ride(arc)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`. Each is described in the file.
+`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift, aside)` and `ride(arc)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`. Each is described in the file.
 
 ## From the intro to the page
 
@@ -112,6 +113,18 @@ The hero is painted under the intro from the first frame, finished. Nothing is h
 | `hero.js` is late, or the intro can't load | A plain fade. After 8 s the page shows whatever happens. |
 
 `LAST` in `hero.js` holds the intro's last frame in the intro's own units. If a new intro is ever exported, measure it again there.
+
+## The story
+
+One dinner in three acts, always at the same table: نجمع (everyone's money goes into the box), نحسب (a fair share comes out for each person), نسوّي (three transfers, then the stamp). `story.js` draws it.
+
+- The sentences in `index.html` say everything on their own. The tables beside them are decoration.
+- The scenes are drawn from `quick-calc-core.js`, never from typed numbers. To change the dinner, change `DINNER` and the sentences in both languages; `tests/story.test.js` fails until they agree.
+- A scene follows the scroll, and is finished when its table is a little above the middle of the screen.
+- «خالصين» is pressed only if every balance is zero, after the last transfer has landed. Scrolling back up lifts it.
+- A scene is built when it is less than a screen away, and again when the width or the language changes.
+- If sound is on, coins, transfers and the stamp are heard on the way down only, one at a time.
+- Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
 
 ## The table
 
