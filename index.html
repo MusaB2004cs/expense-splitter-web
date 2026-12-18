@@ -12,11 +12,6 @@
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
 <title>قطّة | Gatta — قسّم المصاريف مع شلّتك</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='10.5' r='8.5' fill='%23f3c25a' stroke='%23b9791f' stroke-width='1.4'/%3E%3Ccircle cx='24' cy='10.5' r='4.4' fill='%23eef2f3'/%3E%3Cpath d='M7 22 23 27.5V46L8.5 38.5Z' fill='%2308806f'/%3E%3Cpath d='M41 22 23 27.5V46L39.5 38.5Z' fill='%230ea99a'/%3E%3Cpath d='M7 22 1.5 28.5 17 35 23 27.5ZM41 22 46.5 28.5 30 35 23 27.5Z' fill='%232bc2b1'/%3E%3C/svg%3E">
-<!-- The site's own fonts are self-hosted (fonts/, declared at the top of styles.css), so no third-party
-     stylesheet blocks the first paint. These two connections are for the intro, which fetches its own
-     wordmark font (Baloo Bhaijaan 2) from Google Fonts when it starts. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
   /* ---- Design tokens --------------------------------------------------------------------------------
      The one place colours, type, spacing and motion are defined (see DESIGN_SYSTEM.md). They are inline
@@ -119,6 +114,7 @@
     --ink-viz-tip: #e0a63a;
 
     --focus-ring: rgba(8, 128, 111, 0.26);
+    --focus-stitch: 2.5px dashed var(--accent);
     --shadow-accent: 0 10px 24px -10px rgba(8, 128, 111, 0.6);
     --shadow-accent-2: 0 10px 24px -10px rgba(232, 84, 48, 0.5);
     --shadow-ink: 0 1px 2px rgba(10, 61, 55, 0.2), 0 18px 40px -22px rgba(10, 61, 55, 0.6);
@@ -252,6 +248,281 @@
     --shadow-raise: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
   }
 
+  /* ---- Fonts ------------------------------------------------------------------------------------------
+     Self-hosted woff2 in fonts/ (SIL Open Font License, licence texts beside the files), so no third-party
+     stylesheet blocks the first paint. Each family is split into Arabic and Latin, and a page downloads only
+     the files it shows. Tajawal for words; IBM Plex Sans Arabic only for digits and number signs (tabular);
+     'Gatta Display' is Baloo Bhaijaan 2, the wordmark's own family, for display headings. It has its own name
+     because the intro declares the original one from Google Fonts, and the two must not replace each other
+     halfway through a heading. */
+  @font-face { font-family: 'Gatta Display'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-arabic.woff2?v=6607c57381) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Gatta Display'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-arabic.woff2?v=6c9081fd00) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-latin.woff2?v=b081f7bf79) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2?v=4255019c1c) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-latin.woff2?v=9986de5db8) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-arabic.woff2?v=fa5e723266) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-latin.woff2?v=de8f431c14) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2?v=5fa525682b) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2?v=0024126200) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; font-display: swap; src: url(fonts/plex-arabic-digits-400.woff2?v=a438effbd2) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
+  @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 500; font-display: swap; src: url(fonts/plex-arabic-digits-500.woff2?v=caa3c7dfe5) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
+  @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 600; font-display: swap; src: url(fonts/plex-arabic-digits-600.woff2?v=b185068417) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
+  @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 700; font-display: swap; src: url(fonts/plex-arabic-digits-700.woff2?v=18f1f8538d) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
+
+  /* ---- Base -------------------------------------------------------------------------------------------- */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    height: 100%;
+    /* The intro locks scrolling (which drops the scrollbar) and so do modals; a stable gutter keeps the
+       page's width, and its centre line, the same either way, so neither shifts the layout */
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Jump links, scrollIntoView and focus land below the sticky header, not under it */
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font);
+    font-variant-numeric: tabular-nums; /* amounts, shares, percentages and counts all line up */
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.55;
+    overflow-x: clip; /* safety net: layout itself must never overflow */
+  }
+  body.modal-open { overflow: hidden; }
+
+  h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.3; }
+  p { margin: 0; }
+  dl, dd { margin: 0; }
+
+  button, input, select, textarea { font-family: inherit; font-variant-numeric: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+
+  .hidden { display: none !important; }
+  .nowrap { white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* Back arrow: the SVG points left; flip it in RTL so "back" points toward the start edge */
+  html[dir="rtl"] .icon-back { transform: scaleX(-1); }
+
+  /* Latin headings get a touch of negative tracking; Arabic is never letter-spaced (it breaks joining) */
+  html[lang="en"] h1, html[lang="en"] h2 { letter-spacing: -0.012em; }
+
+  /* Small label above a value or a section ("eyebrow"): uppercase only in English */
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* An amount split into figure + currency, so the currency can sit smaller beside it */
+  .amt { white-space: nowrap; }
+  .amt-cur { font-size: max(0.5em, 0.75rem); font-weight: 700; opacity: 0.8; } /* its leading space is the gap */
+
+  /* Theme switch (app.js): one View Transition crossfade, composited (opacity only) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: var(--t-ui); animation-timing-function: var(--ease-out); }
+
+  /* Focus is a running stitch, like the edge of the table */
+  :focus-visible {
+    outline: var(--focus-stitch);
+    outline-offset: 2px;
+  }
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---- Buttons ----------------------------------------------------------------------------------------- */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-h);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 10px 20px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+  /* Hover / press feedback lives on two layers that only fade: ::after tints the button
+     (state layer), ::before carries its glow. The button itself only moves. */
+  .btn::before,
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--t-ui) ease;
+  }
+  .btn::before { z-index: -2; box-shadow: var(--btn-glow, var(--shadow-md)); }
+  .btn::after { z-index: -1; background: var(--btn-layer, currentColor); }
+  .btn svg { flex-shrink: 0; }
+  .btn:not(:disabled):active { transform: scale(0.97); transition-duration: var(--t-micro); }
+  .btn:not(:disabled):active::after { opacity: 0.14; }
+  .btn:disabled { cursor: not-allowed; opacity: 0.5; }
+  .btn[aria-busy="true"] { cursor: progress; opacity: 0.9; }
+
+  .btn-primary {
+    --btn-glow: var(--shadow-accent);
+    --btn-layer: #000;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Secondary: a quiet outlined button on the card colour */
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-sm { min-height: var(--control-h-sm); padding: 6px 14px; font-size: 0.85rem; border-radius: 10px; }
+  /* Hover effects only for devices that really hover (no "sticky" hover on touch) */
+  @media (hover: hover) {
+    .btn:not(:disabled):hover { transform: translateY(-1px); }
+    .btn:not(:disabled):hover::after { opacity: 0.07; }
+    .btn:not(:disabled):hover::before { opacity: 1; }
+    .btn-ghost:not(:disabled):hover { border-color: var(--text-faint); }
+  }
+
+  /* ---- Header, and its switches ------------------------------------------------------------------------ */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  /* Frosted paper (or midnight) where the browser can blur what scrolls beneath */
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .app-header {
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+    }
+  }
+  .app-header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .app-header-brand { display: flex; align-items: center; min-width: 0; }
+
+  .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+
+  .lang-toggle {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 2px;
+    min-height: var(--control-h-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    direction: ltr; /* "AR / EN" reads the same in both languages */
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .lang-toggle-sep { display: none; }
+  .lang-toggle-option {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 7px;
+    border-radius: 9px;
+  }
+  html[lang="ar"] .lang-toggle-option[data-lang="ar"],
+  html[lang="en"] .lang-toggle-option[data-lang="en"] {
+    color: var(--accent-text);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
+  }
+
+  /* Theme toggle: both icons share one cell; the outgoing one turns away as the other turns in */
+  .icon-toggle {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--control-h-sm);
+    height: var(--control-h-sm);
+    padding: 0;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  .icon-toggle svg {
+    grid-area: 1 / 1;
+    transition: transform var(--t-scene) var(--spring-soft), opacity var(--t-ui) ease;
+  }
+  .icon-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  .icon-toggle .icon-moon { opacity: 1; transform: none; }
+  html[data-theme="dark"] .icon-toggle .icon-sun { opacity: 1; transform: none; }
+  html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.4); }
+  .icon-toggle:active, .lang-toggle:active { transform: scale(0.94); }
+
+  @media (hover: hover) {
+    .lang-toggle:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .icon-toggle:hover { color: var(--accent-text); border-color: var(--border-strong); transform: translateY(-1px); }
+  }
+  /* On the home page the language switch is one button that names the other language */
+  .lang-one { min-width: var(--control-h-sm); justify-content: center; align-items: center; padding: 0 10px; font-size: 0.84rem; letter-spacing: 0; color: var(--text); }
+  .lang-one .lang-toggle-option { padding: 0; }
+  html[lang="ar"] .lang-one [data-lang="ar"], html[lang="en"] .lang-one [data-lang="en"] { display: none; }
+  /* The sound switch: crossed out while it's off, which is how it starts */
+  .sound-toggle .sound-on { opacity: 0; transform: scale(0.6); }
+  .sound-toggle[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent); }
+  .sound-toggle[aria-pressed="true"] .sound-on { opacity: 1; transform: none; }
+  .sound-toggle[aria-pressed="true"] .sound-off { opacity: 0; transform: scale(0.6); }
+  :root[data-theme="dark"][lang="ar"] .lang-toggle-option[data-lang="ar"],
+  :root[data-theme="dark"][lang="en"] .lang-toggle-option[data-lang="en"] {
+    background: var(--surface-hover);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent);
+  }
+  :root[data-theme="dark"] .btn-ghost { background: var(--surface-2); }
+
   /* ---- Artwork and brand: the drawings at the top of <body>, sized here ---------------------------- */
   .art { position: absolute; }
   .brand { display: inline-flex; align-items: flex-end; gap: 10px; min-width: 0; }
@@ -318,7 +589,7 @@
   .pot::before {
     content: '';
     position: absolute;
-    inset: 72% 4% -14%;
+    inset: 82.8% 10.7% -0.6%; /* where the intro has it */
     border-radius: 50%;
     background: radial-gradient(closest-side, var(--pot-shadow), transparent);
   }
@@ -387,127 +658,273 @@
     box-shadow: 0 calc(var(--disc) * 0.13) 0 #b9791f;
   }
 
-  /* The intro's first frame: its own background, painted with the page's first paint so a first visit
-     never opens on a blank page. The page is laid out underneath as soon as its styles are in; the intro
-     mounts over both, and once it has unmounted the veil lifts (opacity only). The colours are the
-     intro's own, and like the intro they follow the OS colour scheme. */
-  html.intro-veil { background: #FFF7EC; }
+  /* ---- Home page ------------------------------------------------------------------------------------- */
+  .view-home {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip; /* not a scroll container, so the header and the calculator's results can stick */
+    background: radial-gradient(circle at 50% 46%, var(--glow), var(--bg) 62%) 50% 0 / 100% 100vh no-repeat var(--bg); /* the intro's own ground */
+  }
+  @supports (height: 100svh) { .view-home { background-size: 100% 100svh; } }
+  .home-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5) var(--space-8); }
+
+  /* The header starts as part of the scene and gets its paper as the page scrolls under it */
+  .app-header.home-header { background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .home-header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -1px;
+    z-index: -1;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+  }
+  @supports (animation-timeline: scroll()) {
+    .home-header::before { animation: fadeIn linear both; animation-timeline: scroll(root); animation-range: 8px 96px; }
+  }
+
+  /* ---- Hero: the box from the intro has landed on the table ------------------------------------------- */
+  .hero {
+    --header: 69px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 2.6vh, 30px);
+    min-height: calc(100vh - var(--header));
+    min-height: calc(100svh - var(--header));
+    padding: clamp(4px, 2vh, 28px) 0 clamp(16px, 4vh, 44px);
+  }
+  .hero-table {
+    --rx: min(50% - 60px, 410px);
+    --ry: clamp(96px, 26vh - 58px, 172px);
+    --tilt: 0.36;
+    --av: 52px;
+    --pot: clamp(190px, 35vh, 290px);
+    --disc: 34px;
+    --rim: 13px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .hero-table .stack { --in: 0.78; } /* how far from the middle: clear of the runner and the box */
+  .hero-table .stack.is-back { --in: 0.62; }
+  .hero-table .seat-tag { font-size: 0.92rem; line-height: 20px; }
+  /* At night one warm lamp hangs over the table */
+  .lamp {
+    position: absolute;
+    left: 50%;
+    top: var(--cy);
+    width: min(130vw, 1200px);
+    aspect-ratio: 1.6;
+    translate: -50% -56%;
+    background: radial-gradient(closest-side, var(--lamp), transparent);
+    pointer-events: none;
+  }
+
+  /* The box can be tapped, and the last place is yours */
+  button.pot { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 30%; -webkit-tap-highlight-color: transparent; }
+  .pot-coins { position: absolute; inset: 0; }
+  .pot-coins svg { display: block; width: 100%; height: 100%; transform: scaleY(0.5) rotate(-9deg); }
+  .hop { position: absolute; left: 44%; top: -2%; width: 12.5%; aspect-ratio: 1; opacity: 0; }
+  .hop:nth-child(1) { left: 33%; top: 1%; }
+  .hop:nth-child(3) { left: 55%; top: 1%; }
+  .seat-add .seat-av { border-style: dashed; background: var(--bg); color: var(--accent-text); text-decoration: none; font-size: calc(var(--av) * 0.5); font-weight: 500; }
+  .seat-add .seat-tag { font-weight: 700; color: var(--text); }
+  @media (hover: hover) { .seat-add .seat-av { transition: transform var(--t-ui) var(--spring-soft); } .seat-add .seat-av:hover { transform: scale(1.08); } }
+
+  .hero-text { position: relative; z-index: 5; display: grid; justify-items: center; gap: clamp(8px, 1.4vh, 14px); padding-inline: var(--space-4); text-align: center; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(1.75rem, min(9.3vw, 1.35rem + 3.2vw), 3.9rem); line-height: 1.22; text-wrap: balance; }
+  .hero-title span { white-space: nowrap; } /* a line may only break between the three */
+  .hero-title .is-count { color: var(--accent-text); }
+  .hero-title .is-settle { color: var(--gold-text); }
+  .hero-lede { max-width: 25em; font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.22rem); line-height: 1.6; color: var(--text-muted); text-wrap: balance; }
+  .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(2px, 0.8vh, 8px); }
+  .hero-ctas .btn { min-height: 52px; padding-inline: 24px; font-size: 1.02rem; }
+
+  @media (max-width: 767px) {
+    .hero { --header: 61px; }
+    .hero-table { --rx: min(50% - 32px, 300px); --ry: clamp(84px, 16vh - 16px, 130px); --tilt: 0.46; --av: 46px; --pot: clamp(150px, min(51vw, 27vh), 290px); --disc: 25px; --rim: 10px; }
+    .hero-table .stack.is-back { --in: 0.9; }
+    .hero-table .seat-tag { font-size: 0.86rem; line-height: 18px; }
+  }
+
+  /* Coming back (the intro has already played): the words are simply there, the box settles on the table */
+  html.is-back .pot { animation: pot-settle var(--t-arc) var(--spring-soft) backwards; }
+  html.is-back .hero .seat-av, html.is-back .hero .discs { animation: seat-in var(--t-scene) var(--spring-soft) calc(80ms + var(--i, 0) * 50ms) backwards; }
+  @keyframes pot-settle { from { transform: translateY(-16px); } }
+  @keyframes seat-in { from { opacity: 0; transform: scale(0.6); } }
+
+  /* The wordmark on its way from the intro to the header, and the coin rain (hero.js) */
+  .fly { position: fixed; z-index: 2; /* behind the box (3) */ aspect-ratio: auto; transform-origin: 0 0; pointer-events: none; }
+  .coin-rain { position: absolute; inset: calc(var(--header) * -1) 0 0; z-index: 6; width: 100%; height: calc(100% + var(--header)); pointer-events: none; }
+
+  /* ---- Startup (driven by the script below) -----------------------------------------------------------
+     intro-veil      a first visit: the intro's own background covers the page from its first paint until the
+                     intro mounts over it, while the page gets ready underneath
+     styles-pending  the stylesheets are still loading: the first screen is styled right here, so only what
+                     needs them waits (.needs-css, dialogs)
+     intro-out       the intro is leaving: its overlay fades and the page shows through
+     boot-app, boot-tool  a signed-in visitor, or a guest opening a tool's address: the home page stays out of
+                     sight until app.js and hub.js have put up the right view */
   html.intro-veil::after {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 2147482999; /* just under the intro (2147483000), over everything on the page */
-    background: radial-gradient(circle at 50% 42%, #FFE9CC, #FFF7EC 68%);
+    background: radial-gradient(circle at 50% 46%, var(--glow), var(--bg) 62%);
   }
-  /* A first visit doesn't wait for the stylesheets (the intro has its own styles), so until they are in
-     the unstyled page is not rendered; the veil only lifts over a styled page. */
-  html.styles-pending body > *:not(#gatta-intro) { display: none !important; }
-  html.intro-lifting::after { opacity: 0; transition: opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-  @media (prefers-color-scheme: dark) {
-    html.intro-veil { background: #0A1614; }
-    html.intro-veil::after { background: radial-gradient(circle at 50% 42%, #123430, #0A1614 68%); }
+  html.intro-lifting::after { opacity: 0; transition: opacity var(--t-ui) linear !important; }
+  html.intro-out #gatta-intro { opacity: 0; pointer-events: none; transition: opacity var(--t-ui) linear !important; } /* a fade, so reduced motion keeps it */
+  html.styles-pending :is(.needs-css, .modal-overlay) { display: none !important; }
+  html.boot-app #view-auth, html.boot-tool #home-hub { display: none !important; }
+
+  /* Touch screens: bigger targets */
+  @media (pointer: coarse) { :root { --control-h: 48px; --control-h-sm: 44px; } }
+  @media (max-width: 640px) {
+    .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
+    .app-header .brand-latin { display: none; } /* the controls need the room */
+  }
+  @media (max-width: 380px) { .app-header .brand-word { height: 23px; } }
+  @media (max-width: 359px) { /* 44px controls and the name only fit with tighter spacing */
+    .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
+    .app-header-actions { gap: 4px; }
+    .lang-toggle { padding: 2px; gap: 0; }
+    .lang-toggle-option { padding: 0 5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .btn:not(:disabled):hover, .icon-toggle:hover, .lang-toggle:hover, .seat-add .seat-av:hover { transform: none !important; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   }
 </style>
 <script>
-  /* Apply theme + language before first paint (avoids a light→dark / RTL→LTR flash) */
+  /* Before the first paint: theme, language, and which page this visitor is about to see. Then the hand-off
+     between the intro and the page: the intro plays over the page, which is already there underneath, and when
+     it leaves the page takes over from its last frame (hero.js), or simply fades in. gatta-intro.js itself is
+     only ever played and watched, never changed. */
   (function () {
-    var root = document.documentElement;
-    try {
-      var saved = localStorage.getItem('gatta_theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      root.setAttribute('data-theme', theme);
-      if (localStorage.getItem('gatta_lang') === 'en') {
-        root.lang = 'en';
-        root.dir = 'ltr';
-      }
-    } catch (e) {
-      root.setAttribute('data-theme', 'light');
+    var root = document.documentElement, waiting = [], left = false, settled = false;
+    function saved(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+    var member = !!(saved('localStorage', 'gatta_token') && saved('localStorage', 'gatta_user'));
+    var tool = !member && /^#\/tools\//.test(location.hash);
+    var home = !member && !tool;                              // its first screen is styled in this file
+    var first = !saved('sessionStorage', 'gattaIntroSeen');   // the intro plays once a session
+    var styled = !first && !home;                             // only then do the stylesheets hold the first paint
+
+    root.setAttribute('data-theme', saved('localStorage', 'gatta_theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    if (saved('localStorage', 'gatta_lang') === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+    if (member) root.classList.add('boot-app');
+    if (tool) root.classList.add('boot-tool');
+    if (first) root.classList.add('intro-veil');
+    else if (home) root.classList.add('is-back');
+    if (!styled) root.classList.add('styles-pending');
+
+    function showing() { return !!document.getElementById('gatta-intro'); }
+    function whenReady(fn) { if (home || styled) fn(); else waiting.push(fn); }
+    function settle() {
+      if (settled) return;
+      settled = true;
+      root.classList.remove('intro-veil', 'intro-lifting', 'intro-out');
+      root.classList.add('intro-settled');
+      window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
     }
-  })();
-  /* Startup order: on the first visit of a session the intro plays over the page, the page is revealed
-     once it has unmounted, and only then does the hero's sample bill («عشاء الخميس») start.
-     intro-veil paints the intro's first frame (styled above) until the intro mounts over it, while the
-     page gets ready underneath; intro-lifting fades the veil once the intro has unmounted; and
-     intro-hold keeps the hero's entrance paused until everything has settled. */
-  (function () {
-    var root = document.documentElement, settled = false, timer = 0, willPlay = true;
-    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    try { willPlay = !sessionStorage.getItem('gattaIntroSeen'); } catch (e) {}
-    root.classList.add('intro-hold');
-    if (willPlay) root.classList.add('intro-veil');
-    /* The stylesheets report here (see the loader below). Anything that would reveal the page goes through
-       whenStyled(), so a slow connection keeps the veil, never an unstyled page. */
-    var styled = !willPlay, waiting = [];
-    if (willPlay) root.classList.add('styles-pending');
-    function whenStyled(fn) { if (styled) fn(); else waiting.push(fn); }
-    window.gattaStyles = {
-      blocking: !willPlay,
-      ready: function () {
+    /* No hand-off happened (the intro didn't play, or the page wasn't ready in time): fade the veil away */
+    function lift() {
+      if (settled) return;
+      if (!root.classList.contains('intro-veil')) { settle(); return; }
+      requestAnimationFrame(function () { // a frame first, so the page under the veil has been painted
+        root.classList.add('intro-lifting');
+        setTimeout(settle, 260);
+      });
+    }
+    /* The intro is leaving. Its overlay stays opaque until it is removed, so the page fades it out right now:
+       over the hero, which starts where the intro ends, or over whatever else is open. */
+    function leave(landing) {
+      if (left || settled) return;
+      left = true;
+      whenReady(function () {
+        if (!showing()) return; // it has already gone: gatta-intro:end lifts the veil
+        var hero = home && landing && window.Gatta && window.Gatta.hero;
+        if (hero) { try { hero.land(document.getElementById('gatta-intro')); } catch (e) { /* a plain fade, then */ } }
+        root.classList.add('intro-out');
+        root.classList.remove('intro-veil');
+      });
+    }
+    /* Its exit starts 3.5 s after it does (1.2 s in its reduced-motion version), or when the visitor skips it.
+       Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip. */
+    window.addEventListener('gatta-intro:start', function () {
+      var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced');
+      setTimeout(leave, calm ? 1200 : 3500, !calm);
+      if (window.MutationObserver) new MutationObserver(function () {
+        if (intro.classList.contains('gt-skip')) leave(false);
+      }).observe(intro, { attributes: true, attributeFilter: ['class'] });
+    });
+    window.addEventListener('gatta-intro:end', function () { whenReady(lift); });
+
+    window.gattaStartup = {
+      first: first, home: home, blocking: styled,
+      styled: function () { // the stylesheets are in
         if (styled) return;
         styled = true;
         root.classList.remove('styles-pending');
         waiting.splice(0).forEach(function (fn) { fn(); });
-      }
+      },
+      play: function () { // the intro has downloaded; the veil is painted first, so the screen is never blank
+        function go() { if (settled || window.GattaIntro.play({ theme: root.getAttribute('data-theme') }) === false) whenReady(lift); }
+        if (document.hidden || !window.performance || performance.getEntriesByType('paint').length) go();
+        else requestAnimationFrame(function () { setTimeout(go); });
+      },
+      skip: function () { whenReady(lift); } // the intro couldn't be loaded
     };
-    function settle() {
-      if (!styled) { whenStyled(settle); return; }
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      root.classList.remove('intro-veil', 'intro-lifting', 'intro-hold');
-      root.classList.add('intro-settled');
-      window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
-    }
-    function introShowing() { return !!document.getElementById('gatta-intro'); }
-    function lift() {
-      if (settled) return;
-      if (reduce) { settle(); return; }
-      /* one frame first, so the page under the veil has been painted before it starts to show */
-      requestAnimationFrame(function () {
-        root.classList.add('intro-lifting');
-        timer = setTimeout(settle, 460);
-      });
-    }
-    window.addEventListener('gatta-intro:end', function () { whenStyled(lift); });
-    /* The intro is the first deferred script, so by DOMContentLoaded it has mounted if it is going to.
-       If it did not (already seen, failed to load, or blocked), the page is revealed straight away. */
-    document.addEventListener('DOMContentLoaded', function () { if (!introShowing()) settle(); });
-    window.addEventListener('error', function (e) {
-      var el = e.target;
-      if (el && el.tagName === 'SCRIPT' && /gatta-intro/.test(el.src || '') && !introShowing()) settle();
-    }, true);
-    setTimeout(function () { if (!introShowing()) settle(); }, 8000); /* never leave the page held */
+    if (!first) whenReady(settle);
+    setTimeout(function () { if (!showing()) settle(); }, 8000); // never leave the page covered
+    window.addEventListener('load', function () { root.classList.remove('boot-app', 'boot-tool'); });
   })();
 </script>
-<!-- Stylesheets, in cascade order. When the intro is going to play they neither block the first paint nor
-     compete with the intro's download: they start once it has started (or once it's clear it won't), and
-     the veil waits for them. On every other load they block as usual, so the page never flashes unstyled.
+<!-- Stylesheets, in cascade order. On the guest home page the first screen is styled above, so they never
+     block it; on a first visit they also wait until the intro has started, so nothing competes with its
+     download. Signed-in pages and tools need them for the first paint, so there they block as usual.
      forgot-password.css and group-tools.css are not part of any first view, so they never block. -->
 <script>
   (function () {
-    var loader = window.gattaStyles, left = 0, started = false, html = '';
-    loader.loaded = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) loader.ready(); };
-    [['styles.css?v=e169ef4aba', 1], ['quick-calc.css?v=2f7eff08b7', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=3781f0d090', 1], ['scenes.css?v=b1607f7513', 1]].forEach(function (s) {
-      if (loader.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
-      else { left++; html += '<link rel="stylesheet" data-href="' + s[0] + '" media="print" onload="gattaStyles.loaded(this)" onerror="gattaStyles.loaded(this)">'; }
+    var start = window.gattaStartup, root = document.documentElement, left = 0, started = false, html = '';
+    start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
+    [['styles.css?v=0532f5fe2d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=61db4d5fd9', 1], ['scenes.css?v=b1607f7513', 1]].forEach(function (s) {
+      if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
+      else { left++; html += '<link rel="stylesheet" ' + (start.first ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
+    /* Coming back: the first screen's fonts, so its words don't change shape */
+    if (!start.first && start.home) (root.lang === 'en'
+      ? ['fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b', 'fonts/tajawal-400-latin.woff2?v=b081f7bf79', 'fonts/tajawal-700-latin.woff2?v=de8f431c14']
+      : ['fonts/baloo-bhaijaan-2-800-arabic.woff2?v=6607c57381', 'fonts/tajawal-400-arabic.woff2?v=6c9081fd00', 'fonts/tajawal-700-arabic.woff2?v=fa5e723266']
+    ).forEach(function (f) { html += '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + f + '">'; });
+    /* Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). High
+       priority: it is the first thing a visitor sees. Once it has played, the rest of the session doesn't
+       download it again. */
+    if (start.first) html += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+      '<script src="gatta-intro/gatta-intro.js?v=602903882d" defer fetchpriority="high" data-autoplay="false" data-dir="auto" data-once="session" onload="gattaStartup.play()" onerror="gattaStartup.skip()"><\/script>';
     document.write(html); /* parser-inserted on purpose: only those can block the first paint when they should */
-    if (loader.blocking) return;
-    function start() {
+    if (start.blocking || !start.first) return;
+    function load() {
       if (started) return;
       started = true;
       document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); });
     }
-    window.addEventListener('gatta-intro:start', start);
-    window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') start(); }, true);
-    document.addEventListener('DOMContentLoaded', start);
-    setTimeout(start, 2500); /* a very slow intro download doesn't hold the page's styles back */
+    window.addEventListener('gatta-intro:start', load);
+    window.addEventListener('gatta:intro-settled', load);
+    window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') load(); }, true);
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
+    setTimeout(load, 2500); /* a very slow intro download doesn't hold the page's styles back */
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=e169ef4aba"><link rel="stylesheet" href="quick-calc.css?v=2f7eff08b7"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=3781f0d090"><link rel="stylesheet" href="scenes.css?v=b1607f7513"></noscript>
-<!-- Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). Plays once per browser session.
-     High priority: it is the first thing a visitor sees, so it downloads ahead of the app's own scripts. -->
-<script src="gatta-intro/gatta-intro.js?v=602903882d" defer fetchpriority="high" data-theme="auto" data-dir="auto" data-once="session"></script>
+<noscript><link rel="stylesheet" href="styles.css?v=0532f5fe2d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=61db4d5fd9"><link rel="stylesheet" href="scenes.css?v=b1607f7513"></noscript>
 </head>
 <body>
 
@@ -526,7 +943,8 @@
   <symbol id="g-coin" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#A06A1F"/><circle cx="100" cy="100" r="95" fill="url(#gcr)"/><circle cx="100" cy="100" r="92" fill="none" stroke="#8A520F" stroke-opacity=".38" stroke-width="4" stroke-dasharray="1.4 3.47"/><circle cx="100" cy="100" r="76" fill="none" stroke="#FFE6A0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 19.9"/><circle cx="100" cy="100" r="62" fill="#6E7A80"/><circle cx="100" cy="100" r="60" fill="url(#gcs)"/><circle cx="100" cy="100" r="53" fill="none" stroke="#8D999E" stroke-opacity=".7" stroke-width="1.6"/><use href="#g-word" x="57" y="80" width="86" height="44" fill="#6A787E"/></symbol>
   <symbol id="g-note" viewBox="0 0 320 160"><rect width="320" height="160" rx="5" fill="#063F39"/><rect x="11" y="11" width="298" height="138" fill="none" stroke="#F4ECD8" stroke-width="15"/><rect x="11" y="11" width="298" height="138" fill="none" stroke="#0EA99A" stroke-width="15" stroke-dasharray="3 9"/><rect x="11" y="11" width="298" height="138" fill="none" stroke="#063F39" stroke-width="7" stroke-dasharray="8 4" stroke-dashoffset="4"/><rect x="20" y="20" width="280" height="120" fill="url(#gnp)"/><circle cx="90" cy="80" r="38" fill="#fff" fill-opacity=".7" stroke="#4FA99D" stroke-width="2.5"/><path d="M172 20v120" stroke="#4FA99D" stroke-width="4" stroke-dasharray="6 5"/><use href="#g-word" x="61" y="65" width="58" height="30" fill="#08806F"/><use href="#g-word" x="196" y="58" width="88" height="45" fill="#08806F"/></symbol>
   <symbol id="g-runner" viewBox="-280 -1 560 40"><path d="M-240.1 2.1h-11M240.1 2.1h11M-243.4 7.3h-14M243.4 7.3h14M-246.7 12.6h-11M246.7 12.6h11M-250 17.9h-14M250 17.9h14M-253.3 23.4h-11M253.3 23.4h11M-256.6 29h-14M256.6 29h14M-259.9 34.7h-11M259.9 34.7h11" fill="none" stroke="var(--sadu-rule)" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M-238.8 0L238.8 0L261.3 37L-261.3 37Z" fill="var(--sadu-cream)"/><path d="M-241.2 3.9L-215.8 3.9L-233 11.4ZM-258.8 32.7L-231.5 32.7L-240.7 24.7ZM-215.8 3.9L-190.4 3.9L-207.1 11.4ZM-231.5 32.7L-204.3 32.7L-213.9 24.7ZM-190.4 3.9L-165 3.9L-181.2 11.4ZM-204.3 32.7L-177.1 32.7L-187.2 24.7ZM-165 3.9L-139.7 3.9L-155.3 11.4ZM-177.1 32.7L-149.8 32.7L-160.5 24.7ZM-139.7 3.9L-114.3 3.9L-129.4 11.4ZM-149.8 32.7L-122.6 32.7L-133.7 24.7ZM-114.3 3.9L-88.9 3.9L-103.6 11.4ZM-122.6 32.7L-95.3 32.7L-107 24.7ZM-88.9 3.9L-63.5 3.9L-77.7 11.4ZM-95.3 32.7L-68.1 32.7L-80.2 24.7ZM-63.5 3.9L-38.1 3.9L-51.8 11.4ZM-68.1 32.7L-40.9 32.7L-53.5 24.7ZM-38.1 3.9L-12.7 3.9L-25.9 11.4ZM-40.9 32.7L-13.6 32.7L-26.7 24.7ZM-12.7 3.9L12.7 3.9L0 11.4ZM-13.6 32.7L13.6 32.7L0 24.7ZM12.7 3.9L38.1 3.9L25.9 11.4ZM13.6 32.7L40.9 32.7L26.7 24.7ZM38.1 3.9L63.5 3.9L51.8 11.4ZM40.9 32.7L68.1 32.7L53.5 24.7ZM63.5 3.9L88.9 3.9L77.7 11.4ZM68.1 32.7L95.3 32.7L80.2 24.7ZM88.9 3.9L114.3 3.9L103.6 11.4ZM95.3 32.7L122.6 32.7L107 24.7ZM114.3 3.9L139.7 3.9L129.4 11.4ZM122.6 32.7L149.8 32.7L133.7 24.7ZM139.7 3.9L165 3.9L155.3 11.4ZM149.8 32.7L177.1 32.7L160.5 24.7ZM165 3.9L190.4 3.9L181.2 11.4ZM177.1 32.7L204.3 32.7L187.2 24.7ZM190.4 3.9L215.8 3.9L207.1 11.4ZM204.3 32.7L231.5 32.7L213.9 24.7ZM215.8 3.9L241.2 3.9L233 11.4ZM231.5 32.7L258.8 32.7L240.7 24.7Z" fill="var(--sadu-teal)"/><path d="M-238.8 0L238.8 0L241.2 3.9L-241.2 3.9ZM-258.8 32.7L258.8 32.7L261.3 37L-261.3 37ZM-233.2 11.7L-223.7 17.9L-240.5 24.3L-250 17.9ZM-207.3 11.7L-197.4 17.9L-213.7 24.3L-223.7 17.9ZM-181.4 11.7L-171.1 17.9L-187 24.3L-197.4 17.9ZM-155.5 11.7L-144.7 17.9L-160.3 24.3L-171.1 17.9ZM-129.6 11.7L-118.4 17.9L-133.6 24.3L-144.7 17.9ZM-103.7 11.7L-92.1 17.9L-106.9 24.3L-118.4 17.9ZM-77.7 11.7L-65.8 17.9L-80.2 24.3L-92.1 17.9ZM-51.8 11.7L-39.5 17.9L-53.4 24.3L-65.8 17.9ZM-25.9 11.7L-13.2 17.9L-26.7 24.3L-39.5 17.9ZM0 11.7L13.2 17.9L0 24.3L-13.2 17.9ZM25.9 11.7L39.5 17.9L26.7 24.3L13.2 17.9ZM51.8 11.7L65.8 17.9L53.4 24.3L39.5 17.9ZM77.7 11.7L92.1 17.9L80.2 24.3L65.8 17.9ZM103.7 11.7L118.4 17.9L106.9 24.3L92.1 17.9ZM129.6 11.7L144.7 17.9L133.6 24.3L118.4 17.9ZM155.5 11.7L171.1 17.9L160.3 24.3L144.7 17.9ZM181.4 11.7L197.4 17.9L187 24.3L171.1 17.9ZM207.3 11.7L223.7 17.9L213.7 24.3L197.4 17.9ZM233.2 11.7L250 17.9L240.5 24.3L223.7 17.9Z" fill="var(--sadu-rule)"/><path d="M-235.1 15L-230.7 17.9L-238.5 20.9L-243 17.9ZM-209 15L-204.4 17.9L-212 20.9L-216.7 17.9ZM-182.9 15L-178.1 17.9L-185.5 20.9L-190.4 17.9ZM-156.8 15L-151.8 17.9L-159 20.9L-164 17.9ZM-130.6 15L-125.4 17.9L-132.5 20.9L-137.7 17.9ZM-104.5 15L-99.1 17.9L-106 20.9L-111.4 17.9ZM-78.4 15L-72.8 17.9L-79.5 20.9L-85.1 17.9ZM-52.3 15L-46.5 17.9L-53 20.9L-58.8 17.9ZM-26.1 15L-20.2 17.9L-26.5 20.9L-32.5 17.9ZM0 15L6.1 17.9L0 20.9L-6.1 17.9ZM26.1 15L32.5 17.9L26.5 20.9L20.2 17.9ZM52.3 15L58.8 17.9L53 20.9L46.5 17.9ZM78.4 15L85.1 17.9L79.5 20.9L72.8 17.9ZM104.5 15L111.4 17.9L106 20.9L99.1 17.9ZM130.6 15L137.7 17.9L132.5 20.9L125.4 17.9ZM156.8 15L164 17.9L159 20.9L151.8 17.9ZM182.9 15L190.4 17.9L185.5 20.9L178.1 17.9ZM209 15L216.7 17.9L212 20.9L204.4 17.9ZM235.1 15L243 17.9L238.5 20.9L230.7 17.9Z" fill="var(--sadu-heart)"/></symbol>
-  <symbol id="g-box" viewBox="-172 -140 344 180"><use href="#g-back"/><path d="M-123 -109.2L18.5 -132L123.1 -109L-23.9 -79.6Z" fill="#5FA99D"/><g clip-path="url(#g-heap)"><use href="#g-note" width="320" height="160" transform="matrix(-.028 -.039 .187 -.003 3.3 -110.9)"/><use href="#g-note" width="320" height="160" transform="matrix(.145 -.035 .155 .035 -65 -90.2)"/><use href="#g-note" width="320" height="160" transform="matrix(.099 -.044 .194 .027 -29.7 -82.3)"/><use href="#g-note" width="320" height="160" transform="matrix(0 -.038 .186 .003 3.2 -114.4)"/><use href="#g-note" width="320" height="160" transform="matrix(.005 -.046 .206 .003 -36.5 -92.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.117 -.029 .16 .03 68.7 -107.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.192 -.007 .035 .041 -72.9 -112.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.173 -.017 .082 .036 -90.2 -114.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.159 -.027 .136 .039 -7.3 -95.5)"/><use href="#g-note" width="320" height="160" transform="matrix(.079 -.04 .188 .021 -4.5 -97.2)"/><use href="#g-note" width="320" height="160" transform="matrix(.181 .014 -.062 .037 -50.1 -120)"/><use href="#g-note" width="320" height="160" transform="matrix(-.033 -.043 .196 -.002 35.9 -101.3)"/><use href="#g-note" width="320" height="160" transform="matrix(.203 .002 .021 .044 52.1 -108)"/><use href="#g-note" width="320" height="160" transform="matrix(.194 -.008 .047 .043 -35.1 -108)"/><use href="#g-note" width="320" height="160" transform="matrix(.157 -.028 .141 .039 15.6 -94.1)"/><use href="#g-note" width="320" height="160" transform="matrix(-.027 -.042 .196 0 57.3 -103.1)"/><use href="#g-note" width="320" height="160" transform="matrix(.16 -.028 .127 .036 -92 -99.4)"/><use href="#g-note" width="320" height="160" transform="matrix(-.019 -.035 .178 -.001 11.8 -122.8)"/><use href="#g-note" width="320" height="160" transform="matrix(.172 -.011 .075 .036 30.1 -120.8)"/><use href="#g-note" width="320" height="160" transform="matrix(.068 -.037 .185 .02 40.5 -105.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.189 .01 -.021 .038 51 -121.8)"/><use href="#g-note" width="320" height="160" transform="matrix(-.045 -.039 .185 -.004 57.2 -110.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.025 -.041 .195 .009 9.8 -104.4)"/><use href="#g-note" width="320" height="160" transform="matrix(.203 0 -.002 .045 -103.4 -106.1)"/><use href="#g-note" width="320" height="160" transform="matrix(.191 -.003 .018 .04 -71.8 -116.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.127 -.034 .16 .03 -37.1 -97.9)"/><use href="#g-note" width="320" height="160" transform="matrix(.165 -.02 .11 .038 -0.7 -107.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.192 .004 -.016 .04 -69.3 -117.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.101 .027 -.108 .019 5.8 -105.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.145 .004 -.019 .03 -86.8 -113.9)"/><use href="#g-coin" width="200" height="200" transform="matrix(.007 .025 -.095 .001 -64.1 -119.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.042 .027 -.096 .008 -93.2 -106.9)"/><use href="#g-coin" width="200" height="200" transform="matrix(.041 .027 -.133 .006 23.9 -130.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.153 -.007 .038 .028 4.9 -108.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.147 -.013 .047 .028 -95.9 -104.7)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.061 .031 -.114 -.012 -25.7 -100)"/><use href="#g-coin" width="200" height="200" transform="matrix(.111 -.008 .047 .021 -15.2 -128.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.096 .025 -.096 .018 -49.6 -107.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(.034 .038 -.136 .005 -5.5 -95.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(.161 -.008 .027 .03 -96.6 -108.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.001 .03 -.132 -.002 13.3 -120.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.082 .028 -.137 -.019 56.4 -114.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(.091 .027 -.097 .017 17.5 -99.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.014 .034 -.116 -.005 25.4 -96.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.155 .014 -.049 .026 -52.3 -112.9)"/></g><use href="#g-note" width="320" height="160" transform="matrix(.146 -.024 .125 .03 -54.2 -122)"/><use href="#g-note" width="320" height="160" transform="matrix(.142 -.024 .134 .03 -6.8 -123.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.131 -.022 .105 .028 -71.7 -112.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(.12 -.02 .109 .026 -15.6 -122.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.127 -.021 .111 .027 -35.2 -120.4)"/><use href="#g-coin" width="200" height="200" transform="matrix(.119 -.021 .117 .027 22.8 -116.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.135 -.024 .115 .031 -47.2 -105.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.127 -.022 .118 .027 -5.6 -122.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.13 -.021 .112 .026 -38 -129.5)"/><use href="#g-front"/></symbol>
+  <symbol id="g-box-in" viewBox="-172 -140 344 180"><g id="g-in"><use href="#g-back"/><path d="M-123 -109.2L18.5 -132L123.1 -109L-23.9 -79.6Z" fill="#5FA99D"/><g clip-path="url(#g-heap)"><use href="#g-note" width="320" height="160" transform="matrix(-.028 -.039 .187 -.003 3.3 -110.9)"/><use href="#g-note" width="320" height="160" transform="matrix(.145 -.035 .155 .035 -65 -90.2)"/><use href="#g-note" width="320" height="160" transform="matrix(.099 -.044 .194 .027 -29.7 -82.3)"/><use href="#g-note" width="320" height="160" transform="matrix(0 -.038 .186 .003 3.2 -114.4)"/><use href="#g-note" width="320" height="160" transform="matrix(.005 -.046 .206 .003 -36.5 -92.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.117 -.029 .16 .03 68.7 -107.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.192 -.007 .035 .041 -72.9 -112.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.173 -.017 .082 .036 -90.2 -114.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.159 -.027 .136 .039 -7.3 -95.5)"/><use href="#g-note" width="320" height="160" transform="matrix(.079 -.04 .188 .021 -4.5 -97.2)"/><use href="#g-note" width="320" height="160" transform="matrix(.181 .014 -.062 .037 -50.1 -120)"/><use href="#g-note" width="320" height="160" transform="matrix(-.033 -.043 .196 -.002 35.9 -101.3)"/><use href="#g-note" width="320" height="160" transform="matrix(.203 .002 .021 .044 52.1 -108)"/><use href="#g-note" width="320" height="160" transform="matrix(.194 -.008 .047 .043 -35.1 -108)"/><use href="#g-note" width="320" height="160" transform="matrix(.157 -.028 .141 .039 15.6 -94.1)"/><use href="#g-note" width="320" height="160" transform="matrix(-.027 -.042 .196 0 57.3 -103.1)"/><use href="#g-note" width="320" height="160" transform="matrix(.16 -.028 .127 .036 -92 -99.4)"/><use href="#g-note" width="320" height="160" transform="matrix(-.019 -.035 .178 -.001 11.8 -122.8)"/><use href="#g-note" width="320" height="160" transform="matrix(.172 -.011 .075 .036 30.1 -120.8)"/><use href="#g-note" width="320" height="160" transform="matrix(.068 -.037 .185 .02 40.5 -105.7)"/><use href="#g-note" width="320" height="160" transform="matrix(.189 .01 -.021 .038 51 -121.8)"/><use href="#g-note" width="320" height="160" transform="matrix(-.045 -.039 .185 -.004 57.2 -110.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.025 -.041 .195 .009 9.8 -104.4)"/><use href="#g-note" width="320" height="160" transform="matrix(.203 0 -.002 .045 -103.4 -106.1)"/><use href="#g-note" width="320" height="160" transform="matrix(.191 -.003 .018 .04 -71.8 -116.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.127 -.034 .16 .03 -37.1 -97.9)"/><use href="#g-note" width="320" height="160" transform="matrix(.165 -.02 .11 .038 -0.7 -107.6)"/><use href="#g-note" width="320" height="160" transform="matrix(.192 .004 -.016 .04 -69.3 -117.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.101 .027 -.108 .019 5.8 -105.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.145 .004 -.019 .03 -86.8 -113.9)"/><use href="#g-coin" width="200" height="200" transform="matrix(.007 .025 -.095 .001 -64.1 -119.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.042 .027 -.096 .008 -93.2 -106.9)"/><use href="#g-coin" width="200" height="200" transform="matrix(.041 .027 -.133 .006 23.9 -130.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.153 -.007 .038 .028 4.9 -108.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.147 -.013 .047 .028 -95.9 -104.7)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.061 .031 -.114 -.012 -25.7 -100)"/><use href="#g-coin" width="200" height="200" transform="matrix(.111 -.008 .047 .021 -15.2 -128.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.096 .025 -.096 .018 -49.6 -107.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(.034 .038 -.136 .005 -5.5 -95.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(.161 -.008 .027 .03 -96.6 -108.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.001 .03 -.132 -.002 13.3 -120.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.082 .028 -.137 -.019 56.4 -114.8)"/><use href="#g-coin" width="200" height="200" transform="matrix(.091 .027 -.097 .017 17.5 -99.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(-.014 .034 -.116 -.005 25.4 -96.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.155 .014 -.049 .026 -52.3 -112.9)"/></g><use href="#g-note" width="320" height="160" transform="matrix(.146 -.024 .125 .03 -54.2 -122)"/><use href="#g-note" width="320" height="160" transform="matrix(.142 -.024 .134 .03 -6.8 -123.3)"/><use href="#g-coin" width="200" height="200" transform="matrix(.131 -.022 .105 .028 -71.7 -112.5)"/><use href="#g-coin" width="200" height="200" transform="matrix(.12 -.02 .109 .026 -15.6 -122.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.127 -.021 .111 .027 -35.2 -120.4)"/><use href="#g-coin" width="200" height="200" transform="matrix(.119 -.021 .117 .027 22.8 -116.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.135 -.024 .115 .031 -47.2 -105.2)"/><use href="#g-coin" width="200" height="200" transform="matrix(.127 -.022 .118 .027 -5.6 -122.1)"/><use href="#g-coin" width="200" height="200" transform="matrix(.13 -.021 .112 .026 -38 -129.5)"/></g></symbol>
+  <symbol id="g-box" viewBox="-172 -140 344 180"><use href="#g-in"/><use href="#g-front"/></symbol>
   <symbol id="g-box-empty" viewBox="-172 -140 344 180"><use href="#g-back"/><path d="M-126 -115L18.6 -137.5L126.3 -114.6L-24.2 -85.3Z" fill="#063F39" opacity=".42"/><use href="#g-front"/></symbol>
   <symbol id="g-box-front" viewBox="-172 -140 344 180"><use href="#g-front"/></symbol>
 </svg>
@@ -539,7 +957,7 @@
   <!-- ============================================================ -->
   <!-- AUTH VIEW -->
   <!-- ============================================================ -->
-  <section id="view-auth" class="view view-auth view-home">
+  <section id="view-auth" class="view view-home">
     <header class="app-header home-header">
       <div class="app-header-inner">
         <div class="app-header-brand">
@@ -549,79 +967,67 @@
           </span>
         </div>
         <div class="app-header-actions">
-          <button class="icon-toggle theme-toggle" id="theme-toggle-auth" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel">
+          <button class="lang-toggle lang-one" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي (EN)" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic (عربي)">
+            <span class="lang-toggle-option" data-lang="ar" lang="ar">عربي</span>
+            <span class="lang-toggle-option" data-lang="en" lang="en">EN</span>
+          </button>
+          <button class="icon-toggle theme-toggle" id="theme-toggle-auth" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel" data-en="Toggle dark mode">
             <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button class="lang-toggle" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي" data-i18n-aria-label="switchLangLabel">
-            <span class="lang-toggle-option" data-lang="ar">AR</span>
-            <span class="lang-toggle-sep" aria-hidden="true">/</span>
-            <span class="lang-toggle-option" data-lang="en">EN</span>
+          <button class="icon-toggle sound-toggle" type="button" aria-pressed="false" aria-label="الصوت" data-i18n-aria-label="soundLabel" data-en="Sound">
+            <svg class="sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>
+            <svg class="sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>
           </button>
-          <button type="button" class="btn btn-ghost btn-sm home-auth-btn" data-open-auth="login" data-i18n="loginTab">تسجيل الدخول</button>
-          <button type="button" class="btn btn-primary btn-sm home-auth-btn home-signup-btn" data-open-auth="register" data-i18n="registerTab">حساب جديد</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-auth="login" data-i18n="loginSubmit" data-en="Log In">دخول</button>
         </div>
       </div>
     </header>
 
     <main class="home-main">
       <div id="home-hub">
-        <!-- Intro restored from the pre-hub home page (brand, tagline, calculator link) -->
-        <div class="auth-card home-intro">
-          <div class="auth-brand">
-            <svg class="box-art brand-box" aria-hidden="true" focusable="false"><use href="#g-box"/></svg>
-            <h1 class="brand brand-stacked"><span class="sr-only">قطّة</span><svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg><svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg></h1>
-            <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
-            <a href="#quick-calc" class="btn qc-jump" id="qc-jump">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
-              <span data-i18n="qcJumpCta">احسب القطّة الحين</span>
-            </a>
-          </div>
-
-          <!-- The idea in one picture (decorative): a bill torn into four shares, the transfer it
-               leaves as a ticket, and the stamp once it's paid -->
-          <div class="hero-scene" aria-hidden="true">
-            <div class="hero-receipt receipt">
-              <p class="hero-receipt-title" data-i18n="heroBillTitle">عشاء الخميس</p>
-              <dl class="hero-lines">
-                <div><dt data-i18n="heroItem1">مشاوي</dt><dd>240.00</dd></div>
-                <div><dt data-i18n="heroItem2">عصيرات</dt><dd>60.00</dd></div>
-                <div><dt data-i18n="heroItem3">حلا</dt><dd>80.00</dd></div>
-              </dl>
-              <p class="hero-total"><span data-i18n="receiptTotal">الإجمالي</span><span class="hero-amt">380.00 <span data-i18n="currency">ر.س</span></span></p>
-              <div class="hero-ribbon"><span></span><span></span><span></span><span></span></div>
-              <p class="hero-each"><span data-i18n="heroEach">على كل واحد</span><span class="hero-amt">95.00 <span data-i18n="currency">ر.س</span></span></p>
-            </div>
-            <div class="hero-ticket ticket is-in">
-              <div class="ticket-main">
-                <div class="ticket-route">
-                  <div class="ticket-party">
-                    <span class="ticket-label" data-i18n="ticketFrom">من</span>
-                    <span class="ticket-person"><span class="avatar-circle" data-i18n="heroInitial1">ر</span><span class="ticket-name" data-i18n="heroName1">ريم</span></span>
-                  </div>
-                  <span class="ticket-path"><span class="ticket-coin"></span></span>
-                  <div class="ticket-party ticket-party-to">
-                    <span class="ticket-label" data-i18n="ticketTo">إلى</span>
-                    <span class="ticket-person"><span class="avatar-circle avatar-you" data-i18n="heroInitial2">س</span><span class="ticket-name" data-i18n="heroName2">سارة</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="ticket-stub"><span class="ticket-amount">95.00 <span class="amt-cur" data-i18n="currency">ر.س</span></span></div>
-            </div>
-            <span class="stamp hero-stamp" data-i18n="stampSettled">خالص</span>
-          </div>
+      <!-- Hero: the box from the intro lands in the middle of a table of friends (hero.js). Everything here is in
+           its final place already; the hand-off only animates towards it. -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="table hero-table">
+          <span class="lamp" aria-hidden="true"></span>
+          <div class="table-top" aria-hidden="true"></div>
+          <svg class="runner" aria-hidden="true" focusable="false"><use href="#g-runner"/></svg>
+          <span class="stack" aria-hidden="true" style="--c:.906;--s:.423;--i:1"><span class="discs"><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i></span></span>
+          <span class="stack is-back" aria-hidden="true" style="--c:.766;--s:-.643;--i:2"><span class="discs"><i class="disc"></i><i class="disc"></i></span></span>
+          <span class="stack is-back" aria-hidden="true" style="--c:-.766;--s:-.643;--i:3"><span class="discs"><i class="disc"></i><i class="disc"></i></span></span>
+          <button type="button" class="pot" id="hero-pot" aria-label="حط ريال في القطّة" data-i18n-aria-label="heroPotLabel" data-en="Drop a riyal in the box">
+            <svg class="box-art" aria-hidden="true" focusable="false"><use href="#g-box-in"/></svg>
+            <span class="pot-coins"><span class="hop"><svg aria-hidden="true" focusable="false"><use href="#g-coin"/></svg></span><span class="hop"><svg aria-hidden="true" focusable="false"><use href="#g-coin"/></svg></span><span class="hop"><svg aria-hidden="true" focusable="false"><use href="#g-coin"/></svg></span></span>
+            <svg class="box-art" aria-hidden="true" focusable="false"><use href="#g-box-front"/></svg>
+          </button>
+          <ul class="seats" aria-hidden="true">
+            <li class="seat" style="--c:.906;--s:.423;--i:0"><span class="seat-av" data-i18n="heroInitial1" data-en="R">ر</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName1" data-en="Reem">ريم</span></span></li>
+            <li class="seat is-back" style="--c:.766;--s:-.643;--i:1"><span class="seat-av" data-i18n="heroInitial2" data-en="N">ن</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName2" data-en="Nawaf">نواف</span></span></li>
+            <li class="seat is-back" style="--c:-.766;--s:-.643;--i:2"><span class="seat-av" data-i18n="heroInitial3" data-en="S">س</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName3" data-en="Sara">سارة</span></span></li>
+            <li class="seat" style="--c:-.906;--s:.423;--i:3"><span class="seat-av" data-i18n="heroInitial4" data-en="F">ف</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName4" data-en="Fahad">فهد</span></span></li>
+          </ul>
+          <span class="seat seat-add" style="--c:0;--s:1;--i:4"><a class="seat-av" href="#quick-calc" aria-label="أضف شلّتك واحسبوها" data-i18n-aria-label="heroAddLabel" data-en="Add your friends and split it">+</a><span class="seat-tag" aria-hidden="true" data-i18n="heroAdd" data-en="Add">أضف</span></span>
         </div>
 
-        <!-- The four tools; guests keep their data in localStorage (hub.js) -->
-        <section class="home-tools" aria-labelledby="home-tools-title">
-          <div class="home-tools-head">
-            <h2 id="home-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
-            <p class="view-subtitle" data-i18n="toolsSubtitle">جرّبها الحين، ما تحتاج حساب.</p>
+        <div class="hero-text">
+          <h1 class="hero-title" id="hero-title"><span data-i18n="heroAct1" data-en="We pool,">نجمع،</span> <span class="is-count" data-i18n="heroAct2" data-en="we count,">نحسب،</span> <span class="is-settle" data-i18n="heroAct3" data-en="we settle.">ونسوّي.</span></h1>
+          <p class="hero-lede" data-i18n="heroLede" data-en="Gatta splits the cost of an outing fairly, so nobody pays more than their share.">قطّة تقسم مصاريف الطلعة بينكم بالعدل… ومحد يدفع أكثر من حقّه.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبوها الحين</a>
+            <button type="button" class="btn btn-ghost" data-open-auth="register" data-i18n="heroSignup" data-en="Create an account">حساب جديد</button>
           </div>
-          <div class="hub-grid" id="home-tools-grid"></div>
-          <p class="hub-guest-note" id="home-guest-note"></p>
-        </section>
+        </div>
+      </section>
+      <script>
+        /* In English the first screen is translated before it is painted; app.js does the rest of the page.
+           tests/static-copy.test.js keeps every copy here the same as the translations in app.js. */
+        if (document.documentElement.lang === 'en') document.querySelectorAll('[data-en]').forEach(function (el) {
+          if (el.hasAttribute('data-i18n-aria-label')) el.setAttribute('aria-label', el.getAttribute('data-en')); else el.textContent = el.getAttribute('data-en');
+        });
+      </script>
 
+        <div class="home-wrap needs-css">
     <!-- Quick Gatta calculator: no account needed, runs entirely in the browser (quick-calc.js) -->
     <section id="quick-calc" class="qc" aria-labelledby="qc-title">
       <header class="qc-header">
@@ -744,10 +1150,23 @@
         </div>
       </div>
     </section>
+        </div>
+
+        <div class="home-wrap needs-css">
+        <!-- The four tools; guests keep their data in localStorage (hub.js) -->
+        <section class="home-tools" aria-labelledby="home-tools-title">
+          <div class="home-tools-head">
+            <h2 id="home-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+            <p class="view-subtitle" data-i18n="toolsSubtitle">جرّبها الحين، ما تحتاج حساب.</p>
+          </div>
+          <div class="hub-grid" id="home-tools-grid"></div>
+          <p class="hub-guest-note" id="home-guest-note"></p>
+        </section>
+        </div>
       </div>
 
       <!-- A tool opened from the home page (#/tools/<id>), guest mode -->
-      <section id="guest-tool-view" class="guest-tool-view hidden">
+      <section id="guest-tool-view" class="guest-tool-view home-wrap needs-css hidden">
         <button class="btn-back" id="btn-back-home" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-back" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           <span data-i18n="backToHome">رجوع للرئيسية</span>
@@ -760,7 +1179,7 @@
   <!-- ============================================================ -->
   <!-- APP SHELL (Dashboard + Group Detail) -->
   <!-- ============================================================ -->
-  <div id="app-shell" class="app-shell hidden">
+  <div id="app-shell" class="app-shell needs-css hidden">
 
     <header class="app-header">
       <div class="app-header-inner">
@@ -1320,15 +1739,19 @@
 
 <!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
      their order, so it still runs before the scripts below, which use its helpers. -->
-<script src="app.js?v=c5073b0a77" defer></script>
+<!-- Motion, sound and the hero come first: they are small, and the hand-off from the intro needs them -->
+<script src="motion.js?v=df3401fb48" defer></script>
+<script src="sound.js?v=26f5908196" defer></script>
+<script src="hero.js?v=1748e93508" defer></script>
+<script src="app.js?v=668829ca98" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
-<script src="quick-calc.js?v=5cb7c9a2ea" defer></script>
+<script src="quick-calc.js?v=24849bb5bf" defer></script>
 <!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
 <script src="forgot-password.js?v=99a396d635" defer></script>
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
 <script src="group-tools.js?v=08cc7a00aa" defer></script>
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
-<script src="hub.js?v=9c19b22aa8" defer></script>
+<script src="hub.js?v=0474305396" defer></script>
 </body>
 </html>

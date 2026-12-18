@@ -1,0 +1,44 @@
+'use strict';
+/*
+ * The page is served in Arabic with its text already in the HTML, and the first screen also carries its English
+ * (data-en), so nothing has to wait for app.js. These checks keep those copies the same as the translations.
+ * Run with:  node --test tests/*.test.js
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const source = app.slice(app.indexOf('const translations = {') + 'const translations = '.length, app.indexOf('\n};', app.indexOf('const translations = {')) + 2);
+const translations = new Function('return ' + source)();
+
+const plain = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+const tags = [...html.matchAll(/<[a-z][^<>]*\sdata-(?:i18n|en)[^<>]*>([^<]*)/g)].map(([whole, text]) => {
+  const attribute = (name) => { const m = whole.match(new RegExp('\\s' + name + '="([^"]*)"')); return m && plain(m[1]); };
+  return { text: plain(text), key: attribute('data-i18n'), label: attribute('data-i18n-aria-label'), hint: attribute('data-i18n-placeholder'), attribute };
+});
+
+test('the page has static copies to check', () => assert.ok(tags.length > 100, tags.length + ' found'));
+
+test('both languages have the same keys', () => {
+  // Arabic has more plural forms (_two, _few, _many), so those count as one key
+  const keys = (t) => [...new Set(Object.keys(t).map((k) => k.replace(/_(?:zero|one|two|few|many|other)$/, '_n')))].sort();
+  assert.deepEqual(keys(translations.ar), keys(translations.en));
+});
+
+test('every static Arabic copy is the Arabic translation', () => {
+  for (const { text, key, label, hint, attribute } of tags) {
+    for (const [name, value] of [[key, text], [label, attribute('aria-label')], [hint, attribute('placeholder')]]) {
+      if (name) assert.equal(value, translations.ar[name], name);
+    }
+  }
+});
+
+test('every English copy on the first screen is the English translation', () => {
+  const early = tags.filter((t) => t.attribute('data-en') !== null);
+  assert.ok(early.length > 15, early.length + ' found');
+  for (const t of early) assert.equal(t.attribute('data-en'), translations.en[t.label || t.key], t.label || t.key);
+});

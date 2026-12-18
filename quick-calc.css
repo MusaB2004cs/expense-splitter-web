@@ -18,26 +18,6 @@
   --qc-error-text: var(--negative);
 }
 
-/* Clip the background glows as before, but without making .view-auth a scroll
-   container, so scrolling to the calculator can't shift its content and the
-   results column can stick while a long list of people is edited. */
-@supports (overflow: clip) {
-  .view-auth { overflow: clip; }
-}
-
-/* Hero link ("احسب القطّة الحين") under the tagline: the page's primary action */
-.qc-jump {
-  --btn-glow: var(--shadow-accent);
-  --btn-layer: #000;
-  margin-top: var(--space-5);
-  min-height: 48px;
-  padding-inline: var(--space-5);
-  background: var(--accent-solid);
-  color: var(--on-accent);
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-}
-
 /* ---- Section ---- */
 
 .qc {
@@ -58,7 +38,7 @@
 }
 .qc-title:focus { outline: none; }
 .qc-title:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-stitch);
   outline-offset: 4px;
   border-radius: var(--radius-sm);
 }
@@ -245,7 +225,7 @@
   animation: seg-pop var(--t-ui) var(--spring-soft);
 }
 .qc-seg input:focus-visible + span {
-  outline: 2px solid var(--accent);
+  outline: var(--focus-stitch);
   outline-offset: 2px;
 }
 @media (hover: hover) {

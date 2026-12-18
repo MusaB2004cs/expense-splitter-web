@@ -1027,6 +1027,7 @@
     const wasHub = !$('home-hub').classList.contains('hidden');
     $('home-hub').classList.toggle('hidden', !!id);
     guestView.classList.toggle('hidden', !id);
+    document.documentElement.classList.remove('boot-tool'); // index.html held the home page back for a tool's address
     if (id) {
       window.scrollTo(0, 0);
       drawTool(id, $('guest-tool-content'));

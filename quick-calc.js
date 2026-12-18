@@ -154,7 +154,7 @@
     share: q('#qc-share'),
     saveMonth: q('#qc-save-month'), // «أضفها لقطّاتي» (hub.js saves it for guests)
   };
-  const jumpLink = document.getElementById('qc-jump');
+  const jumpLinks = document.querySelectorAll('a[href="#quick-calc"]');
 
   /* ------------------------------------------------------------------ */
   /* Tabs                                                                */
@@ -875,13 +875,11 @@
   });
 
   /* Hero link: smooth-scroll to the calculator and move focus to its heading */
-  if (jumpLink) {
-    jumpLink.addEventListener('click', (event) => {
-      event.preventDefault();
-      scrollToElement(root);
-      el.title.focus({ preventScroll: true });
-    });
-  }
+  jumpLinks.forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    scrollToElement(root);
+    el.title.focus({ preventScroll: true });
+  }));
 
   /* app.js sets <html lang> when the language changes: re-render the dynamic text */
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

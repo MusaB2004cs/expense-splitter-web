@@ -10,12 +10,14 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 |---|---|
 | `index.html`, first `<style>` | **All tokens**, plus the styles of the first screen: brand, table, hero, startup |
 | `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">` |
-| `styles.css` | Base styles and shared components |
+| `index.html`, first `<script>` | What to show first, and the hand-off from the intro |
+| `hero.js` | The landing on the table, the living box |
+| `styles.css` | Shared components |
 | `scenes.css` | Sadu weave, loader, rolling numbers, arcs, coins |
 | `motion.js` | The motion system (`Gatta.motion`) |
 | `table.js` | Who sits where at the table (`Gatta.table`) |
 | `sound.js` | Sounds and vibration (`Gatta.sound`) |
-| `tests/design-system.test.js`, `tests/table.test.js` | The rules below, checked |
+| `tests/design-system.test.js`, `tests/table.test.js`, `tests/static-copy.test.js` | The rules below, checked |
 
 There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
 
@@ -41,6 +43,7 @@ Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). U
 Rules:
 - **Teal is what you can press, or money coming to you. Coral is money you owe. Red is only for errors. Gold is money itself.**
 - `--teal` and the golds are for drawings. Words use `--accent-text`, `--owe`, `--positive` or `--gold-text`.
+- Focus is a running stitch (`--focus-stitch`), like the edge of the table.
 - Colour never carries a meaning alone: an amount also has a sign or a word («لك», «عليك», «خالص»).
 - Text keeps 4.5:1 on every background it is used on, and marks keep 3:1. The test lists every pair.
 - No gradients except where the intro has them: box shading, coin metal, the page glow and the headline panel.
@@ -79,7 +82,7 @@ Rules:
 2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished.
 3. Signed-in screens: 300 ms at most, only loading indicators loop, and nothing blocks a tap. The exception is settling up: the «خالص» stamp and its coins take 480 ms.
 4. Scroll scenes follow the visitor's own scrolling. Nothing is pinned, snapped or scrolled for them. Browsers without scroll timelines play a scene once, when it comes into view.
-5. Loops stop while they are off screen (`Gatta.motion.rest`).
+5. Loops stop while they are off screen (`Gatta.motion.rest`), and decoration never loops for more than 5 seconds: the coins in the box jump when it lands, when it comes back into view and when a mouse passes over it.
 
 **With "reduce motion" on:**
 
@@ -93,6 +96,22 @@ Rules:
 | The loader weaves | The whole band, still |
 
 `Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift)` and `ride(arc)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`. Each is described in the file.
+
+## From the intro to the page
+
+The hero is painted under the intro from the first frame, finished. Nothing is hidden: the animations only start from the intro's last frame and play towards what is already there.
+
+| Case | What happens |
+|---|---|
+| First visit | 3.5 s in, the intro starts to leave. The page fades its overlay (240 ms) over the same box in the same place, then the box lands on the table, the wordmark flies to the header, people sit down and the words rise. Done 860 ms after the intro is gone. |
+| Skipped (tap, Esc, Enter, Space) | The overlay fades to the finished page. No landing. |
+| Any tap, key or scroll during the landing | It finishes at once. |
+| Reduced motion | The intro's own calm version, then a fade. Nothing travels. |
+| Same session again | No intro, and it isn't downloaded. The words are there with the first paint; the box settles in 720 ms. |
+| Signed in, or a tool's address | The overlay fades to that page. |
+| `hero.js` is late, or the intro can't load | A plain fade. After 8 s the page shows whatever happens. |
+
+`LAST` in `hero.js` holds the intro's last frame in the intro's own units. If a new intro is ever exported, measure it again there.
 
 ## The table
 
@@ -141,4 +160,5 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 
 - Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right, except in the password fields, which are always left to right.
 - Pictures drawn in pixels (arcs, coins in flight) measure the seats on screen, so they mirror too.
+- The page is served in Arabic. The first screen also carries its English (`data-en`), so it is right before `app.js` runs; a test keeps both the same as the translations.
 - Decorative scenes are `aria-hidden`. The same facts are always in real text next to them.

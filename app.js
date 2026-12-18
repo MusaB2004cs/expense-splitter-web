@@ -143,7 +143,7 @@ const translations = {
     phExpenseDesc: 'عشاء الخميس',
 
     /* Quick Gatta calculator: home page section #quick-calc (quick-calc.js) */
-    qcJumpCta: 'احسب القطّة الحين',
+    qcJumpCta: 'احسبوها الحين',
     qcTitle: 'حاسبة قطّة السريعة',
     qcLead: 'قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.',
     qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات',
@@ -527,15 +527,24 @@ const translations = {
     guideStep3: 'نقسّمها بينكم',
     guideStep3Desc: 'ونقول لكم مين يحوّل لمين',
     guideDone: 'جاهز',
-    heroBillTitle: 'عشاء الخميس',
-    heroItem1: 'مشاوي',
-    heroItem2: 'عصيرات',
-    heroItem3: 'حلا',
-    heroEach: 'على كل واحد',
+    heroAct1: 'نجمع،',
+    heroAct2: 'نحسب،',
+    heroAct3: 'ونسوّي.',
+    heroLede: 'قطّة تقسم مصاريف الطلعة بينكم بالعدل… ومحد يدفع أكثر من حقّه.',
+    heroSignup: 'حساب جديد',
+    heroAdd: 'أضف',
+    heroAddLabel: 'أضف شلّتك واحسبوها',
+    heroPotLabel: 'حط ريال في القطّة',
     heroName1: 'ريم',
-    heroName2: 'سارة',
+    heroName2: 'نواف',
+    heroName3: 'سارة',
+    heroName4: 'فهد',
     heroInitial1: 'ر',
-    heroInitial2: 'س',
+    heroInitial2: 'ن',
+    heroInitial3: 'س',
+    heroInitial4: 'ف',
+    soundLabel: 'الصوت',
+    switchLangShort: 'غيّر اللغة للإنجليزي (EN)',
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
@@ -653,7 +662,7 @@ const translations = {
     phExpenseDesc: 'Group dinner',
 
     /* Quick Gatta calculator: home page section #quick-calc (quick-calc.js) */
-    qcJumpCta: 'Split a bill now',
+    qcJumpCta: 'Split it now',
     qcTitle: 'Quick Gatta calculator',
     qcLead: 'Split a bill or settle up with friends in seconds.',
     qcPrivacy: 'No sign-up: everything is calculated in your browser and nothing is sent anywhere',
@@ -1019,15 +1028,24 @@ const translations = {
     guideStep3: 'We split it for you',
     guideStep3Desc: 'And show who pays whom',
     guideDone: 'Done',
-    heroBillTitle: 'Thursday dinner',
-    heroItem1: 'Grills',
-    heroItem2: 'Juices',
-    heroItem3: 'Dessert',
-    heroEach: 'Per person',
+    heroAct1: 'We pool,',
+    heroAct2: 'we count,',
+    heroAct3: 'we settle.',
+    heroLede: 'Gatta splits the cost of an outing fairly, so nobody pays more than their share.',
+    heroSignup: 'Create an account',
+    heroAdd: 'Add',
+    heroAddLabel: 'Add your friends and split it',
+    heroPotLabel: 'Drop a riyal in the box',
     heroName1: 'Reem',
-    heroName2: 'Sara',
+    heroName2: 'Nawaf',
+    heroName3: 'Sara',
+    heroName4: 'Fahad',
     heroInitial1: 'R',
-    heroInitial2: 'S',
+    heroInitial2: 'N',
+    heroInitial3: 'S',
+    heroInitial4: 'F',
+    soundLabel: 'Sound',
+    switchLangShort: 'Switch to Arabic (عربي)',
   },
 };
 
@@ -1760,7 +1778,7 @@ function translateWithin(root) {
   nodes.forEach((el) => {
     const d = el.dataset;
     if (!d) return;
-    if (d.i18n) el.textContent = t(d.i18n);
+    if (d.i18n && el.textContent !== t(d.i18n)) el.textContent = t(d.i18n); // the first screen is already in its language
     if (d.i18nPlaceholder) el.setAttribute('placeholder', t(d.i18nPlaceholder));
     if (d.i18nAriaLabel) el.setAttribute('aria-label', t(d.i18nAriaLabel));
     if (d.errorKey) el.textContent = t(d.errorKey);
@@ -1939,12 +1957,17 @@ document.addEventListener('keydown', (e) => {
    8. AUTH VIEW
    ========================================================================== */
 
+/* index.html keeps the home page out of sight (.boot-app) until one of these has run */
+const viewChosen = () => document.documentElement.classList.remove('boot-app');
+
 function showAuthSection() {
+  viewChosen();
   placeQuickCalc(false);
   $('view-auth').classList.remove('hidden');
   $('app-shell').classList.add('hidden');
 }
 function showAppSection() {
+  viewChosen();
   placeQuickCalc(true);
   $('view-auth').classList.add('hidden');
   $('app-shell').classList.remove('hidden');

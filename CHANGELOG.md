@@ -4,6 +4,28 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Hero and hand-off
+
+The intro no longer cuts to a different page. Its box lands on a table, and the wordmark flies to its place in the header.
+
+**Added**
+- **The hero**: four friends around a سفرة with a Sadu runner, the intro's box in the middle, their coins in front of them, and a free seat that leads to the calculator. The heading is «نجمع، نحسب، ونسوّي.»
+- **The hand-off** (`hero.js`): starts from the intro's last frame and is over 860 ms after the intro is gone. Any tap, key or scroll finishes it. Skipping the intro, reduced motion and once per session work as before; `DESIGN_SYSTEM.md` lists every case.
+- **The living box**: tap it to drop in a riyal. Five quick taps, and it rains.
+- **Sound switch** in the header, off by default and remembered.
+- The focus ring is a running stitch.
+- `tests/static-copy.test.js`: the Arabic and English already in the page are the same as the translations in `app.js`.
+
+**Changed**
+- The first screen's styles are inside `index.html`, so on the home page no stylesheet holds back the first paint, on any visit.
+- After it has played, the intro isn't downloaded again in the same session.
+- The veil and the intro follow the theme chosen on the site, not only the system's.
+- English visitors no longer see Arabic for a moment before `app.js` runs.
+- The calculator comes right after the hero, before the tools. The guest header is simpler: language, theme, sound, «دخول».
+
+**Removed**
+- The old hero (receipt, ticket and stamp) and its styles.
+
 ### Design system, part 2: shared pieces
 
 **Added**
