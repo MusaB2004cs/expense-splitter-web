@@ -12,14 +12,33 @@
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
 <title>قطّة | Gatta — قسّم المصاريف مع شلّتك</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2316c6b3'/%3E%3Cstop offset='1' stop-color='%2308806f'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe3a3'/%3E%3Cstop offset='1' stop-color='%23ff8a45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10.5 22L13.4 11.6Q13.9 10 15.6 10H32.4Q34.1 10 34.6 11.6L37.5 22Z' fill='%23075d52' stroke='%23ffb347' stroke-width='1'/%3E%3Ccircle cx='24' cy='15.6' r='5.2' fill='%23ffc061' stroke='%23e07a2c' stroke-width='0.9'/%3E%3Cpath d='M9 24H39V36.5Q39 41 34.5 41H13.5Q9 41 9 36.5Z' fill='url(%23g)'/%3E%3Cpath d='M14 25H17.6L14.8 40.6H11.8Z' fill='%23fff' opacity='0.3'/%3E%3Crect x='20.4' y='28.8' width='7.2' height='7.8' rx='2' fill='url(%23o)'/%3E%3Ccircle cx='24' cy='31.9' r='1.3' fill='%23075d52'/%3E%3Crect x='7.5' y='20.6' width='33' height='4.4' rx='2.2' fill='url(%23o)'/%3E%3Cpath d='M40 4.5L41 7.5L44 8.5L41 9.5L40 12.5L39 9.5L36 8.5L39 7.5Z' fill='%23ffb347'/%3E%3C/svg%3E">
+<!-- The site's own fonts are self-hosted (fonts/, declared at the top of styles.css), so no third-party
+     stylesheet blocks the first paint. These two connections are for the intro, which fetches its own
+     wordmark font (Baloo Bhaijaan 2) from Google Fonts when it starts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet">
-<!-- Figures: only the digits and number signs of IBM Plex Sans Arabic (tabular by design), so amounts line up;
-     every other character falls through to Tajawal (see --font in styles.css) -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;text=0123456789.%2C%25%2B%E2%88%92%E2%80%93-&amp;display=swap" rel="stylesheet">
-<!-- The "Gatta" wordmark: three letters of Instrument Serif italic -->
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;text=Gat&amp;display=swap" rel="stylesheet">
+<style>
+  /* The intro's first frame: its own background, painted with the page's first paint so a first visit
+     never opens on a blank page. The page is laid out underneath as soon as its styles are in; the intro
+     mounts over both, and once it has unmounted the veil lifts (opacity only). The colours are the
+     intro's own, and like the intro they follow the OS colour scheme. */
+  html.intro-veil { background: #FFF7EC; }
+  html.intro-veil::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147482999; /* just under the intro (2147483000), over everything on the page */
+    background: radial-gradient(circle at 50% 42%, #FFE9CC, #FFF7EC 68%);
+  }
+  /* A first visit doesn't wait for the stylesheets (the intro has its own styles), so until they are in
+     the unstyled page is not rendered; the veil only lifts over a styled page. */
+  html.styles-pending body > *:not(#gatta-intro) { display: none !important; }
+  html.intro-lifting::after { opacity: 0; transition: opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @media (prefers-color-scheme: dark) {
+    html.intro-veil { background: #0A1614; }
+    html.intro-veil::after { background: radial-gradient(circle at 50% 42%, #123430, #0A1614 68%); }
+  }
+</style>
 <script>
   /* Apply theme + language before first paint (avoids a light→dark / RTL→LTR flash) */
   (function () {
@@ -36,47 +55,90 @@
       root.setAttribute('data-theme', 'light');
     }
   })();
-  /* Startup order: the intro plays first, then the page fades in, and only then does the hero's sample
-     bill («عشاء الخميس») start. intro-cover hides the app until the intro has mounted (only when it
-     plays this session), intro-playing holds it transparent under the intro, intro-revealing fades it
-     in once the intro has unmounted, and intro-hold keeps the hero's entrance paused until it settles. */
+  /* Startup order: on the first visit of a session the intro plays over the page, the page is revealed
+     once it has unmounted, and only then does the hero's sample bill («عشاء الخميس») start.
+     intro-veil paints the intro's first frame (styled above) until the intro mounts over it, while the
+     page gets ready underneath; intro-lifting fades the veil once the intro has unmounted; and
+     intro-hold keeps the hero's entrance paused until everything has settled. */
   (function () {
     var root = document.documentElement, settled = false, timer = 0, willPlay = true;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     try { willPlay = !sessionStorage.getItem('gattaIntroSeen'); } catch (e) {}
     root.classList.add('intro-hold');
-    if (willPlay) root.classList.add('intro-cover');
+    if (willPlay) root.classList.add('intro-veil');
+    /* The stylesheets report here (see the loader below). Anything that would reveal the page goes through
+       whenStyled(), so a slow connection keeps the veil, never an unstyled page. */
+    var styled = !willPlay, waiting = [];
+    if (willPlay) root.classList.add('styles-pending');
+    function whenStyled(fn) { if (styled) fn(); else waiting.push(fn); }
+    window.gattaStyles = {
+      blocking: !willPlay,
+      ready: function () {
+        if (styled) return;
+        styled = true;
+        root.classList.remove('styles-pending');
+        waiting.splice(0).forEach(function (fn) { fn(); });
+      }
+    };
     function settle() {
+      if (!styled) { whenStyled(settle); return; }
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      root.classList.remove('intro-cover', 'intro-playing', 'intro-revealing', 'intro-hold');
+      root.classList.remove('intro-veil', 'intro-lifting', 'intro-hold');
       root.classList.add('intro-settled');
       window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
     }
     function introShowing() { return !!document.getElementById('gatta-intro'); }
-    window.addEventListener('gatta-intro:start', function () {
-      root.classList.remove('intro-cover');
-      if (!settled) root.classList.add('intro-playing');
-    });
-    window.addEventListener('gatta-intro:end', function () {
+    function lift() {
       if (settled) return;
-      root.classList.remove('intro-playing');
       if (reduce) { settle(); return; }
-      root.classList.add('intro-revealing');
-      timer = setTimeout(settle, 460);
-    });
+      /* one frame first, so the page under the veil has been painted before it starts to show */
+      requestAnimationFrame(function () {
+        root.classList.add('intro-lifting');
+        timer = setTimeout(settle, 460);
+      });
+    }
+    window.addEventListener('gatta-intro:end', function () { whenStyled(lift); });
+    /* The intro is the first deferred script, so by DOMContentLoaded it has mounted if it is going to.
+       If it did not (already seen, failed to load, or blocked), the page is revealed straight away. */
     document.addEventListener('DOMContentLoaded', function () { if (!introShowing()) settle(); });
+    window.addEventListener('error', function (e) {
+      var el = e.target;
+      if (el && el.tagName === 'SCRIPT' && /gatta-intro/.test(el.src || '') && !introShowing()) settle();
+    }, true);
     setTimeout(function () { if (!introShowing()) settle(); }, 8000); /* never leave the page held */
   })();
 </script>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="quick-calc.css">
-<link rel="stylesheet" href="forgot-password.css">
-<link rel="stylesheet" href="group-tools.css">
-<link rel="stylesheet" href="hub.css">
-<!-- Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). Plays once per browser session. -->
-<script src="gatta-intro/gatta-intro.js?v=2" defer data-theme="auto" data-dir="auto" data-once="session"></script>
+<!-- Stylesheets, in cascade order. When the intro is going to play they neither block the first paint nor
+     compete with the intro's download: they start once it has started (or once it's clear it won't), and
+     the veil waits for them. On every other load they block as usual, so the page never flashes unstyled.
+     forgot-password.css and group-tools.css are not part of any first view, so they never block. -->
+<script>
+  (function () {
+    var loader = window.gattaStyles, left = 0, started = false, html = '';
+    loader.loaded = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) loader.ready(); };
+    [['styles.css', 1], ['quick-calc.css', 1], ['forgot-password.css', 0], ['group-tools.css', 0], ['hub.css', 1]].forEach(function (s) {
+      if (loader.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
+      else { left++; html += '<link rel="stylesheet" data-href="' + s[0] + '" media="print" onload="gattaStyles.loaded(this)" onerror="gattaStyles.loaded(this)">'; }
+    });
+    document.write(html); /* parser-inserted on purpose: only those can block the first paint when they should */
+    if (loader.blocking) return;
+    function start() {
+      if (started) return;
+      started = true;
+      document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); });
+    }
+    window.addEventListener('gatta-intro:start', start);
+    window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') start(); }, true);
+    document.addEventListener('DOMContentLoaded', start);
+    setTimeout(start, 2500); /* a very slow intro download doesn't hold the page's styles back */
+  })();
+</script>
+<noscript><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="quick-calc.css"><link rel="stylesheet" href="forgot-password.css"><link rel="stylesheet" href="group-tools.css"><link rel="stylesheet" href="hub.css"></noscript>
+<!-- Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). Plays once per browser session.
+     High priority: it is the first thing a visitor sees, so it downloads ahead of the app's own scripts. -->
+<script src="gatta-intro/gatta-intro.js?v=2" defer fetchpriority="high" data-theme="auto" data-dir="auto" data-once="session"></script>
 </head>
 <body>
 
@@ -961,7 +1023,9 @@
 
 </div>
 
-<script src="app.js"></script>
+<!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
+     their order, so it still runs before the scripts below, which use its helpers. -->
+<script src="app.js" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js" defer></script>
 <script src="quick-calc.js" defer></script>
