@@ -36,6 +36,39 @@
       root.setAttribute('data-theme', 'light');
     }
   })();
+  /* Startup order: the intro plays first, then the page fades in, and only then does the hero's sample
+     bill («عشاء الخميس») start. intro-cover hides the app until the intro has mounted (only when it
+     plays this session), intro-playing holds it transparent under the intro, intro-revealing fades it
+     in once the intro has unmounted, and intro-hold keeps the hero's entrance paused until it settles. */
+  (function () {
+    var root = document.documentElement, settled = false, timer = 0, willPlay = true;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try { willPlay = !sessionStorage.getItem('gattaIntroSeen'); } catch (e) {}
+    root.classList.add('intro-hold');
+    if (willPlay) root.classList.add('intro-cover');
+    function settle() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      root.classList.remove('intro-cover', 'intro-playing', 'intro-revealing', 'intro-hold');
+      root.classList.add('intro-settled');
+      window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
+    }
+    function introShowing() { return !!document.getElementById('gatta-intro'); }
+    window.addEventListener('gatta-intro:start', function () {
+      root.classList.remove('intro-cover');
+      if (!settled) root.classList.add('intro-playing');
+    });
+    window.addEventListener('gatta-intro:end', function () {
+      if (settled) return;
+      root.classList.remove('intro-playing');
+      if (reduce) { settle(); return; }
+      root.classList.add('intro-revealing');
+      timer = setTimeout(settle, 460);
+    });
+    document.addEventListener('DOMContentLoaded', function () { if (!introShowing()) settle(); });
+    setTimeout(function () { if (!introShowing()) settle(); }, 8000); /* never leave the page held */
+  })();
 </script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="quick-calc.css">
@@ -170,7 +203,7 @@
               <div class="hero-ribbon"><span></span><span></span><span></span><span></span></div>
               <p class="hero-each"><span data-i18n="heroEach">على كل واحد</span><span class="hero-amt">95.00 <span data-i18n="currency">ر.س</span></span></p>
             </div>
-            <div class="hero-ticket ticket">
+            <div class="hero-ticket ticket is-in">
               <div class="ticket-main">
                 <div class="ticket-route">
                   <div class="ticket-party">

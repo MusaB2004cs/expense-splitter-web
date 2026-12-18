@@ -437,6 +437,23 @@
   font-weight: 700;
   white-space: nowrap;
 }
+.qc-stat-list { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+/* The split stage, per person: a heading printed on the perforation, then each part of a share with the
+   swatch of its colour in the ribbon above, then what they add up to. On a narrow phone a range moves
+   under its label (at the end of the line) instead of squeezing the label. */
+.qc-stat-rule { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; font-size: 0.78rem; font-weight: 800; line-height: 1.4; color: var(--text-muted); }
+.qc-stat-rule::before,
+.qc-stat-rule::after { content: ''; flex: 1 1 0; min-width: var(--space-4); border-top: 2px dashed var(--perf); }
+html[lang="en"] .qc-stat-rule { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+.qc-stats .qc-stat-part,
+.qc-stats .qc-stat-each { flex-wrap: wrap; }
+.qc-stats .qc-stat-part dd,
+.qc-stats .qc-stat-each dd { margin-inline-start: auto; }
+.qc-stats .qc-stat-part dt { display: flex; align-items: center; gap: 6px; }
+.qc-stats .qc-stat-part dt::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--viz-bill); }
+.qc-stats .qc-stat-tip dt::before { background: var(--viz-tip); }
+.qc-stats .qc-stat-each dt { font-weight: 800; color: var(--text); }
+.qc-stats .qc-stat-each dd { color: var(--accent-text); }
 .qc-note {
   font-size: 0.86rem;
   line-height: 1.7;

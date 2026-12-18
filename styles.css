@@ -87,6 +87,11 @@
   --stub-owe: #fce9dc;
   --stub-pos: #dcf3e6;
   --stub-zero: var(--paper-2);
+  /* Grain: fine fractal noise over the page and the receipt sheets, so the paper reads as paper (warm
+     fibre here, a faint light tooth in dark). The specks only darken or lighten the ground by a few
+     levels, so every text pair keeps its ratio. The image holds no colour of its own: a colour matrix
+     tints the noise (and the contrast check, which reads colours out of background images, stays exact). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.31 0 0 0 0 0.19 0 0 0 0.22 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
 
   /* Data marks (balance meters, the dashboard beam, the calculator's share ribbon): validated
      pairs, 3:1+ on the surface they sit on. Ink pairs are shared by both themes. */
@@ -96,6 +101,8 @@
   --ink-viz-owe: #d97a33;
   --ink-viz-bill: #2bb397;
   --ink-viz-tip: #d48a2a;
+  --viz-bill: #0e8a78;   /* the ribbon's bill and tip, as swatches on paper */
+  --viz-tip: #b86e14;
 
   --focus-ring: rgba(14, 138, 120, 0.26);
   --shadow-accent: 0 10px 24px -8px rgba(11, 107, 93, 0.45);
@@ -217,9 +224,12 @@
   --stub-owe: #322d28;
   --stub-pos: #1d352f;
   --stub-zero: var(--paper-2);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0.1 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
 
   --viz-pos: #25a86a;
   --viz-owe: #e4782f;
+  --viz-bill: #2bb397;
+  --viz-tip: #d48a2a;
 
   --focus-ring: rgba(69, 220, 192, 0.3);
   --shadow-accent: 0 10px 28px -8px rgba(69, 220, 192, 0.34);
@@ -495,7 +505,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   justify-content: center;
   padding: var(--space-5);
   overflow: hidden;
-  background: var(--bg);
+  background: var(--grain), var(--bg);
 }
 /* Ambient light behind the page: emerald at the top start, amber at the bottom end */
 .view-auth::before, .view-auth::after {
@@ -704,6 +714,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   display: flex;
   flex-direction: column;
   background:
+    var(--grain),
     radial-gradient(1100px 460px at 50% -200px, var(--bg-glow-1), transparent 70%),
     var(--bg);
 }
@@ -807,18 +818,64 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   gap: var(--space-4);
 }
 
-/* Your balance across every group: the dashboard's ink anchor */
+/* Your balance across every group, as a bento: the net on the ink tile (the dashboard's anchor), then one
+   paper tile per side, each with an edge stripe in its colour of the beam (mint for what you're owed,
+   amber for what you owe) and the number of groups behind it */
 .dash-summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-4) var(--space-6);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-3);
   margin-bottom: var(--space-5);
+}
+.dash-summary-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-xl);
   animation: fadeInUp 460ms var(--ease-out) backwards;
 }
-.dash-summary.no-entrance { animation: none; } /* re-rendered from cache or for a language switch */
+.dash-summary-split {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+}
+.bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  padding-inline-start: calc(var(--space-5) + 5px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 460ms var(--ease-out) 80ms backwards;
+}
+.bento-tile + .bento-tile { animation-delay: 150ms; }
+.bento-tile::before { /* the edge stripe */
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 5px;
+  background: var(--edge, var(--perf));
+}
+.bento-tile.is-pos { --edge: var(--viz-pos); }
+.bento-tile.is-owe { --edge: var(--viz-owe); }
+.bento-tile dt { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+.bento-amount { margin: 4px 0 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; color: var(--text); white-space: nowrap; }
+.bento-tile.is-pos .bento-amount { color: var(--positive); }
+.bento-tile.is-owe .bento-amount { color: var(--owe); }
+.bento-amount .amt-cur { opacity: 1; } /* mint and amber on white: at the usual 80% the currency drops below 4.5:1 */
+.bento-meta { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
+.dash-summary.no-entrance .dash-summary-main,
+.dash-summary.no-entrance .bento-tile { animation: none; } /* re-rendered from cache or for a language switch */
 .dash-summary-title { color: var(--ink-muted); }
 /* Title and state pill share a row, so the figure always has a line of its own at every width */
 .dash-summary-head {
@@ -849,32 +906,15 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 }
 .ink-pill.is-pos { color: var(--ink-pos); }
 .ink-pill.is-owe { color: var(--ink-owe); }
-.dash-summary-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--ink-line);
-  border-radius: var(--radius-md);
-  background: var(--ink-chip);
-}
-.dash-summary-split > div { min-width: 9rem; padding: var(--space-3) var(--space-4); }
-.dash-summary-split > div + div { border-inline-start: 1px solid var(--ink-line); }
-.dash-summary-split dt { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
-.dash-summary-split dd { margin-top: 2px; font-size: 1.2rem; font-weight: 700; color: var(--ink-text); white-space: nowrap; }
-.dash-summary-split dd.is-pos { color: var(--ink-pos); }
-.dash-summary-split dd.is-owe { color: var(--ink-owe); }
-/* Each label carries the swatch of its side of the beam */
-.dash-summary-split dt { display: flex; align-items: center; gap: 6px; }
-.dash-summary-split dt::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-viz-pos); }
-.dash-summary-split > div + div dt::before { background: var(--ink-viz-owe); }
-.dash-summary-main { grid-column: 1; grid-row: 1; min-width: 0; }
-.dash-summary-split { grid-column: 2; grid-row: 1; }
-/* The beam: what you're owed against what you owe, across the panel (2px gap between the sides) */
+/* The beam: what you're owed against what you owe, along the foot of the ink tile (2px gap between the
+   sides; the stripes on the tiles beside it are its key) */
 .dash-beam {
-  grid-column: 1 / -1;
-  grid-row: 2;
   display: flex;
   gap: 2px;
   height: 8px;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  box-sizing: content-box;
 }
 .dash-beam > span { min-width: 6px; border-radius: 4px; animation: beam-grow 760ms var(--ease-out) 160ms backwards; }
 .dash-beam-pos { background: var(--ink-viz-pos); transform-origin: right center; }
@@ -1410,7 +1450,7 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
   z-index: -1;
   pointer-events: none;
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: var(--paper);
+  background: var(--grain), var(--paper);
   -webkit-mask:
     radial-gradient(circle at 50% 0, #0000 3.5px, #000 4.2px) 50% 0 / 18px 51% repeat-x,
     conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--tooth) * 2) 51% repeat-x;
@@ -1477,12 +1517,12 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
     radial-gradient(circle var(--notch) at 0 0, #0000 96%, #000) 0 0 / 51% 100% no-repeat,
     radial-gradient(circle var(--notch) at 100% 0, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
 }
-/* The tear line between the notches */
+/* The tear line between the notches (its start inset is 4px shorter: it's measured from inside the edge stripe) */
 .ticket-stub::before {
   content: '';
   position: absolute;
   top: 0;
-  inset-inline: calc(var(--notch) + 5px);
+  inset-inline: calc(var(--notch) + 1px) calc(var(--notch) + 5px);
   border-top: 2px dashed var(--perf);
   pointer-events: none;
 }
@@ -1567,6 +1607,15 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
 .ticket.is-in { --stub-bg: var(--stub-pos); }
 .ticket.is-out .ticket-amount { color: var(--owe); }
 .ticket.is-in .ticket-amount { color: var(--positive); }
+/* The edge stripe down the start of a ticket that's yours: mint when the money comes to you (or a group
+   owes you), amber when it's yours to pay. A border on both halves, so the notches of the tear line cut
+   it just as they cut the paper; transparent on everyone else's, so every ticket keeps the same shape. */
+.ticket-main,
+.ticket-stub { border-inline-start: 4px solid var(--edge, transparent); }
+.ticket.is-in,
+.group-ticket.is-pos { --edge: var(--viz-pos); }
+.ticket.is-out,
+.group-ticket.is-owe { --edge: var(--viz-owe); }
 
 /* Transfers laid out like passes on a table */
 .ticket-grid {
@@ -1967,10 +2016,11 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   .auth-card { padding: var(--space-5) var(--space-4); }
   .auth-tab { padding-inline: 6px; font-size: 0.86rem; }
 
-  .dash-summary { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-lg); }
-  .dash-summary-main, .dash-summary-split, .dash-beam { grid-column: 1; grid-row: auto; }
-  .dash-summary-split > div { min-width: 0; padding: var(--space-3); }
-  .dash-summary-split dd { font-size: 1.05rem; }
+  .dash-summary { grid-template-columns: minmax(0, 1fr); }
+  .dash-summary-main { padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-lg); }
+  .dash-summary-split { grid-template-rows: none; grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr)); }
+  .bento-tile { padding: var(--space-3); padding-inline-start: calc(var(--space-3) + 5px); }
+  .bento-amount { font-size: 1.12rem; }
 
   .group-ticket .ticket-main { padding: var(--space-4) var(--space-4) var(--space-3); min-height: 104px; }
   .group-ticket .ticket-stub { padding: var(--space-3) var(--space-4); }
@@ -2055,6 +2105,20 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 :root[data-theme="dark"] .badge-creator { box-shadow: inset 0 0 0 1px rgba(69, 220, 192, 0.24); }
 :root[data-theme="dark"] .badge-positive { box-shadow: inset 0 0 0 1px rgba(95, 224, 160, 0.24); }
 :root[data-theme="dark"] .avatar-circle.avatar-you { box-shadow: inset 0 0 0 1px var(--ink-line); }
+
+/* ==========================================================================
+   Startup order (driven by the bootstrap in index.html): the intro plays
+   alone, the page fades in once it has unmounted, and only then does the
+   hero's sample bill start. Nothing here animates but opacity.
+   ========================================================================== */
+html.intro-cover #app,
+html.intro-cover #toast-container { visibility: hidden; } /* until the intro has mounted over it */
+html.intro-playing #app { opacity: 0; }
+html.intro-revealing #app { transition: opacity 420ms var(--ease-out); }
+html.intro-hold .hero-scene,
+html.intro-hold .hero-scene *,
+html.intro-hold .hero-scene *::before,
+html.intro-hold .hero-scene *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

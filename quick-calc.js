@@ -386,6 +386,28 @@
     return parts.map((p, i) => `<span class="qc-part">${i ? esc(rest) : ''}${p}${i < last ? `${esc(comma)} ` : ''}</span>`).join('');
   }
 
+  /* The split stage, per person: a heading printed on the receipt's perforation, then what each share
+     holds of the bill and of the tip (the ribbon's two colours, in figures) and what they add up to. The
+     bill is shared out the way splitEqual shares the grand total (leftover halalas one each to the first
+     people), so for every person the two parts add up to their share. A figure that differs by a halala
+     between people shows as a range. */
+  function perPersonHtml(r) {
+    const billBase = Math.floor(r.totalHalalas / r.people);
+    const billLeft = r.totalHalalas - billBase * r.people;
+    const bill = r.shares.map((_, i) => billBase + (i < billLeft ? 1 : 0));
+    const tip = r.shares.map((share, i) => share - bill[i]);
+    const range = (list) => {
+      const lo = Math.min(...list);
+      const hi = Math.max(...list);
+      return esc(lo === hi ? money(lo) : `${core.formatAmount(lo)}–${money(hi)}`);
+    };
+    const row = (cls, label, value) => `<div class="group-stat ${cls}"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
+    return `<p class="qc-stat-rule"><span>${esc(tr('qcPerPerson'))}</span></p><dl class="qc-stat-list">${
+      row('qc-stat-part', tr('qcPerBill'), range(bill))}${
+      row('qc-stat-part qc-stat-tip', tr('qcPerTip'), range(tip))}${
+      row('qc-stat-each', tr('qcPerTotal'), range(r.shares))}</dl>`;
+  }
+
   function roundingUnitLabel(r) {
     return tr(r.rounding.unitHalalas === 500 ? 'qcUnit5' : 'qcUnit1');
   }
@@ -447,13 +469,14 @@
       stats.push(statHtml(tr('qcGrandTotal'), esc(money(r.grandTotalHalalas))));
     }
     stats.push(statHtml(tr('qcPeopleCount'), esc(String(r.people))));
+    const perPerson = r.tipHalalas > 0 && !r.rounding ? perPersonHtml(r) : '';
     let notes = '';
     if (r.rounding) {
       notes = `<p class="qc-note">${esc(tr('qcWithoutRounding', { text: exactSentence(r, false) }))}</p>`;
     } else if (!r.even) {
       notes = `<p class="qc-note">${esc(tr('qcRemainderNote', { amount: money(r.remainderHalalas) }))}</p>`;
     }
-    setDetails(`<dl class="receipt qc-stats">${stats.join('')}</dl>${notes}`);
+    setDetails(`<div class="receipt qc-stats"><dl class="qc-stat-list">${stats.join('')}</dl>${perPerson}</div>${notes}`);
   }
 
   function initial(name) {

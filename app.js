@@ -70,6 +70,10 @@ const translations = {
     summaryNote: 'صافي حسابك في {groups}',
     summaryOwedToYou: 'لك عند الشلّة',
     summaryYouOwe: 'عليك للشلّة',
+    bentoOwedFrom: 'من {groups}',
+    bentoOweIn: 'في {groups}',
+    bentoNoneOwed: 'محد عنده لك شي',
+    bentoNoneOwe: 'ما عليك لأحد شي',
     summaryStatePos: 'لك',
     summaryStateNeg: 'عليك',
     summaryStateZero: 'خالص',
@@ -194,6 +198,10 @@ const translations = {
     qcTipAmount: 'الخدمة / البقشيش ({pct}%)',
     qcGrandTotal: 'الإجمالي مع البقشيش',
     qcPeopleCount: 'عدد الأشخاص',
+    qcPerPerson: 'على كل واحد',
+    qcPerBill: 'من الفاتورة',
+    qcPerTip: 'من البقشيش',
+    qcPerTotal: 'المجموع',
     qcWithoutRounding: 'بدون تقريب: {text}',
     qcRoundedNote: 'بعد التقريب {unit}',
     qcUnit1: 'لأقرب 1 ر.س',
@@ -572,6 +580,10 @@ const translations = {
     summaryNote: 'Net across {groups}',
     summaryOwedToYou: 'Owed to you',
     summaryYouOwe: 'You owe',
+    bentoOwedFrom: 'From {groups}',
+    bentoOweIn: 'In {groups}',
+    bentoNoneOwed: 'No one owes you',
+    bentoNoneOwe: "You don't owe anyone",
     summaryStatePos: "You're owed",
     summaryStateNeg: 'You owe',
     summaryStateZero: 'All settled',
@@ -693,6 +705,10 @@ const translations = {
     qcTipAmount: 'Service / tip ({pct}%)',
     qcGrandTotal: 'Total with tip',
     qcPeopleCount: 'People',
+    qcPerPerson: 'Per person',
+    qcPerBill: 'Bill share',
+    qcPerTip: 'Tip share',
+    qcPerTotal: 'Total',
     qcWithoutRounding: 'Without rounding: {text}',
     qcRoundedNote: 'Rounded {unit}',
     qcUnit1: 'to the nearest 1 SAR',
@@ -2299,32 +2315,40 @@ function renderBalanceSummary(groups, animate) {
   if (!known.length) return '';
   let owedCents = 0;
   let oweCents = 0;
+  let owedGroups = 0;
+  let oweGroups = 0;
   known.forEach((g) => {
     const cents = toCents(g.my_balance);
-    if (cents > 0) owedCents += cents;
-    else oweCents -= cents;
+    if (cents > 0) { owedCents += cents; owedGroups++; }
+    else if (cents < 0) { oweCents -= cents; oweGroups++; }
   });
   const tone = balanceState((owedCents - oweCents) / 100);
   const pill = { pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateZero' }[tone];
   const pillDot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
-  // The beam: what you're owed against what you owe (its labels and figures are the list below it)
+  // The beam: what you're owed against what you owe (its labels and figures are the tiles beside it)
   const beam = owedCents || oweCents
     ? `<div class="dash-beam" aria-hidden="true">${owedCents ? `<span class="dash-beam-pos" style="flex-grow:${owedCents}"></span>` : ''}${oweCents ? `<span class="dash-beam-owe" style="flex-grow:${oweCents}"></span>` : ''}</div>`
     : '';
+  // A bento: the net on the ink tile, then one paper tile per side, each with its edge stripe
+  // (mint for what you're owed, amber for what you owe) and how many groups it comes from.
+  const sideTile = (cents, count, cls, labelKey, metaKey, noneKey) => `
+        <div class="bento-tile ${cents ? cls : 'is-zero'}">
+          <dt>${t(labelKey)}</dt>
+          <dd class="bento-amount">${amountHtml(cents / 100)}</dd>
+          <dd class="bento-meta">${escapeHtml(cents ? t(metaKey, { groups: countLabel('groupCount', count) }) : t(noneKey))}</dd>
+        </div>`;
   return `
-    <section class="dash-summary ink-surface${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
-      <div class="dash-summary-main">
+    <section class="dash-summary${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
+      <div class="dash-summary-main ink-surface">
         <div class="dash-summary-head">
           <h3 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h3>
           <span class="ink-pill${tone === 'zero' ? ' ink-stamp' : ' is-' + tone}">${pillDot}${t(pill)}</span>
         </div>
         <p class="dash-summary-amount">${amountHtml((owedCents - oweCents) / 100)}</p>
         <p class="dash-summary-note">${escapeHtml(t('summaryNote', { groups: countLabel('groupCount', known.length) }))}</p>
+        ${beam}
       </div>
-      ${beam}
-      <dl class="dash-summary-split">
-        <div><dt>${t('summaryOwedToYou')}</dt><dd${owedCents ? ' class="is-pos"' : ''}>${amountHtml(owedCents / 100)}</dd></div>
-        <div><dt>${t('summaryYouOwe')}</dt><dd${oweCents ? ' class="is-owe"' : ''}>${amountHtml(oweCents / 100)}</dd></div>
+      <dl class="dash-summary-split">${sideTile(owedCents, owedGroups, 'is-pos', 'summaryOwedToYou', 'bentoOwedFrom', 'bentoNoneOwed')}${sideTile(oweCents, oweGroups, 'is-owe', 'summaryYouOwe', 'bentoOweIn', 'bentoNoneOwe')}
       </dl>
     </section>`;
 }
