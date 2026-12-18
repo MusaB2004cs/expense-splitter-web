@@ -4,6 +4,19 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Design system, part 2: shared pieces
+
+**Added**
+- **`DESIGN_SYSTEM.md`**: colours, type, motion, the table and the other shared pieces, with the rules behind them.
+- **The table** (`table.js` and `.table`): seats people around it and stacks their coins. Phones show 6 places, tablets 8, desktops 10; with more people the last place is «+N». Tests check 1 to 50 people at 14 widths for overlaps.
+- **`motion.js`**: one place for everything that moves, including the calm version for "reduce motion". Scenes follow the visitor's own scrolling, and nothing is pinned.
+- **`sound.js`**: synthesized sounds and vibration, off by default. The switch itself arrives with the new home page.
+- **Sadu weave** from the intro's banknote: the loading indicator is now a band being woven.
+
+**Changed**
+- The old vault logo is gone. The brand is the intro's own wordmark and box, drawn as vectors, and empty states show the same box, empty. New favicon to match.
+- "You owe" no longer blinks.
+
 ### Design system, part 1: the intro's colours and type
 
 **Changed**

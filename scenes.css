@@ -1,0 +1,50 @@
+/* ==========================================================================
+   قطّة / Gatta — scene pieces shared by the home page and the app
+   The Sadu weave (band, divider, loader), numbers that roll, coins and the
+   arcs they travel on. The table itself is in index.html, because the first
+   screen needs it. Motion: transform, opacity and stroke-dashoffset only;
+   see motion.js and DESIGN_SYSTEM.md.
+   ========================================================================== */
+
+/* ---- Sadu: the band from the intro's banknote ---- */
+.sadu { display: block; height: 16px; overflow: hidden; }
+.sadu svg { display: block; width: 100%; height: 100%; }
+
+/* Weaving in: a window slides across while its content slides back, so the pattern stays put and is
+   uncovered thread by thread. Two transforms, nothing repainted. */
+.sadu-window { display: block; height: 100%; overflow: hidden; }
+
+/* Loading: the same window keeps passing over the band */
+.loader { display: inline-block; width: 108px; height: 16px; overflow: hidden; border-radius: 3px; }
+.loader > span { display: block; height: 100%; overflow: hidden; animation: weave 1500ms var(--ease-in-out) infinite; }
+.loader svg { display: block; width: 100%; height: 100%; animation: weave 1500ms var(--ease-in-out) infinite reverse; }
+@keyframes weave {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+html[dir="rtl"] .loader > span { animation-direction: reverse; }
+html[dir="rtl"] .loader svg { animation-direction: normal; }
+
+/* ---- Numbers that roll (motion.js: reel, dial, odometer) ---- */
+.reel { display: inline-block; height: 1.3em; overflow: hidden; vertical-align: bottom; }
+.reel-strip { display: block; }
+.reel-line { display: block; height: 1.3em; line-height: 1.3; text-align: center; }
+.reel-line.is-pos, .reel-line.is-zero { color: var(--positive); }
+.reel-line.is-owe { color: var(--owe); }
+.reel-fixed { display: inline-block; height: 1.3em; line-height: 1.3; vertical-align: bottom; }
+.dial { display: inline-block; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+
+/* ---- Arcs and the coins that ride them ---- */
+.arcs { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.arcs path { fill: none; stroke: var(--gold-deep); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1 2; }
+.arcs .is-pay { stroke: var(--viz-owe); }
+.arcs .arrow { stroke-dasharray: none; stroke-linejoin: round; }
+.coin { position: absolute; left: 0; top: 0; z-index: 5; width: 22px; height: 22px; pointer-events: none; }
+.coin svg { display: block; width: 100%; height: 100%; }
+
+.is-resting, .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* The calm loader: the whole band, still; its label says what is happening */
+  .loader > span, .loader svg { animation: none !important; transform: none; }
+}

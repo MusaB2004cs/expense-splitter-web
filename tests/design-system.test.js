@@ -124,3 +124,32 @@ test('the browser bar colours match the page background', () => {
   assert.ok(metas.some((m) => m.includes(light['--bg'])) && metas.some((m) => m.includes(dark['--bg'])));
   assert.ok(read('app.js').includes(`'${dark['--bg']}' : '${light['--bg']}'`), 'syncThemeColor in app.js');
 });
+
+test('motion.js uses the same times and curves as the tokens', () => {
+  const source = read('motion.js');
+  for (const name of ['micro', 'ui', 'scene', 'arc']) {
+    assert.match(source, new RegExp(name + ': ' + light['--t-' + name].replace('ms', '') + '\\b'), name);
+  }
+  for (const name of ['--ease-out', '--ease-in-out', '--ease-fall']) assert.ok(source.includes(light[name]), name);
+});
+
+test('only transform, opacity and stroke-dashoffset are animated', () => {
+  const allowed = /^(?:transform|translate|rotate|scale|opacity|stroke-dashoffset|visibility|animation-timing-function|offset-distance|--[\w-]+)$/;
+  for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) {
+    for (const m of source.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) {
+      for (const [, prop] of m[2].matchAll(/([\w-]+)\s*:/g)) assert.match(prop, allowed, `${file}: @keyframes ${m[1]} animates ${prop}`);
+    }
+    for (const m of source.matchAll(/transition:\s*([^;}]+)/g)) {
+      for (const part of m[1].replace(/\([^()]*(?:\([^()]*\)[^()]*)*\)/g, '').split(',')) {
+        const prop = part.trim().split(/\s+/)[0];
+        if (prop !== 'none') assert.match(prop, allowed, `${file}: a transition on ${prop}`);
+      }
+    }
+  }
+});
+
+test('every shared drawing that is used exists', () => {
+  const ids = new Set([...html.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1]));
+  const sources = [html, ...fs.readdirSync(root).filter((f) => /\.(js|css)$/.test(f)).map(read)].join('\n');
+  for (const [, id] of sources.matchAll(/(?:href="#|url\(#)(g-[\w-]+)/g)) assert.ok(ids.has(id), '#' + id);
+});

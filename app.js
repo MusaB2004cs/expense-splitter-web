@@ -1643,27 +1643,17 @@ function animatedAttrs(baseClass, index, step = 40) {
   return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 10) * step}ms"`;
 }
 
-let brandMarkMarkup = null;
-/** The header logo, cloned once and reused as the empty-state illustration. */
-function getBrandMarkMarkup() {
-  if (brandMarkMarkup !== null) return brandMarkMarkup;
-  const svg = document.querySelector('.app-header .brand-mark svg') || document.querySelector('.auth-brand .brand-mark svg');
-  if (!svg) return '';
-  const clone = svg.cloneNode(true);
-  clone.removeAttribute('width');
-  clone.removeAttribute('height');
-  brandMarkMarkup = clone.outerHTML;
-  return brandMarkMarkup;
-}
+/** The intro's box, open and empty: the picture for "nothing here yet". */
+const EMPTY_BOX = '<svg class="box-art" aria-hidden="true" focusable="false"><use href="#g-box-empty"/></svg>';
 
 function renderSpinner() {
-  return `<div class="center-py"><span class="spinner spinner-accent" role="status" aria-label="${escapeHtml(t('loading'))}"></span></div>`;
+  return `<div class="center-py"><span class="loader" role="status" aria-label="${escapeHtml(t('loading'))}"><span><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#g-weave)"/></svg></span></span></div>`;
 }
 
 function renderEmptyState(titleKey, descKey, actionHtml = '') {
   return `
     <div class="empty-state">
-      <div class="empty-illustration" aria-hidden="true">${getBrandMarkMarkup()}</div>
+      <div class="empty-illustration">${EMPTY_BOX}</div>
       <h3>${t(titleKey)}</h3>
       <p>${t(descKey)}</p>
       ${actionHtml}

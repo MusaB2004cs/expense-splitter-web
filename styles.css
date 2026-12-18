@@ -327,18 +327,10 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
 .stagger-in { animation: fadeInUp var(--t-ui) var(--ease-out) backwards; }
 
 .auth-brand { text-align: center; margin-bottom: var(--space-5); }
-.brand-mark { display: inline-flex; margin-bottom: var(--space-2); filter: drop-shadow(0 6px 14px rgba(var(--shadow-rgb), 0.12)); }
-.brand-title { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; line-height: 1.15; color: var(--text); }
-.brand-subtitle {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.82rem;
-  line-height: 1.2;
-  color: var(--text-muted);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
+.brand-box { width: 150px; margin: 0 auto var(--space-3); }
+.brand-stacked { flex-direction: column; align-items: center; gap: 5px; margin-bottom: var(--space-3); }
+.brand-stacked .brand-word { height: 52px; }
+.brand-stacked .brand-latin { height: 10.5px; }
 .brand-tagline { color: var(--text-muted); font-size: 0.95rem; }
 
 .auth-divider {
@@ -519,18 +511,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   justify-content: space-between;
   gap: var(--space-3);
 }
-.app-header-brand { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
-.brand-mark-sm { align-self: center; filter: none; margin-bottom: 0; }
-.app-header-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1; color: var(--wordmark); white-space: nowrap; }
-.app-header-subtitle {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+.app-header-brand { display: flex; align-items: center; min-width: 0; }
 
 .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
 
@@ -807,7 +788,7 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
 .balance-amount { font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
 
 /* Group cards as tickets: the group on the main part, your balance on a stub tinted by its state.
-   A pulse for what you owe, a stamp once it's settled. */
+   A ringed dot for what you owe, a stamp once it's settled. */
 .group-card.group-ticket {
   padding: 0;
   gap: 0;
@@ -886,7 +867,7 @@ html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
   border-radius: var(--radius-lg);
 }
 .empty-illustration { display: flex; justify-content: center; margin-bottom: var(--space-4); }
-.empty-illustration svg { width: 80px; height: 80px; }
+.empty-illustration .box-art { width: 128px; }
 .empty-state h3 { color: var(--text); margin-bottom: var(--space-2); font-size: 1.15rem; }
 .empty-state p { font-size: 0.92rem; max-width: 38ch; margin-inline: auto; }
 .empty-state .btn { margin-top: var(--space-5); }
@@ -948,7 +929,6 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
   display: inline-block;
   flex-shrink: 0;
 }
-.spinner-accent { color: var(--accent); width: 26px; height: 26px; border-width: 3px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .center-py { display: flex; justify-content: center; padding: var(--space-7) 0; }
@@ -1350,7 +1330,7 @@ html[lang="en"] .ticket-label { text-transform: uppercase; letter-spacing: 0.08e
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: coin-travel 1100ms var(--ease-out) 380ms both;
+  animation: coin-travel var(--t-ui) var(--ease-out) var(--t-micro) both;
 }
 .ticket-coin::after {
   content: '';
@@ -1443,19 +1423,7 @@ html[lang="en"] .stamp-lg { font-size: 1.15rem; }
   height: 8px;
   border-radius: 50%;
   background: currentColor;
-}
-.pulse-dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0;
-  animation: pulse-ring 2.4s var(--ease-out) 700ms 3;
-}
-@keyframes pulse-ring {
-  0% { opacity: 0.55; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(2.8); }
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); /* "you owe": noticeable, never blinking */
 }
 
 /* ---- Diverging meter: gets back grows toward the end, owes toward the start, from a zero line ---- */
@@ -1689,72 +1657,11 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   background: radial-gradient(circle at 30% 30%, var(--gold-hi), var(--gold) 60%, var(--gold-deep));
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset;
   pointer-events: none;
-  animation: coin-fall 750ms ease-in forwards;
+  animation: coin-fall var(--t-scene) var(--ease-fall) forwards;
 }
 @keyframes coin-fall {
   0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
   100% { transform: translateY(34px) rotate(240deg) scale(0.5); opacity: 0; }
-}
-
-/* ==========================================================================
-   Brand mark: glass vault + gold coin (theme-aware via the shared
-   gradients in .svg-defs) and its micro-interactions
-   ========================================================================== */
-
-.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.qg-glass-a { stop-color: var(--accent); }
-.qg-glass-b { stop-color: var(--accent-solid); }
-:root[data-theme="dark"] .qg-glass-b { stop-color: var(--accent-strong); }
-.qg-gold-a { stop-color: var(--gold-hi); }
-.qg-gold-b { stop-color: var(--gold); }
-.qg-gold-c { stop-color: var(--gold-deep); }
-.qg-coin-a { stop-color: #fff7da; }
-.qg-coin-b { stop-color: var(--gold); }
-.qg-coin-c { stop-color: var(--gold-deep); }
-.qg-halo-a { stop-color: var(--accent); stop-opacity: 0.2; }
-.qg-halo-b { stop-color: var(--accent); stop-opacity: 0; }
-
-.brand-mark .lm-lid { transform-box: fill-box; transform-origin: 50% 100%; }
-.brand-mark .lm-spark { transform-box: fill-box; transform-origin: center; }
-.brand-mark .lm-halo { transform-box: fill-box; transform-origin: center; }
-.brand-mark .lm-lid,
-.brand-mark .lm-coin,
-.brand-mark .lm-spark { transition: transform var(--t-scene) var(--spring-soft), opacity var(--t-ui) ease; }
-@media (hover: hover) {
-  /* hover: the lid lifts, the coin dips into the vault, the sparkles flare */
-  .app-header-brand:hover .lm-lid,
-  .auth-brand .brand-mark:hover .lm-lid { transform: scaleY(1.08); }
-  .app-header-brand:hover .lm-coin,
-  .auth-brand .brand-mark:hover .lm-coin { transform: translateY(4px); }
-  .app-header-brand:hover .lm-spark,
-  .auth-brand .brand-mark:hover .lm-spark { transform: scale(1.35) rotate(45deg); }
-}
-
-/* Empty states: the vault floats, its halo breathes, sparkles twinkle and a
-   coin keeps dropping in. Each loop starts and ends on the resting pose, so
-   reduced motion (1 collapsed iteration) leaves the logo as drawn. */
-.empty-illustration svg { animation: float 3.6s ease-in-out infinite; }
-.empty-illustration .lm-coin { animation: coin-loop 2.6s ease-in-out infinite; }
-.empty-illustration .lm-halo { animation: halo-breathe 3.6s ease-in-out infinite; }
-.empty-illustration .lm-spark { animation: twinkle 2.6s ease-in-out infinite; }
-.empty-illustration .lm-spark-2 { animation-delay: 1.3s; }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-@keyframes coin-loop {
-  0%, 15% { opacity: 1; transform: translateY(0); }
-  45% { opacity: 0; transform: translateY(11px); }  /* drops behind the rim */
-  46% { opacity: 0; transform: translateY(-8px); }  /* reset above, unseen */
-  70%, 100% { opacity: 1; transform: translateY(0); }
-}
-@keyframes halo-breathe {
-  0%, 100% { opacity: 1; transform: none; }
-  50% { opacity: 0.6; transform: scale(1.1); }
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 1; transform: none; }
-  50% { opacity: 0.35; transform: scale(0.45) rotate(45deg); }
 }
 
 /* ==========================================================================
@@ -1783,7 +1690,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 /* Mobile */
 @media (max-width: 640px) {
   .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
-  .user-name, .app-header-subtitle { display: none; } /* the controls need the room */
+  .user-name, .app-header .brand-latin { display: none; } /* the controls need the room */
   .btn-logout, .btn-open-calc { width: var(--control-h-sm); padding: 0; }
   .btn-logout .btn-label, .btn-open-calc .btn-label { display: none; }
 
@@ -1832,8 +1739,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 /* Very small phones (≤ 380px): drop non-essential header items */
 @media (max-width: 380px) {
   .user-chip { display: none; }
-  .brand-mark-sm svg { width: 22px; height: 22px; }
-  .app-header-title { font-size: 1.15rem; }
+  .app-header .brand-word { height: 23px; }
   .group-card { padding: var(--space-4); }
   .group-card::before { inset-block: var(--space-4); }
 }
@@ -1841,7 +1747,6 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 @media (max-width: 359px) {
   .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
   .app-header-actions { gap: 4px; }
-  .app-header-brand { gap: 6px; }
   .lang-toggle { padding: 2px; gap: 0; }
   .lang-toggle-option { padding: 0 5px; }
 }

@@ -1,0 +1,144 @@
+# قطّة / Gatta: design system
+
+The look and motion of direction B, «سفرة القطّة» (see [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md)). Every split is a table: people sit around it, money is stacked on it, and the box from the intro stands in the middle.
+
+The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box, the coin, the wordmark and the Sadu weave. It is never edited. The page continues the picture it ends on.
+
+## Where things are
+
+| File | What it holds |
+|---|---|
+| `index.html`, first `<style>` | **All tokens**, plus the styles of the first screen: brand, table, hero, startup |
+| `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">` |
+| `styles.css` | Base styles and shared components |
+| `scenes.css` | Sadu weave, loader, rolling numbers, arcs, coins |
+| `motion.js` | The motion system (`Gatta.motion`) |
+| `table.js` | Who sits where at the table (`Gatta.table`) |
+| `sound.js` | Sounds and vibration (`Gatta.sound`) |
+| `tests/design-system.test.js`, `tests/table.test.js` | The rules below, checked |
+
+There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
+
+## Colour
+
+Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). Use the token, never the hex.
+
+| Role | Token | Light | Dark |
+|---|---|---|---|
+| Page, and its glow | `--bg`, `--glow` | `#fff7ec`, `#ffe9cc` | `#0a1614`, `#123430` |
+| Card | `--surface` | `#ffffff` | `#11211e` |
+| Text, secondary text | `--text`, `--text-muted` | `#123b37`, `#5c6b68` | `#eafbf8`, `#9db8b3` |
+| Press it | `--accent-solid` with `--on-accent` | `#08806f` | `#34e4ce` |
+| Teal words | `--accent-text` | `#077566` | `#34e4ce` |
+| Owed to you | `--positive` (words), `--viz-pos` (marks) | `#077566`, `#0b9586` | `#4fe3cf`, `#2bb9a8` |
+| You owe | `--owe` (words), `--viz-owe` (marks) | `#b03a1b`, `#e85430` | `#ff9b78`, `#ff8a63` |
+| Error | `--negative` | `#ae1c42` | `#ff8fa3` |
+| Money | `--gold-hi`, `--gold`, `--gold-deep` | `#ffe3a3`, `#ffb347`, `#e07a2c` | same |
+| Gold words | `--gold-text` | `#8f4d11` | `#ffb347` |
+| Headline panel | `--ink` with `--ink-text` | `#0a3d37` | `#0d2e2a` |
+| Table and runner | `--table`, `--table-rim`, `--sadu-…` | warm wood, wool | teal-black, muted wool |
+
+Rules:
+- **Teal is what you can press, or money coming to you. Coral is money you owe. Red is only for errors. Gold is money itself.**
+- `--teal` and the golds are for drawings. Words use `--accent-text`, `--owe`, `--positive` or `--gold-text`.
+- Colour never carries a meaning alone: an amount also has a sign or a word («لك», «عليك», «خالص»).
+- Text keeps 4.5:1 on every background it is used on, and marks keep 3:1. The test lists every pair.
+- No gradients except where the intro has them: box shading, coin metal, the page glow and the headline panel.
+
+## Type
+
+| Use | Family | Notes |
+|---|---|---|
+| Wordmark, page titles, stamps | `--font-display` ('Gatta Display', Baloo Bhaijaan 2 800) | Not for text people typed, such as group names |
+| Everything else | `--font` (Tajawal 400, 500, 700, 800) | |
+| Every number | IBM Plex Sans Arabic digits, tabular | Comes with `--font`, so amounts line up by themselves |
+
+- Arabic is never letter-spaced. Uppercase and tracking are for Latin labels only.
+- Signed amounts are `direction: ltr; unicode-bidi: isolate`, so the sign stays in front in Arabic.
+- The wordmark is drawn (`#g-word`, `#g-gatta`), so it's right before any font loads.
+
+## Space, corners, controls
+
+- Space: `--space-1` to `--space-8` (4, 8, 12, 16, 24, 32, 48, 64 px).
+- Corners: `--radius-control` 14 (buttons, fields), `--radius-lg` 18 (cards), `--radius-xl` 24 (panels).
+- Anything you press is at least 44 px high.
+
+## Motion
+
+| Token | Time | For |
+|---|---|---|
+| `--t-micro` | 120 ms | press, hover |
+| `--t-ui` | 240 ms | everything on signed-in screens |
+| `--t-scene` | 480 ms | the stamp, a seat, a coin settling |
+| `--t-arc` | 720 ms | an arc, and the coin on it |
+
+Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dropping), `--spring-soft` (coins, seats), `--spring-firm` (the stamp).
+
+Rules:
+1. Only `transform`, `opacity` and `stroke-dashoffset` animate.
+2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished.
+3. Signed-in screens: 300 ms at most, only loading indicators loop, and nothing blocks a tap. The exception is settling up: the «خالص» stamp and its coins take 480 ms.
+4. Scroll scenes follow the visitor's own scrolling. Nothing is pinned, snapped or scrolled for them. Browsers without scroll timelines play a scene once, when it comes into view.
+5. Loops stop while they are off screen (`Gatta.motion.rest`).
+
+**With "reduce motion" on:**
+
+| Normally | Calm version |
+|---|---|
+| Coins travel, arcs draw | The finished arcs and amounts, with a 200 ms fade |
+| Numbers roll | The number changes |
+| The stamp is pressed | The stamp fades in |
+| Scenes follow the scroll | Scenes show their final state |
+| Coin rain | One coin |
+| The loader weaves | The whole band, still |
+
+`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift)` and `ride(arc)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`. Each is described in the file.
+
+## The table
+
+```html
+<div class="table">
+  <div class="table-top"></div>
+  <svg class="runner"><use href="#g-runner"/></svg>
+  <span class="stack" style="--c:.906;--s:.423">…coins…</span>
+  <div class="pot"><svg class="box-art"><use href="#g-box"/></svg></div>
+  <ul class="seats">…seats from Gatta.table.seats(people, width)…</ul>
+</div>
+```
+
+- `--rx` and `--ry` are the ring people sit on, `--pot` the box, `--av` a seat. Everything else follows from them.
+- A seat's place is a cosine and a sine (`--c`, `--s`). 0° is the start side (right in Arabic, left in English) and 90° is the front, so the table mirrors by itself.
+- A name and an amount sit on the outside of their seat, away from the table.
+
+**How many people are shown.** It depends on the table's own width, not the screen's:
+
+| Table width | Places |
+|---|---|
+| under 480 px (phones) | 6 |
+| 480 to 767 px | 8 |
+| 768 px and up | 10 |
+
+With more people, the last place becomes **«+N»** for everyone else, so N is always 2 or more. On a 360 px phone, 6 people are all shown, and 7 people are five seats and «+2». The full list is always in the text beside the table.
+
+- Up to five people have set places. From six on, neighbours are equally far apart measured in seats, not in degrees.
+- Long names end in «…». Amounts drop their decimals from 10,000 and become «1.25M» from a million; the exact figure is in the text.
+- `tests/table.test.js` checks 1 to 50 people at 14 widths: no seat overlaps another, leaves the table's box, or covers the pot.
+
+## Other shared pieces
+
+| Piece | How | Notes |
+|---|---|---|
+| Brand | `.brand` with `#g-word` and `#g-gatta` | `role="img"` with the label «قطّة» |
+| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one is for "nothing here yet" |
+| Coins in front of a person | `Gatta.table.stack(n, place)` | Height is a picture, never the only figure |
+| Sadu band | `.sadu` with `fill="url(#g-weave)"` | Dividers and the loader. Never behind text |
+| Loader | `.loader` with `role="status"` | Buttons keep the small `.spinner` |
+| Stamp | `.stamp`, `.stamp-lg`, `.stamp-in` | **Only when the balance really is zero** |
+| Receipt, ticket | `.receipt`, `.ticket` | Paper grain is for these only |
+| Sound switch | any `.sound-toggle` button | Off by default, remembered in `gatta_sound` |
+
+## Arabic first
+
+- Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right, except in the password fields, which are always left to right.
+- Pictures drawn in pixels (arcs, coins in flight) measure the seats on screen, so they mirror too.
+- Decorative scenes are `aria-hidden`. The same facts are always in real text next to them.
