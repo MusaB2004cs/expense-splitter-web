@@ -1,0 +1,198 @@
+/* Gatta — concept sketches (Phase 2). Design workspace only: NOT part of the site and not deployed.
+   Tokens come from the intro (gatta-intro.js, read-only), the brand's source of truth. */
+
+:root {
+  color-scheme: light;
+  --paper: #FFF7EC;
+  --paper-2: #FFE9CC;
+  --surface: #FFFFFF;
+  --ink: #123B37;
+  --muted: #5C6B68;
+  --hair: rgba(18, 59, 55, .14);
+  --teal: #0EA99A;          /* the box; decoration only (2.8:1 on paper) */
+  --teal-2: #0B9586;
+  --teal-deep: #08806F;     /* primary fill; white text 4.85:1 */
+  --teal-ink: #077566;      /* teal text on paper 5.3:1 */
+  --coral: #FF6A45;
+  --coral-2: #E85430;       /* "you owe" marks, 3.4:1 graphics */
+  --coral-ink: #B8401F;     /* "you owe" text 5.2:1 */
+  --gold-1: #FFE3A3;
+  --gold-2: #FFB347;
+  --gold-3: #E07A2C;
+  --gold-ink: #9A5414;
+  --sadu-cream: #F4ECD8;
+  --sadu-rule: #063F39;
+  --sadu-gold: #E0A63A;
+  --wordmark: #0B8576;
+  --gatta: #4B5A58;
+  --table: #F6E6C8;
+  --table-rim: #E3C896;
+  --glow: radial-gradient(circle at 50% 42%, var(--paper-2), var(--paper) 68%);
+  --font-ui: 'Tajawal', system-ui, sans-serif;
+  --font-num: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+  --font-display: 'Baloo Bhaijaan 2', 'Tajawal', system-ui, sans-serif;
+  /* motion tokens (one family for the whole product) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .3, 1);
+  --ease-fall: cubic-bezier(.55, 0, 1, .45);
+  --spring-soft: linear(0, 0.088, 0.285, 0.51, 0.716, 0.877, 0.988, 1.052, 1.08, 1.082, 1.071, 1.053, 1.034, 1.018, 1.006, 0.999, 0.994, 0.993, 0.993, 0.995, 0.996, 0.998, 0.999, 1, 1);
+  --spring-firm: linear(0, 0.053, 0.176, 0.324, 0.474, 0.609, 0.723, 0.815, 0.884, 0.934, 0.969, 0.991, 1.005, 1.012, 1.015, 1.015, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.002, 1.001, 1);
+  --t-micro: 120ms;
+  --t-ui: 240ms;
+  --t-scene: 480ms;
+  --t-arc: 720ms;
+  /* frame zero = the intro's final frame. Box width tracks the intro's: 85.3vw on phones, ~460px on desktop.
+     Fitted to the intro's measured last frame at 360x800 and 1280x800 (box edges and wordmark within a few px);
+     the real build reads the intro's own sizing rules instead and re-measures at every breakpoint. */
+  --bw: min(85.3vw, 462px);
+  --shadow-y: 53.5svh;
+  --box-top: calc(var(--shadow-y) - var(--bw) * .4148 - 29.2px);
+  --box-base: calc(var(--box-top) + var(--bw) * .5039);      /* centre of the box's floor shadow */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0A1614;
+  --paper-2: #123430;
+  --surface: #122522;
+  --ink: #EAFBF8;
+  --muted: #9DB8B3;
+  --hair: rgba(234, 251, 248, .14);
+  --teal-deep: #0D9488;
+  --teal-ink: #34E4CE;
+  --coral-2: #FF7E57;
+  --coral-ink: #FF9B78;
+  --gold-ink: #FFB347;
+  --wordmark: #34E4CE;
+  --gatta: #9DB8B3;
+  --table: #16302C;
+  --table-rim: #24463F;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.6 var(--font-ui);
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ concept chrome (not part of the design) */
+.sk-tag {
+  position: fixed; z-index: 50; inset-block-start: 10px; inset-inline-start: 50%; transform: translateX(-50%);
+  direction: ltr; display: flex; gap: 8px; align-items: center;
+  padding: 5px 6px 5px 12px; border-radius: 999px;
+  background: #0E1B19; color: #EAFBF8; font: 600 12px/1 system-ui, sans-serif; letter-spacing: .02em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+.sk-tag a, .sk-tag button {
+  color: inherit; text-decoration: none; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 6px 10px; font: inherit;
+}
+.sk-tag a:hover, .sk-tag button:hover { background: rgba(255, 255, 255, .2); }
+.sk-tag :focus-visible { outline: 2px solid #34E4CE; outline-offset: 2px; }
+html.shot .sk-tag { display: none; }
+
+.sk-doc {
+  direction: ltr; text-align: left; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  max-width: 1120px; margin: 0 auto; padding: 56px 20px 24px;
+}
+.sk-doc h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.sk-doc .sk-title { font: 800 clamp(22px, 3vw, 30px)/1.2 system-ui, sans-serif; margin: 0 0 8px; color: var(--ink); }
+.sk-doc .sk-title [lang="ar"] { font-family: var(--font-display); font-weight: 800; }
+.sk-doc > p { margin: 0 0 12px; max-width: 70ch; color: var(--muted); }
+
+.storyboard {
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  list-style: none; margin: 16px 0 0; padding: 0; counter-reset: beat;
+}
+.storyboard li {
+  counter-increment: beat; padding: 14px 14px 12px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--hair); font-size: 14px; line-height: 1.5; color: var(--ink);
+}
+.storyboard li::before {
+  content: counter(beat); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-inline-end: 8px;
+  border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 12px/1 system-ui, sans-serif;
+}
+.storyboard b { display: inline; }
+.storyboard time { display: block; margin-top: 6px; font: 600 12px/1.3 ui-monospace, 'Cascadia Mono', monospace; color: var(--teal-ink); }
+
+.sk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sk-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--surface);
+  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;
+}
+.sk-btn:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
+
+.sk-foot { direction: ltr; max-width: 1120px; margin: 0 auto; padding: 24px 20px 56px; display: flex; flex-wrap: wrap; gap: 10px; font: 600 14px/1.4 system-ui, sans-serif; }
+.sk-foot a { color: var(--teal-ink); }
+
+/* ------------------------------------------------------------ the design itself (RTL Arabic first) */
+.hero {
+  position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate;
+  background: var(--glow);
+}
+.hero[dir="rtl"], .scene[dir="rtl"] { font-family: var(--font-ui); }
+
+/* frame zero: identical to the intro's last frame */
+.f0-box {
+  position: absolute; z-index: 2; width: calc(var(--bw) * 1.0526);
+  left: calc(50% - var(--bw) * .522); top: var(--box-top);
+}
+.f0-box > img { width: 100%; height: auto; aspect-ratio: 480 / 280; }
+.f0-word {
+  position: absolute; z-index: 2; left: 0; right: 0; margin: 0; top: calc(var(--shadow-y) + var(--bw) * .291 - 26.4px);
+  display: grid; justify-items: center; line-height: 1; pointer-events: none; font-weight: 800;
+}
+.f0-word .ar { font: 800 calc(var(--bw) * .263)/1.05 var(--font-display); color: var(--wordmark); }
+.f0-word .en { font: 800 calc(var(--bw) * .058 + 3.2px)/1 var(--font-display); letter-spacing: .22em; color: var(--gatta); margin-top: calc(var(--bw) * -.073); padding-inline-start: .22em; direction: ltr; }
+
+/* mock header */
+.sk-header {
+  position: absolute; z-index: 5; inset: 0 0 auto 0; height: 64px; padding: 0 clamp(12px, 3vw, 32px);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.sk-header .brand { font: 800 26px/1 var(--font-display); color: var(--wordmark); display: flex; align-items: center; gap: 8px; }
+.sk-header .brand small { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .28em; color: var(--gatta); direction: ltr; }
+.sk-header .tools { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: 12px;
+  border: 1px solid var(--hair); background: color-mix(in srgb, var(--surface) 70%, transparent); cursor: pointer;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn.lang { font: 700 13px/1 system-ui, sans-serif; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border-radius: 14px; border: 1px solid transparent; font: 700 16px/1 var(--font-ui); text-decoration: none; cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--teal-deep); color: #fff; box-shadow: 0 8px 20px -10px rgba(8, 128, 111, .7); }
+[data-theme="dark"] .btn-primary { background: #34E4CE; color: #04211C; }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--hair); }
+.btn-sm { min-height: 44px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
+
+.lede {
+  position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--shadow-y) + var(--bw) * .542 + 6px);
+  display: grid; justify-items: center; gap: 14px; padding: 0 20px; text-align: center;
+}
+.lede p { margin: 0; font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); max-width: 44ch; text-wrap: balance; }
+.lede .ctas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* reusable coin (the intro's bimetal coin) */
+.coin { position: absolute; width: 34px; height: 34px; filter: drop-shadow(0 3px 2px rgba(122, 74, 14, .25)); }
+
+/* moment stage */
+.scene {
+  position: relative; border-radius: 24px; overflow: hidden; background: var(--glow); border: 1px solid var(--hair);
+  min-height: 420px;
+}
+
+/* calm, designed reduced-motion version: everything shows its settled state, no movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatta — creative concept board (Phase 2)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Tajawal:wght@500;700&display=swap">
+<link rel="stylesheet" href="concept.css">
+<style>
+  body { background: var(--paper); }
+  .board { direction: ltr; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 1180px; margin: 0 auto; padding: 40px 20px 64px; }
+  .board h1 { font: 800 clamp(26px, 4vw, 40px)/1.15 system-ui, sans-serif; margin: 0 0 8px; }
+  .board h1 [lang="ar"] { font-family: var(--font-display); color: var(--wordmark); }
+  .board > p { color: var(--muted); max-width: 72ch; margin: 0 0 8px; }
+  .board h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 40px 0 12px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair figure, .card figure { margin: 0; }
+  .pair img, .card img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--hair); background: #fff; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { position: relative; display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--hair); text-decoration: none; color: inherit; }
+  .card:hover { border-color: var(--teal-deep); }
+  .card:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; }
+  .card h3 { margin: 4px 0 0; font: 800 20px/1.2 system-ui, sans-serif; }
+  .card h3 [lang="ar"] { font-family: var(--font-display); font-weight: 800; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .card .thumbs { display: grid; grid-template-columns: 3fr 1fr; gap: 8px; align-items: start; }
+  .rec { position: absolute; top: -10px; right: 14px; background: var(--teal-deep); color: #fff; font: 700 12px/1 system-ui, sans-serif; padding: 7px 10px; border-radius: 999px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 600; }
+  .links a { color: var(--teal-ink); }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <h1>Gatta · <span lang="ar">قطّة</span> — creative concept board</h1>
+  <p>Phase 2 sketches for choosing a direction. They are rough HTML/SVG mockups that reuse the intro's own box, coin, note and Sadu band. They are not part of the site and should not be deployed. The full write-up is in <code>CREATIVE_CONCEPT.md</code>, and the audit is in <code>concept/AUDIT.md</code>.</p>
+
+  <h2>Today: the intro ends, then the page cuts to a different brand</h2>
+  <div class="pair">
+    <figure><img src="before/intro-final-1280.jpg" alt="The intro's last frame: a teal open box full of coins and notes, the wordmark قطّة GATTA below, on a warm cream glow." width="1280" height="800" loading="lazy"><figcaption>The intro's last frame (gatta-intro.js, unchanged).</figcaption></figure>
+    <figure><img src="before/page-after-1280.jpg" alt="Today's home page after the intro: different logo, a different font for the name, a grey paper background and a receipt illustration on the left." width="1280" height="800" loading="lazy"><figcaption>What appears right after it today: a new layout, palette, logo and font.</figcaption></figure>
+  </div>
+
+  <h2>The hand-off contract (all three directions)</h2>
+  <div class="pair">
+    <figure><img src="before/intro-final-1280.jpg" alt="The intro's last frame." width="1280" height="800" loading="lazy"><figcaption>Intro, last frame.</figcaption></figure>
+    <figure><img src="previews/f0-1280.jpg" alt="Frame zero of the new hero: the same box and wordmark in the same place." width="1280" height="800" loading="lazy"><figcaption>New hero, frame zero: same box, same place, same size, same wordmark. The overlay fades and nothing jumps; then each direction continues the camera move its own way.</figcaption></figure>
+  </div>
+
+  <h2>Three directions</h2>
+  <div class="cards">
+    <a class="card" href="a-living-pot.html">
+      <div class="thumbs"><img src="previews/a-hero-1280.jpg" alt="" width="1280" height="800" loading="lazy"><img src="previews/a-hero-360.jpg" alt="" width="360" height="800" loading="lazy"></div>
+      <h3>A · <span lang="ar">القطّة الحيّة</span> — The Living Pot</h3>
+      <p>The box from the intro never leaves. It's your group's pot, and the whole site is what goes in and comes out of it.</p>
+      <div class="links"><span>Moment: the pour (calculator)</span></div>
+    </a>
+    <a class="card" href="b-majlis-table.html">
+      <span class="rec">Recommended</span>
+      <div class="thumbs"><img src="previews/b-hero-1280.jpg" alt="" width="1280" height="800" loading="lazy"><img src="previews/b-hero-360.jpg" alt="" width="360" height="800" loading="lazy"></div>
+      <h3>B · <span lang="ar">سفرة القطّة</span> — The Table</h3>
+      <p>Every split is a table: we gather, we count, we settle. The box from the intro lands in the middle of it.</p>
+      <div class="links"><span>Moment: three acts «نجمع ← نحسب ← نسوّي»</span></div>
+    </a>
+    <a class="card" href="c-sadu.html">
+      <div class="thumbs"><img src="previews/c-hero-1280.jpg" alt="" width="1280" height="800" loading="lazy"><img src="previews/c-hero-360.jpg" alt="" width="360" height="800" loading="lazy"></div>
+      <h3>C · <span lang="ar">سدو</span> — The Woven Ledger</h3>
+      <p>Every share is a thread. When the group is settled, the pattern closes.</p>
+      <div class="links"><span>Moment: the pattern closes</span></div>
+    </a>
+  </div>
+
+  <h2>Moments</h2>
+  <div class="cards">
+    <figure><img src="previews/a-moment-1280.jpg" alt="Direction A: the calculator beside the open box, with one coin pile per person and the per-person amount on an odometer." width="1280" height="800" loading="lazy"><figcaption>A · the pour</figcaption></figure>
+    <figure><img src="previews/b-moment-1280.jpg" alt="Direction B: three table scenes, pooling, counting with fair-share arcs, and settling with transfer arcs and a خالصين stamp." width="1280" height="800" loading="lazy"><figcaption>B · three acts</figcaption></figure>
+    <figure><img src="previews/c-moment-1280.jpg" alt="Direction C: a Sadu band whose open diamonds close as each transfer is paid; gold hearts light up and خالصين appears." width="1280" height="800" loading="lazy"><figcaption>C · the pattern closes</figcaption></figure>
+  </div>
+
+  <h2>Night</h2>
+  <div class="pair">
+    <figure><img src="previews/b-hero-1280-dark.jpg" alt="Direction B at night: the table under a warm lamp glow on a deep teal-black background." width="1280" height="800" loading="lazy"><figcaption>B in dark mode, «ليل المجلس»: the same table under one warm lamp.</figcaption></figure>
+    <figure><img src="previews/b-hero-360-dark.jpg" alt="Direction B at night on a phone." width="360" height="800" loading="lazy" style="max-width:300px"><figcaption>B in dark mode at 360 px.</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

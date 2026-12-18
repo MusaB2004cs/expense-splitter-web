@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — The Living Pot (sketch)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&text=0123456789.%2C%2B-&display=swap">
+<link rel="stylesheet" href="concept.css">
+<style>
+  /* ---------------- A · hero ---------------- */
+  .a-orbit {                       /* same box as .f0-box, so children use the box's own 480x290 units */
+    position: absolute; z-index: 3; pointer-events: none;
+    left: calc(50% - var(--bw) * .522); top: var(--box-top);
+    width: calc(var(--bw) * 1.0526); aspect-ratio: 480 / 280;
+    --u: calc(var(--bw) * 1.0526 / 480);
+  }
+  .a-orbit > * { position: absolute; left: calc(var(--x) / 480 * 100%); top: calc(var(--y) / 290 * 100%); }
+  .a-arcs { left: 0 !important; top: 0 !important; width: 100%; height: 100%; overflow: visible; }
+  .a-arcs path { fill: none; stroke: var(--gold-3); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 7; vector-effect: non-scaling-stroke; opacity: .75; }
+  .a-arcs .m { display: none; }
+  .hop { width: calc(40 * var(--u)); height: calc(40 * var(--u)); transform: translate(-50%, -50%) rotate(var(--r, 0deg)); filter: drop-shadow(0 4px 3px rgba(122, 74, 14, .25)); }
+  .hop.float { width: calc(54 * var(--u)); height: calc(54 * var(--u)); }
+  .glow { width: calc(150 * var(--u)); height: calc(150 * var(--u)); transform: translate(-50%, -50%); border-radius: 50%;
+          background: radial-gradient(circle, rgba(255, 179, 71, .38), rgba(255, 179, 71, 0) 68%); }
+  .chip {
+    transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hair);
+    box-shadow: 0 10px 24px -14px rgba(18, 59, 55, .45); font-size: 14px; font-weight: 700;
+  }
+  [dir="rtl"] .chip { padding: 6px 6px 6px 12px; }
+  .chip .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #E3F4F0; color: var(--teal-ink); font-weight: 800; }
+  .chip .amt { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .chip .amt b { color: var(--ink); font-size: 14px; }
+  .c1 { --x: -150; --y: 10; } .c2 { --x: 640; --y: -40; } .c3 { --x: 610; --y: 175; }
+  .h1 { --x: 196; --y: -16; --r: -18deg; } .h2 { --x: 286; --y: -42; --r: 14deg; } .h3 { --x: 238; --y: -118; } .g3 { --x: 238; --y: -118; }
+  @media (max-width: 760px) {
+    .c1 { --x: 96; --y: -250; } .c2 { --x: 376; --y: -170; } .c3 { display: none; }
+    .a-arcs .d { display: none; } .a-arcs .m { display: inline; }
+    .chip { font-size: 13px; padding-block: 4px; } .chip .av { width: 26px; height: 26px; }
+  }
+
+  /* frame zero: only the box and the wordmark (exactly what the intro leaves on screen) */
+  html.f0 .hero-a .sk-header, html.f0 .hero-a .a-orbit, html.f0 .hero-a .lede { opacity: 0; }
+
+  /* ---------------- A · the pour ---------------- */
+  .a-pour { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 0; }
+  .a-form { padding: 24px; display: grid; gap: 14px; align-content: start; background: var(--surface); border-inline-end: 1px solid var(--hair); }
+  .a-form h3 { margin: 0 0 4px; font: 800 22px/1.2 var(--font-display); color: var(--ink); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; font-size: 14px; }
+  .field input {
+    min-height: 48px; border-radius: 12px; border: 1px solid #8a8476; background: var(--paper); padding: 0 14px;
+    font: 700 20px/1 var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .field input:focus-visible, .stepper button:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
+  .stepper { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; }
+  .stepper button { min-height: 48px; border-radius: 12px; border: 1px solid #8a8476; background: var(--paper); font: 800 22px/1 var(--font-ui); cursor: pointer; }
+  .stepper output { text-align: center; font: 700 22px/1 var(--font-num); }
+  .a-result { margin-top: 6px; padding: 16px; border-radius: 16px; background: #0E2E2A; color: #EAFBF8; }
+  .a-result .lbl { font-size: 14px; color: #A7D9CF; font-weight: 700; }
+  .odo { display: inline-flex; direction: ltr; font: 700 40px/1 var(--font-num); font-variant-numeric: tabular-nums; height: 1em; overflow: hidden; }
+  .odo .col { display: inline-block; height: 1em; overflow: hidden; }
+  .odo .strip { display: flex; flex-direction: column; }
+  .odo .strip span, .odo .sep { height: 1em; line-height: 1; }
+  .a-result .cur { font-size: 16px; font-weight: 700; margin-inline-start: 6px; color: #A7D9CF; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .a-stage { position: relative; min-height: 460px; }
+  .a-stage .pot { position: absolute; left: 50%; top: 92px; width: 280px; transform: translateX(-50%); }
+  .a-stage .pot img { width: 100%; }
+  .a-stage .drop { position: absolute; left: 50%; top: 40px; width: 30px; height: 30px; margin-left: -15px; opacity: 0; }
+  .piles { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: clamp(8px, 2vw, 22px); padding: 0 12px; }
+  .pile { display: grid; justify-items: center; gap: 6px; }
+  .stack { position: relative; width: 48px; height: 64px; }
+  .stack svg { position: absolute; left: 0; width: 48px; height: 22px; bottom: calc(var(--i) * 7px); }
+  .pile .who { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #E3F4F0; color: var(--teal-ink); font-weight: 800; font-size: 15px; }
+  .pile .share { font: 700 13px/1 var(--font-num); color: var(--ink); }
+  @media (max-width: 760px) {
+    .a-pour { grid-template-columns: 1fr; }
+    .a-form { border-inline-end: 0; border-block-end: 1px solid var(--hair); }
+    .a-stage { min-height: 400px; }
+    .a-stage .pot { width: 220px; top: 70px; }
+    .stack { width: 34px; } .stack svg { width: 34px; height: 16px; bottom: calc(var(--i) * 5px); }
+    .pile .who { width: 28px; height: 28px; font-size: 13px; }
+    .pile .share { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="edgeG" x1="0" x2="1"><stop offset="0" stop-color="#B8791F"/><stop offset=".5" stop-color="#F3C25A"/><stop offset="1" stop-color="#A86A16"/></linearGradient>
+    <radialGradient id="faceG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFE7A6"/><stop offset=".6" stop-color="#F3C25A"/><stop offset="1" stop-color="#C8862A"/></radialGradient>
+    <symbol id="coinEdge" viewBox="0 0 48 22"><path d="M2 8v6a22 7 0 0 0 44 0V8" fill="url(#edgeG)"/><ellipse cx="24" cy="8" rx="22" ry="7" fill="url(#faceG)" stroke="#B9791F" stroke-width=".8"/><ellipse cx="24" cy="8" rx="11" ry="3.4" fill="#E9EEF0"/></symbol>
+  </defs>
+</svg>
+
+<nav class="sk-tag" aria-label="Concept navigation">
+  <span>A · The Living Pot · sketch</span>
+  <a href="index.html">Board</a>
+  <a href="?f0">Frame 0</a>
+  <button type="button" data-replay="handoff">Replay hand-off</button>
+  <button type="button" data-theme-toggle aria-pressed="false">Dark</button>
+</nav>
+
+<!-- =============================== HERO =============================== -->
+<section class="hero hero-a" lang="ar" dir="rtl" aria-labelledby="a-h1">
+  <header class="sk-header">
+    <span class="brand" aria-hidden="true"></span>
+    <div class="tools">
+      <button class="icon-btn lang" type="button" lang="en">EN</button>
+      <button class="icon-btn" type="button" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="#">تسجيل الدخول</a>
+    </div>
+  </header>
+
+  <!-- frame zero: the intro's box and wordmark, same place, same size -->
+  <div class="f0-box" aria-hidden="true"><img src="assets/box.svg" alt="" width="480" height="290"></div>
+  <h1 class="f0-word" id="a-h1"><span class="ar">قطّة</span><span class="en" lang="en">GATTA</span></h1>
+
+  <!-- the living part: shares flying in, coins hopping in the open box -->
+  <div class="a-orbit" aria-hidden="true">
+    <svg class="a-arcs" viewBox="0 0 480 290" preserveAspectRatio="none">
+      <path class="d" d="M-96 10 C -40 -60, 120 -70, 210 30"/>
+      <path class="d" d="M586 -40 C 520 -110, 360 -90, 270 26"/>
+      <path class="d" d="M560 175 C 600 80, 420 -20, 290 40"/>
+      <path class="m" d="M96 -226 C 96 -150, 150 -60, 210 28"/>
+      <path class="m" d="M376 -146 C 376 -90, 320 -40, 268 28"/>
+    </svg>
+    <span class="glow g3"></span>
+    <img class="hop h3 float" src="assets/coin.svg" alt="">
+    <img class="hop h1" src="assets/coin.svg" alt="">
+    <img class="hop h2" src="assets/coin.svg" alt="">
+    <div class="chip c1"><span class="av">ر</span>ريم <span class="amt"><b class="num">240</b> ر.س</span></div>
+    <div class="chip c2"><span class="av">ن</span>نواف <span class="amt"><b class="num">80</b> ر.س</span></div>
+    <div class="chip c3"><span class="av">س</span>سارة <span class="amt"><b class="num">60</b> ر.س</span></div>
+  </div>
+
+  <div class="lede">
+    <p>كل واحد يحط اللي عليه في القطّة… والباقي علينا.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#pour">احسبوها الحين</a>
+      <a class="btn btn-ghost" href="#">حساب جديد</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== MOMENT =============================== -->
+<section class="sk-doc" id="pour">
+  <h2>Signature moment</h2>
+  <p class="sk-title">The pour — <span lang="ar">الصبّة</span></p>
+  <p>The quick calculator stops being a form. The bill pours into the pot, and the people you add pull their share back out. The real inputs and numbers stay as they are: the scene is decoration (<code>aria-hidden</code>), and the result is announced through <code>aria-live</code>. Try it: change the amount or the number of people.</p>
+</section>
+<div class="sk-doc" style="padding-top:0">
+  <div class="scene a-pour" lang="ar" dir="rtl">
+    <form class="a-form" onsubmit="return false">
+      <h3>حاسبة القطّة</h3>
+      <div class="field">
+        <label for="amt">مبلغ الفاتورة (ر.س)</label>
+        <input id="amt" inputmode="decimal" value="380" autocomplete="off">
+      </div>
+      <div class="field">
+        <span id="ppl-l" style="font-weight:700;font-size:14px">كم شخص؟</span>
+        <div class="stepper" role="group" aria-labelledby="ppl-l">
+          <button type="button" id="minus" aria-label="أقل">−</button>
+          <output id="ppl" aria-live="polite">4</output>
+          <button type="button" id="plus" aria-label="أكثر">+</button>
+        </div>
+      </div>
+      <div class="a-result">
+        <div class="lbl">على كل واحد</div>
+        <div><span class="odo" id="odo" aria-hidden="true"></span><span class="cur">ر.س</span></div>
+        <span class="sr-only" id="live" aria-live="polite"></span>
+      </div>
+    </form>
+    <div class="a-stage" aria-hidden="true">
+      <div class="pot"><img src="assets/box.svg" alt="" width="480" height="290"></div>
+      <div class="drops"></div>
+      <div class="piles" id="piles"></div>
+    </div>
+  </div>
+  <ol class="storyboard">
+    <li><b>Type the amount.</b> One coin per ~50 SAR falls into the open box (12 at most). Gravity ease-in, a 120 ms squash on landing, a soft clink if sound is on.<time>420 ms per coin · 70 ms stagger</time></li>
+    <li><b>Add people.</b> Coins hop out of the box along short arcs into one pile per person. Pile height follows the share.<time>spring 480 ms · 40 ms stagger</time></li>
+    <li><b>Read the result.</b> The per-person amount rolls on an odometer (transform only). Screen readers hear the final number once, politely.<time>500 ms · digits 30 ms apart</time></li>
+    <li><b>Reduced motion.</b> No falling and no hopping: piles and the number simply fade to their new values.<time>200 ms fade</time></li>
+  </ol>
+  <div class="sk-actions"><button class="sk-btn" type="button" data-replay="pourPlay">Play the pour again</button></div>
+</div>
+
+<footer class="sk-foot"><a href="index.html">← Board</a><a href="b-majlis-table.html">Next: B · The Table →</a><span>Sketch only: rough geometry, not production code.</span></footer>
+
+<script src="concept.js"></script>
+<script>
+(function () {
+  var play = SK.play, all = SK.all;
+
+  /* ---------- hero hand-off: from the intro's last frame to the settled hero ---------- */
+  window.handoff = function () {
+    document.documentElement.classList.remove('f0');
+    var hdr = document.querySelector('.hero-a .sk-header');
+    play(hdr, [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 });
+    all('.hero-a .hop').forEach(function (c, i) {
+      play(c, [
+        { opacity: 0, transform: 'translate(-50%, 40%) rotate(0deg) scale(.7)' },
+        { opacity: 1, transform: 'translate(-50%, -50%) rotate(' + (getComputedStyle(c).getPropertyValue('--r') || '0deg') + ') scale(1)' }
+      ], { duration: 820, delay: 120 + i * 70, easing: getComputedStyle(document.documentElement).getPropertyValue('--spring-soft') });
+    });
+    play(document.querySelector('.hero-a .glow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 300 });
+    all('.hero-a .a-arcs path').forEach(function (p, i) {
+      play(p, [{ opacity: 0 }, { opacity: .75 }], { duration: 600, delay: 260 + i * 60 });
+    });
+    all('.hero-a .chip').forEach(function (c, i) {
+      play(c, [{ opacity: 0, transform: 'translate(-50%, -50%) translateY(10px) scale(.96)' }, { opacity: 1, transform: 'translate(-50%, -50%)' }], { duration: 480, delay: 320 + i * 90 });
+    });
+    play(document.querySelector('.hero-a .lede'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 380 });
+  };
+
+  /* ---------- the pour ---------- */
+  var amt = document.getElementById('amt'), out = document.getElementById('ppl'), piles = document.getElementById('piles');
+  var odo = document.getElementById('odo'), live = document.getElementById('live'), drops = document.querySelector('.drops');
+  var names = ['ر', 'ن', 'س', 'ف', 'ل', 'م', 'ع', 'ه'];
+  var people = 4;
+
+  function shares(total, n) {               // equal split in halalas, leftover to the first people (like splitEqual)
+    var h = Math.round(total * 100), base = Math.floor(h / n), left = h - base * n, r = [];
+    for (var i = 0; i < n; i++) r.push((base + (i < left ? 1 : 0)) / 100);
+    return r;
+  }
+  function buildOdo(text) {
+    odo.innerHTML = '';
+    text.split('').forEach(function (ch) {
+      if (/\d/.test(ch)) {
+        var col = document.createElement('span'); col.className = 'col';
+        var strip = document.createElement('span'); strip.className = 'strip';
+        for (var d = 0; d <= 9; d++) { var s = document.createElement('span'); s.textContent = d; strip.appendChild(s); }
+        col.appendChild(strip); col.dataset.d = ch; odo.appendChild(col);
+      } else { var sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = ch; odo.appendChild(sep); }
+    });
+  }
+  function setOdo(value, animate) {
+    var text = value.toFixed(2);
+    if (odo.textContent.replace(/\d/g, '').length !== text.replace(/\d/g, '').length || odo.querySelectorAll('.col').length !== text.replace(/\D/g, '').length) buildOdo(text);
+    var cols = all('.col', odo), digits = text.replace(/\D/g, '').split('');
+    cols.forEach(function (col, i) {
+      var strip = col.firstChild, d = +digits[i], prev = +(col.dataset.now || 0);
+      col.dataset.now = d;
+      var to = 'translateY(' + (-d) + 'em)';
+      if (animate && !SK.reduced) strip.animate([{ transform: 'translateY(' + (-prev) + 'em)' }, { transform: to }], { duration: 500, delay: (cols.length - 1 - i) * 30, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+      else strip.style.transform = to;
+    });
+    live.textContent = text + ' ر.س';
+  }
+  function render(animate) {
+    var total = parseFloat(String(amt.value).replace(/[^\d.]/g, '')) || 0;
+    var s = shares(total, people);
+    out.textContent = people;
+    piles.innerHTML = '';
+    s.forEach(function (v, i) {
+      var p = document.createElement('div'); p.className = 'pile';
+      var n = Math.max(1, Math.min(8, Math.round(v / 20)));
+      var stack = '<div class="stack">';
+      for (var k = 0; k < n; k++) stack += '<svg style="--i:' + k + '" viewBox="0 0 48 22"><use href="#coinEdge"/></svg>';
+      p.innerHTML = stack + '</div><span class="share num">' + v.toFixed(2) + '</span><span class="who">' + names[i] + '</span>';
+      piles.appendChild(p);
+    });
+    setOdo(s[0] || 0, animate);
+    if (animate) hopOut();
+  }
+  function hopOut() {
+    var pot = document.querySelector('.a-stage .pot').getBoundingClientRect();
+    all('.pile', piles).forEach(function (p, i) {
+      var r = p.getBoundingClientRect();
+      var dx = (pot.left + pot.width / 2) - (r.left + r.width / 2), dy = (pot.top + pot.height * .2) - (r.top + 20);
+      all('.stack svg', p).forEach(function (c, k) {
+        play(c, [
+          { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.6)' },
+          { opacity: 1, transform: 'translate(' + dx * .45 + 'px,' + (dy * .45 - 70) + 'px) scale(.9)', offset: .5 },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 560, delay: 80 + i * 40 + k * 45, easing: 'cubic-bezier(.3,.6,.3,1)' });
+      });
+      play(p.querySelector('.share'), [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 380 + i * 40 });
+    });
+  }
+  window.pourPlay = function () {
+    drops.innerHTML = '';
+    var total = parseFloat(String(amt.value).replace(/[^\d.]/g, '')) || 0, n = Math.max(1, Math.min(12, Math.round(total / 50)));
+    all('.pile', piles).forEach(function (p) { p.style.opacity = 0; });
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('img'); c.src = 'assets/coin.svg'; c.alt = ''; c.className = 'drop';
+      c.style.marginLeft = (-15 + (i % 2 ? 14 : -14) * (i % 3)) + 'px';
+      drops.appendChild(c);
+      play(c, [{ opacity: 0, transform: 'translateY(-90px) rotate(0deg)' }, { opacity: 1, transform: 'translateY(-40px) rotate(90deg)', offset: .35 }, { opacity: 0, transform: 'translateY(96px) rotate(200deg) scale(.8)' }],
+        { duration: 420, delay: i * 70, easing: 'cubic-bezier(.55,0,1,.45)' });
+    }
+    var pot = document.querySelector('.a-stage .pot');
+    setTimeout(function () {
+      play(pot, [{ transform: 'translateX(-50%) scaleY(.96)' }, { transform: 'translateX(-50%)' }], { duration: 480, easing: getComputedStyle(document.documentElement).getPropertyValue('--spring-firm') });
+      all('.pile', piles).forEach(function (p) { p.style.opacity = 1; });
+      render(true);
+    }, SK.reduced ? 0 : n * 70 + 380);
+  };
+
+  amt.addEventListener('input', function () { render(true); });
+  document.getElementById('minus').addEventListener('click', function () { people = Math.max(2, people - 1); render(true); });
+  document.getElementById('plus').addEventListener('click', function () { people = Math.min(8, people + 1); render(true); });
+  render(false);
+
+  SK.start(window.handoff);
+  SK.onView(document.querySelector('.a-pour'), window.pourPlay);
+})();
+</script>
+</body>
+</html>

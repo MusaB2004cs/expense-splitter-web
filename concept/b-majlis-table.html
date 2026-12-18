@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — The Table, in three acts (sketch)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&text=0123456789.%2C%2B-&display=swap">
+<link rel="stylesheet" href="concept.css">
+<style>
+  /* ---------------- B · hero: the box lands in the middle of the table ---------------- */
+  .hero-b { --lift: clamp(96px, 15svh, 140px); --k: .6; --tw: min(94vw, 900px); --ty: calc(var(--box-base) - var(--lift)); }
+  /* scale around the box's own floor shadow, so the box lands exactly on the table's centre */
+  .hero-b .f0-box { transform-origin: 49.58% 82.07%; transform: translateY(calc(-1 * var(--lift))) scale(var(--k)); }
+  .hero-b .f0-word { opacity: 0; }
+  .b-table { position: absolute; z-index: 1; left: 50%; top: var(--ty); width: var(--tw); aspect-ratio: 1000 / 360; transform: translate(-50%, -50%); }
+  .b-table > svg { width: 100%; height: 100%; overflow: visible; }
+  .b-lamp { display: none; position: absolute; z-index: 0; left: 50%; top: var(--ty); width: min(130vw, 1200px); aspect-ratio: 1.6; transform: translate(-50%, -62%);
+            background: radial-gradient(closest-side, rgba(255, 179, 71, .14), rgba(255, 179, 71, .04) 60%, rgba(255, 179, 71, 0)); }
+  [data-theme="dark"] .b-lamp { display: block; }
+  .seat { position: absolute; left: var(--sx); top: var(--sy); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 4px; }
+  .seat .av {
+    width: clamp(38px, 5vw, 52px); height: clamp(38px, 5vw, 52px); border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface); color: var(--teal-ink); font: 800 clamp(16px, 2vw, 21px)/1 var(--font-ui);
+    border: 2px solid color-mix(in srgb, var(--teal) 55%, transparent); box-shadow: 0 8px 18px -12px rgba(18, 59, 55, .55);
+  }
+  .seat .nm { font-size: clamp(12px, 1.3vw, 14px); font-weight: 700; color: var(--ink); }
+  .seat.add .av { border-style: dashed; color: var(--muted); background: transparent; font-weight: 500; }
+  .s1 { --sx: 97%; --sy: 46%; } .s2 { --sx: 77%; --sy: -2%; } .s3 { --sx: 23%; --sy: -2%; } .s4 { --sx: 3%; --sy: 46%; } .s5 { --sx: 50%; --sy: 104%; }
+  .stack { position: absolute; left: var(--kx); top: var(--ky); width: clamp(26px, 3.6vw, 40px); transform: translate(-50%, -100%); }
+  .stack svg { display: block; width: 100%; height: auto; margin-top: -33%; }
+  .stack svg:first-child { margin-top: 0; }
+  .k1 { --kx: 85%; --ky: 58%; } .k2 { --kx: 67%; --ky: 26%; } .k3 { --kx: 33%; --ky: 26%; } .k4 { --kx: 15%; --ky: 58%; }
+  .hero-b .sk-header .brand { opacity: 1; min-height: 44px; }
+  @media (max-width: 420px) { .hero-b .sk-header .lang { display: none; } .hero-b .sk-header .brand small { display: none; } }
+  .b-lede { top: calc(var(--ty) + var(--tw) * .18 + clamp(56px, 8svh, 76px)); gap: 10px; }
+  .b-lede h1 { margin: 0; font: 800 clamp(34px, 5.2vw, 60px)/1.15 var(--font-display); color: var(--ink); }
+  .b-lede h1 .acts span:nth-child(2) { color: var(--teal-ink); }
+  .b-lede h1 .acts span:nth-child(3) { color: var(--gold-ink); }
+  .scroll-cue { position: absolute; z-index: 3; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  @media (max-height: 760px) { .scroll-cue { display: none; } }
+  @media (max-width: 760px) {
+    .hero-b { --lift: clamp(96px, 14svh, 130px); --k: .52; } .b-lede p { max-width: 30ch; }
+    .s1 { --sx: 95.5%; --sy: 60%; } .s2 { --sx: 87%; --sy: 2%; } .s3 { --sx: 13%; --sy: 2%; } .s4 { --sx: 4.5%; --sy: 60%; }
+    .k1 { --kx: 84%; --ky: 62%; } .k2 { --kx: 71%; --ky: 30%; } .k3 { --kx: 29%; --ky: 30%; }
+  }
+
+  html.f0 .hero-b .f0-box { transform: none; }
+  html.f0 .hero-b .f0-word { opacity: 1; }
+  html.f0 .hero-b .b-table, html.f0 .hero-b .lede, html.f0 .hero-b .sk-header, html.f0 .hero-b .b-lamp, html.f0 .hero-b .scroll-cue { opacity: 0; }
+
+  /* ---------------- B · three acts ---------------- */
+  .acts-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .act { border-radius: 22px; border: 1px solid var(--hair); background: var(--glow); padding: 18px 16px 10px; position: relative; overflow: hidden; }
+  .act header { display: flex; align-items: baseline; gap: 10px; }
+  .act .no { font: 700 13px/1 var(--font-num); color: var(--muted); }
+  .act h3 { margin: 0; font: 800 clamp(30px, 3.2vw, 40px)/1.1 var(--font-display); color: var(--ink); }
+  .act p { margin: 6px 0 0; font-size: 15px; color: var(--muted); min-height: 3em; }
+  .act svg { width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+  @media (max-width: 900px) { .acts-grid { grid-template-columns: 1fr; } }
+  .t-table { fill: var(--table); } .t-rim { fill: var(--table-rim); } .t-shadow { fill: rgba(10, 61, 55, .13); }
+  [data-theme="dark"] .t-shadow { fill: rgba(0, 0, 0, .45); }
+  .t-hi { fill: url(#tableHi); } [data-theme="dark"] .t-hi { fill: url(#tableHiDark); }
+  .seat-c { fill: var(--surface); stroke: color-mix(in srgb, var(--teal) 55%, transparent); stroke-width: 2.5; }
+  .seat-c.pos { stroke: var(--teal-deep); } .seat-c.neg { stroke: var(--coral-2); }
+  .seat-i { font: 800 15px var(--font-ui); fill: var(--teal-ink); text-anchor: middle; dominant-baseline: central; }
+  .seat-n { font: 700 12px var(--font-ui); fill: var(--ink); text-anchor: middle; }
+  .arc { fill: none; stroke: var(--gold-3); stroke-width: 2.4; stroke-linecap: round; }
+  .arc.pay { stroke: var(--coral-2); }
+  .lbl { font: 700 12px var(--font-num); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+  .lbl.pos { fill: var(--teal-ink); } .lbl.neg { fill: var(--coral-ink); }
+  .total rect { fill: #0E2E2A; } .total text { font: 700 13px var(--font-num); fill: #EAFBF8; text-anchor: middle; dominant-baseline: central; }
+  .stamp rect { fill: none; stroke: var(--teal-ink); stroke-width: 2.4; } .stamp text { font: 800 22px var(--font-display); fill: var(--teal-ink); text-anchor: middle; dominant-baseline: central; }
+  .dot { fill: #F3C25A; stroke: #B9791F; stroke-width: 1; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="edgeG" x1="0" x2="1"><stop offset="0" stop-color="#B8791F"/><stop offset=".5" stop-color="#F3C25A"/><stop offset="1" stop-color="#A86A16"/></linearGradient>
+    <radialGradient id="faceG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFE7A6"/><stop offset=".6" stop-color="#F3C25A"/><stop offset="1" stop-color="#C8862A"/></radialGradient>
+    <symbol id="coinEdge" viewBox="0 0 48 22"><path d="M2 8v6a22 7 0 0 0 44 0V8" fill="url(#edgeG)"/><ellipse cx="24" cy="8" rx="22" ry="7" fill="url(#faceG)" stroke="#B9791F" stroke-width=".8"/><ellipse cx="24" cy="8" rx="11" ry="3.4" fill="#E9EEF0"/></symbol>
+    <g id="saduTile"><rect width="12" height="20" fill="#F4ECD8"/><rect width="12" height="2.2" fill="#063F39"/><rect y="17.8" width="12" height="2.2" fill="#063F39"/><polygon points="0,2.2 12,2.2 6,6.4" fill="#0EA99A"/><polygon points="0,17.8 12,17.8 6,13.6" fill="#0EA99A"/><polygon points="6,6.6 12,10 6,13.4 0,10" fill="#063F39"/><polygon points="6,8.4 8.8,10 6,11.6 3.2,10" fill="#E0A63A"/></g>
+    <pattern id="runnerL" patternUnits="userSpaceOnUse" width="12" height="20" patternTransform="translate(0 162) scale(2.4 1.8)"><use href="#saduTile"/></pattern>
+    <pattern id="runnerS" patternUnits="userSpaceOnUse" width="12" height="20" patternTransform="translate(0 166)"><use href="#saduTile"/></pattern>
+    <radialGradient id="tableHi" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tableHiDark" cx=".5" cy=".4" r=".62"><stop offset="0" stop-color="#FFB347" stop-opacity=".26"/><stop offset=".6" stop-color="#FFB347" stop-opacity=".07"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+    <clipPath id="clipL"><ellipse cx="500" cy="176" rx="488" ry="168"/></clipPath>
+    <clipPath id="clipS"><ellipse cx="220" cy="176" rx="170" ry="78"/></clipPath>
+    <marker id="headGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#E07A2C"/></marker>
+    <marker id="headCoral" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#E85430"/></marker>
+  </defs>
+</svg>
+
+<nav class="sk-tag" aria-label="Concept navigation">
+  <span>B · The Table · sketch</span>
+  <a href="index.html">Board</a>
+  <a href="?f0">Frame 0</a>
+  <button type="button" data-replay="handoff">Replay hand-off</button>
+  <button type="button" data-theme-toggle aria-pressed="false">Dark</button>
+</nav>
+
+<!-- =============================== HERO =============================== -->
+<section class="hero hero-b" lang="ar" dir="rtl" aria-labelledby="b-h1">
+  <div class="b-lamp" aria-hidden="true"></div>
+  <header class="sk-header">
+    <a class="brand" href="#" aria-label="قطّة — الرئيسية" style="text-decoration:none">قطّة <small lang="en">GATTA</small></a>
+    <div class="tools">
+      <button class="icon-btn lang" type="button" lang="en">EN</button>
+      <button class="icon-btn" type="button" aria-label="الوضع الليلي" data-theme-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="#">تسجيل الدخول</a>
+    </div>
+  </header>
+
+  <!-- the round table (سفرة) with a Sadu runner; seats around it -->
+  <div class="b-table" aria-hidden="true">
+    <svg viewBox="0 0 1000 360">
+      <ellipse class="t-shadow" cx="500" cy="236" rx="500" ry="120"/>
+      <ellipse class="t-rim" cx="500" cy="194" rx="488" ry="168"/>
+      <ellipse class="t-table" cx="500" cy="176" rx="488" ry="168"/>
+      <ellipse class="t-hi" cx="500" cy="176" rx="488" ry="168"/>
+      <!-- a Sadu runner down the middle of the table, with fringed ends -->
+      <rect x="250" y="162" width="500" height="36" fill="url(#runnerL)"/>
+      <g stroke="#063F39" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M250 166h-12M250 172h-12M250 178h-12M250 184h-12M250 190h-12M250 196h-12M750 166h12M750 172h12M750 178h12M750 184h12M750 190h12M750 196h12"/></g>
+    </svg>
+    <div class="stack k1"><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg></div>
+    <div class="stack k2"><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg></div>
+    <div class="stack k3"><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg><svg viewBox="0 0 48 22"><use href="#coinEdge"/></svg></div>
+    <div class="seat s1"><span class="av">ر</span><span class="nm">ريم</span></div>
+    <div class="seat s2"><span class="av">ن</span><span class="nm">نواف</span></div>
+    <div class="seat s3"><span class="av">س</span><span class="nm">سارة</span></div>
+    <div class="seat s4"><span class="av">ف</span><span class="nm">فهد</span></div>
+    <div class="seat s5 add"><span class="av">+</span><span class="nm">أضف</span></div>
+  </div>
+
+  <!-- frame zero: the intro's box and wordmark; the box then lands on the table (transform only) -->
+  <div class="f0-box" aria-hidden="true"><img src="assets/box.svg" alt="" width="480" height="290"></div>
+  <div class="f0-word" aria-hidden="true"><span class="ar">قطّة</span><span class="en">GATTA</span></div>
+
+  <div class="lede b-lede">
+    <h1 id="b-h1"><span class="acts"><span>نجمع،</span> <span>نحسب،</span> <span>ونسوّي.</span></span></h1>
+    <p>قطّة تقسم مصاريف الطلعة بينكم بالعدل… ومحد يدفع أكثر من حقّه.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#acts">احسبوها الحين</a>
+      <a class="btn btn-ghost" href="#">حساب جديد</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">كيف تشتغل قطّة؟ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div>
+</section>
+
+<!-- =============================== MOMENT =============================== -->
+<section class="sk-doc" id="acts">
+  <h2>Signature moment</h2>
+  <p class="sk-title">Three acts at one table — <span lang="ar">نجمع ← نحسب ← نسوّي</span></p>
+  <p>On the real page each act is its own section. The scene plays along with the visitor's own scrolling (CSS scroll-driven animation, with an IntersectionObserver fallback). Nothing is pinned or snapped, and every act is plain text first: a heading and a sentence a screen reader reads normally. The same four friends and the same 380 SAR dinner run through the whole site, from the hero to the calculator to the «خالصين» stamp.</p>
+  <div class="acts-grid" lang="ar" dir="rtl" id="acts-grid"></div>
+  <ol class="storyboard">
+    <li><b>Act 1 «نجمع».</b> Coins arc from what each person paid into the box; the total rolls on an odometer above it.<time>arcs 720 ms · coins follow the path</time></li>
+    <li><b>Act 2 «نحسب».</b> Thin gold arcs fan out from the box to every seat: the fair share. Seats take their state colour (teal is owed, coral owes).<time>fan 60 ms apart · numbers roll 500 ms</time></li>
+    <li><b>Act 3 «نسوّي».</b> The fewest possible transfers draw between seats. When the last one lands, the stacks level out and «خالصين» is stamped on the table.<time>stamp spring 480 ms · thud + 12/40/12 ms haptic</time></li>
+    <li><b>Calm version.</b> With reduced motion, each act shows its finished state with a 200 ms fade, nothing scrubs with the scroll, and the text is unchanged.<time>no parallax · no scrubbing</time></li>
+  </ol>
+  <div class="sk-actions"><button class="sk-btn" type="button" data-replay="actsPlay">Play the three acts</button></div>
+</section>
+
+<footer class="sk-foot"><a href="a-living-pot.html">← A · The Living Pot</a><a href="index.html">Board</a><a href="c-sadu.html">Next: C · Sadu →</a><span>Sketch only: rough geometry, not production code.</span></footer>
+
+<script src="concept.js"></script>
+<script>
+(function () {
+  var play = SK.play, all = SK.all, NS = 'http://www.w3.org/2000/svg';
+  var springSoft = getComputedStyle(document.documentElement).getPropertyValue('--spring-soft');
+  var springFirm = getComputedStyle(document.documentElement).getPropertyValue('--spring-firm');
+
+  /* ---------- hero hand-off: the box keeps going, lands on the table; the wordmark flies to the header ---------- */
+  window.handoff = function () {
+    var html = document.documentElement, box = document.querySelector('.hero-b .f0-box');
+    var big = document.querySelector('.hero-b .f0-word'), brand = document.querySelector('.hero-b .sk-header .brand');
+    html.classList.remove('f0');
+    var settled = getComputedStyle(box).transform;
+    play(box, [{ transform: 'none' }, { transform: settled }], { duration: 900, easing: 'cubic-bezier(.6,0,.3,1)' });
+    var a = big.querySelector('.ar').getBoundingClientRect(), b = brand.getBoundingClientRect();
+    var s = (b.height * .9) / a.height, dx = (b.left + b.width * .62) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    play(big, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', offset: .85 }, { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }],
+      { duration: 820, delay: 120, easing: 'cubic-bezier(.6,0,.3,1)' });
+    play(document.querySelector('.hero-b .sk-header'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 760 });
+    play(document.querySelector('.hero-b .b-table > svg'), [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 280 });
+    play(document.querySelector('.hero-b .b-lamp'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 300 });
+    all('.hero-b .seat').forEach(function (el, i) {
+      play(el, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], { duration: 800, delay: 620 + i * 70, easing: springSoft });
+    });
+    all('.hero-b .stack').forEach(function (el, i) {
+      play(el, [{ opacity: 0, transform: 'translate(-50%,-80%)' }, { opacity: 1, transform: 'translate(-50%,-100%)' }], { duration: 480, delay: 760 + i * 60, easing: springFirm });
+    });
+    play(document.querySelector('.hero-b .lede'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 820 });
+    play(document.querySelector('.hero-b .scroll-cue'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1300 });
+  };
+
+  /* ---------- three acts (same table, same four friends, same 380 SAR) ---------- */
+  var seats = [
+    { n: 'ريم', i: 'ر', x: 412, y: 170, kx: 352, ky: 192, paid: 240, bal: 145 },
+    { n: 'نواف', i: 'ن', x: 330, y: 74, kx: 290, ky: 136, paid: 80, bal: -15 },
+    { n: 'سارة', i: 'س', x: 110, y: 74, kx: 150, ky: 136, paid: 60, bal: -35 },
+    { n: 'فهد', i: 'ف', x: 28, y: 170, kx: 88, ky: 192, paid: 0, bal: -95 }
+  ];
+  var acts = [
+    { no: '1', t: 'نجمع', p: 'كل واحد يحط اللي دفعه في القطّة.' },
+    { no: '2', t: 'نحسب', p: 'نقسم المجموع بالعدل: 95 ر.س على كل واحد.' },
+    { no: '3', t: 'نسوّي', p: 'أقل عدد تحويلات… وخلاص، خالصين.' }
+  ];
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function q(x1, y1, x2, y2, lift) { var cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - lift; return { d: 'M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2, mx: .25 * x1 + .5 * cx + .25 * x2, my: .25 * y1 + .5 * cy + .25 * y2 }; }
+  function stack(g, x, y, n) { for (var k = 0; k < n; k++) el('use', { href: '#coinEdge', x: x - 13, y: y - 12 - k * 4.4, width: 26, height: 12, class: 'coin-e' }, g); }
+
+  function buildAct(idx) {
+    var a = acts[idx], card = document.createElement('article'); card.className = 'act';
+    card.innerHTML = '<header><span class="no">' + a.no + '/3</span><h3>' + a.t + '</h3></header><p>' + a.p + '</p>';
+    var svg = el('svg', { viewBox: '0 0 440 300', 'aria-hidden': 'true' });
+    el('ellipse', { class: 't-shadow', cx: 220, cy: 226, rx: 206, ry: 40 }, svg);
+    el('ellipse', { class: 't-rim', cx: 220, cy: 186, rx: 170, ry: 78 }, svg);
+    el('ellipse', { class: 't-table', cx: 220, cy: 176, rx: 170, ry: 78 }, svg);
+    el('ellipse', { class: 't-hi', cx: 220, cy: 176, rx: 170, ry: 78 }, svg);
+    el('rect', { x: 124, y: 166, width: 192, height: 20, fill: 'url(#runnerS)' }, svg);
+    el('path', { d: 'M124 169h-6M124 174h-6M124 179h-6M124 184h-6M316 169h6M316 174h6M316 179h6M316 184h6', stroke: '#063F39', 'stroke-width': 1.2, opacity: .7 }, svg);
+    var stacks = el('g', { class: 'stacks' }, svg);
+    seats.forEach(function (s) { stack(stacks, s.kx, s.ky, idx === 2 ? 4 : Math.round(s.paid / 40)); });
+    el('image', { href: 'assets/box.svg', x: 165.5, y: 121.5, width: 110, height: 66.5 }, svg);
+    var fx = el('g', { class: 'fx' }, svg);
+    seats.forEach(function (s) {
+      var cls = idx === 0 ? '' : (s.bal > 0 ? ' pos' : ' neg');
+      if (idx === 2) cls = ' pos';
+      el('circle', { class: 'seat-c' + cls, cx: s.x, cy: s.y, r: 17 }, svg);
+      el('text', { class: 'seat-i', x: s.x, y: s.y }, svg, s.i);
+      el('text', { class: 'seat-n', x: s.x, y: s.y + 34 }, svg, s.n);
+    });
+    if (idx === 0) {
+      seats.forEach(function (s) {
+        if (!s.paid) { el('text', { class: 'lbl', x: s.kx, y: s.ky + 18 }, fx, '0'); return; }
+        var top = s.ky - 12 - Math.round(s.paid / 40) * 4.4, c = q(s.kx, top, 220, 128, 46);
+        el('path', { class: 'arc', d: c.d, 'marker-end': 'url(#headGold)' }, fx);
+        el('text', { class: 'lbl', x: s.kx, y: s.ky + 18 }, fx, String(s.paid));
+      });
+      var t = el('g', { class: 'total' }, fx); el('rect', { x: 180, y: 56, width: 80, height: 24, rx: 12 }, t); el('text', { x: 220, y: 68 }, t, '380.00');
+    }
+    if (idx === 1) {
+      var t2 = el('g', { class: 'total' }, fx); el('rect', { x: 150, y: 226, width: 140, height: 26, rx: 13 }, t2); el('text', { x: 220, y: 239, direction: 'ltr', 'unicode-bidi': 'embed' }, t2, '380 ÷ 4 = 95.00');
+      seats.forEach(function (s) {
+        var c = q(220, 108, s.x + (s.x > 220 ? -14 : 14), s.y - 14, 34);
+        el('path', { class: 'arc', d: c.d, 'marker-end': 'url(#headGold)', 'stroke-width': 1.6 }, fx);
+        el('text', { class: 'lbl ' + (s.bal > 0 ? 'pos' : 'neg'), x: s.x, y: s.y + 50, direction: 'ltr', 'unicode-bidi': 'embed' }, fx, (s.bal > 0 ? '+' : '−') + Math.abs(s.bal));
+      });
+    }
+    if (idx === 2) {
+      var r = seats[0];
+      seats.slice(1).forEach(function (s, k) {
+        var c = q(s.x + 12, s.y - 12, r.x - 10, r.y - 16, k === 2 ? 150 : 52);
+        el('path', { class: 'arc pay', d: c.d, 'marker-end': 'url(#headCoral)' }, fx);
+        el('text', { class: 'lbl neg', x: c.mx, y: c.my - 6 }, fx, String(-s.bal));
+      });
+      var st = el('g', { class: 'stamp', transform: 'translate(220 238) rotate(-7)' }, fx);
+      el('rect', { x: -62, y: -21, width: 124, height: 42, rx: 8 }, st);
+      el('rect', { x: -57, y: -16, width: 114, height: 32, rx: 5, 'stroke-width': 1.2 }, st);
+      el('text', { x: 0, y: 1 }, st, 'خالصين');
+    }
+    card.appendChild(svg);
+    return card;
+  }
+  var grid = document.getElementById('acts-grid');
+  [0, 1, 2].forEach(function (i) { grid.appendChild(buildAct(i)); });
+
+  function runCoin(svg, path, delay) {          // a coin follows the arc: keyframes sampled from the path (transform only)
+    var len = path.getTotalLength(), frames = [];
+    for (var k = 0; k <= 12; k++) { var p = path.getPointAtLength(len * k / 12); frames.push({ transform: 'translate(' + p.x + 'px,' + p.y + 'px)', opacity: k === 0 || k === 12 ? 0 : 1 }); }
+    var c = el('circle', { class: 'dot', r: 5, cx: 0, cy: 0 }, svg);
+    var anim = play(c, frames, { duration: 720, delay: delay, easing: 'cubic-bezier(.45,.05,.35,1)' });
+    if (anim) anim.onfinish = function () { c.remove(); }; else c.remove();
+  }
+  window.actsPlay = function () {
+    all('.act').forEach(function (card, i) {
+      var base = i * 900, svg = card.querySelector('svg');
+      all('.arc', card).forEach(function (p, k) {
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        play(p, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 720, delay: base + k * 60 });
+        if (!SK.reduced) runCoin(svg, p, base + k * 60 + 80);
+      });
+      all('.lbl, .total', card).forEach(function (t, k) { play(t, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: base + 520 + k * 40 }); });
+      if (i === 2) {
+        var stamp = card.querySelector('.stamp');
+        play(stamp, [{ opacity: 0, transform: 'scale(1.5)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: base + 900, easing: springFirm });
+        all('.coin-e', card).forEach(function (c, k) { play(c, [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: base + 760 + k * 25, easing: springSoft }); });
+      }
+    });
+  };
+  // the stamp's own transform lives on its attribute; animate an inner wrapper so scale stays centred
+  all('.stamp').forEach(function (s) { var inner = document.createElementNS(NS, 'g'); inner.setAttribute('class', 'stamp-in'); while (s.firstChild) inner.appendChild(s.firstChild); s.appendChild(inner); inner.style.transformBox = 'fill-box'; inner.style.transformOrigin = 'center'; s.classList.remove('stamp'); inner.classList.add('stamp'); });
+
+  SK.start(window.handoff);
+  SK.onView(document.getElementById('acts-grid'), window.actsPlay);
+})();
+</script>
+</body>
+</html>

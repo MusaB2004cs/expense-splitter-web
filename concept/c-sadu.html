@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C — Sadu, the woven ledger (sketch)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&text=0123456789.%2C%2B-&display=swap">
+<link rel="stylesheet" href="concept.css">
+<style>
+  /* ---------------- C · hero: a Sadu band weaves out from under the box ---------------- */
+  .c-strip { position: absolute; z-index: 4; left: 0; right: 0; top: 0; width: 100%; height: 10px; }
+  .c-band { position: absolute; z-index: 1; left: 0; width: 100%; top: calc(var(--box-base) - var(--bw) * .05); height: calc(var(--bw) * .15); }
+  .c-band rect { transform-box: fill-box; }
+  .hero-c .sk-header { top: 10px; }
+  html.f0 .hero-c .sk-header, html.f0 .hero-c .c-band, html.f0 .hero-c .c-strip, html.f0 .hero-c .lede { opacity: 0; }
+
+  /* ---------------- C · the pattern closes ---------------- */
+  .c-close { padding: 22px 0 18px; }
+  .c-cap { text-align: center; margin: 0 16px 8px; font: 800 clamp(22px, 3vw, 30px)/1.25 var(--font-display); color: var(--ink); }
+  .c-sub { text-align: center; margin: 0 16px 10px; color: var(--muted); font-size: 15px; }
+  .c-weave { width: 100%; height: auto; }
+  .tri { fill: #0EA99A; }
+  .rule { fill: #063F39; }
+  .ground { fill: #F4ECD8; }
+  .dia-open { fill: none; stroke: #063F39; stroke-width: 3; stroke-dasharray: 8 7; }
+  .debt.closed .dia-open { opacity: 0; }
+  .debt.closed .thread { stroke-dasharray: none; }
+  .dia-outer { fill: #063F39; }
+  .heart { fill: #E0A63A; }
+  .thread { fill: none; stroke-width: 4; stroke-linecap: round; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px 16px 0; }
+  .tchip { display: grid; justify-items: center; gap: 2px; text-align: center; padding: 10px 8px; border-radius: 14px; background: var(--surface); border: 1px solid var(--hair); font-size: 14px; font-weight: 700; }
+  .tchip .amt { font: 700 16px/1.2 var(--font-num); color: var(--coral-ink); }
+  .tchip .ok { font-size: 12px; color: var(--teal-ink); font-weight: 800; opacity: 0; }
+  .tchip.done .ok { opacity: 1; }
+  .tchip.done .amt { color: var(--teal-ink); }
+  .settled { text-align: center; margin: 12px 0 0; font: 800 clamp(26px, 3.4vw, 36px)/1.5 var(--font-display); color: var(--teal-ink); }
+  @media (max-width: 640px) { .tchip { font-size: 12px; padding: 8px 4px; } .tchip .amt { font-size: 14px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="saduTile"><rect width="12" height="20" fill="#F4ECD8"/><rect width="12" height="2.2" fill="#063F39"/><rect y="17.8" width="12" height="2.2" fill="#063F39"/><polygon points="0,2.2 12,2.2 6,6.4" fill="#0EA99A"/><polygon points="0,17.8 12,17.8 6,13.6" fill="#0EA99A"/><polygon points="6,6.6 12,10 6,13.4 0,10" fill="#063F39"/><polygon points="6,8.4 8.8,10 6,11.6 3.2,10" fill="#E0A63A"/></g>
+    <pattern id="sadu" patternUnits="userSpaceOnUse" width="12" height="20"><use href="#saduTile"/></pattern>
+  </defs>
+</svg>
+
+<nav class="sk-tag" aria-label="Concept navigation">
+  <span>C · Sadu · sketch</span>
+  <a href="index.html">Board</a>
+  <a href="?f0">Frame 0</a>
+  <button type="button" data-replay="handoff">Replay hand-off</button>
+  <button type="button" data-theme-toggle aria-pressed="false">Dark</button>
+</nav>
+
+<!-- =============================== HERO =============================== -->
+<section class="hero hero-c" lang="ar" dir="rtl" aria-labelledby="c-h1">
+  <svg class="c-strip" viewBox="0 0 600 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="20" fill="url(#sadu)"/></svg>
+  <header class="sk-header">
+    <span class="brand" aria-hidden="true"></span>
+    <div class="tools">
+      <button class="icon-btn lang" type="button" lang="en">EN</button>
+      <button class="icon-btn" type="button" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+      <a class="btn btn-ghost btn-sm" href="#">تسجيل الدخول</a>
+    </div>
+  </header>
+
+  <svg class="c-band" id="band" viewBox="0 0 600 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="f0-box" aria-hidden="true"><img src="assets/box.svg" alt="" width="480" height="290"></div>
+  <h1 class="f0-word" id="c-h1"><span class="ar">قطّة</span><span class="en" lang="en">GATTA</span></h1>
+
+  <div class="lede">
+    <p>كل واحد خيط في القطّة، ولما تتسوّون تكتمل النقشة.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#close">احسبوها الحين</a>
+      <a class="btn btn-ghost" href="#">حساب جديد</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== MOMENT =============================== -->
+<section class="sk-doc" id="close">
+  <h2>Signature moment</h2>
+  <p class="sk-title">The pattern closes — <span lang="ar">تكتمل النقشة</span></p>
+  <p>Every person is a thread with their own colour. A debt is a gap in the pattern: an open diamond. Each transfer weaves its thread in and closes one diamond, row by row like a loom. When the last one closes, the gold hearts light up (the gold diamond from the banknote's border) and the group is «خالصين». The list of transfers below the band is the real content; the band is decoration.</p>
+</section>
+<div class="sk-doc" style="padding-top:0">
+  <div class="scene c-close" lang="ar" dir="rtl">
+    <p class="c-cap">ثلاث تحويلات… وتكتمل النقشة</p>
+    <p class="c-sub">عشاء الخميس · 380 ر.س · 4 أشخاص</p>
+    <svg class="c-weave" id="weave" viewBox="0 0 1000 240" aria-hidden="true"></svg>
+    <div class="chips" id="chips"></div>
+    <p class="settled" id="settled">خالصين</p>
+  </div>
+  <ol class="storyboard">
+    <li><b>The loom.</b> Bands never just appear: they weave out from the centre, a column at a time, with a stepped rhythm instead of an ease.<time>steps · 35 ms per column</time></li>
+    <li><b>A thread for each person.</b> Fahad's thread is teal, Sarah's coral, Nawaf's gold. A debt shows as a dashed gap in the pattern.<time>static until paid</time></li>
+    <li><b>Weave it in.</b> Marking a transfer as paid draws the thread up and fills the diamond in four stitches.<time>4 × 90 ms stitches</time></li>
+    <li><b>The pattern closes.</b> The last stitch lights the gold hearts and «خالصين» settles under the band. A soft two-note chime plays if sound is on.<time>gold 480 ms spring</time></li>
+  </ol>
+  <div class="sk-actions"><button class="sk-btn" type="button" data-replay="closePlay">Weave the transfers</button></div>
+</div>
+
+<footer class="sk-foot"><a href="b-majlis-table.html">← B · The Table</a><a href="index.html">Board</a><span>Sketch only: rough geometry, not production code.</span></footer>
+
+<script src="concept.js"></script>
+<script>
+(function () {
+  var play = SK.play, all = SK.all, NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent, text) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+  /* ---------- the hero band: 50 one-tile columns, so it can weave from the centre outward ---------- */
+  var band = document.getElementById('band');
+  for (var i = 0; i < 50; i++) el('rect', { x: i * 12, y: 0, width: 12.4, height: 20, fill: 'url(#sadu)', 'data-i': i }, band);
+  window.handoff = function () {
+    document.documentElement.classList.remove('f0');
+    play(document.querySelector('.hero-c .sk-header'), [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 700 });
+    play(document.querySelector('.hero-c .c-strip'), [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 700 });
+    play(band, [{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
+    all('rect', band).forEach(function (r) {
+      var d = Math.abs(24.5 - (+r.getAttribute('data-i')));
+      play(r, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, delay: 80 + Math.floor(d) * 35, easing: 'steps(2, end)' });
+    });
+    play(document.querySelector('.hero-c .lede'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 820 });
+  };
+
+  /* ---------- the pattern closes ---------- */
+  var weave = document.getElementById('weave'), chips = document.getElementById('chips');
+  var debts = [
+    { from: 'نواف', to: 'ريم', amt: 15, x: 820, color: '#FFE3A3', line: '#D89A2B' },
+    { from: 'سارة', to: 'ريم', amt: 35, x: 500, color: '#E85430', line: '#E85430' },
+    { from: 'فهد', to: 'ريم', amt: 95, x: 180, color: '#0EA99A', line: '#0B9586' }
+  ];
+  el('rect', { class: 'ground', x: 0, y: 40, width: 1000, height: 160 }, weave);
+  el('rect', { class: 'rule', x: 0, y: 40, width: 1000, height: 10 }, weave);
+  el('rect', { class: 'rule', x: 0, y: 190, width: 1000, height: 10 }, weave);
+  var tris = el('g', {}, weave);
+  for (var t = 0; t < 25; t++) {
+    var x0 = t * 40;
+    el('polygon', { class: 'tri', points: x0 + ',50 ' + (x0 + 40) + ',50 ' + (x0 + 20) + ',72', 'data-i': t }, tris);
+    el('polygon', { class: 'tri', points: x0 + ',190 ' + (x0 + 40) + ',190 ' + (x0 + 20) + ',168', 'data-i': t }, tris);
+  }
+  debts.forEach(function (d, k) {
+    var g = el('g', { class: 'debt closed', 'data-k': k }, weave), cx = d.x, cy = 120;
+    el('path', { class: 'thread', d: 'M' + cx + ' 240 L' + cx + ' 168', stroke: d.line, 'stroke-dasharray': '6 6' }, g);
+    el('polygon', { class: 'dia-open', points: cx + ',74 ' + (cx + 70) + ',120 ' + cx + ',166 ' + (cx - 70) + ',120' }, g);
+    var fill = el('g', { class: 'fill' }, g);
+    // four stitches: the diamond fills one quarter at a time
+    el('polygon', { class: 'dia-outer', points: cx + ',74 ' + (cx + 70) + ',120 ' + cx + ',120' }, fill);
+    el('polygon', { class: 'dia-outer', points: (cx + 70) + ',120 ' + cx + ',166 ' + cx + ',120' }, fill);
+    el('polygon', { class: 'dia-outer', points: cx + ',166 ' + (cx - 70) + ',120 ' + cx + ',120' }, fill);
+    el('polygon', { class: 'dia-outer', points: (cx - 70) + ',120 ' + cx + ',74 ' + cx + ',120' }, fill);
+    el('polygon', { points: cx + ',90 ' + (cx + 46) + ',120 ' + cx + ',150 ' + (cx - 46) + ',120', fill: d.color, class: 'inner' }, fill);
+    el('polygon', { class: 'heart', points: cx + ',106 ' + (cx + 20) + ',120 ' + cx + ',134 ' + (cx - 20) + ',120' }, fill);
+    var c = document.createElement('div'); c.className = 'tchip done';
+    c.innerHTML = '<span>' + d.from + ' ← ' + d.to + '</span><span class="amt num">' + d.amt + ' ر.س</span><span class="ok">خالص</span>';
+    chips.appendChild(c);
+  });
+  // chips follow the diamonds' order (right to left in Arabic)
+
+  window.closePlay = function () {
+    var settled = document.getElementById('settled');
+    all('.tchip', chips).forEach(function (c) { c.classList.remove('done'); });
+    play(settled, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 });
+    all('.tri', weave).forEach(function (p) {
+      var d = Math.abs(12 - (+p.getAttribute('data-i')));
+      play(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, delay: d * 35, easing: 'steps(2, end)' });
+    });
+    all('.debt', weave).forEach(function (g, k) {
+      var base = 700 + k * 900, parts = all('.fill > *', g);
+      g.classList.remove('closed');
+      parts.forEach(function (p) { play(p, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 }); });
+      var thread = g.querySelector('.thread');
+      play(thread, [{ strokeDashoffset: 72, opacity: .5 }, { strokeDashoffset: 0, opacity: 1 }], { duration: 360, delay: base });
+      parts.slice(0, 4).forEach(function (p, s) { play(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, delay: base + 360 + s * 90, easing: 'steps(1, end)' }); });
+      play(parts[4], [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: base + 740 });
+      setTimeout(function () { all('.tchip', chips)[k].classList.add('done'); g.classList.add('closed'); }, SK.reduced ? 0 : base + 760);
+    });
+    all('.heart', weave).forEach(function (h) {
+      h.style.transformBox = 'fill-box'; h.style.transformOrigin = 'center';
+      play(h, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 700 + 3 * 900, easing: getComputedStyle(document.documentElement).getPropertyValue('--spring-firm') });
+    });
+    play(settled, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 700 + 3 * 900 + 200 });
+  };
+  all('.inner', weave).forEach(function (p) { p.style.transformBox = 'fill-box'; p.style.transformOrigin = 'center'; });
+
+  SK.start(window.handoff);
+  SK.onView(document.querySelector('.c-close'), window.closePlay);
+})();
+</script>
+</body>
+</html>
