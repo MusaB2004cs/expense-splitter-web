@@ -2157,7 +2157,7 @@ function setTheme(theme) {
 }
 /* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
 function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0a0f11' : '#f4f2ec'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0a1614' : '#fff7ec'; });
 }
 syncThemeColor(document.documentElement.getAttribute('data-theme'));
 

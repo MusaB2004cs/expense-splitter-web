@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، صوّتوا على الطلعة، وزّعوا الأغراض، وسجّل ذممك.">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0f11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1614" media="(prefers-color-scheme: dark)">
 <!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
      Laravel server (http://127.0.0.1:8000/api/v1); leave content empty to use this site's own /api/v1. -->
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
@@ -18,6 +18,238 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
+  /* ---- Design tokens --------------------------------------------------------------------------------
+     The one place colours, type, spacing and motion are defined (see DESIGN_SYSTEM.md). They are inline
+     because the first paint needs them. The colours come from the intro (gatta-intro.js), so the page is
+     its continuation. tests/design-system.test.js checks every text pair (4.5:1) and every mark (3:1). */
+  :root {
+    color-scheme: light;
+
+    /* Ground: the intro's paper and its glow, with white cards on it */
+    --bg: #fff7ec;
+    --glow: #ffe9cc;
+    --surface: #ffffff;
+    --surface-2: #fdf5e9;
+    --surface-hover: #f8ebd6;
+    --text: #123b37;
+    --text-muted: #5c6b68;
+    --text-faint: #63716d;
+    --border: #eaddc6;
+    --border-strong: #d6c6a8;
+    --shadow-rgb: 18, 59, 55;
+
+    /* Teal: the pot, the table, whatever you can press, and money coming to you */
+    --teal: #0ea99a;              /* the box itself; decoration only, never text */
+    --accent: #08806f;
+    --accent-solid: #08806f;
+    --accent-solid-hover: #066b5d;
+    --accent-strong: #077566;
+    --accent-text: #077566;
+    --accent-soft: #ddf3ec;
+    --on-accent: #ffffff;
+    --wordmark: #08806f;
+
+    /* Coral: you owe. Red is for errors only */
+    --accent-2: #e85430;
+    --accent-2-solid: #ff6a45;
+    --accent-2-strong: #b03a1b;
+    --accent-2-soft: #ffe7dc;
+    --on-accent-2: #2a1006;
+    --owe: var(--accent-2-strong);
+    --owe-soft: var(--accent-2-soft);
+    --owe-solid: var(--accent-2);
+    --positive: #077566;
+    --positive-soft: #ddf3ec;
+    --positive-solid: #0b9586;
+    --negative: #ae1c42;
+    --negative-solid: #ae1c42;
+    --negative-soft: #fce4e9;
+
+    /* Gold: money itself (coins, arcs, glow); --gold-text is the only gold that may carry words */
+    --gold-hi: #ffe3a3;
+    --gold: #ffb347;
+    --gold-deep: #e07a2c;
+    --gold-text: #8f4d11;
+
+    /* Ink: the deep-teal panel behind headline numbers */
+    --ink: #0a3d37;
+    --ink-2: #124f47;
+    --ink-line: rgba(243, 251, 248, 0.14);
+    --ink-chip: rgba(2, 22, 19, 0.3);
+    --ink-glow: rgba(255, 179, 71, 0.16);
+    --ink-text: #f3fbf8;
+    --ink-muted: #a9d3ca;
+    --ink-accent: #6fe8d6;
+    --ink-pos: #86ebd9;
+    --ink-owe: #ffb79c;
+
+    /* Sadu: the band on the intro's banknote; the table (سفرة) it runs along */
+    --sadu-cream: #f4ecd8;
+    --sadu-rule: #063f39;
+    --sadu-teal: #0ea99a;
+    --sadu-heart: #e0a63a;
+    --table: #f6e6c8;
+    --table-rim: #e3c896;
+    --table-hi: rgba(255, 255, 255, 0.55);
+    --table-shadow: rgba(10, 61, 55, 0.13);
+    --lamp: transparent;
+
+    /* Paper objects (receipts, tickets) and fields */
+    --paper: #fffdf8;
+    --paper-2: #fbf2e2;
+    --paper-rim: rgba(18, 59, 55, 0.3);
+    --paper-shadow: rgba(18, 59, 55, 0.1);
+    --perf: #c7b68f;
+    --stub-owe: #ffe7dc;
+    --stub-pos: #ddf3ec;
+    --stub-zero: var(--paper-2);
+    --field-bg: #fffcf7;
+    --field-bg-focus: var(--surface);
+    --field-border: #8b7f68;
+
+    /* Marks in charts and meters (3:1 on the surface they sit on) */
+    --viz-pos: #0b9586;
+    --viz-owe: #e85430;
+    --viz-bill: #0b9586;
+    --viz-tip: #c0741c;
+    --ink-viz-pos: #2fb8a6;
+    --ink-viz-owe: #ef7f5c;
+    --ink-viz-bill: #2fb8a6;
+    --ink-viz-tip: #e0a63a;
+
+    --focus-ring: rgba(8, 128, 111, 0.26);
+    --shadow-accent: 0 10px 24px -10px rgba(8, 128, 111, 0.6);
+    --shadow-accent-2: 0 10px 24px -10px rgba(232, 84, 48, 0.5);
+    --shadow-ink: 0 1px 2px rgba(10, 61, 55, 0.2), 0 18px 40px -22px rgba(10, 61, 55, 0.6);
+    --shadow-xs: 0 1px 0 rgba(var(--shadow-rgb), 0.04);
+    --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.08);
+    --shadow-md: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 12px 28px -12px rgba(var(--shadow-rgb), 0.2);
+    --shadow-lg: 0 2px 6px rgba(var(--shadow-rgb), 0.06), 0 28px 64px -20px rgba(var(--shadow-rgb), 0.34);
+    --shadow-card: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 10px 26px -16px rgba(var(--shadow-rgb), 0.2);
+    --shadow-raise: 0 2px 4px rgba(var(--shadow-rgb), 0.05), 0 22px 44px -18px rgba(var(--shadow-rgb), 0.3);
+
+    /* Type: Tajawal for words, Plex's tabular digits for every number, the wordmark's own family for display */
+    --font: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Gatta Display', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+
+    /* Space (base 8), corners, control sizes */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+    --radius-control: 14px;
+    --control-h: 46px;
+    --control-h-sm: 44px;
+
+    /* Motion: four durations, three curves, two springs (the same family as motion.js) */
+    --t-micro: 120ms;
+    --t-ui: 240ms;
+    --t-scene: 480ms;
+    --t-arc: 720ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+    --ease-fall: cubic-bezier(0.55, 0, 1, 0.45);
+    --spring-soft: linear(0, 0.088, 0.285, 0.51, 0.716, 0.877, 0.988, 1.052, 1.08, 1.082, 1.071, 1.053, 1.034, 1.018, 1.006, 0.999, 0.994, 0.993, 0.993, 0.995, 0.996, 0.998, 0.999, 1, 1);
+    --spring-firm: linear(0, 0.053, 0.176, 0.324, 0.474, 0.609, 0.723, 0.815, 0.884, 0.934, 0.969, 0.991, 1.005, 1.012, 1.015, 1.015, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.002, 1.001, 1);
+  }
+  /* «ليل المجلس»: teal-black, one warm lamp over the table, the weave in muted wool */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a1614;
+    --glow: #123430;
+    --surface: #11211e;
+    --surface-2: #172a27;
+    --surface-hover: #1e3531;
+    --text: #eafbf8;
+    --text-muted: #9db8b3;
+    --text-faint: #8ca5a0;
+    --border: #1f3531;
+    --border-strong: #35504b;
+    --shadow-rgb: 0, 6, 5;
+
+    --teal: #0d9488;
+    --accent: #34e4ce;
+    --accent-solid: #34e4ce;
+    --accent-solid-hover: #6beedc;
+    --accent-strong: #14b8a6;
+    --accent-text: #34e4ce;
+    --accent-soft: #123a35;
+    --on-accent: #04211c;
+    --wordmark: #34e4ce;
+
+    --accent-2: #ff9b78;
+    --accent-2-solid: #ff9b78;
+    --accent-2-strong: #ff9b78;
+    --accent-2-soft: #38241d;
+    --positive: #4fe3cf;
+    --positive-soft: #123a35;
+    --positive-solid: #2bb9a8;
+    --negative: #ff8fa3;
+    --negative-solid: #bf2a4b;
+    --negative-soft: #3a1c24;
+
+    --gold-text: #ffb347;
+
+    --ink: #0d2e2a;
+    --ink-2: #143b36;
+    --ink-line: rgba(111, 240, 221, 0.16);
+    --ink-chip: rgba(0, 10, 8, 0.34);
+    --ink-glow: rgba(255, 179, 71, 0.13);
+    --ink-text: #effcf9;
+    --ink-muted: #a3cbc3;
+    --ink-accent: #6ff0dd;
+    --ink-pos: #7ff0df;
+    --ink-owe: #ffb79c;
+
+    --sadu-cream: #b9ad90;
+    --sadu-rule: #0b2a26;
+    --sadu-teal: #17766c;
+    --sadu-heart: #b98a35;
+    --table: #16302c;
+    --table-rim: #24463f;
+    --table-hi: rgba(255, 179, 71, 0.2);
+    --table-shadow: rgba(0, 0, 0, 0.45);
+    --lamp: rgba(255, 179, 71, 0.14);
+
+    --paper: #14231f;
+    --paper-2: #1a2c28;
+    --paper-rim: rgba(160, 208, 198, 0.3);
+    --paper-shadow: rgba(0, 0, 0, 0.5);
+    --perf: #45605a;
+    --stub-owe: #38241d;
+    --stub-pos: #123a35;
+    --field-bg: #0c1917;
+    --field-bg-focus: #0f1f1c;
+    --field-border: #5d7b75;
+
+    --viz-pos: #2bb9a8;
+    --viz-owe: #ff8a63;
+    --viz-bill: #2bb9a8;
+    --viz-tip: #e0a63a;
+
+    --focus-ring: rgba(52, 228, 206, 0.32);
+    --shadow-accent: 0 10px 28px -10px rgba(52, 228, 206, 0.4);
+    --shadow-accent-2: 0 10px 28px -10px rgba(255, 155, 120, 0.34);
+    --shadow-ink: inset 0 1px 0 rgba(111, 240, 221, 0.08), 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+    /* Shadows read faintly at night, so raised layers also get a 1px top highlight */
+    --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 32px 72px -24px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -16px rgba(0, 0, 0, 0.55);
+    --shadow-raise: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+  }
+
   /* The intro's first frame: its own background, painted with the page's first paint so a first visit
      never opens on a blank page. The page is laid out underneath as soon as its styles are in; the intro
      mounts over both, and once it has unmounted the veil lifts (opacity only). The colours are the
@@ -118,7 +350,7 @@
   (function () {
     var loader = window.gattaStyles, left = 0, started = false, html = '';
     loader.loaded = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) loader.ready(); };
-    [['styles.css?v=070cb26487', 1], ['quick-calc.css?v=d98c473bfb', 1], ['forgot-password.css?v=bc2c39f382', 0], ['group-tools.css?v=ee30717107', 0], ['hub.css?v=05cc562a24', 1]].forEach(function (s) {
+    [['styles.css?v=6d106c89e6', 1], ['quick-calc.css?v=2f7eff08b7', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=6436076287', 1]].forEach(function (s) {
       if (loader.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" data-href="' + s[0] + '" media="print" onload="gattaStyles.loaded(this)" onerror="gattaStyles.loaded(this)">'; }
     });
@@ -135,7 +367,7 @@
     setTimeout(start, 2500); /* a very slow intro download doesn't hold the page's styles back */
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=070cb26487"><link rel="stylesheet" href="quick-calc.css?v=d98c473bfb"><link rel="stylesheet" href="forgot-password.css?v=bc2c39f382"><link rel="stylesheet" href="group-tools.css?v=ee30717107"><link rel="stylesheet" href="hub.css?v=05cc562a24"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=6d106c89e6"><link rel="stylesheet" href="quick-calc.css?v=2f7eff08b7"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=6436076287"></noscript>
 <!-- Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). Plays once per browser session.
      High priority: it is the first thing a visitor sees, so it downloads ahead of the app's own scripts. -->
 <script src="gatta-intro/gatta-intro.js?v=602903882d" defer fetchpriority="high" data-theme="auto" data-dir="auto" data-once="session"></script>
@@ -1025,7 +1257,7 @@
 
 <!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
      their order, so it still runs before the scripts below, which use its helpers. -->
-<script src="app.js?v=ba30ecde2f" defer></script>
+<script src="app.js?v=11e3eebbc6" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
 <script src="quick-calc.js?v=5cb7c9a2ea" defer></script>

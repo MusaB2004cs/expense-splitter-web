@@ -53,7 +53,7 @@
 }
 .qc-title {
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  font-weight: 900;
+  font-weight: 800;
   color: var(--text);
 }
 .qc-title:focus { outline: none; }
@@ -174,7 +174,7 @@
   color: var(--text);
   box-shadow: var(--shadow-xs);
   cursor: pointer;
-  transition: transform var(--dur-1) var(--ease-out);
+  transition: transform var(--t-micro) var(--ease-out);
 }
 .qc-step:not(:disabled):active { transform: scale(0.92); }
 .qc-step:disabled { cursor: not-allowed; opacity: 0.45; }
@@ -235,14 +235,14 @@
   font-weight: 700;
   line-height: 1.25;
   color: var(--text-muted);
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 .qc-seg input:active + span { transform: scale(0.97); }
 .qc-seg input:checked + span {
   background: var(--surface);
   color: var(--accent-text);
   box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
-  animation: seg-pop var(--dur-3) var(--ease-spring);
+  animation: seg-pop var(--t-ui) var(--spring-soft);
 }
 .qc-seg input:focus-visible + span {
   outline: 2px solid var(--accent);
@@ -311,7 +311,7 @@
   background: var(--surface-2);
   color: var(--text-muted);
   cursor: pointer;
-  transition: transform var(--dur-1) var(--ease-out);
+  transition: transform var(--t-micro) var(--ease-out);
 }
 .qc-remove:not(:disabled):active { transform: scale(0.92); }
 .qc-remove:disabled { cursor: not-allowed; opacity: 0.4; }
@@ -383,7 +383,7 @@
 .qc-part .qc-amount { font-size: 1.25em; }
 /* A fresh result settles into place (transform + opacity). quick-calc.js only rewrites the
    summary when the answer changes, so the new headline animates on each change and never while idle. */
-.qc-summary:not(.is-empty) .qc-headline { animation: qc-tick 320ms var(--ease-out); }
+.qc-summary:not(.is-empty) .qc-headline { animation: qc-tick var(--t-ui) var(--ease-out); }
 @keyframes qc-tick {
   from { opacity: 0.4; transform: translateY(4px); }
   to { opacity: 1; transform: none; }

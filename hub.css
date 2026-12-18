@@ -74,7 +74,7 @@
   padding-bottom: var(--space-2);
   border-bottom: 2px dashed var(--perf);
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--text);
 }
 .hero-lines { display: grid; gap: 2px; }
@@ -101,7 +101,7 @@
 }
 .hero-amt { font-weight: 700; white-space: nowrap; }
 .hero-ribbon { display: flex; gap: 2px; height: 10px; margin: var(--space-3) 0 var(--space-2); }
-.hero-ribbon span { flex: 1; border-radius: 3px; background: var(--accent); transform-origin: 50% 100%; animation: slice-in 420ms var(--ease-spring) 820ms backwards; }
+.hero-ribbon span { flex: 1; border-radius: 3px; background: var(--accent); transform-origin: 50% 100%; animation: slice-in 420ms var(--spring-soft) 820ms backwards; }
 .hero-ribbon span:nth-child(2) { animation-delay: 880ms; }
 .hero-ribbon span:nth-child(3) { animation-delay: 940ms; }
 .hero-ribbon span:nth-child(4) { animation-delay: 1000ms; }
@@ -124,7 +124,7 @@
   top: var(--space-5); /* the empty end of the receipt's title row, clear of the amounts */
   --stamp-rot: -13deg;
   background: var(--paper);
-  animation: stamp-in 560ms var(--ease-spring) 1500ms backwards;
+  animation: stamp-in 560ms var(--spring-soft) 1500ms backwards;
 }
 @keyframes hero-drop {
   from { opacity: 0; transform: translateY(22px) rotate(0deg); }
@@ -147,7 +147,7 @@
 
 .home-tools { margin-bottom: var(--space-7); }
 .home-tools-head { margin-bottom: var(--space-5); text-align: center; }
-.home-tools-head h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 900; color: var(--text); }
+.home-tools-head h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; color: var(--text); }
 .home-tools-head .view-subtitle { margin-top: var(--space-2); font-size: 1rem; }
 
 /* ---------- Tool cards ---------- */
@@ -172,7 +172,7 @@
   box-shadow: var(--shadow-card);
   color: var(--text);
   text-decoration: none;
-  transition: transform var(--dur-3) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 /* Lifted shadow on its own layer, faded in on hover */
 .hub-card::after {
@@ -184,9 +184,9 @@
   box-shadow: var(--shadow-raise);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-3) var(--ease-out);
+  transition: opacity var(--t-ui) var(--ease-out);
 }
-.hub-card:active { transform: scale(0.985); transition-duration: var(--dur-1); }
+.hub-card:active { transform: scale(0.985); transition-duration: var(--t-micro); }
 .hub-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-color: var(--accent); }
 @media (hover: hover) {
   .hub-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
@@ -204,7 +204,7 @@
   border-radius: var(--radius-md);
   background: var(--accent-soft);
   color: var(--accent-text);
-  transition: transform var(--dur-3) var(--ease-spring);
+  transition: transform var(--t-ui) var(--spring-soft);
 }
 .hub-card-checklist .hub-card-icon { background: var(--accent-2-soft); color: var(--accent-2-strong); }
 .hub-card-ledger .hub-card-icon { background: var(--positive-soft); color: var(--positive); }
@@ -339,7 +339,7 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
   max-height: 92dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  animation: rise 320ms var(--ease-out);
+  animation: rise var(--t-ui) var(--ease-out);
 }
 .auth-modal-close {
   position: absolute;
@@ -386,7 +386,7 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
   font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
-  transition: transform var(--dur-2) var(--ease-spring);
+  transition: transform var(--t-ui) var(--spring-soft);
 }
 .hub-status:active { transform: scale(0.94); }
 /* Paid: the toggle turns into a stamp (a double ring, tilted), with the same 44px target */
@@ -395,7 +395,7 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
   border-radius: var(--radius-sm);
   background: var(--stub-pos);
   color: var(--positive);
-  font-weight: 900;
+  font-weight: 800;
   transform: rotate(-4deg);
 }
 .hub-status.is-settled:active { transform: rotate(-4deg) scale(0.94); }
@@ -457,7 +457,7 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
   height: 100%;
   background: var(--accent-solid);
   transform-origin: left center;
-  transition: transform 600ms var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 .hub-progress-fill.is-near { background: var(--accent-2-solid); }
@@ -492,7 +492,7 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 .hub-budget-card.ink-surface .hub-progress { background: var(--ink-chip); border-color: var(--ink-line); }
 .hub-budget-card.ink-surface .hub-progress-fill { background: var(--ink-accent); }
 .hub-budget-card.ink-surface .hub-progress-fill.is-near { background: var(--ink-owe); }
-.hub-budget-card.ink-surface .hub-progress-fill.is-over { background: #ff9aa9; }
+.hub-budget-card.ink-surface .hub-progress-fill.is-over { background: var(--ink-owe); }
 .hub-budget-card.ink-surface .hub-budget-compare { border-top-color: var(--ink-line); }
 .hub-budget-card.ink-surface .btn-ghost {
   --btn-glow: none;
@@ -555,7 +555,7 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-text);
-  animation: seg-pop var(--dur-3) var(--ease-spring);
+  animation: seg-pop var(--t-ui) var(--spring-soft);
 }
 .hub-segment input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -623,9 +623,6 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 @media (max-width: 480px) {
   .home-signup-btn { display: none; }
   .home-header .btn-sm { padding: 6px 12px; }
-}
-@media (max-width: 380px) {
-  .home-header .app-header-subtitle { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

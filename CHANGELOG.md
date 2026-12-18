@@ -4,6 +4,21 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Design system, part 1: the intro's colours and type
+
+**Changed**
+- The whole site now uses the intro's palette: warm paper, teal, coral for "you owe", gold for money, and a night theme with the intro's own teal-black.
+- Every colour, size and duration is a token, and all tokens are in one place: the first `<style>` in `index.html`.
+- Display headings, the brand and the stamps use **Baloo Bhaijaan 2**, the wordmark's own typeface, served from this site.
+- On the signed-in screens nothing that moves takes longer than 300 ms, apart from the stamp.
+- Form fields align with logical properties, so Arabic and English mirror on their own.
+
+**Removed**
+- Tajawal 900 and Instrument Serif, the amber "you owe" colour, and the paper grain behind the page (receipts and tickets keep it).
+
+**Added**
+- `tests/design-system.test.js`: checks every text colour against every background it is used on (4.5:1, marks 3:1, light and dark), that tokens are defined once, and that no rule uses left/right where a logical property exists.
+
 ### Compression and caching (Apache)
 
 | | Before | Gzip | Brotli |

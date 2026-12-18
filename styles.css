@@ -1,19 +1,18 @@
 /* ==========================================================================
-   قطّة / Gatta — Design System
-   Editorial precision for a shared pot: warm paper, white cards held by hairlines,
-   and a deep-emerald "ink" panel behind the numbers that matter (your balance,
-   the calculator's answer, a group's total). Every figure is tabular, so amounts
-   line up and never jitter while they change.
-   The signature is the paper trail of a shared bill: receipts with punched tops and
-   torn bottoms, tickets with a perforated stub for every transfer and every group,
-   a rubber stamp for whatever is settled, and small meters that show the split.
+   قطّة / Gatta — base and shared components
+   The design system in one line: a table (سفرة), the intro's box in the middle of it, and the paper trail
+   of a shared bill around it: receipts, tickets with a perforated stub, meters, and the «خالص» stamp.
+   Tokens are in index.html, the table itself in table.css, motion in motion.js; see DESIGN_SYSTEM.md.
    ========================================================================== */
 
 /* Fonts: self-hosted woff2 in fonts/ (SIL Open Font License, licence texts beside the files), so no
-   third-party stylesheet blocks the first paint. Tajawal for all text, in the weights the UI uses, split
-   into Arabic and Latin as Google Fonts serves it (a page downloads only the subsets it shows). IBM Plex
-   Sans Arabic only for the digits and number signs (tabular), and Instrument Serif italic only for the
-   letters of "Gatta". */
+   third-party stylesheet blocks the first paint. Tajawal for words, split into Arabic and Latin as Google
+   Fonts serves it (a page downloads only the subsets it shows). IBM Plex Sans Arabic only for digits and
+   number signs (tabular). 'Gatta Display' is Baloo Bhaijaan 2, the wordmark's own family, for display
+   headings; it has its own name here because the intro declares the original one from Google Fonts, and the
+   two must not replace each other halfway through a heading. */
+@font-face { font-family: 'Gatta Display'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-arabic.woff2?v=6607c57381) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Gatta Display'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-arabic.woff2?v=6c9081fd00) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-latin.woff2?v=b081f7bf79) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2?v=4255019c1c) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
@@ -22,248 +21,17 @@
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-latin.woff2?v=de8f431c14) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2?v=5fa525682b) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2?v=0024126200) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-arabic.woff2?v=4d7f3fca4a) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
-@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/tajawal-900-latin.woff2?v=518d9efed8) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-arabic-digits-400.woff2?v=a438effbd2) format('woff2'); unicode-range: U+25, U+2b-2e, U+30-39, U+2013, U+2212; }
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-arabic-digits-500.woff2?v=caa3c7dfe5) format('woff2'); unicode-range: U+25, U+2b-2e, U+30-39, U+2013, U+2212; }
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-arabic-digits-600.woff2?v=b185068417) format('woff2'); unicode-range: U+25, U+2b-2e, U+30-39, U+2013, U+2212; }
 @font-face { font-family: 'IBM Plex Sans Arabic'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plex-arabic-digits-700.woff2?v=18f1f8538d) format('woff2'); unicode-range: U+25, U+2b-2e, U+30-39, U+2013, U+2212; }
-@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-italic-gatta.woff2?v=8408cdc2df) format('woff2'); unicode-range: U+47, U+61, U+74; }
 
-:root {
-  color-scheme: light;
-
-  /* ---- LIGHT THEME (default) ---- */
-  /* Canvas: warm paper. Cards: white. Insets and raised controls: a step either side. */
-  --bg: #f4f2ec;
-  --bg-glow-1: rgba(14, 138, 120, 0.07);   /* emerald, top of the page */
-  --bg-glow-2: rgba(238, 116, 52, 0.06);   /* amber, lower corner */
-  --surface: #ffffff;
-  --surface-2: #f8f7f3;
-  --surface-hover: #efede6;
-  --text: #131a17;
-  --text-muted: #56605b;
-  --text-faint: #646d68;
-  --border: #e4e0d6;
-  --border-strong: #cdc7b9;
-  --shadow-rgb: 19, 26, 23;
-
-  /* Primary: deep emerald-teal */
-  --accent: #0e8a78;            /* rings, indicators, underlines: 3.6:1+ on every surface */
-  --accent-solid: #0b6b5d;      /* filled buttons: white text 6.7:1 */
-  --accent-solid-hover: #095448;
-  --accent-strong: #0a5a4f;     /* logo ink */
-  --accent-text: #0a5a4f;       /* accent-coloured text: 7:1+ */
-  --accent-soft: #dff1ec;
-  --on-accent: #ffffff;
-
-  /* Secondary: warm amber, which is also the "owed / pending" colour */
-  --accent-2: #ee7434;
-  --accent-2-solid: #ee7434;
-  --accent-2-strong: #9c3f10;
-  --accent-2-soft: #fce9dc;
-  --on-accent-2: #2b1003;
-
-  /* Money states: amber = you owe / pending, mint = owed to you / settled, red = errors only */
-  --owe: var(--accent-2-strong);
-  --owe-soft: var(--accent-2-soft);
-  --owe-solid: var(--accent-2);
-  --positive: #0b6f40;
-  --positive-soft: #dcf3e6;
-  --positive-solid: #16a465;
-  --negative: #b3243a;
-  --negative-solid: #bf283d;  /* fill behind white text (error toast) */
-  --negative-soft: #fbe3e6;
-
-  /* Ink: the signature deep-emerald panel behind headline numbers */
-  --ink: #0e3a33;
-  --ink-2: #15463e;
-  --ink-line: rgba(241, 250, 247, 0.12);
-  --ink-chip: rgba(3, 18, 15, 0.32);
-  --ink-glow: rgba(127, 233, 207, 0.10);
-  --ink-text: #f1faf7;
-  --ink-muted: #a7d0c5;
-  --ink-accent: #7fe9cf;
-  --ink-pos: #86efb9;
-  --ink-owe: #ffc58f;
-  --shadow-ink: 0 1px 2px rgba(14, 58, 51, 0.2), 0 18px 40px -22px rgba(14, 58, 51, 0.65);
-
-  /* Gold: coins + vault trim in the brand mark */
-  --gold-hi: #ffe3a3;
-  --gold: #ffb347;
-  --gold-deep: #e07a2c;
-
-  /* Text inputs: the border is a control boundary, 3.3:1+ on every surface it sits on */
-  --field-bg: #fbfaf7;
-  --field-bg-focus: var(--surface);
-  --field-border: #8a8476;
-
-  /* Paper: receipts and tickets. The rim outlines their torn and punched edges, the perforation
-     is the dashed tear line, and the stub tints carry a ticket's state (all text on them is AA). */
-  --paper: #fffdf8;
-  --paper-2: #f7f3e9;
-  --paper-rim: rgba(19, 26, 23, 0.32);
-  --paper-shadow: rgba(19, 26, 23, 0.09);
-  --perf: #bdb6a6;
-  --stub-owe: #fce9dc;
-  --stub-pos: #dcf3e6;
-  --stub-zero: var(--paper-2);
-  /* Grain: fine fractal noise over the page and the receipt sheets, so the paper reads as paper (warm
-     fibre here, a faint light tooth in dark). The specks only darken or lighten the ground by a few
-     levels, so every text pair keeps its ratio. The image holds no colour of its own: a colour matrix
-     tints the noise (and the contrast check, which reads colours out of background images, stays exact). */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.31 0 0 0 0 0.19 0 0 0 0.22 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
-
-  /* Data marks (balance meters, the dashboard beam, the calculator's share ribbon): validated
-     pairs, 3:1+ on the surface they sit on. Ink pairs are shared by both themes. */
-  --viz-pos: #119058;
-  --viz-owe: #d9601f;
-  --ink-viz-pos: #2fae6f;
-  --ink-viz-owe: #d97a33;
-  --ink-viz-bill: #2bb397;
-  --ink-viz-tip: #d48a2a;
-  --viz-bill: #0e8a78;   /* the ribbon's bill and tip, as swatches on paper */
-  --viz-tip: #b86e14;
-
-  --focus-ring: rgba(14, 138, 120, 0.26);
-  --shadow-accent: 0 10px 24px -8px rgba(11, 107, 93, 0.45);
-  --shadow-accent-2: 0 10px 24px -8px rgba(238, 116, 52, 0.45);
-
-  /* Spacing scale (base 8) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* Radii: precise rather than bubbly; full pills only for chips and badges */
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-full: 999px;
-  --radius-control: 12px;
-
-  /* Elevation: hairline borders first, then a soft ambient shadow */
-  --shadow-xs: 0 1px 0 rgba(var(--shadow-rgb), 0.04);
-  --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.07);
-  --shadow-md: 0 1px 2px rgba(var(--shadow-rgb), 0.04), 0 12px 28px -12px rgba(var(--shadow-rgb), 0.18);
-  --shadow-lg: 0 2px 6px rgba(var(--shadow-rgb), 0.05), 0 28px 64px -20px rgba(var(--shadow-rgb), 0.3);
-  --shadow-card: 0 1px 2px rgba(var(--shadow-rgb), 0.04), 0 8px 24px -14px rgba(var(--shadow-rgb), 0.14);
-  --shadow-raise: 0 2px 4px rgba(var(--shadow-rgb), 0.04), 0 22px 44px -18px rgba(var(--shadow-rgb), 0.26);
-
-  /* Motion: transform + opacity only */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-1: 120ms;
-  --dur-2: 200ms;
-  --dur-3: 360ms;
-  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: 380ms var(--ease-spring);
-
-  /* Type: Tajawal sets the words. IBM Plex Sans Arabic is loaded as a digits-only subset
-     (0–9 . , % + −) and sits first in the stack, so every figure uses its tabular numerals;
-     everything else falls through to Tajawal. Instrument Serif italic sets the "Gatta" wordmark. */
-  --font: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-
-  /* Control sizes: comfortable touch targets */
-  --control-h: 44px;
-  --control-h-sm: 38px;
-}
-
-/* Dark: midnight with a teal undertone, each layer one step lighter (page, cards, raised
-   controls) with hairline borders. The primary is a bright mint with dark text, and the
-   ink panel turns a deeper emerald that glows a little. Every text pair is AA or better. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #0a0f11;
-  --bg-glow-1: rgba(69, 220, 192, 0.08);
-  --bg-glow-2: rgba(255, 168, 107, 0.045);
-  --surface: #11181b;
-  --surface-2: #172025;
-  --surface-hover: #1d2930;
-  --text: #e8efed;
-  --text-muted: #9fb1ac;
-  --text-faint: #8a9d98;
-  --border: #1f2a2f;
-  --border-strong: #33434a;
-  --shadow-rgb: 0, 4, 6;
-
-  --accent: #45dcc0;
-  --accent-solid: #45dcc0;      /* dark text on it: 10:1 */
-  --accent-solid-hover: #74e6d0;
-  --accent-strong: #14b8a6;
-  --accent-text: #45dcc0;
-  --accent-soft: rgba(69, 220, 192, 0.12);
-  --on-accent: #04211c;
-
-  --accent-2: #ffa86b;
-  --accent-2-solid: #ffa86b;
-  --accent-2-strong: #ffb98a;
-  --accent-2-soft: rgba(255, 168, 107, 0.13);
-  --on-accent-2: #2a1203;
-
-  --positive: #5fe0a0;
-  --positive-soft: rgba(95, 224, 160, 0.13);
-  --positive-solid: #5fe0a0;
-  --negative: #ff8597;
-  --negative-solid: #c4283f;
-  --negative-soft: rgba(255, 133, 151, 0.13);
-
-  --ink: #0d2a25;
-  --ink-2: #123630;
-  --ink-line: rgba(111, 240, 210, 0.16);
-  --ink-chip: rgba(0, 8, 6, 0.34);
-  --ink-glow: rgba(111, 240, 210, 0.12);
-  --ink-text: #ecfbf7;
-  --ink-muted: #9fcabe;
-  --ink-accent: #6ff0d2;
-  --ink-pos: #7ff0b8;
-  --ink-owe: #ffc08a;
-  --shadow-ink: inset 0 1px 0 rgba(111, 240, 210, 0.08), 0 24px 60px -28px rgba(69, 220, 192, 0.32);
-
-  --gold-hi: #fff0c8;
-  --gold: #ffc062;
-  --gold-deep: #f08f45;
-
-  /* Inputs sit below the card (recessed), with a border you can find (3.1:1+) */
-  --field-bg: #0d1417;
-  --field-bg-focus: #0f171a;
-  --field-border: #5b6e75;
-
-  --paper: #131b1e;
-  --paper-2: #182226;
-  --paper-rim: rgba(160, 200, 192, 0.30);
-  --paper-shadow: rgba(0, 0, 0, 0.5);
-  --perf: #3d4e55;
-  --stub-owe: #322d28;
-  --stub-pos: #1d352f;
-  --stub-zero: var(--paper-2);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0.1 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
-
-  --viz-pos: #25a86a;
-  --viz-owe: #e4782f;
-  --viz-bill: #2bb397;
-  --viz-tip: #d48a2a;
-
-  --focus-ring: rgba(69, 220, 192, 0.3);
-  --shadow-accent: 0 10px 28px -8px rgba(69, 220, 192, 0.34);
-  --shadow-accent-2: 0 10px 28px -8px rgba(255, 168, 107, 0.3);
-
-  /* Shadows read faintly on a dark page, so raised layers also get a 1px top highlight */
-  --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 32px 72px -24px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -16px rgba(0, 0, 0, 0.55);
-  --shadow-raise: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
-}
+/* Every other token is in index.html, in the first <style>: the first paint needs them (DESIGN_SYSTEM.md).
+   Grain: fine fractal noise over receipts and tickets, so paper reads as paper. The specks only darken or
+   lighten the ground by a few levels, so every text pair keeps its ratio. The image holds no colour of its
+   own: a colour matrix tints the noise. */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.31 0 0 0 0 0.19 0 0 0 0.22 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0.1 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E"); }
 
 /* ==========================================================================
    Base
@@ -328,7 +96,7 @@ html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter
 
 /* Theme switch (app.js): one View Transition crossfade, composited (opacity only) */
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 280ms; animation-timing-function: var(--ease-out); }
+::view-transition-new(root) { animation-duration: var(--t-ui); animation-timing-function: var(--ease-out); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -355,7 +123,7 @@ html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
-  transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) ease;
+  transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease;
   white-space: nowrap;
   user-select: none;
 }
@@ -369,12 +137,12 @@ html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-2) ease;
+  transition: opacity var(--t-ui) ease;
 }
 .btn::before { z-index: -2; box-shadow: var(--btn-glow, var(--shadow-md)); }
 .btn::after { z-index: -1; background: var(--btn-layer, currentColor); }
 .btn svg { flex-shrink: 0; }
-.btn:not(:disabled):active { transform: scale(0.97); transition-duration: var(--dur-1); }
+.btn:not(:disabled):active { transform: scale(0.97); transition-duration: var(--t-micro); }
 .btn:not(:disabled):active::after { opacity: 0.14; }
 .btn:disabled { cursor: not-allowed; opacity: 0.5; }
 .btn[aria-busy="true"] { cursor: progress; opacity: 0.9; }
@@ -440,7 +208,7 @@ html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter
   margin-inline-start: calc(var(--space-3) * -1); /* optically align the icon with the content edge */
   border-radius: var(--radius-md);
 }
-.btn-back svg { transition: transform var(--dur-2) var(--ease-out); }
+.btn-back svg { transition: transform var(--t-ui) var(--ease-out); }
 .btn-back:hover { color: var(--accent-text); background: var(--accent-soft); }
 @media (hover: hover) {
   html[dir="ltr"] .btn-back:hover svg { transform: translateX(-3px); }
@@ -468,7 +236,7 @@ html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter
   color: var(--text-muted);
   letter-spacing: 0.04em;
   direction: ltr; /* "AR / EN" reads the same in both languages */
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 .lang-toggle-sep { display: none; }
 .lang-toggle-option {
@@ -499,11 +267,11 @@ html[lang="en"] .lang-toggle-option[data-lang="en"] {
   color: var(--text-muted);
   cursor: pointer;
   overflow: hidden;
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 .icon-toggle svg {
   grid-area: 1 / 1;
-  transition: transform var(--dur-3) var(--ease-spring), opacity var(--dur-2) ease;
+  transition: transform var(--t-scene) var(--spring-soft), opacity var(--t-ui) ease;
 }
 .icon-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.4); }
 .icon-toggle .icon-moon { opacity: 1; transform: none; }
@@ -529,20 +297,8 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   justify-content: center;
   padding: var(--space-5);
   overflow: hidden;
-  background: var(--grain), var(--bg);
+  background: var(--bg);
 }
-/* Ambient light behind the page: emerald at the top start, amber at the bottom end */
-.view-auth::before, .view-auth::after {
-  content: '';
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-}
-.view-auth::before { background: radial-gradient(closest-side, var(--bg-glow-1), transparent); top: -220px; inset-inline-start: -180px; }
-.view-auth::after { background: radial-gradient(closest-side, var(--bg-glow-2), transparent); bottom: -240px; inset-inline-end: -200px; }
 
 .auth-card {
   position: relative;
@@ -555,7 +311,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   border: 1px solid var(--border);
   padding: var(--space-6) var(--space-6) var(--space-5);
   overflow: hidden;
-  animation: rise 520ms var(--ease-out);
+  animation: rise var(--t-ui) var(--ease-out);
 }
 
 @keyframes rise {
@@ -568,20 +324,20 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
 }
 /* "backwards": the entrance holds its first frame during the delay but lets go when it ends,
    so hover lifts on the same element still work afterwards */
-.stagger-in { animation: fadeInUp 460ms var(--ease-out) backwards; }
+.stagger-in { animation: fadeInUp var(--t-ui) var(--ease-out) backwards; }
 
 .auth-brand { text-align: center; margin-bottom: var(--space-5); }
 .brand-mark { display: inline-flex; margin-bottom: var(--space-2); filter: drop-shadow(0 6px 14px rgba(var(--shadow-rgb), 0.12)); }
-.brand-title { font-size: 2.1rem; font-weight: 900; line-height: 1.15; color: var(--text); }
+.brand-title { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; line-height: 1.15; color: var(--text); }
 .brand-subtitle {
   margin: 0 0 var(--space-2);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
   line-height: 1.2;
-  color: var(--accent-text);
-  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 .brand-tagline { color: var(--text-muted); font-size: 0.95rem; }
 
@@ -623,7 +379,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   white-space: nowrap;
   color: var(--text-muted);
   cursor: pointer;
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 .auth-tab:hover { color: var(--text); }
 .auth-tab:active { transform: scale(0.97); }
@@ -632,7 +388,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
   background: var(--surface);
   color: var(--accent-text);
   box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
-  animation: seg-pop var(--dur-3) var(--ease-spring);
+  animation: seg-pop var(--t-ui) var(--spring-soft);
 }
 @keyframes seg-pop {
   from { transform: scale(0.94); }
@@ -689,17 +445,14 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
 /* Emails, passwords and amounts are LTR content: keep them LTR but aligned with the form */
 .field input[type="email"],
 .field input[type="password"],
-.field .input-ltr { direction: ltr; text-align: left; }
-html[dir="rtl"] .field input[type="email"],
-html[dir="rtl"] .field input[type="password"],
-html[dir="rtl"] .field .input-ltr { text-align: right; }
+.field .input-ltr { direction: ltr; text-align: -webkit-match-parent; text-align: match-parent; }
 
 .split-hint { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
 .field-hint { font-size: 0.82rem; color: var(--text-muted); }
 .share-preview { font-size: 0.88rem; font-weight: 700; color: var(--accent-text); }
 /* Who it's split between: every member's initial, the payer first, ringed in gold */
 .split-visual { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 4px; }
-.split-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; animation: fadeInUp 320ms var(--ease-out) backwards; }
+.split-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; animation: fadeInUp var(--t-ui) var(--ease-out) backwards; }
 .split-chip .avatar-circle { width: 32px; height: 32px; font-size: 0.8rem; }
 .split-chip.is-payer { margin-inline-end: 6px; }
 .split-chip.is-payer .avatar-circle { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
@@ -725,7 +478,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   padding: 10px 14px;
   font-size: 0.86rem;
   font-weight: 700;
-  animation: fadeInUp 220ms ease both;
+  animation: fadeInUp var(--t-ui) var(--ease-out) both;
 }
 
 /* ==========================================================================
@@ -738,8 +491,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   display: flex;
   flex-direction: column;
   background:
-    var(--grain),
-    radial-gradient(1100px 460px at 50% -200px, var(--bg-glow-1), transparent 70%),
+    radial-gradient(1100px 520px at 50% -160px, var(--glow), transparent 70%),
     var(--bg);
 }
 
@@ -753,11 +505,10 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 /* Frosted paper (or midnight) where the browser can blur what scrolls beneath */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .app-header {
-    background: rgba(244, 242, 236, 0.82);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
     backdrop-filter: saturate(160%) blur(14px);
   }
-  :root[data-theme="dark"] .app-header { background: rgba(10, 15, 17, 0.8); }
 }
 .app-header-inner {
   max-width: 1120px;
@@ -770,13 +521,15 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 }
 .app-header-brand { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
 .brand-mark-sm { align-self: center; filter: none; margin-bottom: 0; }
-.app-header-title { font-size: 1.3rem; font-weight: 900; color: var(--text); white-space: nowrap; }
+.app-header-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1; color: var(--wordmark); white-space: nowrap; }
 .app-header-subtitle {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
   line-height: 1;
-  color: var(--accent-text);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
@@ -828,7 +581,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   margin-bottom: var(--space-6);
   flex-wrap: wrap;
 }
-.view-header h2 { font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.05rem); font-weight: 900; line-height: 1.2; margin-bottom: 4px; }
+.view-header h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.05rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
 .view-subtitle { color: var(--text-muted); font-size: 0.95rem; }
 
 /* ==========================================================================
@@ -857,7 +610,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   min-width: 0;
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-xl);
-  animation: fadeInUp 460ms var(--ease-out) backwards;
+  animation: fadeInUp var(--t-ui) var(--ease-out) backwards;
 }
 .dash-summary-split {
   display: grid;
@@ -879,9 +632,9 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  animation: fadeInUp 460ms var(--ease-out) 80ms backwards;
+  animation: fadeInUp var(--t-ui) var(--ease-out) 40ms backwards;
 }
-.bento-tile + .bento-tile { animation-delay: 150ms; }
+.bento-tile + .bento-tile { animation-delay: 60ms; }
 .bento-tile::before { /* the edge stripe */
   content: '';
   position: absolute;
@@ -940,7 +693,7 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   padding-top: var(--space-4);
   box-sizing: content-box;
 }
-.dash-beam > span { min-width: 6px; border-radius: 4px; animation: beam-grow 760ms var(--ease-out) 160ms backwards; }
+.dash-beam > span { min-width: 6px; border-radius: 4px; animation: beam-grow var(--t-ui) var(--ease-out) 60ms backwards; }
 .dash-beam-pos { background: var(--ink-viz-pos); transform-origin: right center; }
 .dash-beam-owe { background: var(--ink-viz-owe); transform-origin: left center; }
 html[dir="rtl"] .dash-beam-pos { transform-origin: left center; }
@@ -956,7 +709,7 @@ html[dir="rtl"] .dash-beam-owe { transform-origin: right center; }
   outline-offset: 2px;
   background: none;
   color: var(--ink-pos);
-  font-weight: 900;
+  font-weight: 800;
   transform: rotate(-6deg);
 }
 html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; }
@@ -971,7 +724,7 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   box-shadow: var(--shadow-card);
   padding: var(--space-5);
   cursor: pointer;
-  transition: transform var(--dur-3) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -1001,14 +754,14 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   box-shadow: var(--shadow-raise);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-3) var(--ease-out);
+  transition: opacity var(--t-ui) var(--ease-out);
 }
 .group-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-color: var(--accent);
 }
-.group-card:active { transform: scale(0.99); transition-duration: var(--dur-1); }
+.group-card:active { transform: scale(0.99); transition-duration: var(--t-micro); }
 @media (hover: hover) {
   .group-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
   .group-card:hover::after { opacity: 1; }
@@ -1073,7 +826,7 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   box-shadow: none;
   background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.24), transparent);
   transform: scaleX(0.85);
-  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+  transition: opacity var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
 }
 @media (hover: hover) {
   .group-card.group-ticket:hover::after { transform: translateY(3px); }
@@ -1217,7 +970,7 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
   gap: var(--space-4);
 }
 .group-detail-info { min-width: 0; }
-.group-detail-title { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); font-weight: 900; line-height: 1.25; margin-bottom: 6px; overflow-wrap: anywhere; }
+.group-detail-title { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); font-weight: 800; line-height: 1.25; margin-bottom: 6px; overflow-wrap: anywhere; }
 .group-detail-desc { color: var(--text-muted); font-size: 0.92rem; overflow-wrap: anywhere; }
 .group-detail-meta { display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
 .group-detail-meta:empty { display: none; }
@@ -1303,7 +1056,7 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 }
 .guide-step.is-current .guide-num { border-color: var(--accent); color: var(--accent-text); }
 .guide-step.is-done .guide-num { border-color: var(--positive); background: var(--positive); color: var(--surface); }
-.guide-step.is-done .guide-num svg { animation: stamp-in 480ms var(--ease-spring) backwards; --stamp-rot: 0deg; }
+.guide-step.is-done .guide-num svg { animation: stamp-in var(--t-scene) var(--spring-firm) backwards; --stamp-rot: 0deg; }
 .guide-step-title { font-weight: 800; color: var(--text); line-height: 1.4; }
 .guide-step-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
 .guide-step.is-done .guide-step-title { color: var(--text-muted); }
@@ -1344,7 +1097,7 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--dur-3) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
 .tab-btn:focus-visible { outline-offset: -2px; }
@@ -1663,8 +1416,9 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
   outline: 1px solid currentColor;
   outline-offset: 2px;
   color: var(--positive);
+  font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.6;
   white-space: nowrap;
   transform: rotate(var(--stamp-rot));
@@ -1672,7 +1426,7 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
 html[lang="en"] .stamp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .stamp-lg { padding: 2px 22px; border-width: 3px; border-radius: 10px; outline-width: 1.5px; outline-offset: 3px; font-size: 1.5rem; }
 html[lang="en"] .stamp-lg { font-size: 1.15rem; }
-.stamp-in { animation: stamp-in 560ms var(--ease-spring) 120ms backwards; }
+.stamp-in { animation: stamp-in var(--t-scene) var(--spring-firm) var(--t-micro) backwards; }
 @keyframes stamp-in {
   0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(1.9); }
   55% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(0.92); }
@@ -1729,7 +1483,7 @@ html[lang="en"] .stamp-lg { font-size: 1.15rem; }
   bottom: 0;
   width: 50%;
   transform: scaleX(var(--r, 0));
-  animation: meter-grow 720ms var(--ease-out) 120ms backwards;
+  animation: meter-grow var(--t-ui) var(--ease-out) 40ms backwards;
 }
 .meter.is-pos .meter-fill { inset-inline-start: 50%; background: var(--viz-pos); border-radius: 0 4px 4px 0; transform-origin: left center; }
 .meter.is-owe .meter-fill { inset-inline-end: 50%; background: var(--viz-owe); border-radius: 4px 0 0 4px; transform-origin: right center; }
@@ -1753,7 +1507,7 @@ html[dir="rtl"] .meter.is-owe .meter-fill { border-radius: 0 4px 4px 0; transfor
 }
 html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-viz-bill) calc((1 - var(--tip)) * 100%), var(--ink-viz-tip) 0); }
 .share-ribbon.is-dense .share-slice { border-radius: 2px; }
-.share-ribbon.is-fresh .share-slice { animation: slice-in 420ms var(--ease-spring) backwards; }
+.share-ribbon.is-fresh .share-slice { animation: slice-in var(--t-ui) var(--spring-soft) backwards; }
 @keyframes slice-in {
   from { opacity: 0; transform: scaleY(0.25); }
 }
@@ -1780,7 +1534,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(19, 26, 23, 0.42);
+  background: rgba(8, 48, 43, 0.44);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -1789,7 +1543,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   padding: var(--space-4);
   z-index: 100;
   overscroll-behavior: contain;
-  animation: fadeIn 180ms ease;
+  animation: fadeIn var(--t-micro) ease;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -1801,7 +1555,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   padding: var(--space-5);
-  animation: rise 320ms var(--ease-out);
+  animation: rise var(--t-ui) var(--ease-out);
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
@@ -1831,7 +1585,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 .modal-close:hover { background: var(--negative-soft); color: var(--negative); }
 .modal-close:active { transform: scale(0.92); }
@@ -1890,8 +1644,8 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   text-align: start;
   box-shadow: var(--shadow-lg);
   pointer-events: auto;
-  animation: toastIn 300ms var(--ease-spring);
-  transition: opacity 200ms ease, transform 200ms ease;
+  animation: toastIn var(--t-ui) var(--spring-soft);
+  transition: opacity var(--t-ui) ease, transform var(--t-ui) ease;
 }
 /* Success / error carry an icon that pops in just after the toast lands */
 .toast-success::before,
@@ -1903,7 +1657,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   background: currentColor;
   -webkit-mask: var(--toast-icon) center / 20px 20px no-repeat;
   mask: var(--toast-icon) center / 20px 20px no-repeat;
-  animation: toastIcon 420ms var(--ease-spring) 90ms backwards;
+  animation: toastIcon var(--t-scene) var(--spring-soft) 90ms backwards;
 }
 .toast-success {
   --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M7.5 12.5l3 3 6-6.5'/%3E%3C/svg%3E");
@@ -1932,7 +1686,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffe9a8, #e8a33d);
+  background: radial-gradient(circle at 30% 30%, var(--gold-hi), var(--gold) 60%, var(--gold-deep));
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset;
   pointer-events: none;
   animation: coin-fall 750ms ease-in forwards;
@@ -1965,7 +1719,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 .brand-mark .lm-halo { transform-box: fill-box; transform-origin: center; }
 .brand-mark .lm-lid,
 .brand-mark .lm-coin,
-.brand-mark .lm-spark { transition: transform var(--transition-bounce), opacity var(--transition); }
+.brand-mark .lm-spark { transition: transform var(--t-scene) var(--spring-soft), opacity var(--t-ui) ease; }
 @media (hover: hover) {
   /* hover: the lid lifts, the coin dips into the vault, the sparkles flare */
   .app-header-brand:hover .lm-lid,
@@ -2029,7 +1783,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 /* Mobile */
 @media (max-width: 640px) {
   .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
-  .user-name { display: none; }
+  .user-name, .app-header-subtitle { display: none; } /* the controls need the room */
   .btn-logout, .btn-open-calc { width: var(--control-h-sm); padding: 0; }
   .btn-logout .btn-label, .btn-open-calc .btn-label { display: none; }
 
@@ -2077,7 +1831,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 
 /* Very small phones (≤ 380px): drop non-essential header items */
 @media (max-width: 380px) {
-  .app-header-subtitle, .user-chip { display: none; }
+  .user-chip { display: none; }
   .brand-mark-sm svg { width: 22px; height: 22px; }
   .app-header-title { font-size: 1.15rem; }
   .group-card { padding: var(--space-4); }
@@ -2098,13 +1852,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
    toasts on a raised slate card, raised segments, ringed tints. Colours only.
    ========================================================================== */
 
-:root[data-theme="dark"] .app-shell {
-  background:
-    radial-gradient(1100px 500px at 50% -200px, var(--bg-glow-1), transparent 70%),
-    radial-gradient(800px 420px at 100% 110%, var(--bg-glow-2), transparent 70%),
-    var(--bg);
-}
-:root[data-theme="dark"] .modal-overlay { background: rgba(2, 5, 6, 0.68); }
+:root[data-theme="dark"] .modal-overlay { background: rgba(1, 8, 7, 0.7); }
 :root[data-theme="dark"] .toast {
   background: var(--surface-hover);
   color: var(--text);
@@ -2126,8 +1874,8 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 :root[data-theme="dark"] .btn-ghost { background: var(--surface-2); }
 :root[data-theme="dark"] .user-avatar { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink-line); }
 /* Tinted badges get a hairline ring of their own colour so they don't melt into the card */
-:root[data-theme="dark"] .badge-creator { box-shadow: inset 0 0 0 1px rgba(69, 220, 192, 0.24); }
-:root[data-theme="dark"] .badge-positive { box-shadow: inset 0 0 0 1px rgba(95, 224, 160, 0.24); }
+:root[data-theme="dark"] .badge-creator { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent); }
+:root[data-theme="dark"] .badge-positive { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--positive) 26%, transparent); }
 :root[data-theme="dark"] .avatar-circle.avatar-you { box-shadow: inset 0 0 0 1px var(--ink-line); }
 
 /* ==========================================================================

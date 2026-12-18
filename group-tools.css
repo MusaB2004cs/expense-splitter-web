@@ -31,7 +31,7 @@
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform var(--dur-2) var(--ease-spring);
+  transition: transform var(--t-ui) var(--spring-soft);
 }
 .gt-icon-btn:not(:disabled):active { transform: scale(0.92); }
 .gt-icon-btn:disabled { opacity: 0.6; cursor: progress; }
@@ -56,7 +56,7 @@
 .gt-poll-head .badge { flex-shrink: 0; margin-top: 2px; }
 .gt-poll-head .gt-icon-btn { margin-top: -6px; margin-inline-end: -8px; }
 
-.gt-options { display: flex; flex-direction: column; gap: var(--space-2); transition: opacity var(--transition); }
+.gt-options { display: flex; flex-direction: column; gap: var(--space-2); transition: opacity var(--t-ui) ease; }
 .gt-poll.is-busy .gt-options { opacity: 0.65; }
 
 .gt-option {
@@ -79,7 +79,7 @@
 }
 button.gt-option {
   cursor: pointer;
-  transition: transform var(--dur-2) var(--ease-out);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 button.gt-option:active { transform: scale(0.985); }
 button.gt-option[aria-busy="true"] { cursor: progress; }
@@ -96,7 +96,7 @@ button.gt-option[aria-busy="true"] { cursor: progress; }
   z-index: -1;
   background: var(--accent-soft);
   transform-origin: left center;
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--t-ui) var(--ease-out);
 }
 html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
 .gt-option.is-winner .gt-option-bar { background: var(--positive-soft); }
