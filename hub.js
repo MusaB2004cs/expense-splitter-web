@@ -474,7 +474,7 @@
       ? `<p class="hub-ledger-summary ${owed ? 'balance-positive' : 'balance-negative'}">${escapeHtml(t(owed ? 'ledgerRemainingOwed' : 'ledgerRemainingOwe', { amount: fmtAmount(left) }))}</p>`
       : '';
     const list = mine.length
-      ? `<div class="panel-card">${mine.map(ledgerRow).join('')}</div>`
+      ? `<div class="panel-card ledger-book">${mine.map(ledgerRow).join('')}</div>`
       : renderEmptyState(owed ? 'noLedgerOwedTitle' : 'noLedgerOweTitle', owed ? 'noLedgerOwedDesc' : 'noLedgerOweDesc');
     return `
       <div class="auth-tabs hub-tabs" role="tablist">${tabs}</div>
@@ -539,7 +539,7 @@
 
     const guest = isGuest();
     const list = s.entries.length
-      ? `<div class="panel-card">${s.entries.map((q, i) => (guest ? guestQattaRow(q, i) : groupQattaRow(q, i))).join('')}</div>`
+      ? `<div class="receipt receipt-list">${s.entries.map((q, i) => (guest ? guestQattaRow(q, i) : groupQattaRow(q, i))).join('')}</div>`
       : renderEmptyState('noQattatTitle', guest ? 'noQattatDescGuest' : 'noQattatDesc');
 
     return `

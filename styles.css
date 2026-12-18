@@ -4,6 +4,9 @@
    and a deep-emerald "ink" panel behind the numbers that matter (your balance,
    the calculator's answer, a group's total). Every figure is tabular, so amounts
    line up and never jitter while they change.
+   The signature is the paper trail of a shared bill: receipts with punched tops and
+   torn bottoms, tickets with a perforated stub for every transfer and every group,
+   a rubber stamp for whatever is settled, and small meters that show the split.
    ========================================================================== */
 
 :root {
@@ -69,10 +72,30 @@
   --gold: #ffb347;
   --gold-deep: #e07a2c;
 
-  /* Text inputs */
+  /* Text inputs: the border is a control boundary, 3.3:1+ on every surface it sits on */
   --field-bg: #fbfaf7;
   --field-bg-focus: var(--surface);
-  --field-border: #d9d4c8;
+  --field-border: #8a8476;
+
+  /* Paper: receipts and tickets. The rim outlines their torn and punched edges, the perforation
+     is the dashed tear line, and the stub tints carry a ticket's state (all text on them is AA). */
+  --paper: #fffdf8;
+  --paper-2: #f7f3e9;
+  --paper-rim: rgba(19, 26, 23, 0.32);
+  --paper-shadow: rgba(19, 26, 23, 0.09);
+  --perf: #bdb6a6;
+  --stub-owe: #fce9dc;
+  --stub-pos: #dcf3e6;
+  --stub-zero: var(--paper-2);
+
+  /* Data marks (balance meters, the dashboard beam, the calculator's share ribbon): validated
+     pairs, 3:1+ on the surface they sit on. Ink pairs are shared by both themes. */
+  --viz-pos: #119058;
+  --viz-owe: #d9601f;
+  --ink-viz-pos: #2fae6f;
+  --ink-viz-owe: #d97a33;
+  --ink-viz-bill: #2bb397;
+  --ink-viz-tip: #d48a2a;
 
   --focus-ring: rgba(14, 138, 120, 0.26);
   --shadow-accent: 0 10px 24px -8px rgba(11, 107, 93, 0.45);
@@ -181,10 +204,22 @@
   --gold: #ffc062;
   --gold-deep: #f08f45;
 
-  /* Inputs sit below the card (recessed), with a border you can find */
+  /* Inputs sit below the card (recessed), with a border you can find (3.1:1+) */
   --field-bg: #0d1417;
   --field-bg-focus: #0f171a;
-  --field-border: #2f3e44;
+  --field-border: #5b6e75;
+
+  --paper: #131b1e;
+  --paper-2: #182226;
+  --paper-rim: rgba(160, 200, 192, 0.30);
+  --paper-shadow: rgba(0, 0, 0, 0.5);
+  --perf: #3d4e55;
+  --stub-owe: #322d28;
+  --stub-pos: #1d352f;
+  --stub-zero: var(--paper-2);
+
+  --viz-pos: #25a86a;
+  --viz-owe: #e4782f;
 
   --focus-ring: rgba(69, 220, 192, 0.3);
   --shadow-accent: 0 10px 28px -8px rgba(69, 220, 192, 0.34);
@@ -412,7 +447,7 @@ html[lang="ar"] .lang-toggle-option[data-lang="ar"],
 html[lang="en"] .lang-toggle-option[data-lang="en"] {
   color: var(--accent-text);
   background: var(--surface);
-  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
 }
 
 /* Theme toggle: both icons share one cell; the outgoing one turns away as the other turns in */
@@ -558,10 +593,11 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
 }
 .auth-tab:hover { color: var(--text); }
 .auth-tab:active { transform: scale(0.97); }
+/* The selected option carries an accent ring (3.8:1+ on the track), not just a lighter fill */
 .auth-tab.active {
   background: var(--surface);
   color: var(--accent-text);
-  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
   animation: seg-pop var(--dur-3) var(--ease-spring);
 }
 @keyframes seg-pop {
@@ -601,7 +637,7 @@ html[data-theme="dark"] .icon-toggle .icon-moon { opacity: 0; transform: rotate(
 }
 .field select { cursor: pointer; }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-faint); opacity: 1; }
-.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--border-strong); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--text-faint); }
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
@@ -627,6 +663,25 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 .split-hint { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
 .field-hint { font-size: 0.82rem; color: var(--text-muted); }
 .share-preview { font-size: 0.88rem; font-weight: 700; color: var(--accent-text); }
+/* Who it's split between: every member's initial, the payer first, ringed in gold */
+.split-visual { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 4px; }
+.split-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; animation: fadeInUp 320ms var(--ease-out) backwards; }
+.split-chip .avatar-circle { width: 32px; height: 32px; font-size: 0.8rem; }
+.split-chip.is-payer { margin-inline-end: 6px; }
+.split-chip.is-payer .avatar-circle { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
+.split-chip-tag { font-size: 0.72rem; font-weight: 800; line-height: 1.2; color: var(--text-muted); }
+.split-chip-more {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
 
 .form-error {
   background: var(--negative-soft);
@@ -807,6 +862,41 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 .dash-summary-split dd { margin-top: 2px; font-size: 1.2rem; font-weight: 700; color: var(--ink-text); white-space: nowrap; }
 .dash-summary-split dd.is-pos { color: var(--ink-pos); }
 .dash-summary-split dd.is-owe { color: var(--ink-owe); }
+/* Each label carries the swatch of its side of the beam */
+.dash-summary-split dt { display: flex; align-items: center; gap: 6px; }
+.dash-summary-split dt::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-viz-pos); }
+.dash-summary-split > div + div dt::before { background: var(--ink-viz-owe); }
+.dash-summary-main { grid-column: 1; grid-row: 1; min-width: 0; }
+.dash-summary-split { grid-column: 2; grid-row: 1; }
+/* The beam: what you're owed against what you owe, across the panel (2px gap between the sides) */
+.dash-beam {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+.dash-beam > span { min-width: 6px; border-radius: 4px; animation: beam-grow 760ms var(--ease-out) 160ms backwards; }
+.dash-beam-pos { background: var(--ink-viz-pos); transform-origin: right center; }
+.dash-beam-owe { background: var(--ink-viz-owe); transform-origin: left center; }
+html[dir="rtl"] .dash-beam-pos { transform-origin: left center; }
+html[dir="rtl"] .dash-beam-owe { transform-origin: right center; }
+.dash-summary.no-entrance .dash-beam > span { animation: none; }
+@keyframes beam-grow { from { transform: scaleX(0); } }
+/* All settled: the state pill becomes a stamp */
+.ink-pill.ink-stamp {
+  padding: 0 12px;
+  border: 2px solid currentColor;
+  border-radius: 7px;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  background: none;
+  color: var(--ink-pos);
+  font-weight: 900;
+  transform: rotate(-6deg);
+}
+html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; }
+.ink-pill .pulse-dot { margin-inline-end: 6px; }
 
 .group-card {
   position: relative;
@@ -896,8 +986,57 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
   justify-content: space-between;
   gap: var(--space-2);
 }
-.balance-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+.balance-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
 .balance-amount { font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+
+/* Group cards as tickets: the group on the main part, your balance on a stub tinted by its state.
+   A pulse for what you owe, a stamp once it's settled. */
+.group-card.group-ticket {
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+.group-ticket::before { display: none; } /* the stub replaces the balance rail */
+/* Lifting a ticket leaves a soft shadow on the table below it (fades in, stays put) */
+.group-card.group-ticket::after {
+  inset: auto 10% -14px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: none;
+  background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.24), transparent);
+  transform: scaleX(0.85);
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
+}
+@media (hover: hover) {
+  .group-card.group-ticket:hover::after { transform: translateY(3px); }
+}
+.group-ticket .ticket-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 118px;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+.group-ticket .ticket-stub {
+  --stub-bg: var(--stub-zero);
+  min-height: 56px;
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-top: 0;
+  flex-wrap: nowrap;
+}
+.group-ticket.is-owe .ticket-stub { --stub-bg: var(--stub-owe); }
+.group-ticket.is-pos .ticket-stub { --stub-bg: var(--stub-pos); }
+.group-ticket .group-card-members { margin-top: auto; }
+.group-ticket.is-owe .balance-label { color: var(--owe); }
+.group-ticket.is-pos .balance-label { color: var(--positive); }
+.group-ticket .stamp { --stamp-rot: -5deg; font-size: 0.85rem; }
+html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
+.group-card.group-ticket:focus-visible { border-color: transparent; }
 .balance-positive { color: var(--positive); }
 .balance-negative { color: var(--owe); }
 .balance-zero { color: var(--text-muted); }
@@ -954,10 +1093,18 @@ html[dir="rtl"] .field .input-ltr { text-align: right; }
 .skeleton-card {
   position: relative;
   overflow: hidden;
-  height: 170px;
-  border-radius: var(--radius-lg);
+  height: 174px;
+  border-radius: var(--radius-md);
   background: var(--surface-2);
   border: 1px solid var(--border);
+}
+/* Loading tickets already show where the stub tears off */
+.skeleton-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 56px;
+  border-top: 2px dashed var(--border-strong);
 }
 /* The highlight moves with transform only, so the card itself is never repainted */
 .skeleton-card::after {
@@ -1030,6 +1177,73 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 .group-stat-ink { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); }
 .group-stat-ink dt { color: var(--ink-muted); }
 .group-stat-ink dd { font-size: 1.85rem; color: var(--ink-text); }
+/* The members tile shows who's in: overlapping initials after the count */
+.group-stat-members dd { display: flex; align-items: center; gap: var(--space-3); }
+.facepile { display: inline-flex; padding-inline-start: 6px; isolation: isolate; }
+.facepile .avatar-circle {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin-inline-start: -6px;
+  font-size: 0.7rem;
+  box-shadow: 0 0 0 2px var(--surface-2);
+}
+/* The first face stays whole; each later one tucks under the one before it */
+.facepile .avatar-circle:nth-child(1) { z-index: 4; }
+.facepile .avatar-circle:nth-child(2) { z-index: 3; }
+.facepile .avatar-circle:nth-child(3) { z-index: 2; }
+.facepile .avatar-circle:nth-child(4) { z-index: 1; }
+.facepile-more { background: var(--surface); color: var(--text-muted); }
+
+/* A new group walks you through it: add friends, add the first expense, we split it */
+.group-guide {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+}
+.group-guide-title { font-size: 1.05rem; font-weight: 800; margin-bottom: var(--space-4); }
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  counter-reset: guide;
+}
+.guide-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.guide-step.is-current { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.guide-num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.guide-step.is-current .guide-num { border-color: var(--accent); color: var(--accent-text); }
+.guide-step.is-done .guide-num { border-color: var(--positive); background: var(--positive); color: var(--surface); }
+.guide-step.is-done .guide-num svg { animation: stamp-in 480ms var(--ease-spring) backwards; --stamp-rot: 0deg; }
+.guide-step-title { font-weight: 800; color: var(--text); line-height: 1.4; }
+.guide-step-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+.guide-step.is-done .guide-step-title { color: var(--text-muted); }
+.guide-step .btn { margin-top: auto; }
 
 /* Underlined tabs: the indicator grows from the start edge (transform only) */
 .tabs-nav {
@@ -1131,28 +1345,9 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: 1.02rem; color: var(--text); white-space: nowrap; }
 .balance-row-value { font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
 
-/* Settlements */
-.list-row-transfer { flex-wrap: wrap; }
-.transfer-row-text {
-  display: flex;
-  align-items: center;
-  gap: 6px 8px;
-  flex-wrap: wrap;
-  flex: 1 1 220px;
-  min-width: 0;
-  font-size: 0.95rem;
-  color: var(--text);
-}
-.transfer-name { font-weight: 700; overflow-wrap: anywhere; }
-.transfer-arrow { color: var(--accent-2); font-weight: 800; }
-.transfer-amount {
-  font-weight: 700;
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  padding: 2px 10px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-}
+/* Expenses on a receipt: the paid-by line and the amount, the total under a double rule */
+.expense-receipt .list-row { padding-block: var(--space-3); }
+.expense-receipt .avatar-circle { width: 36px; height: 36px; font-size: 0.85rem; }
 
 /* ==========================================================================
    Ink panels: the anchor surfaces behind headline numbers
@@ -1178,6 +1373,332 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
   background: radial-gradient(110% 120% at 100% 0%, var(--ink-glow), transparent 55%);
 }
 html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 0% 0%, var(--ink-glow), transparent 55%); }
+
+/* ==========================================================================
+   Signature: the paper trail of a shared bill
+   Receipts and tickets are paper objects. Each sheet is cut by a mask (a torn
+   edge, punched holes, the notches of a tear line), so whatever is behind shows
+   through in either theme, and the object casts a drop shadow that follows those
+   cuts, with a hairline rim so the edges still read on a dark page.
+   ========================================================================== */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---- Receipt: punched along the top, torn along the bottom ---- */
+.receipt {
+  --tooth: 7px;
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-2) 0 calc(var(--space-2) + var(--tooth));
+  filter: drop-shadow(0 0 0.6px var(--paper-rim)) drop-shadow(0 8px 14px var(--paper-shadow));
+}
+/* The sheet: two mask layers, each half the height (the holes on top, the teeth below) */
+.receipt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--paper);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, #0000 3.5px, #000 4.2px) 50% 0 / 18px 51% repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--tooth) * 2) 51% repeat-x;
+  mask:
+    radial-gradient(circle at 50% 0, #0000 3.5px, #000 4.2px) 50% 0 / 18px 51% repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--tooth) * 2) 51% repeat-x;
+}
+.receipt > .list-row { border-bottom-style: dashed; border-bottom-color: var(--perf); }
+.receipt > .list-row:last-child,
+.receipt > .list-row:has(+ .receipt-total) { border-bottom: none; }
+/* The total line under a double rule, like the foot of a printed bill */
+.receipt-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-1) var(--space-5) 0;
+  padding: var(--space-3) 0 var(--space-1);
+  border-top: 3px double var(--border-strong);
+  font-weight: 800;
+  color: var(--text);
+}
+.receipt-total-amount { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+
+/* ---- Ticket: a main part and a stub, split by a perforated tear line ----
+   Each half cuts its own half-notches where they meet, so nothing depends on their heights,
+   and the notches sit on the side edges, which read the same in RTL and LTR. */
+.ticket {
+  --notch: 9px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  filter: drop-shadow(0 0 0.6px var(--paper-rim)) drop-shadow(0 8px 14px var(--paper-shadow));
+}
+.ticket-main,
+.ticket-stub { position: relative; min-width: 0; }
+.ticket-main {
+  flex: 1 1 auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--paper);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.ticket-stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--stub-bg, var(--paper-2));
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+}
+/* The tear line between the notches */
+.ticket-stub::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: calc(var(--notch) + 5px);
+  border-top: 2px dashed var(--perf);
+  pointer-events: none;
+}
+
+/* A transfer as a boarding pass: from → to on the main part, the amount on the stub */
+.ticket-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+}
+.ticket-party { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ticket-party-to { align-items: flex-end; text-align: end; }
+.ticket-label { font-size: 0.74rem; font-weight: 700; line-height: 1.3; color: var(--text-muted); }
+html[lang="en"] .ticket-label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; }
+/* Like a boarding pass: the label, then the avatar, then the name, so even a long name gets the
+   party's full width (one line; past that an ellipsis, with the full name in its title) */
+.ticket-person { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
+.ticket-party-to .ticket-person { align-items: flex-end; }
+.ticket-person .avatar-circle { width: 34px; height: 34px; font-size: 0.85rem; }
+.ticket-name { min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 800; line-height: 1.35; color: var(--text); }
+.ticket-name .you-tag { display: block; font-size: 0.78rem; }
+/* The path between them: a dotted line ending in an arrowhead, and a coin that travels it once */
+.ticket-path {
+  position: relative;
+  align-self: start;
+  width: clamp(34px, 9vw, 72px);
+  height: 12px;
+  margin-top: 32px; /* level with the avatars, below the labels */
+  overflow: hidden;
+}
+.ticket-path::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0 6px;
+  top: 5px;
+  border-top: 2px dotted var(--border-strong);
+}
+.ticket-path::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  inset-inline-end: 0;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid var(--accent-2);
+}
+.ticket-coin {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: coin-travel 1100ms var(--ease-out) 380ms both;
+}
+.ticket-coin::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  inset-inline-end: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, var(--gold-hi), var(--gold) 55%, var(--gold-deep));
+}
+@keyframes coin-travel {
+  0% { opacity: 0; transform: translateX(-100%); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: none; }
+}
+html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
+@keyframes coin-travel-rtl {
+  0% { opacity: 0; transform: translateX(100%); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: none; }
+}
+.ticket-amount { font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
+/* The smaller size alone sets the currency apart here: at the usual 80% opacity, amber or mint on a
+   tinted stub drops below 4.5:1 in light mode */
+.ticket-amount .amt-cur { opacity: 1; }
+/* Your own transfers: amber stub when you pay it, mint when it comes to you */
+.ticket.is-out { --stub-bg: var(--stub-owe); } /* set on the ticket so a stamp laid on it inherits the tint */
+.ticket.is-in { --stub-bg: var(--stub-pos); }
+.ticket.is-out .ticket-amount { color: var(--owe); }
+.ticket.is-in .ticket-amount { color: var(--positive); }
+
+/* Transfers laid out like passes on a table */
+.ticket-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+/* ---- Stamp: whatever is settled gets stamped ---- */
+.stamp {
+  --stamp-rot: -7deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 12px;
+  border: 2px solid currentColor;
+  border-radius: 7px;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  color: var(--positive);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1.6;
+  white-space: nowrap;
+  transform: rotate(var(--stamp-rot));
+}
+html[lang="en"] .stamp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.stamp-lg { padding: 2px 22px; border-width: 3px; border-radius: 10px; outline-width: 1.5px; outline-offset: 3px; font-size: 1.5rem; }
+html[lang="en"] .stamp-lg { font-size: 1.15rem; }
+.stamp-in { animation: stamp-in 560ms var(--ease-spring) 120ms backwards; }
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(1.9); }
+  55% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(0.92); }
+  100% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(1); }
+}
+.ink-surface .stamp { color: var(--ink-pos); }
+
+/* ---- A status that breathes: three slow pulses on arrival, then still ---- */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  animation: pulse-ring 2.4s var(--ease-out) 700ms 3;
+}
+@keyframes pulse-ring {
+  0% { opacity: 0.55; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* ---- Diverging meter: gets back grows toward the end, owes toward the start, from a zero line ---- */
+.meter {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.meter::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  bottom: -3px;
+  inset-inline-start: calc(50% - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text-faint);
+}
+.meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform: scaleX(var(--r, 0));
+  animation: meter-grow 720ms var(--ease-out) 120ms backwards;
+}
+.meter.is-pos .meter-fill { inset-inline-start: 50%; background: var(--viz-pos); border-radius: 0 4px 4px 0; transform-origin: left center; }
+.meter.is-owe .meter-fill { inset-inline-end: 50%; background: var(--viz-owe); border-radius: 4px 0 0 4px; transform-origin: right center; }
+html[dir="rtl"] .meter.is-pos .meter-fill { border-radius: 4px 0 0 4px; transform-origin: right center; }
+html[dir="rtl"] .meter.is-owe .meter-fill { border-radius: 0 4px 4px 0; transform-origin: left center; }
+@keyframes meter-grow { from { transform: scaleX(0); } }
+/* The meter runs under a balance row's text, the full width of the row */
+.list-row-meter { flex-wrap: wrap; row-gap: var(--space-2); }
+.list-row-meter > .meter { flex: 1 0 100%; margin-top: 2px; }
+
+/* ---- Share ribbon (on ink): one slice per person, the tip at the end of each slice ---- */
+.share-ribbon { --tip: 0; margin-top: var(--space-3); }
+.share-ribbon-bar { display: flex; gap: 2px; height: 14px; }
+.share-ribbon.is-dense .share-ribbon-bar { gap: 1px; }
+.share-slice {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--ink-viz-bill) calc((1 - var(--tip)) * 100%), var(--ink-viz-tip) 0);
+  transform-origin: 50% 100%;
+}
+html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-viz-bill) calc((1 - var(--tip)) * 100%), var(--ink-viz-tip) 0); }
+.share-ribbon.is-dense .share-slice { border-radius: 2px; }
+.share-ribbon.is-fresh .share-slice { animation: slice-in 420ms var(--ease-spring) backwards; }
+@keyframes slice-in {
+  from { opacity: 0; transform: scaleY(0.25); }
+}
+.share-ribbon-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--space-4);
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.share-key { display: inline-flex; align-items: center; gap: 6px; }
+.share-key::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--ink-viz-bill); }
+.share-key-tip::before { background: var(--ink-viz-tip); }
+.share-count { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; color: var(--ink-text); font-weight: 700; }
+.share-count svg { width: 14px; height: 14px; color: var(--ink-muted); }
 
 /* ==========================================================================
    Modals
@@ -1247,6 +1768,21 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
 .modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
 .modal-body + .modal-footer { margin-top: var(--space-5); }
 .settle-description { font-size: 0.98rem; color: var(--text); line-height: 1.8; }
+/* The transfer being confirmed, as its ticket; once it's recorded the stub gets stamped */
+.settle-ticket-slot { padding: var(--space-1) 2px var(--space-2); }
+.settle-ticket-slot:empty { display: none; }
+.ticket-stamp {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: var(--space-4);
+  bottom: 10px;
+  --stamp-rot: -9deg;
+  background: color-mix(in srgb, var(--stub-bg, var(--paper-2)) 70%, transparent);
+}
+
+/* Nothing left to transfer: the whole pot gets stamped */
+.settled-state { display: flex; flex-direction: column; align-items: center; }
+.settled-state .stamp { margin: var(--space-2) 0 var(--space-5); }
 
 /* ==========================================================================
    Toasts
@@ -1409,6 +1945,13 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
 @media (max-width: 900px) {
   .app-main { padding: var(--space-5) var(--space-5) var(--space-7); }
 }
+/* The guide's three steps stack into rows: number, text, then the action */
+@media (max-width: 760px) {
+  .guide-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .guide-step { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3); }
+  .guide-text { flex: 1 1 150px; min-width: 0; }
+  .guide-step .btn { margin-top: 0; }
+}
 
 /* Mobile */
 @media (max-width: 640px) {
@@ -1425,8 +1968,16 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
   .auth-tab { padding-inline: 6px; font-size: 0.86rem; }
 
   .dash-summary { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-lg); }
+  .dash-summary-main, .dash-summary-split, .dash-beam { grid-column: 1; grid-row: auto; }
   .dash-summary-split > div { min-width: 0; padding: var(--space-3); }
   .dash-summary-split dd { font-size: 1.05rem; }
+
+  .group-ticket .ticket-main { padding: var(--space-4) var(--space-4) var(--space-3); min-height: 104px; }
+  .group-ticket .ticket-stub { padding: var(--space-3) var(--space-4); }
+  .ticket-main { padding: var(--space-3) var(--space-3) var(--space-4); }
+  .ticket-stub { padding: var(--space-3); }
+  .receipt-total { margin-inline: var(--space-4); }
+  .group-guide { padding: var(--space-4); margin-bottom: var(--space-5); }
 
   .group-detail-header { padding: var(--space-4); border-radius: var(--radius-lg); }
   .btn-refresh { width: var(--control-h-sm); padding: 0; }
@@ -1489,11 +2040,14 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
 :root[data-theme="dark"] .toast-error { background: var(--negative-solid); color: #fff; box-shadow: var(--shadow-lg); }
 /* The selected segment sits above its track (one step lighter), as it does in the light theme */
 :root[data-theme="dark"] .auth-tab.active,
-:root[data-theme="dark"] .qc-seg input:checked + span,
+:root[data-theme="dark"] .qc-seg input:checked + span {
+  background: var(--surface-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent);
+}
 :root[data-theme="dark"][lang="ar"] .lang-toggle-option[data-lang="ar"],
 :root[data-theme="dark"][lang="en"] .lang-toggle-option[data-lang="en"] {
   background: var(--surface-hover);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent);
 }
 :root[data-theme="dark"] .btn-ghost { background: var(--surface-2); }
 :root[data-theme="dark"] .user-avatar { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink-line); }
@@ -1510,6 +2064,7 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
   }
   .btn:not(:disabled):hover, .group-card:hover, .icon-toggle:hover, .lang-toggle:hover,
   .btn-back:hover svg { transform: none !important; }
+  .group-card.group-ticket:hover::after { transform: scaleX(0.85) !important; }
   html[dir="rtl"] .btn-back:hover svg { transform: scaleX(-1) !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -4,8 +4,10 @@
 
    Built from the design system in styles.css: its tokens, the .field inputs,
    .btn / .btn-primary / .btn-ghost, the .auth-tabs segmented control, the
-   .ink-surface panel, .panel-card + .list-row lists, .avatar-circle and the
-   .transfer-* row. The answer sits on ink; the breakdown reads like a receipt.
+   .ink-surface panel, .panel-card + .list-row lists, .avatar-circle, and the
+   signature pieces: .share-ribbon, .receipt, .ticket, .stamp and .meter.
+   The answer sits on ink with the bill torn into shares under it; the breakdown
+   is a receipt, and every transfer is a ticket.
    Logical properties only, so the layout mirrors between RTL (ar) and LTR (en).
    ========================================================================== */
 
@@ -14,7 +16,6 @@
   --qc-pos-text: var(--positive);
   --qc-owe-text: var(--owe);
   --qc-error-text: var(--negative);
-  --qc-arrow: var(--accent-2);
 }
 
 /* Clip the background glows as before, but without making .view-auth a scroll
@@ -240,7 +241,7 @@
 .qc-seg input:checked + span {
   background: var(--surface);
   color: var(--accent-text);
-  box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
   animation: seg-pop var(--dur-3) var(--ease-spring);
 }
 .qc-seg input:focus-visible + span {
@@ -401,26 +402,14 @@
 .qc-diff-short { color: var(--ink-owe); }
 .qc-diff-none { color: var(--ink-muted); }
 
-/* The breakdown: a receipt, one line per figure with dotted leaders, punched along the top */
+/* The breakdown: a receipt (.receipt in styles.css: punched top, torn bottom), one line per
+   figure with dotted leaders */
 .qc-stats {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-top: 6px;
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
-}
-.qc-stats::before {
-  content: '';
-  position: absolute;
-  inset-inline: 6px;
-  top: -6px;
-  height: 11px;
-  pointer-events: none;
-  background: radial-gradient(circle at 6px 5.5px, var(--surface) 4px, transparent 4.6px) 0 0 / 14px 11px repeat-x;
+  padding: var(--space-4) var(--space-4) calc(var(--space-3) + var(--tooth));
 }
 .qc-stats .group-stat {
   display: flex;
@@ -475,7 +464,21 @@
 }
 .qc-list .list-row-end { margin-inline-start: auto; }
 .qc-list .avatar-circle { width: 36px; height: 36px; font-size: 0.85rem; }
-.qc .transfer-arrow { color: var(--qc-arrow); }
+
+/* Transfers as tickets (styles.css), two a row where the column allows */
+.qc-tickets { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: var(--space-3); }
+.qc-tickets .ticket-main { padding: var(--space-3) var(--space-3) var(--space-4); }
+.qc-tickets .ticket-stub { padding: var(--space-2) var(--space-3) var(--space-3); }
+.qc-tickets .ticket-amount { font-size: 1.15rem; }
+
+/* While amounts are being typed the answer's shape stays the same: no re-entrance, no coin run */
+.qc-details.is-still .ticket,
+.qc-details.is-still .ticket-coin,
+.qc-details.is-still .meter-fill { animation: none; }
+
+/* Everyone even: the answer gets stamped */
+.qc-headline-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.qc-headline-row .stamp { flex-shrink: 0; }
 
 .qc-balance {
   display: inline-flex;

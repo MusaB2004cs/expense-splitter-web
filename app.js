@@ -504,6 +504,30 @@ const translations = {
     toastDiscarded: 'حذفناها من الجهاز',
     syncBannerText: 'عندك بيانات من وقت ما كنت ضيف، ما انتقلت لحسابك.',
     syncBannerCta: 'انقلها',
+
+    ticketFrom: 'من',
+    ticketTo: 'إلى',
+    stampSettled: 'خالص',
+    receiptTotal: 'الإجمالي',
+    ribbonTip: 'البقشيش',
+    guideTitle: 'ثلاث خطوات وتمشي القطّة',
+    guideStep1: 'ضيف شلّتك',
+    guideStep1Desc: 'بالإيميل اللي سجّلوا فيه',
+    guideStep1Wait: 'صاحب القطّة يضيفهم بالإيميل',
+    guideStep2: 'سجّل أول مصروف',
+    guideStep2Desc: 'مين دفع وكم، والباقي علينا',
+    guideStep3: 'نقسّمها بينكم',
+    guideStep3Desc: 'ونقول لكم مين يحوّل لمين',
+    guideDone: 'جاهز',
+    heroBillTitle: 'عشاء الخميس',
+    heroItem1: 'مشاوي',
+    heroItem2: 'عصيرات',
+    heroItem3: 'حلا',
+    heroEach: 'على كل واحد',
+    heroName1: 'ريم',
+    heroName2: 'سارة',
+    heroInitial1: 'ر',
+    heroInitial2: 'س',
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
@@ -964,6 +988,30 @@ const translations = {
     toastDiscarded: 'Deleted from this device',
     syncBannerText: "You have guest data that isn't in your account yet.",
     syncBannerCta: 'Move it',
+
+    ticketFrom: 'From',
+    ticketTo: 'To',
+    stampSettled: 'Settled',
+    receiptTotal: 'Total',
+    ribbonTip: 'Tip',
+    guideTitle: 'Three steps to get the pot going',
+    guideStep1: 'Add your friends',
+    guideStep1Desc: 'Using the email they signed up with',
+    guideStep1Wait: 'The group creator adds them by email',
+    guideStep2: 'Add the first expense',
+    guideStep2Desc: 'Who paid and how much; we do the rest',
+    guideStep3: 'We split it for you',
+    guideStep3Desc: 'And show who pays whom',
+    guideDone: 'Done',
+    heroBillTitle: 'Thursday dinner',
+    heroItem1: 'Grills',
+    heroItem2: 'Juices',
+    heroItem3: 'Dessert',
+    heroEach: 'Per person',
+    heroName1: 'Reem',
+    heroName2: 'Sara',
+    heroInitial1: 'R',
+    heroInitial2: 'S',
   },
 };
 
@@ -1623,6 +1671,49 @@ function renderYouTag(isYou) {
   return isYou ? ` <span class="you-tag">${t('createdByYouSuffix')}</span>` : '';
 }
 
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- Signature pieces (styles.css): tickets, meters ---- */
+function ticketParty(labelKey, name, isYou, isTo) {
+  return `
+    <div class="ticket-party${isTo ? ' ticket-party-to' : ''}">
+      <span class="ticket-label">${t(labelKey)}</span>
+      <span class="ticket-person">${renderAvatar(name, isYou)}<span class="ticket-name" title="${escapeHtml(name)}">${bdi(name)}${renderYouTag(isYou)}</span></span>
+    </div>`;
+}
+
+/** 'is-out' when you pay this transfer, 'is-in' when you receive it (tints the stub). */
+function ticketTone(tr, me) {
+  return sameId(tr.from, me) ? ' is-out' : sameId(tr.to, me) ? ' is-in' : '';
+}
+
+/** A transfer as a ticket: from → to on the main part, the amount (and an optional action) on the stub. */
+function renderTransferTicket(tr, { tag = 'div', index = -1, stubEnd = '' } = {}) {
+  const me = state.currentUser ? state.currentUser.id : null;
+  return `
+    <${tag} ${animatedAttrs('ticket' + ticketTone(tr, me), index, 60)}>
+      <div class="ticket-main">
+        <div class="ticket-route">
+          ${ticketParty('ticketFrom', tr.fromName, sameId(tr.from, me), false)}
+          <span class="ticket-path" aria-hidden="true"><span class="ticket-coin"></span></span>
+          ${ticketParty('ticketTo', tr.toName, sameId(tr.to, me), true)}
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <span class="ticket-amount">${amountHtml(tr.amount)}</span>
+        ${stubEnd}
+      </div>
+    </${tag}>`;
+}
+
+/** Diverging meter for a balance, scaled to the largest balance in the list (decorative: the figure is beside it). */
+function meterHtml(balance, maxCents) {
+  const cls = balanceStatus(balance, true).cls;
+  if (cls === 'balance-zero') return '<div class="meter" aria-hidden="true"></div>';
+  const ratio = Math.min(1, Math.abs(toCents(balance)) / Math.max(1, maxCents));
+  return `<div class="meter ${cls === 'balance-positive' ? 'is-pos' : 'is-owe'}" aria-hidden="true"><span class="meter-fill" style="--r:${ratio.toFixed(3)}"></span></div>`;
+}
+
 /* ==========================================================================
    7. UI PRIMITIVES
    ========================================================================== */
@@ -1767,8 +1858,7 @@ function resetModal(modal) {
     clearInvalid(form);
   }
   modal.querySelectorAll('.form-error').forEach((el) => clearFormError(el.id));
-  const preview = modal.querySelector('.share-preview');
-  if (preview) preview.hidden = true;
+  modal.querySelectorAll('.share-preview, .split-visual').forEach((el) => { el.hidden = true; });
 }
 
 function openModal(id) {
@@ -2216,16 +2306,22 @@ function renderBalanceSummary(groups, animate) {
   });
   const tone = balanceState((owedCents - oweCents) / 100);
   const pill = { pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateZero' }[tone];
+  const pillDot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
+  // The beam: what you're owed against what you owe (its labels and figures are the list below it)
+  const beam = owedCents || oweCents
+    ? `<div class="dash-beam" aria-hidden="true">${owedCents ? `<span class="dash-beam-pos" style="flex-grow:${owedCents}"></span>` : ''}${oweCents ? `<span class="dash-beam-owe" style="flex-grow:${oweCents}"></span>` : ''}</div>`
+    : '';
   return `
     <section class="dash-summary ink-surface${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
       <div class="dash-summary-main">
         <div class="dash-summary-head">
           <h3 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h3>
-          <span class="ink-pill${tone === 'zero' ? '' : ' is-' + tone}">${t(pill)}</span>
+          <span class="ink-pill${tone === 'zero' ? ' ink-stamp' : ' is-' + tone}">${pillDot}${t(pill)}</span>
         </div>
         <p class="dash-summary-amount">${amountHtml((owedCents - oweCents) / 100)}</p>
         <p class="dash-summary-note">${escapeHtml(t('summaryNote', { groups: countLabel('groupCount', known.length) }))}</p>
       </div>
+      ${beam}
       <dl class="dash-summary-split">
         <div><dt>${t('summaryOwedToYou')}</dt><dd${owedCents ? ' class="is-pos"' : ''}>${amountHtml(owedCents / 100)}</dd></div>
         <div><dt>${t('summaryYouOwe')}</dt><dd${oweCents ? ' class="is-owe"' : ''}>${amountHtml(oweCents / 100)}</dd></div>
@@ -2233,21 +2329,33 @@ function renderBalanceSummary(groups, animate) {
     </section>`;
 }
 
+/* A group as a ticket: the group on the main part, your balance on the stub (tinted by its state):
+   a pulse while you owe, a stamp once you're settled. */
 function renderGroupCard(g, index) {
   const known = g.my_balance != null;
+  const tone = known ? balanceState(g.my_balance) : '';
   const status = known ? balanceStatus(g.my_balance, true) : { cls: 'balance-zero', label: '' };
   const desc = localizedField(g.description);
+  let stub;
+  if (tone === 'zero') {
+    stub = `<span class="stamp">${t('stampSettled')}</span>`;
+  } else {
+    const dot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
+    stub = `<span class="balance-label">${dot}${status.label}</span>
+        <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>`;
+  }
   return `
-    <article ${animatedAttrs('group-card' + (known ? ' is-' + balanceState(g.my_balance) : ''), index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
-      <div class="group-card-top">
-        <h3 class="group-card-name">${bdi(localizedField(g.name))}</h3>
-        ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
+    <article ${animatedAttrs('group-card group-ticket ticket' + (tone ? ' is-' + tone : ''), index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
+      <div class="ticket-main">
+        <div class="group-card-top">
+          <h3 class="group-card-name">${bdi(localizedField(g.name))}</h3>
+          ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
+        </div>
+        ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
+        <div class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></div>
       </div>
-      ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
-      <div class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></div>
-      <div class="group-card-balance">
-        <span class="balance-label">${status.label}</span>
-        <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>
+      <div class="ticket-stub group-card-balance">
+        ${stub}
       </div>
     </article>`;
 }
@@ -2272,11 +2380,13 @@ handleSubmit('form-new-group', 'new-group-error', async () => {
   const name = $('new-group-name').value.trim();
   const desc = $('new-group-desc').value.trim();
   assertValid(name, 'errGroupNameRequired', 'new-group-name');
-  await api.createGroup(name, desc);
+  const group = await api.createGroup(name, desc);
   closeModal('modal-new-group');
   showToast(t('toastGroupCreated'), 'success');
   state.groups = null;
-  loadDashboard();
+  // Straight into the new group, where its guide picks up: add friends, then the first expense
+  if (group && group.id != null) goToGroup(group.id, 'push');
+  else if (isDashboardVisible()) loadDashboard();
 }, 'errGroupNameRequired');
 
 /* ==========================================================================
@@ -2322,6 +2432,8 @@ function renderGroupDetail() {
   const isCreator = sameId(g.created_by, state.currentUser.id);
   const desc = localizedField(g.description);
   const totalCents = g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0); // integer maths: no float drift
+  const faces = g.members.slice(0, 4).map((m) => renderAvatar(localizedName(m), sameId(m.id, state.currentUser.id))).join('');
+  const moreFaces = g.members.length > 4 ? `<span class="avatar-circle facepile-more">+${g.members.length - 4}</span>` : '';
 
   content.innerHTML = `
     <div class="group-detail-header">
@@ -2336,15 +2448,45 @@ function renderGroupDetail() {
       <dl class="group-stats">
         <div class="group-stat group-stat-ink ink-surface"><dt>${t('totalSpent')}</dt><dd>${amountHtml(totalCents / 100)}</dd></div>
         <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses.length}</dd></div>
-        <div class="group-stat"><dt>${t('tabMembers')}</dt><dd>${g.members.length}</dd></div>
+        <div class="group-stat group-stat-members"><dt>${t('tabMembers')}</dt><dd>${g.members.length}<span class="facepile" aria-hidden="true">${faces}${moreFaces}</span></dd></div>
       </dl>
     </div>
-
+    ${renderGroupGuide(g, isCreator)}
     <div class="tabs-nav" role="tablist">${TABS.map(renderTabButton).join('')}</div>
     <div id="tab-panel" role="tabpanel"></div>`;
 
   revealActiveTab();
   renderTabPanel();
+}
+
+/* Until a group has friends and a first expense, a guide sits above the tabs: three steps, the next
+   one highlighted with its action, the finished ones checked off. */
+function renderGroupGuide(g, isCreator) {
+  const hasFriends = g.members.length > 1;
+  const hasExpense = g.expenses.length > 0;
+  if (hasFriends && hasExpense) return '';
+  const current = hasFriends ? 2 : 1;
+  const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const button = (action, labelKey, primary) =>
+    `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="${action}">${ICONS.plus}<span>${t(labelKey)}</span></button>`;
+  const step = (n, done, titleKey, descKey, action) => `
+      <li class="guide-step${done ? ' is-done' : n === current ? ' is-current' : ''}"${n === current ? ' aria-current="step"' : ''}>
+        <span class="guide-num" aria-hidden="true">${done ? check : n}</span>
+        <div class="guide-text">
+          <p class="guide-step-title">${t(titleKey)}${done ? `<span class="sr-only"> (${t('guideDone')})</span>` : ''}</p>
+          <p class="guide-step-desc">${t(descKey)}</p>
+        </div>
+        ${done ? '' : action}
+      </li>`;
+  return `
+    <section class="group-guide stagger-in" aria-labelledby="group-guide-title">
+      <h3 class="group-guide-title" id="group-guide-title">${t('guideTitle')}</h3>
+      <ol class="guide-steps">
+        ${step(1, hasFriends, 'guideStep1', isCreator ? 'guideStep1Desc' : 'guideStep1Wait', isCreator ? button('open-add-member', 'addMemberBtn', current === 1) : '')}
+        ${step(2, hasExpense, 'guideStep2', 'guideStep2Desc', button('open-add-expense', 'addExpenseBtn', current === 2))}
+        ${step(3, false, 'guideStep3', 'guideStep3Desc', '')}
+      </ol>
+    </section>`;
 }
 
 /** After a re-render the tab bar starts scrolled to its beginning: bring the active tab back into view (horizontally only). */
@@ -2424,6 +2566,7 @@ function renderExpensesTab(g) {
     `<button type="button" class="btn btn-primary btn-sm" data-action="open-add-expense">${ICONS.plus}<span>${t('addExpenseBtn')}</span></button>`);
   if (!g.expenses.length) return header + renderEmptyState('noExpensesTitle', 'noExpensesDesc');
 
+  const totalCents = g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0);
   const rows = g.expenses.map((e, i) => {
     const payer = localizedName(e.paid_by);
     const date = fmtDate(e.created_at);
@@ -2439,7 +2582,11 @@ function renderExpensesTab(g) {
         <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
       </div>`;
   }).join('');
-  return header + `<div class="panel-card">${rows}</div>`;
+  // The expenses as one receipt, totalled at the foot
+  return header + `
+    <div class="receipt expense-receipt">${rows}
+      <div class="receipt-total"><span>${t('receiptTotal')}</span><span class="receipt-total-amount">${fmtAmount(totalCents / 100)}</span></div>
+    </div>`;
 }
 
 /* ---- Balances & settlements (fetched on demand, cached per group version) ---- */
@@ -2477,12 +2624,13 @@ async function loadAsyncTab(tab) {
 
 function renderBalances(balances) {
   if (!balances.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
+  const maxCents = Math.max(...balances.map((b) => Math.abs(toCents(b.balance))));
   const rows = balances.map((b, i) => {
     const isYou = sameId(b.user_id, state.currentUser.id);
     const status = balanceStatus(b.balance, isYou); // "you owe" only on your own row
     const name = localizedName(b);
     return `
-      <div ${animatedAttrs('list-row', i)}>
+      <div ${animatedAttrs('list-row list-row-meter', i)}>
         <div class="list-row-main">
           ${renderAvatar(name, isYou)}
           <div class="list-row-text">
@@ -2497,26 +2645,31 @@ function renderBalances(balances) {
           <div class="balance-row-value ${status.cls}">${fmtAmount(b.balance)}</div>
           <div class="list-row-sub">${status.label}</div>
         </div>
+        ${meterHtml(b.balance, maxCents)}
       </div>`;
   }).join('');
   return `<div class="panel-card">${rows}</div>`;
 }
 
+/* Each transfer is a ticket; the ones you pay or receive get a tinted stub */
 function renderSettlements(transfers) {
-  if (!transfers.length) return renderEmptyState('allSettledTitle', 'allSettledDesc');
-  const me = state.currentUser.id;
-  const arrow = state.lang === 'ar' ? '←' : '→';
-  const rows = transfers.map((tr, i) => `
-      <div ${animatedAttrs('list-row list-row-transfer', i)}>
-        <div class="transfer-row-text">
-          <span class="transfer-name">${bdi(tr.fromName)}${renderYouTag(sameId(tr.from, me))}</span>
-          <span class="transfer-arrow" aria-hidden="true">${arrow}</span>
-          <span class="transfer-name">${bdi(tr.toName)}${renderYouTag(sameId(tr.to, me))}</span>
-          <span class="transfer-amount">${fmtAmount(tr.amount)}</span>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>
-      </div>`).join('');
-  return `<div class="panel-card">${rows}</div>`;
+  if (!transfers.length) return renderSettledState();
+  const items = transfers.map((tr, i) => renderTransferTicket(tr, {
+    tag: 'li',
+    index: i,
+    stubEnd: `<button type="button" class="btn btn-primary btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>`,
+  })).join('');
+  return `<ol class="ticket-grid">${items}</ol>`;
+}
+
+/** No transfers left: the pot gets stamped */
+function renderSettledState() {
+  return `
+    <div class="empty-state settled-state">
+      <span class="stamp stamp-lg stamp-in" aria-hidden="true">${t('stampSettled')}</span>
+      <h3>${t('allSettledTitle')}</h3>
+      <p>${t('allSettledDesc')}</p>
+    </div>`;
 }
 
 /* ---- Group detail interactions ---- */
@@ -2607,14 +2760,44 @@ function updateSharePreview() {
   const amount = parseAmount($('expense-amount').value);
   if (!count || !Number.isFinite(amount) || round2(amount) <= 0 || amount > MAX_AMOUNT) {
     el.hidden = true;
+    renderSplitVisual(false);
     return;
   }
   const cents = toCents(amount);
   const prefix = cents % count === 0 ? '' : '≈ ';
   el.textContent = t('perMemberShare', { amount: prefix + fmtAmount(cents / count / 100) });
   el.hidden = false;
+  renderSplitVisual(true);
+}
+
+/* Who the expense is split between, at a glance: every member's initial, the payer first and
+   ringed in gold. Decorative (the sentence above says it); redrawn only when the payer or the
+   members change, so it doesn't flicker while the amount is typed. */
+let splitVisualKey = '';
+function renderSplitVisual(show) {
+  const el = $('expense-split-visual');
+  const members = (state.currentGroupData && state.currentGroupData.members) || [];
+  if (!el) return;
+  if (!show || members.length < 2) {
+    el.hidden = true;
+    return;
+  }
+  const payerId = $('expense-paidby').value;
+  const key = [state.lang, payerId, members.map((m) => m.id).join(',')].join('|');
+  if (key === splitVisualKey && !el.hidden) return;
+  splitVisualKey = key;
+  const me = state.currentUser.id;
+  const payer = members.find((m) => sameId(m.id, payerId));
+  const ordered = payer ? [payer, ...members.filter((m) => m !== payer)] : members;
+  const shown = ordered.slice(0, 8);
+  el.innerHTML = shown.map((m, i) => {
+    const isPayer = m === payer;
+    return `<span class="split-chip${isPayer ? ' is-payer' : ''}" style="animation-delay:${i * 30}ms">${renderAvatar(localizedName(m), sameId(m.id, me))}${isPayer ? `<span class="split-chip-tag">${t('paidWord')}</span>` : ''}</span>`;
+  }).join('') + (ordered.length > shown.length ? `<span class="split-chip split-chip-more">+${ordered.length - shown.length}</span>` : '');
+  el.hidden = false;
 }
 $('expense-amount').addEventListener('input', updateSharePreview);
+$('expense-paidby').addEventListener('change', updateSharePreview);
 
 handleSubmit('form-add-expense', 'add-expense-error', async () => {
   const desc = $('expense-desc').value.trim();
@@ -2636,6 +2819,7 @@ handleSubmit('form-add-expense', 'add-expense-error', async () => {
 function renderSettleDescription() {
   const tr = state.pendingSettlement;
   if (!tr) return;
+  $('settle-ticket').innerHTML = renderTransferTicket(tr); // the ticket is decorative (aria-hidden): the sentence says it
   $('settle-description').textContent = t('settleSentence', {
     from: isolate(tr.fromName),
     to: isolate(tr.toName),
@@ -2662,6 +2846,16 @@ $('btn-confirm-settle').addEventListener('click', async (e) => {
   } catch (err) {
     if (err.message !== 'errSession') setFormError('settle-error', errorKey(err));
     return;
+  }
+  // Recorded: the ticket gets stamped before the dialog closes (at once with reduced motion).
+  // pendingSettlement is cleared and the button held, so the moment can't record it twice.
+  state.pendingSettlement = null;
+  const ticket = document.querySelector('#settle-ticket .ticket');
+  if (ticket && !prefersReducedMotion() && isModalOpen('modal-settle')) {
+    btn.disabled = true;
+    ticket.insertAdjacentHTML('beforeend', `<span class="stamp stamp-lg stamp-in ticket-stamp">${escapeHtml(t('stampSettled'))}</span>`);
+    await new Promise((resolve) => setTimeout(resolve, 760));
+    btn.disabled = false;
   }
   closeModal('modal-settle');
   showToast(t('toastSettled'), 'success', true);

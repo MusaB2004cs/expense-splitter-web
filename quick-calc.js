@@ -311,9 +311,42 @@
 
   function renderEmpty(key) {
     lastModel = null;
+    ribbonPeople = 0;
+    paidShape = '';
     setSummary(promptHtml(key), true);
     setDetails('');
   }
+
+  /* The bill torn into shares (on the ink answer): one slice per person, the tip at the end of each
+     slice. Decorative, since the headline says it. The slices tear in again only when the number of
+     people changes, not on every keystroke in the amount. */
+  let ribbonPeople = 0;
+  function ribbonHtml(r) {
+    const fresh = r.people !== ribbonPeople;
+    ribbonPeople = r.people;
+    const grand = r.grandTotalHalalas || r.totalHalalas;
+    const tip = r.tipHalalas > 0 && grand > 0 ? r.tipHalalas / grand : 0;
+    const step = Math.min(30, Math.round(480 / r.people));
+    const slices = Array.from({ length: r.people }, (_, i) => `<span class="share-slice" style="animation-delay:${i * step}ms"></span>`).join('');
+    const keys = `<span class="share-key">${esc(tr('qcBill'))}</span>` +
+      (tip ? `<span class="share-key share-key-tip">${esc(tr('ribbonTip'))}</span>` : '');
+    const cls = 'share-ribbon' + (r.people > 24 ? ' is-dense' : '') + (fresh ? ' is-fresh' : '');
+    return `<div class="${cls}" style="--tip:${tip.toFixed(4)}" aria-hidden="true"><div class="share-ribbon-bar">${slices}</div><div class="share-ribbon-key">${keys}<span class="share-count">${typeof ICONS === 'object' && ICONS.users ? ICONS.users : ''}${r.people}</span></div></div>`;
+  }
+
+  /* Who-paid-what visuals: tickets and meters animate in when the shape of the answer changes
+     (the people, or who pays whom), and stay still while amounts are being typed. */
+  let paidShape = '';
+  function meterHtml(balance, maxAbs) {
+    if (!balance) return '<div class="meter" aria-hidden="true"></div>';
+    const ratio = Math.min(1, Math.abs(balance) / Math.max(1, maxAbs));
+    return `<div class="meter ${balance > 0 ? 'is-pos' : 'is-owe'}" aria-hidden="true"><span class="meter-fill" style="--r:${ratio.toFixed(3)}"></span></div>`;
+  }
+  const ticketParty = (labelKey, name, isTo) => `
+            <div class="ticket-party${isTo ? ' ticket-party-to' : ''}">
+              <span class="ticket-label">${esc(tr(labelKey))}</span>
+              <span class="ticket-person"><span class="avatar-circle">${esc(initial(name))}</span><span class="ticket-name" title="${esc(name)}"><bdi>${esc(name)}</bdi></span></span>
+            </div>`;
 
   const amountHtml = (halalas) => `<span class="qc-amount">${esc(money(halalas))}</span>`;
   const statHtml = (label, value) => `<div class="group-stat"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
@@ -388,6 +421,7 @@
       roundingUnitHalalas: core.ROUNDING_UNITS[e.rounding] || 0,
     });
     lastModel = { mode: 'equal', r };
+    paidShape = ''; // the other mode's visuals animate in again when it's opened
 
     let headline;
     let subline;
@@ -405,7 +439,7 @@
         ? esc(`${tr('qcGrandTotal')}: ${money(r.grandTotalHalalas)}`)
         : esc(`${tr('qcBill')}: ${money(r.totalHalalas)}`);
     }
-    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>`, false);
+    setSummary(`<p class="qc-headline">${headline}</p>${ribbonHtml(r)}<p class="qc-subline">${subline}</p>`, false);
 
     const stats = [statHtml(tr('qcBill'), esc(money(r.totalHalalas)))];
     if (r.tipHalalas > 0) {
@@ -419,7 +453,7 @@
     } else if (!r.even) {
       notes = `<p class="qc-note">${esc(tr('qcRemainderNote', { amount: money(r.remainderHalalas) }))}</p>`;
     }
-    setDetails(`<dl class="qc-stats">${stats.join('')}</dl>${notes}`);
+    setDetails(`<dl class="receipt qc-stats">${stats.join('')}</dl>${notes}`);
   }
 
   function initial(name) {
@@ -477,35 +511,41 @@
 
     const r = core.settleUp(participants, { weighted });
     lastModel = { mode: 'paid', r };
+    ribbonPeople = 0;
 
     const headline = r.allEven ? esc(tr('qcAllEven')) : esc(plural('qcTransfers', r.transfers.length));
-    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${esc(`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`)}</p>`, false);
+    const stamp = r.allEven ? `<span class="stamp stamp-in" aria-hidden="true">${esc(tr('stampSettled'))}</span>` : '';
+    setSummary(`<div class="qc-headline-row"><p class="qc-headline">${headline}</p>${stamp}</div><p class="qc-subline">${esc(`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`)}</p>`, false);
 
-    const arrow = lang() === 'ar' ? '←' : '→';
     const nameOf = (index) => r.people[index].name;
+    const shape = `${r.people.length}|${r.transfers.map((t) => `${t.from}>${t.to}`).join(',')}`;
+    el.details.classList.toggle('is-still', shape === paidShape);
+    paidShape = shape;
     let transfersHtml = '';
     if (r.transfers.length) {
-      const items = r.transfers.map((t) => `
-        <li class="list-row list-row-transfer">
-          <div class="transfer-row-text" aria-hidden="true">
-            <span class="transfer-name"><bdi>${esc(nameOf(t.from))}</bdi></span>
-            <span class="transfer-arrow">${arrow}</span>
-            <span class="transfer-name"><bdi>${esc(nameOf(t.to))}</bdi></span>
-            <span class="transfer-amount">${esc(money(t.amountHalalas))}</span>
+      // Each transfer is a ticket (decorative); a sentence beside it reads it out
+      const items = r.transfers.map((t, i) => `
+        <li class="ticket stagger-in" style="animation-delay:${Math.min(i, 8) * 60}ms">
+          <div class="ticket-main" aria-hidden="true">
+            <div class="ticket-route">${ticketParty('ticketFrom', nameOf(t.from), false)}
+              <span class="ticket-path"><span class="ticket-coin"></span></span>${ticketParty('ticketTo', nameOf(t.to), true)}
+            </div>
           </div>
+          <div class="ticket-stub" aria-hidden="true"><span class="ticket-amount">${amountHtml(t.amountHalalas)}</span></div>
           <span class="qc-sr-only">${esc(tr('qcTransferSentence', { from: nameOf(t.from), to: nameOf(t.to), amount: money(t.amountHalalas) }))}</span>
         </li>`).join('');
-      transfersHtml = `<h3 class="qc-subhead">${esc(tr('qcTransfersTitle'))}</h3><ol class="panel-card qc-list">${items}</ol>`;
+      transfersHtml = `<h3 class="qc-subhead">${esc(tr('qcTransfersTitle'))}</h3><ol class="ticket-grid qc-tickets">${items}</ol>`;
     }
 
     const stats = [statHtml(tr('qcTotalSpent'), esc(money(r.totalHalalas)))];
     if (!r.weighted) stats.push(statHtml(tr('qcFairShare'), esc(fairShareText(r))));
     stats.push(statHtml(tr('qcPeopleCount'), esc(String(r.people.length))));
 
+    const maxAbs = Math.max(...r.people.map((p) => Math.abs(p.balanceHalalas)));
     const balances = r.people.map((p) => {
       const chip = balanceChip(p.balanceHalalas);
       return `
-        <li class="list-row">
+        <li class="list-row list-row-meter">
           <div class="list-row-main">
             <span class="avatar-circle" aria-hidden="true">${esc(initial(p.name))}</span>
             <div class="list-row-text">
@@ -514,10 +554,11 @@
             </div>
           </div>
           <div class="list-row-end"><span class="qc-balance ${chip.cls}">${esc(chip.text)}</span></div>
+          ${meterHtml(p.balanceHalalas, maxAbs)}
         </li>`;
     }).join('');
 
-    setDetails(`${transfersHtml}<dl class="qc-stats">${stats.join('')}</dl>
+    setDetails(`${transfersHtml}<dl class="receipt qc-stats">${stats.join('')}</dl>
       <h3 class="qc-subhead">${esc(tr('qcBalancesTitle'))}</h3><ul class="panel-card qc-list">${balances}</ul>`);
   }
 
