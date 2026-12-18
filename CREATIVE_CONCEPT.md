@@ -1,8 +1,10 @@
 # Gatta · قطّة: creative concept
 
-This is Phase 2 of the redesign. It is a proposal only: no site code has changed. Work is on branch `creative-redesign`.
+This is Phase 2 of the redesign: the proposal, written before any site code changed. Work is on branch `creative-redesign`.
 
-**Next step: choose A, B or C, or say "go with your recommendation".** Phase 3 (the design system) starts after that.
+**Decision (18 Dec 2026): B «سفرة القطّة», with A's living box and C's Sadu details** (the recommendation in section 7).
+- Both open questions use my defaults: site CSS may fade the intro's overlay, and compression rules wait for the host (section 8).
+- Order of work: first the loading fixes, as their own commit and measured with real Lighthouse before and after; then Phases 3 to 5. There is a review checkpoint after Phase 4 steps 1 and 2 (hero, hand-off and scroll story).
 
 - **Sketches:** open [`concept/index.html`](concept/index.html), the concept board.
   - Each direction has its own page with the hero, its frame zero (add `?f0` to the URL) and one signature moment you can replay. The pages also have a dark mode toggle.
@@ -437,8 +439,13 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 
 **What I'll watch:**
 - Build effort: one table component reused everywhere.
-- Legibility at 360 px: dots after 6 seats.
+- Legibility at 360 px: the table stays readable and roomy. Past a set number of seats the rest fold into one "+N" seat, and names and amounts never overlap. The exact rule is in `DESIGN_SYSTEM.md`.
 - Scroll scenes: they stay scroll-linked and are never pinned.
+
+**Also asked for when B was chosen:**
+- Signed-in screens use the table motif lightly. Daily use stays fast, and transitions are short (300 ms at most) and skippable.
+- The «خالصين» stamp is the emotional peak. It appears only when balances are actually zero, and it has a calm version for reduced motion.
+- The hand-off must keep skip (click or Esc), the reduced-motion intro and the once-per-session rule working.
 
 ---
 
@@ -461,9 +468,9 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
    - Reduced motion, keyboard and screen reader.
    - No console errors and no layout shift.
 
-**Open questions.** None of these block the start; my default is in brackets.
-- Can site CSS fade the intro's overlay at the hand-off (no change to `gatta-intro.js`)? [Yes. Otherwise I use the zero-intrusion fallback in 2.1.]
-- Does the production host for the static site compress files (gzip or brotli)? [I'll add compression rules only once the host is known.]
+**Open questions: decided, both with my defaults (18 Dec 2026).**
+- Can site CSS fade the intro's overlay at the hand-off (no change to `gatta-intro.js`)? **Yes.** Site CSS fades `#gatta-intro` (opacity only) at the hand-off. The zero-intrusion fallback in 2.1 stays as the backup.
+- Does the production host for the static site compress files (gzip or brotli)? **Not known yet, so no compression rules are added for now.** They will be added once the host is known. Lighthouse is measured both uncompressed and gzipped so the effect is visible.
 
 **Held back so far, and why:**
 
