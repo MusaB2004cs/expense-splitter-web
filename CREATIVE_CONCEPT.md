@@ -23,7 +23,7 @@ This is Phase 2 of the redesign: the proposal, written before any site code chan
 | Desktop, first visit | 1.5 s | 5.4 s | 0.011 | 0 ms | 62–72 |
 | Desktop, intro already seen | 0.74 s | 1.24 s | 0.028 | 0 ms | 87–97 |
 
-Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 runs, served locally without compression. The score is a range because Speed Index wasn't measured. Official Lighthouse runs will replace these numbers.
+Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 runs, served locally without compression. The score is a range because Speed Index wasn't measured. The official Lighthouse runs are in [`concept/qa/lighthouse.md`](concept/qa/lighthouse.md).
 
 **Three problems to fix, whichever direction wins:**
 

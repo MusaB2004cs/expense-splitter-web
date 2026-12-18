@@ -46,6 +46,8 @@ Measured in Chrome 159 with the throttling really applied (562.5 ms latency, 1.4
 - **Fonts are served from `fonts/`** instead of Google Fonts. They are the same files, under the Open Font License.
 - **Fewer layout jumps:** the scrollbar keeps its space while the intro or a dialog locks scrolling, and the home tool cards keep their space until they are filled in.
 
+Lighthouse scores before and after, for first and return visits, are in [concept/qa/lighthouse.md](concept/qa/lighthouse.md).
+
 **Unchanged:** `gatta-intro.js`, the API, sign-in, and how data is loaded and saved.
 
 **Checked**
