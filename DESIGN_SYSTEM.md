@@ -101,7 +101,7 @@ Rules:
 
 ## From the intro to the page
 
-The hero is painted under the intro from the first frame, finished. Nothing is hidden: the animations only start from the intro's last frame and play towards what is already there.
+The hero is painted under the intro, finished: its words at once, its table right after the intro's first frame, so drawing it never holds the intro back. The animations only start from the intro's last frame and play towards what is already there.
 
 | Case | What happens |
 |---|---|

@@ -788,6 +788,8 @@
   /* ---- Startup (driven by the script below) -----------------------------------------------------------
      intro-veil      a first visit: the intro's own background covers the page from its first paint until the
                      intro mounts over it, while the page gets ready underneath
+     intro-wait      ...and until the intro is on screen, the table under the veil isn't drawn: on a slow phone
+                     drawing it first held the intro back by half a second
      styles-pending  the stylesheets are still loading: the first screen is styled right here, so only what
                      needs them waits (.needs-css, dialogs)
      intro-out       the intro is leaving: its overlay fades and the page shows through
@@ -802,6 +804,7 @@
   }
   html.intro-lifting::after { opacity: 0; transition: opacity var(--t-ui) linear !important; }
   html.intro-out #gatta-intro { opacity: 0; pointer-events: none; transition: opacity var(--t-ui) linear !important; } /* a fade, so reduced motion keeps it */
+  html.intro-wait .hero-table { content-visibility: hidden; }
   html.styles-pending :is(.needs-css, .modal-overlay) { display: none !important; }
   html.boot-app #view-auth, html.boot-tool #home-hub { display: none !important; }
 
@@ -847,21 +850,24 @@
     if (saved('localStorage', 'gatta_lang') === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
     if (member) root.classList.add('boot-app');
     if (tool) root.classList.add('boot-tool');
-    if (first) root.classList.add('intro-veil');
+    if (first) root.classList.add('intro-veil', 'intro-wait');
     else if (home) root.classList.add('is-back');
     if (!styled) root.classList.add('styles-pending');
 
     function showing() { return !!document.getElementById('gatta-intro'); }
     function whenReady(fn) { if (home || styled) fn(); else waiting.push(fn); }
+    function draw() { root.classList.remove('intro-wait'); }
     function settle() {
       if (settled) return;
       settled = true;
+      draw();
       root.classList.remove('intro-veil', 'intro-lifting', 'intro-out');
       root.classList.add('intro-settled');
       window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
     }
     /* No hand-off happened (the intro didn't play, or the page wasn't ready in time): fade the veil away */
     function lift() {
+      draw();
       if (settled) return;
       if (!root.classList.contains('intro-veil')) { settle(); return; }
       requestAnimationFrame(function () { // a frame first, so the page under the veil has been painted
@@ -874,6 +880,7 @@
     function leave(landing) {
       if (left || settled) return;
       left = true;
+      draw();
       whenReady(function () {
         if (!showing()) return; // it has already gone: gatta-intro:end lifts the veil
         var hero = home && landing && window.Gatta && window.Gatta.hero;
@@ -886,6 +893,7 @@
        Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip. */
     window.addEventListener('gatta-intro:start', function () {
       var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced');
+      requestAnimationFrame(function () { setTimeout(draw); }); // its first frame is out: now draw the page under it
       setTimeout(leave, calm ? 1200 : 3500, !calm);
       if (window.MutationObserver) new MutationObserver(function () {
         if (intro.classList.contains('gt-skip')) leave(false);

@@ -18,6 +18,7 @@ Under the hero, one dinner shows how قطّة works: four friends pay, the share
 **Changed**
 - Pages download only their own language's fonts: 74 KB instead of 122 KB on the Arabic home page. Spaces and full stops used to bring in the Latin files.
 - The language button's spoken name contains what it shows («EN»), and the header is a landmark for screen readers.
+- On a slow phone the intro starts about half a second sooner: the table under it is drawn after the intro's first frame, not before.
 
 ### Hero and hand-off
 
