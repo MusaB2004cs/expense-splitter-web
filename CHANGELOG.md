@@ -26,7 +26,7 @@ The intro no longer cuts to a different page. Its box lands on a table, and the 
 
 **Added**
 - **The hero**: four friends around a سفرة with a Sadu runner, the intro's box in the middle, their coins in front of them, and a free seat that leads to the calculator. The heading is «نجمع، نحسب، ونسوّي.»
-- **The hand-off** (`hero.js`): starts from the intro's last frame and is over 860 ms after the intro is gone. Any tap, key or scroll finishes it. Skipping the intro, reduced motion and once per session work as before; `DESIGN_SYSTEM.md` lists every case.
+- **The hand-off** (`hero.js`): the intro's last picture becomes the page's while both stand still, so there is no cut to see. Then everything moves to its place, over 860 ms after the intro is gone. Any tap, key or scroll finishes it. Skipping the intro, reduced motion and once per session work as before; `DESIGN_SYSTEM.md` lists every case.
 - **The living box**: tap it to drop in a riyal. Five quick taps, and it rains.
 - **Sound switch** in the header, off by default and remembered.
 - The focus ring is a running stitch.

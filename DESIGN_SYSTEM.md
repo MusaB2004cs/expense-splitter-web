@@ -105,7 +105,7 @@ The hero is painted under the intro, finished: its words at once, its table righ
 
 | Case | What happens |
 |---|---|
-| First visit | 3.5 s in, the intro starts to leave. The page fades its overlay (240 ms) over the same box in the same place, then the box lands on the table, the wordmark flies to the header, people sit down and the words rise. Done 860 ms after the intro is gone. |
+| First visit | The intro stands still for its last 600 ms. During the last 200 of them the page fades its overlay over the same picture in the same place, with nothing moving, so there is no cut to see. At 3.5 s the box lands on the table, the wordmark flies to the header, people sit down and the words rise. Done 860 ms after the intro is gone. |
 | Skipped (tap, Esc, Enter, Space) | The overlay fades to the finished page. No landing. |
 | Any tap, key or scroll during the landing | It finishes at once. |
 | Reduced motion | The intro's own calm version, then a fade. Nothing travels. |

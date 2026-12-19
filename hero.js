@@ -5,8 +5,9 @@
  * its table, so the hand-off is one camera move: every piece starts where the intro left it and travels to its own
  * place. It is all decoration. If this file is late, the intro simply fades to the finished page (index.html).
  *
- * window.Gatta.hero.land(intro) is called by the startup script in index.html at the moment the intro starts its
- * own exit. Any tap, key or scroll finishes the move at once.
+ * window.Gatta.hero.land(intro, hold) is called by the startup script in index.html while the intro stands still on
+ * its last picture. The same picture stays still here for `hold` ms, long enough to fade one into the other, then
+ * the move starts. Any tap, key or scroll finishes it at once.
  */
 (function () {
   'use strict';
@@ -39,11 +40,11 @@
     ['pointerdown', 'keydown', 'wheel'].forEach((type) => window.removeEventListener(type, finish, true));
   }
 
-  function land(intro) {
-    if (!intro || reduced() || !pot.animate) return;
+  function land(intro, hold = 0) { // true = the hero has taken over
+    if (!intro || reduced() || !pot.animate) return false;
     const screen = intro.getBoundingClientRect();
     const box = pot.getBoundingClientRect();
-    if (!box.width || box.bottom < 0 || box.top > screen.height) return; // scrolled past the hero: a plain fade
+    if (!box.width || box.bottom < 0 || box.top > screen.height) return false; // scrolled past the hero: a plain fade
     const unit = parseFloat(intro.style.getPropertyValue('--gt-scale')) || 1;
     const middle = { x: screen.left + screen.width / 2, y: screen.top + screen.height / 2 };
     const names = ['word', 'latin'].map((name) => {
@@ -57,7 +58,7 @@
     });
 
     const move = (el, frames, delay, duration, easing = ease.out, more) => {
-      const a = play(el, frames, { delay, duration, easing, ...more });
+      const a = play(el, frames, { delay: hold + delay, duration, easing, ...more });
       if (a) landing.push(a);
       return a;
     };
@@ -103,6 +104,7 @@
 
     ['pointerdown', 'keydown', 'wheel'].forEach((type) => window.addEventListener(type, finish, { capture: true, passive: true }));
     Promise.allSettled(landing.map((a) => a.finished)).then(finish);
+    return true;
   }
 
   /* ---- The living box ----

@@ -793,6 +793,7 @@
      styles-pending  the stylesheets are still loading: the first screen is styled right here, so only what
                      needs them waits (.needs-css, dialogs)
      intro-out       the intro is leaving: its overlay fades and the page shows through
+     intro-held      ...over the same picture on the home page, so the fade is quick and nothing moves under it
      boot-app, boot-tool  a signed-in visitor, or a guest opening a tool's address: the home page stays out of
                      sight until app.js and hub.js have put up the right view */
   html.intro-veil::after {
@@ -804,6 +805,7 @@
   }
   html.intro-lifting::after { opacity: 0; transition: opacity var(--t-ui) linear !important; }
   html.intro-out #gatta-intro { opacity: 0; pointer-events: none; transition: opacity var(--t-ui) linear !important; } /* a fade, so reduced motion keeps it */
+  html.intro-held #gatta-intro { transition-duration: var(--t-micro) !important; }
   html.intro-wait .hero-table { content-visibility: hidden; }
   html.styles-pending :is(.needs-css, .modal-overlay) { display: none !important; }
   html.boot-app #view-auth, html.boot-tool #home-hub { display: none !important; }
@@ -839,6 +841,7 @@
      only ever played and watched, never changed. */
   (function () {
     var root = document.documentElement, waiting = [], left = false, settled = false;
+    var HOLD = 200; // ms the hero keeps the intro's last picture still, while the one fades into the other
     function saved(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
     var member = !!(saved('localStorage', 'gatta_token') && saved('localStorage', 'gatta_user'));
     var tool = !member && /^#\/tools\//.test(location.hash);
@@ -861,7 +864,7 @@
       if (settled) return;
       settled = true;
       draw();
-      root.classList.remove('intro-veil', 'intro-lifting', 'intro-out');
+      root.classList.remove('intro-veil', 'intro-lifting', 'intro-out', 'intro-held');
       root.classList.add('intro-settled');
       window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
     }
@@ -883,18 +886,19 @@
       draw();
       whenReady(function () {
         if (!showing()) return; // it has already gone: gatta-intro:end lifts the veil
-        var hero = home && landing && window.Gatta && window.Gatta.hero;
-        if (hero) { try { hero.land(document.getElementById('gatta-intro')); } catch (e) { /* a plain fade, then */ } }
+        var hero = landing && window.Gatta && window.Gatta.hero;
+        try { if (hero && hero.land(document.getElementById('gatta-intro'), HOLD)) root.classList.add('intro-held'); } catch (e) { /* a plain fade, then */ }
         root.classList.add('intro-out');
         root.classList.remove('intro-veil');
       });
     }
     /* Its exit starts 3.5 s after it does (1.2 s in its reduced-motion version), or when the visitor skips it.
-       Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip. */
+       Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip.
+       It stands still before its exit, so the hero takes over HOLD ms sooner: two equal pictures, nothing to see. */
     window.addEventListener('gatta-intro:start', function () {
-      var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced');
+      var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced'), landing = home && !calm;
       requestAnimationFrame(function () { setTimeout(draw); }); // its first frame is out: now draw the page under it
-      setTimeout(leave, calm ? 1200 : 3500, !calm);
+      setTimeout(leave, calm ? 1200 : 3500 - (landing ? HOLD : 0), landing);
       if (window.MutationObserver) new MutationObserver(function () {
         if (intro.classList.contains('gt-skip')) leave(false);
       }).observe(intro, { attributes: true, attributeFilter: ['class'] });
@@ -1802,7 +1806,7 @@
 <!-- Motion, sound and the hero come first: they are small, and the hand-off from the intro needs them -->
 <script src="motion.js?v=da2179acb7" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
-<script src="hero.js?v=1748e93508" defer></script>
+<script src="hero.js?v=d30f21d245" defer></script>
 <script src="app.js?v=aa96780350" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
