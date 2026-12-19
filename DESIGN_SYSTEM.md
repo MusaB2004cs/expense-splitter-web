@@ -56,6 +56,7 @@ Rules:
 | Use | Family | Notes |
 |---|---|---|
 | Wordmark, page titles, stamps | `--font-display` ('Gatta Display', Baloo Bhaijaan 2 800) | Not for text people typed, such as group names |
+| The home page's heading | `--font-hero` (the same font with only that heading's letters, 4 KB) | Only for those words. If they change, `fonts/README.txt` says how to get a new file |
 | Everything else | `--font` (Tajawal 400, 500, 700, 800) | |
 | Every number | IBM Plex Sans Arabic digits, tabular | Comes with `--font`, so amounts line up by themselves |
 

@@ -4,6 +4,10 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### The heading's own font
+
+- The heading of the home page is the first thing to read, so it has a font file with only its own letters: 4 KB instead of 21, and the browser asks for it before any other. It looks exactly the same.
+
 ### When there's nothing to show
 
 A wrong address used to open the home page without a word, and a deleted group showed an error with a button that could never help.

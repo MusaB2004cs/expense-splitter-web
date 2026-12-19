@@ -64,3 +64,14 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
     }
   });
 }
+
+/* The heading has a small font of its own, so it is right from the first paint. A letter that isn't in it would be
+   drawn from another file, and Arabic letters from two files don't join. */
+test('every letter of the hero heading is in its own small font', () => {
+  for (const [lang, family] of [['ar', 'Gatta Hero Arabic'], ['en', 'Gatta Hero Latin']]) {
+    const own = faces.find((f) => f.family === family);
+    const heading = ['heroAct1', 'heroAct2', 'heroAct3'].map((key) => translations[lang][key]).join(' ');
+    assert.ok(heading.length > 15, heading);
+    for (const char of heading) assert.ok(own.has(char.codePointAt(0)), family + ': ' + JSON.stringify(char));
+  }
+});
