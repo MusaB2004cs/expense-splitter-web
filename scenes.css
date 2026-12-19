@@ -107,4 +107,25 @@ html[lang="ar"] .act-name { position: absolute; width: 1px; height: 1px; overflo
   html[lang="en"] .act-stamp { font-size: 1.4rem; }
 }
 
+/* ---- A live table: the calculator, a group's balances (live-table.js) ----
+   The script sets the exact sizes for its width (table.js); these are close, so nothing jumps when it does */
+.live-table { --rx: min(50% - 38px, 400px); --ry: clamp(76px, 18vw, 130px); --tag: 18px; --pot: 148px; }
+.live-table .seat-tag { line-height: 18px; }
+.live-table .seat-name:empty, .live-table .seat-amt:empty { display: none; }
+.live-table .seat-name:empty + .seat-amt { font-size: 0.95rem; color: var(--text); }
+.live-table .seat-av svg { opacity: 0.8; }
+.live-table .seat-av { transition: transform var(--t-ui) var(--spring-soft); }
+.live-table .seat.is-active .seat-av { transform: scale(1.14); }
+.live-table .stack { transition: opacity var(--t-ui) linear; }
+.live-table .pot-full { opacity: 0; transition: opacity var(--t-ui) linear; }
+.live-table .coin { width: calc(var(--av) * 0.46); height: calc(var(--av) * 0.46); opacity: 0; }
+/* Everyone is even: nothing is left in front of anybody, and the stamp has the front of the table to itself */
+.live-table.is-settled .stack { opacity: 0; }
+.live-table .act-stamp { top: calc(var(--cy) + var(--pot) * 0.08 + (var(--ry) - var(--av) / 2) / 2); }
+.live-table.is-busy .act-stamp { /* clear of whoever sits at the front, if need be over the foot of the box */
+  top: calc(var(--cy) + min(var(--pot) * 0.08 + (var(--ry) - var(--av) / 2) / 2, var(--ry) - var(--av) / 2 - 29px));
+  font-size: 1.1rem;
+  padding-inline: 14px;
+}
+
 .is-resting, .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused !important; }

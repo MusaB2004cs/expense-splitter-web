@@ -155,6 +155,8 @@
     saveMonth: q('#qc-save-month'), // «أضفها لقطّاتي» (hub.js saves it for guests)
   };
   const jumpLinks = document.querySelectorAll('a[href="#quick-calc"]');
+  const { motion, table, liveTable } = window.Gatta || {};
+  const picture = liveTable && q('#qc-table') ? liveTable(q('#qc-table'), { compact: true }) : null; // the table beside the form (live-table.js)
 
   /* ------------------------------------------------------------------ */
   /* Tabs                                                                */
@@ -299,6 +301,24 @@
     summaryKey = key;
     el.summary.classList.toggle('is-empty', !!empty);
     el.summary.innerHTML = html;
+    rollAmounts();
+  }
+
+  /* The amounts in the answer roll to their new value. Screen readers get the finished number, once */
+  let rolled = [];
+  function rollAmounts() {
+    const amounts = Array.from(el.summary.querySelectorAll('.qc-headline .qc-amount'));
+    const now = amounts.map((node) => node.textContent);
+    const before = rolled.length === now.length ? rolled : now;
+    rolled = now;
+    if (!motion) return;
+    const figure = (text) => (text.match(/\d[\d.,]*/) || [''])[0];
+    amounts.forEach((node, i) => {
+      const to = figure(now[i]);
+      const html = esc(now[i]);
+      node.innerHTML = `<span class="qc-sr-only">${html}</span><span aria-hidden="true">${html.replace(to, `<span class="qc-roll">${esc(figure(before[i]))}</span>`)}</span>`;
+      motion.odometer(node.querySelector('.qc-roll'), to, root.classList.contains('is-member') ? { duration: 200, gap: 10 } : undefined);
+    });
   }
   function setDetails(rawHtml) {
     const html = keepAmounts(rawHtml);
@@ -311,27 +331,9 @@
 
   function renderEmpty(key) {
     lastModel = null;
-    ribbonPeople = 0;
     paidShape = '';
     setSummary(promptHtml(key), true);
     setDetails('');
-  }
-
-  /* The bill torn into shares (on the ink answer): one slice per person, the tip at the end of each
-     slice. Decorative, since the headline says it. The slices tear in again only when the number of
-     people changes, not on every keystroke in the amount. */
-  let ribbonPeople = 0;
-  function ribbonHtml(r) {
-    const fresh = r.people !== ribbonPeople;
-    ribbonPeople = r.people;
-    const grand = r.grandTotalHalalas || r.totalHalalas;
-    const tip = r.tipHalalas > 0 && grand > 0 ? r.tipHalalas / grand : 0;
-    const step = Math.min(30, Math.round(480 / r.people));
-    const slices = Array.from({ length: r.people }, (_, i) => `<span class="share-slice" style="animation-delay:${i * step}ms"></span>`).join('');
-    const keys = `<span class="share-key">${esc(tr('qcBill'))}</span>` +
-      (tip ? `<span class="share-key share-key-tip">${esc(tr('ribbonTip'))}</span>` : '');
-    const cls = 'share-ribbon' + (r.people > 24 ? ' is-dense' : '') + (fresh ? ' is-fresh' : '');
-    return `<div class="${cls}" style="--tip:${tip.toFixed(4)}" aria-hidden="true"><div class="share-ribbon-bar">${slices}</div><div class="share-ribbon-key">${keys}<span class="share-count">${typeof ICONS === 'object' && ICONS.users ? ICONS.users : ''}${r.people}</span></div></div>`;
   }
 
   /* Who-paid-what visuals: tickets and meters animate in when the shape of the answer changes
@@ -387,7 +389,7 @@
   }
 
   /* The split stage, per person: a heading printed on the receipt's perforation, then what each share
-     holds of the bill and of the tip (the ribbon's two colours, in figures) and what they add up to. The
+     holds of the bill and of the tip, and what they add up to. The
      bill is shared out the way splitEqual shares the grand total (leftover halalas one each to the first
      people), so for every person the two parts add up to their share. A figure that differs by a halala
      between people shows as a range. */
@@ -461,7 +463,7 @@
         ? esc(`${tr('qcGrandTotal')}: ${money(r.grandTotalHalalas)}`)
         : esc(`${tr('qcBill')}: ${money(r.totalHalalas)}`);
     }
-    setSummary(`<p class="qc-headline">${headline}</p>${ribbonHtml(r)}<p class="qc-subline">${subline}</p>`, false);
+    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>`, false);
 
     const stats = [statHtml(tr('qcBill'), esc(money(r.totalHalalas)))];
     if (r.tipHalalas > 0) {
@@ -534,11 +536,9 @@
 
     const r = core.settleUp(participants, { weighted });
     lastModel = { mode: 'paid', r };
-    ribbonPeople = 0;
 
     const headline = r.allEven ? esc(tr('qcAllEven')) : esc(plural('qcTransfers', r.transfers.length));
-    const stamp = r.allEven ? `<span class="stamp stamp-in" aria-hidden="true">${esc(tr('stampSettled'))}</span>` : '';
-    setSummary(`<div class="qc-headline-row"><p class="qc-headline">${headline}</p>${stamp}</div><p class="qc-subline">${esc(`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`)}</p>`, false);
+    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${esc(`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`)}</p>`, false);
 
     const nameOf = (index) => r.people[index].name;
     const shape = `${r.people.length}|${r.transfers.map((t) => `${t.from}>${t.to}`).join(',')}`;
@@ -592,6 +592,48 @@
     el.copy.disabled = !lastModel;
     el.share.disabled = !lastModel;
     if (el.saveMonth) el.saveMonth.disabled = !lastModel;
+    drawTable();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* The table: the same answer as a picture                             */
+  /* ------------------------------------------------------------------ */
+
+  const short = (halalas) => table.short(halalas / 100);
+  const toneOf = (halalas) => (halalas > 0 ? 'pos' : halalas < 0 ? 'owe' : 'zero');
+  let seats = core.MIN_PEOPLE; // people stay seated while their number is being retyped
+
+  function drawTable() {
+    if (!picture) return;
+    const r = lastModel && lastModel.r;
+    const others = tr('qcOthers');
+    if (calc.mode === 'equal') {
+      const people = core.parseCount(calc.equal.people);
+      if (people.ok) seats = people.count;
+      const share = (i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i]);
+      const coins = (halalas) => Math.max(1, Math.min(6, Math.round(Math.log2(halalas / 1000) + 1))); // 10 riyals is one coin, 320 is six
+      picture.show({
+        people: Array.from({ length: seats }, (_, i) => (r ? { amount: short(share(i)), coins: coins(share(i)) } : {})),
+        others,
+        sum: r ? short(r.rounding ? r.rounding.collectedHalalas : r.grandTotalHalalas) : '',
+        shares: !!r,
+      });
+      return;
+    }
+    const names = displayNames();
+    const most = r ? Math.max(...r.people.map((p) => p.paidHalalas)) : 0;
+    picture.show({
+      people: names.map((name, i) => {
+        const person = { name, initial: calc.paid.rows[i].name.trim() ? initial(name) : String(i + 1) };
+        if (!r) return person;
+        const { paidHalalas: paid, balanceHalalas: balance } = r.people[i];
+        return { ...person, amount: (balance > 0 ? '+' : balance < 0 ? '−' : '') + short(balance), tone: toneOf(balance), coins: paid ? Math.max(1, Math.round((6 * paid) / most)) : 0 };
+      }),
+      others,
+      full: !!r,
+      transfers: r ? r.transfers.map(({ from, to, amountHalalas }) => ({ from, to, amount: short(amountHalalas) })) : [],
+      even: !!r && r.allEven,
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -825,6 +867,12 @@
       render();
     }
   });
+
+  /* Typing in someone's row: that person stands out at the table */
+  if (picture) ['focusin', 'focusout'].forEach((type) => el.list.addEventListener(type, (event) => {
+    const li = type === 'focusin' && event.target.closest('[data-row-id]');
+    picture.point(li ? calc.paid.rows.findIndex((r) => String(r.id) === li.dataset.rowId) : -1);
+  }));
 
   root.addEventListener('click', (event) => {
     const tab = event.target.closest('[role="tab"][data-qc-mode]');

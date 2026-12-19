@@ -1188,39 +1188,6 @@ html[dir="rtl"] .meter.is-owe .meter-fill { border-radius: 0 4px 4px 0; transfor
 .list-row-meter { flex-wrap: wrap; row-gap: var(--space-2); }
 .list-row-meter > .meter { flex: 1 0 100%; margin-top: 2px; }
 
-/* ---- Share ribbon (on ink): one slice per person, the tip at the end of each slice ---- */
-.share-ribbon { --tip: 0; margin-top: var(--space-3); }
-.share-ribbon-bar { display: flex; gap: 2px; height: 14px; }
-.share-ribbon.is-dense .share-ribbon-bar { gap: 1px; }
-.share-slice {
-  flex: 1 1 0;
-  min-width: 0;
-  border-radius: 4px;
-  background: linear-gradient(to right, var(--ink-viz-bill) calc((1 - var(--tip)) * 100%), var(--ink-viz-tip) 0);
-  transform-origin: 50% 100%;
-}
-html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-viz-bill) calc((1 - var(--tip)) * 100%), var(--ink-viz-tip) 0); }
-.share-ribbon.is-dense .share-slice { border-radius: 2px; }
-.share-ribbon.is-fresh .share-slice { animation: slice-in var(--t-ui) var(--spring-soft) backwards; }
-@keyframes slice-in {
-  from { opacity: 0; transform: scaleY(0.25); }
-}
-.share-ribbon-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px var(--space-4);
-  margin-top: var(--space-2);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-.share-key { display: inline-flex; align-items: center; gap: 6px; }
-.share-key::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--ink-viz-bill); }
-.share-key-tip::before { background: var(--ink-viz-tip); }
-.share-count { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; color: var(--ink-text); font-weight: 700; }
-.share-count svg { width: 14px; height: 14px; color: var(--ink-muted); }
-
 /* ==========================================================================
    Modals
    ========================================================================== */

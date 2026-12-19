@@ -106,12 +106,8 @@
     /* Marks in charts and meters (3:1 on the surface they sit on) */
     --viz-pos: #0b9586;
     --viz-owe: #e85430;
-    --viz-bill: #0b9586;
-    --viz-tip: #c0741c;
     --ink-viz-pos: #2fb8a6;
     --ink-viz-owe: #ef7f5c;
-    --ink-viz-bill: #2fb8a6;
-    --ink-viz-tip: #e0a63a;
 
     --focus-ring: rgba(8, 128, 111, 0.26);
     --focus-stitch: 2.5px dashed var(--accent);
@@ -236,8 +232,6 @@
 
     --viz-pos: #2bb9a8;
     --viz-owe: #ff8a63;
-    --viz-bill: #2bb9a8;
-    --viz-tip: #e0a63a;
 
     --focus-ring: rgba(52, 228, 206, 0.32);
     --shadow-accent: 0 10px 28px -10px rgba(52, 228, 206, 0.4);
@@ -973,7 +967,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=a5e9193d0d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=87f3fdb51a', 1], ['scenes.css?v=bce3dc6d74', 1]].forEach(function (s) {
+    [['styles.css?v=93309e1e6f', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=87f3fdb51a', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -1000,7 +994,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=a5e9193d0d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=87f3fdb51a"><link rel="stylesheet" href="scenes.css?v=bce3dc6d74"><style>.act-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=93309e1e6f"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=87f3fdb51a"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -1233,6 +1227,8 @@
           </div>
 
           <div class="qc-output">
+            <!-- The same answer on the table (live-table.js). A picture only: the words under it say all of it -->
+            <div class="table live-table" id="qc-table" aria-hidden="true"></div>
             <!-- The summary is re-announced politely on each change; the long lists are not -->
             <div class="qc-results" id="qc-results" aria-live="polite">
               <div class="qc-summary ink-surface is-empty" id="qc-summary" aria-atomic="true">
@@ -1861,13 +1857,15 @@
 <!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
      their order, so it still runs before the scripts below, which use its helpers. -->
 <!-- Motion, sound and the hero come first: they are small, and the hand-off from the intro needs them -->
-<script src="motion.js?v=856502a454" defer></script>
+<script src="motion.js?v=5596c7b98f" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=d1fda6ff38" defer></script>
-<script src="app.js?v=6f17b59ccc" defer></script>
+<script src="app.js?v=dc99063bfd" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
-<script src="quick-calc.js?v=40138e690d" defer></script>
+<script src="table.js?v=11b587d50b" defer></script>
+<script src="live-table.js?v=ac5e3a8883" defer></script>
+<script src="quick-calc.js?v=8cf97fb4d0" defer></script>
 <!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
 <script src="forgot-password.js?v=99a396d635" defer></script>
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
@@ -1875,7 +1873,6 @@
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
 <script src="hub.js?v=ca99a5d872" defer></script>
 <!-- The story on the home page: who sits where, and the three scenes -->
-<script src="table.js?v=ce4a2b8dbb" defer></script>
-<script src="story.js?v=52b76aaba6" defer></script>
+<script src="story.js?v=e4f722628b" defer></script>
 </body>
 </html>

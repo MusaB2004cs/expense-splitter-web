@@ -22,7 +22,7 @@
   const maths = window.GattaQuickCalc;
   if (!story || !motion || !table || !maths || typeof IntersectionObserver !== 'function') return; // the text is enough
 
-  const { scene, reel, dial, lineAt, arc, ride, wipe, ease, reduced, play, fade, inView, lite, watch } = motion;
+  const { scene, reel, dial, lineAt, arc, ride, wipe, press, ease, reduced, fade, inView, lite, watch } = motion;
   const hear = (name) => { if (sound) sound[name](); };
 
   /* ---- The dinner, worked out ---- */
@@ -76,13 +76,8 @@
       stacks: coins.map((n) => (n ? stacks.shift() : null)),
       /** An arc, in a window that can slide over it (wipe) */
       line(path, cls = '') {
-        const { x, y, w, h } = path.box(3);
-        const el = document.createElement('span');
-        el.className = 'arc' + (cls && ' ' + cls);
-        el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-        el.innerHTML = `<span><svg viewBox="${x} ${y} ${w} ${h}" focusable="false"><path d="${path.d}"/></svg></span>`;
-        root.append(el);
-        return { el, side: path.side };
+        root.insertAdjacentHTML('beforeend', table.line(path, cls));
+        return { el: root.lastElementChild, side: path.side };
       },
       coin: () => root.appendChild(coinShape.cloneNode(true)),
     };
@@ -276,23 +271,15 @@
       return { tracks, settle: 62 };
     }
     let pressed = null;
-    function press(on) {
+    function mark(on) {
       if (!allEven || on === pressed) return;
       const live = pressed !== null; // not when the page opens already scrolled past it
       pressed = on;
       root.classList.toggle('is-settled', on);
       if (!on || !live) return;
-      play(stamp, [
-        { opacity: 0, transform: 'rotate(var(--stamp-rot)) scale(2.1)', easing: ease.fall },
-        { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(0.9)', offset: 0.34, easing: ease.firm },
-        { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(1)' },
-      ], { duration: 560, easing: 'linear' });
-      setTimeout(() => { // the moment it touches the table
-        hear('thud');
-        if (!lite()) root.querySelectorAll('.table-top, .runner, .pot, .seat').forEach((el, i) => play(el, [{ transform: 'none' }, { transform: `translateY(${i < 2 ? 3 : -5}px)` }, { transform: 'none' }], { duration: 300, delay: i < 2 ? 0 : 20 + i * 12, easing: 'ease-out' }));
-      }, 190);
+      press(stamp, { onLand: () => hear('thud'), shake: lite() ? [] : [...root.querySelectorAll('.table-top, .runner, .pot, .seat')] });
     }
-    const marks = [...beats(landings, 'tok'), [0.9, (past) => { if (!past) press(false); }], [0.95, (past) => { if (past) press(true); }]];
+    const marks = [...beats(landings, 'tok'), [0.9, (past) => { if (!past) mark(false); }], [0.95, (past) => { if (past) mark(true); }]];
     return { tracks, marks, settle: 62 };
   }
 

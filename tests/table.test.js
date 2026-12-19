@@ -11,16 +11,17 @@ const people = (n) => Array.from({ length: n }, (_, i) => ({ name: 'شخص ' + (
 const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 /* Content widths of the table at 320, 360, 390, 480, 768, 1280 and 1440 px, full-bleed and inside a card */
 const WIDTHS = [288, 320, 328, 360, 390, 448, 480, 600, 720, 768, 900, 1120, 1280, 1440];
+/* Both tables at each of them: the roomy one, and the lower one of the calculator and the signed-in pages */
+const TABLES = WIDTHS.flatMap((width) => [false, true].map((compact) => ({ width, size: table.measure(width, { compact }), name: width + 'px' + (compact ? ' (compact)' : '') })));
 
 test('no two seats overlap, for 1 to 50 people at every width, with and without amounts', () => {
-  for (const width of WIDTHS) {
-    for (const amounts of [true, false]) {
-      const size = table.measure(width, { amounts });
+  for (const { width, name, size: full } of TABLES) {
+    for (const size of [full, table.measure(width, { amounts: false })]) {
       for (let n = 1; n <= 50; n++) {
         const { shown, more } = table.seating(people(n), width);
         const boxes = table.places(shown.length + (more ? 1 : 0), size).map((p) => table.seatBox(p, size));
         boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b, j) => {
-          assert.ok(!overlap(a, b), `${n} people at ${width}px: seats ${i + 1} and ${i + j + 2} overlap`);
+          assert.ok(!overlap(a, b), `${n} people at ${name}: seats ${i + 1} and ${i + j + 2} overlap`);
         }));
       }
     }
@@ -28,25 +29,23 @@ test('no two seats overlap, for 1 to 50 people at every width, with and without 
 });
 
 test('every seat stays inside the table\'s own width', () => {
-  for (const width of WIDTHS) {
-    const size = table.measure(width);
+  for (const { width, size, name } of TABLES) {
     for (let n = 1; n <= 12; n++) {
       table.places(Math.min(n, table.capacity(width)), size).forEach((p) => {
         const box = table.seatBox(p, size);
-        assert.ok(box.left >= -width / 2 && box.right <= width / 2, `${n} people at ${width}px: ${box.left}..${box.right}`);
+        assert.ok(box.left >= -width / 2 && box.right <= width / 2, `${n} people at ${name}: ${box.left}..${box.right}`);
       });
     }
   }
 });
 
 test('no seat sits on the box in the middle', () => {
-  for (const width of WIDTHS) {
-    const size = table.measure(width);
+  for (const { width, size, name } of TABLES) {
     const h = size.pot * 0.523;
     const body = { left: -size.pot * 0.4, right: size.pot * 0.4, top: -h * 0.75, bottom: h * 0.25 };
     for (let n = 1; n <= 12; n++) {
       table.places(Math.min(n, table.capacity(width)), size).forEach((p, i) => {
-        assert.ok(!overlap(table.seatBox(p, size), body), `${n} people at ${width}px: seat ${i + 1} covers the box`);
+        assert.ok(!overlap(table.seatBox(p, size), body), `${n} people at ${name}: seat ${i + 1} covers the box`);
       });
     }
   }
@@ -62,6 +61,69 @@ test('«+N»: a phone shows 6 places, a tablet 8, a desktop 10; the last one cou
       assert.notEqual(more, 1, 'a «+1» seat would take the same room as the person'); // never hide just one
     }
   }
+});
+
+/* The curve motion.arc() draws for a route */
+const curve = ({ from, to, lift, aside }) => {
+  const top = { x: (from.x + to.x) / 2 + aside, y: Math.min(from.y, to.y) - lift };
+  return (t) => ({ x: (1 - t) ** 2 * from.x + 2 * t * (1 - t) * top.x + t * t * to.x, y: (1 - t) ** 2 * from.y + 2 * t * (1 - t) * top.y + t * t * to.y });
+};
+
+test('money passes between two people without touching anybody else, their name or their amount', () => {
+  for (const { width, size, name } of TABLES) {
+    for (const side of [1, -1]) {
+      const plan = table.plan(size, side);
+      for (let n = 2; n <= table.capacity(width); n++) {
+        const places = table.places(n, size);
+        const seats = places.map(plan.seat);
+        const boxes = places.map(plan.bounds);
+        for (let a = 0; a < n; a++) {
+          for (let b = 0; b < n; b++) {
+            if (a === b) continue;
+            for (let over = 0; over < 4; over++) {
+              const at = curve(table.transfer(seats[a], seats[b], plan, { next: Math.abs(a - b) === 1, over }));
+              for (let i = 0; i <= 40; i++) {
+                const p = at(i / 40);
+                const where = `${n} people at ${name}, side ${side}, ${a + 1} to ${b + 1}, over ${over}, at ${i / 40}`;
+                assert.ok(p.x >= -1 && p.x <= width + 1 && p.y >= 0, 'leaves the table: ' + where);
+                boxes.forEach((box, k) => {
+                  const av = seats[k];
+                  if (k !== a && k !== b) assert.ok(Math.hypot(p.x - av.x, p.y - av.y) > size.avatar / 2, `crosses seat ${k + 1}: ${where}`);
+                  const tag = av.back ? { top: box.top, bottom: av.y - size.avatar / 2 } : { top: av.y + size.avatar / 2, bottom: box.bottom };
+                  assert.ok(!(p.x > box.left && p.x < box.right && p.y > tag.top && p.y < tag.bottom), `crosses the name of seat ${k + 1}: ${where}`);
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+test('a share leaves the box and reaches its seat without touching another one', () => {
+  for (const { width, size, name } of TABLES) {
+    const plan = table.plan(size, 1);
+    for (let n = 1; n <= table.capacity(width); n++) {
+      const seats = table.places(n, size).map(plan.seat);
+      seats.forEach((seat, a) => {
+        const at = curve(table.share(seat, plan));
+        for (let i = 0; i <= 40; i++) {
+          const p = at(i / 40);
+          seats.forEach((other, k) => assert.ok(k === a || Math.hypot(p.x - other.x, p.y - other.y) > size.avatar / 2, `${n} people at ${name}: the share of ${a + 1} crosses seat ${k + 1}`));
+        }
+      });
+    }
+  }
+});
+
+test('labels on a path take a free place, or none', () => {
+  const at = (t) => ({ x: 200 * t, y: 50 });
+  assert.equal(table.label(at, 30, 20, []).x, 100);
+  const middle = { left: 80, right: 120, top: 30, bottom: 70 };
+  const spot = table.label(at, 30, 20, [middle]);
+  assert.ok(spot && !overlap(spot.box, middle));
+  assert.equal(table.label(at, 30, 20, [{ left: 0, right: 200, top: 0, bottom: 100 }]), null);
 });
 
 test('seats mirror: the same number on each side, the first one at the start side', () => {

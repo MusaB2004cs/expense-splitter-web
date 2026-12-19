@@ -16,6 +16,7 @@
  *   arc(from, to, lift, aside)      a coin's path: rises `lift` px, and leans `aside` px to one side
  *   ride(arc, opts)                 the keyframes that carry something along it
  *   wipe(from)                      the two sets of keyframes that uncover a picture from one side
+ *   press(stamp, opts)              the stamp comes down on the table
  *   reel(steps), odometer(el, text) numbers that roll
  *   inView(el, fn), rest(el)        run once when visible; pause loops while off screen
  *   lite(), watch(ms)               the lighter version; count frames for a while, to find out if it's needed
@@ -149,8 +150,8 @@
         const up = Math.floor(Math.min(...y) - room);
         return { x: left, y: up, w: Math.ceil(Math.max(...x) + room) - left, h: Math.ceil(Math.max(...y) + room) - up };
       },
-      /** The side it starts from, for wipe(). A path that leans aside is drawn downwards. */
-      side: aside ? (to.y > from.y ? 'top' : 'bottom') : (to.x > from.x ? 'left' : 'right'),
+      /** The side it starts from, for wipe(): along its longer way. */
+      side: Math.abs(to.x - from.x) >= Math.abs(to.y - from.y) ? (to.x > from.x ? 'left' : 'right') : (to.y > from.y ? 'top' : 'bottom'),
     };
   }
 
@@ -176,6 +177,20 @@
       });
     }
     return frames;
+  }
+
+  /** The stamp comes down. `onLand` is the moment it touches the table (a sound), and `shake` what jumps a little then. */
+  function press(stamp, { onLand, shake = [] } = {}) {
+    const coming = play(stamp, [
+      { opacity: 0, transform: 'rotate(var(--stamp-rot)) scale(2.1)', easing: ease.fall },
+      { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(0.9)', offset: 0.34, easing: ease.firm },
+      { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(1)' },
+    ], { duration: 560, easing: 'linear' });
+    if (coming) setTimeout(() => {
+      if (onLand) onLand();
+      shake.forEach((el, i) => play(el, [{ transform: 'none' }, { transform: `translateY(${i < 2 ? 3 : -5}px)` }, { transform: 'none' }], { duration: 300, delay: i < 2 ? 0 : 20 + i * 12, easing: 'ease-out' }));
+    }, 190);
+    return coming;
   }
 
   /* ---- Scenes that follow the scroll ----
@@ -286,7 +301,7 @@
   const lineAt = (index, count) => `translateY(${(-100 * index / count).toFixed(3)}%)`;
 
   /** Rolls the number in `el` to `text`: 500 ms, digits 30 ms apart in reading order. */
-  function odometer(el, text) {
+  function odometer(el, text, { duration = 500, gap = 30 } = {}) {
     const before = el.dataset.number || el.textContent.trim();
     (el.rolling || []).forEach((a) => a.cancel());
     el.rolling = [];
@@ -299,11 +314,11 @@
     [...el.querySelectorAll('.reel-strip')].forEach((strip, i) => {
       const { lines, stops } = rolling[i];
       strip.style.transform = lineAt(stops[1], lines.length);
-      const a = play(strip, [{ transform: lineAt(0, lines.length) }, { transform: lineAt(stops[1], lines.length) }], { duration: 500, delay: i * 30, easing: ease.out });
+      const a = play(strip, [{ transform: lineAt(0, lines.length) }, { transform: lineAt(stops[1], lines.length) }], { duration, delay: i * gap, easing: ease.out });
       if (a) { el.rolling.push(a); last = a; }
     });
     if (last) last.onfinish = () => { el.textContent = text; }; // back to plain text
   }
 
-  Gatta.motion = { time, ease, reduced, play, fade, inView, rest, arc, ride, wipe, scene, reel, dial, lineAt, odometer, lite: () => light, watch };
+  Gatta.motion = { time, ease, reduced, play, fade, inView, rest, arc, ride, wipe, press, scene, reel, dial, lineAt, odometer, lite: () => light, watch };
 })();

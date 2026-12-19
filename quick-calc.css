@@ -2,12 +2,12 @@
    Quick Gatta calculator (#quick-calc): on the home page for guests and on the
    dashboard once signed in (see "Signed in" below). Loaded after styles.css.
 
-   Built from the design system in styles.css: its tokens, the .field inputs,
-   .btn / .btn-primary / .btn-ghost, the .auth-tabs segmented control, the
-   .ink-surface panel, .panel-card + .list-row lists, .avatar-circle, and the
-   signature pieces: .share-ribbon, .receipt, .ticket, .stamp and .meter.
-   The answer sits on ink with the bill torn into shares under it; the breakdown
-   is a receipt, and every transfer is a ticket.
+   The table is the stage: as many seats as people, with the answer on it (the
+   picture is drawn by live-table.js). The form is a card beside it, or under it
+   on phones. Then the same answer in words, on ink; the breakdown is a receipt,
+   and every transfer is a ticket.
+   Built from the shared pieces: .field, .btn, .auth-tabs, .ink-surface, .table,
+   .panel-card + .list-row, .avatar-circle, .receipt, .ticket, .stamp, .meter.
    Logical properties only, so the layout mirrors between RTL (ar) and LTR (en).
    ========================================================================== */
 
@@ -24,7 +24,7 @@
   position: relative;
   z-index: 1; /* above the background glows, like .auth-card */
   width: 100%;
-  max-width: 1040px;
+  max-width: 1120px;
 }
 
 .qc-header {
@@ -63,51 +63,38 @@
 }
 .qc-privacy svg { flex-shrink: 0; color: var(--accent-text); }
 
-.qc-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  padding: var(--space-6);
-  overflow: hidden;
-}
-@supports (overflow: clip) {
-  .qc-card { overflow: clip; } /* rounded clip without becoming a scroll container (sticky results) */
-}
-
 /* Mode tabs reuse the .auth-tabs segmented control; 44px tall for touch */
 .qc-tabs {
   max-width: 440px;
-  margin-inline: auto;
+  margin: 0 auto var(--space-4);
 }
 .qc-tabs .auth-tab {
   min-height: var(--control-h);
   font-size: 0.95rem;
 }
 
-/* Inputs first (start side), results second; stacked below 900px */
-.qc-grid {
-  display: grid;
-  gap: var(--space-5);
-}
-.qc-inputs,
-.qc-output { min-width: 0; }
+/* Phones: the table, the form, the answer, so the table is in sight while typing. From 900px the form is at the start
+   side, and the table with the answer under it at the end side */
+.qc-grid { display: grid; gap: var(--space-4); }
 .qc-inputs {
-  container-type: inline-size;
-  container-name: qc-inputs;
+  container: qc-inputs / inline-size;
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
+.qc-output { display: contents; }
+#qc-table { order: -1; min-width: 0; }
 @media (min-width: 900px) {
-  .qc-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-6);
-    align-items: start;
-  }
-  .qc-output {
-    position: sticky;
-    top: calc(70px + var(--space-4)); /* below the sticky page header (~63px) */
-  }
+  .qc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px; align-items: start; }
+  .qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ }
+  #qc-table { order: 0; }
 }
+
+/* The bill is the first thing anyone types here */
+.qc-panel #qc-total { min-height: 62px; padding-inline: 18px; font-size: 1.7rem; font-weight: 700; }
 
 .qc-panel {
   display: flex;
@@ -306,10 +293,10 @@
 
 /* ---- Results ---- */
 
-.qc-output,
 .qc-results,
 .qc-details {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-4);
 }
@@ -349,18 +336,18 @@
   color: var(--ink-muted);
 }
 .qc-amount { white-space: nowrap; }
-/* The amount itself is the headline: larger, in the ink accent */
+/* The amount itself is the headline: larger, in the ink accent. Its digits roll (.qc-roll), so the line height is theirs */
 .qc-headline .qc-amount {
-  display: inline-block;
-  font-size: 1.6em;
+  display: block;
+  font-size: clamp(2.1rem, 1.7rem + 1.4vw, 2.8rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.3;
   color: var(--ink-accent);
 }
-/* Uneven split (quick-calc.js wraps each group in .qc-part): a line per group, figures a step
-   smaller so each line fits a phone */
+.qc-amount .qc-sr-only { user-select: none; } /* copying takes the number once */
+/* Uneven split (quick-calc.js wraps each group in .qc-part): a line per group, figures small enough for a phone */
 .qc-part { display: block; }
-.qc-part .qc-amount { font-size: 1.25em; }
+.qc-part .qc-amount { display: inline-block; font-size: 1.45em; }
 /* A fresh result settles into place (transform + opacity). quick-calc.js only rewrites the
    summary when the answer changes, so the new headline animates on each change and never while idle. */
 .qc-summary:not(.is-empty) .qc-headline { animation: qc-tick var(--t-ui) var(--ease-out); }
@@ -418,8 +405,7 @@
   white-space: nowrap;
 }
 .qc-stat-list { display: flex; flex-direction: column; gap: 2px; margin: 0; }
-/* The split stage, per person: a heading printed on the perforation, then each part of a share with the
-   swatch of its colour in the ribbon above, then what they add up to. On a narrow phone a range moves
+/* Per person: a heading printed on the perforation, then each part of a share, then what they add up to. On a narrow phone a range moves
    under its label (at the end of the line) instead of squeezing the label. */
 .qc-stat-rule { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; font-size: 0.78rem; font-weight: 800; line-height: 1.4; color: var(--text-muted); }
 .qc-stat-rule::before,
@@ -429,9 +415,6 @@ html[lang="en"] .qc-stat-rule { text-transform: uppercase; letter-spacing: 0.08e
 .qc-stats .qc-stat-each { flex-wrap: wrap; }
 .qc-stats .qc-stat-part dd,
 .qc-stats .qc-stat-each dd { margin-inline-start: auto; }
-.qc-stats .qc-stat-part dt { display: flex; align-items: center; gap: 6px; }
-.qc-stats .qc-stat-part dt::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--viz-bill); }
-.qc-stats .qc-stat-tip dt::before { background: var(--viz-tip); }
 .qc-stats .qc-stat-each dt { font-weight: 800; color: var(--text); }
 .qc-stats .qc-stat-each dd { color: var(--accent-text); }
 .qc-note {
@@ -472,10 +455,6 @@ html[lang="en"] .qc-stat-rule { text-transform: uppercase; letter-spacing: 0.08e
 .qc-details.is-still .ticket,
 .qc-details.is-still .ticket-coin,
 .qc-details.is-still .meter-fill { animation: none; }
-
-/* Everyone even: the answer gets stamped */
-.qc-headline-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
-.qc-headline-row .stamp { flex-shrink: 0; }
 
 .qc-balance {
   display: inline-flex;
@@ -557,18 +536,12 @@ button.qc-cta-link {
 .dash-calc .qc-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .dash-calc .qc-lead { margin-top: 4px; font-size: 0.92rem; }
 .dash-calc .qc-privacy { margin-top: var(--space-2); font-size: 0.8rem; }
-.dash-calc .qc-card {
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-@media (max-width: 640px) {
-  .dash-calc .qc-card { padding: var(--space-5) var(--space-4) var(--space-4); }
-}
-/* A column of its own: inputs above the results */
+.dash-calc .qc-inputs { padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+/* A column of its own: as on phones */
 @media (min-width: 1080px) {
-  .dash-calc .qc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  .dash-calc .qc-output { position: static; }
+  .dash-calc .qc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .dash-calc .qc-output { display: contents; }
+  .dash-calc #qc-table { --ry: 76px; order: -1; }
   .dash-calc .qc-tabs { max-width: none; }
 }
 
@@ -590,9 +563,6 @@ button.qc-cta-link {
 
 @media (max-width: 640px) {
   .qc-header { margin-bottom: var(--space-4); }
-  .qc-card {
-    padding: var(--space-5) var(--space-4) var(--space-4);
-    border-radius: var(--radius-lg);
-  }
+  .qc-inputs { padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); }
   .qc-summary { padding: var(--space-3) var(--space-4) var(--space-4); }
 }

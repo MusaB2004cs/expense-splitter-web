@@ -16,7 +16,8 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 | `styles.css` | Shared components |
 | `scenes.css` | Sadu weave, loader, rolling numbers, arcs, coins |
 | `motion.js` | The motion system (`Gatta.motion`) |
-| `table.js` | Who sits where at the table (`Gatta.table`) |
+| `table.js` | Who sits where at the table, and the way money takes between them (`Gatta.table`) |
+| `live-table.js` | A table that follows its numbers: the calculator's, and a group's (`Gatta.liveTable`) |
 | `sound.js` | Sounds and vibration (`Gatta.sound`) |
 | `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js` | The rules below, checked |
 
@@ -105,7 +106,7 @@ Rules:
 | Coin rain | One coin |
 | The loader weaves | The whole band, still |
 
-`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift, aside)`, `ride(arc)` and `wipe(side)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`, `lite()`, `watch(ms)`. Each is described in the file. Frame rates are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
+`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift, aside)`, `ride(arc)` and `wipe(side)`, `press(stamp)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`, `lite()`, `watch(ms)`. Each is described in the file. Frame rates are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
 
 ## From the intro to the page
 
@@ -141,6 +142,26 @@ One dinner in three acts, always at the same table: نجمع (everyone's money g
 - If sound is on, coins, transfers and the stamp are heard on the way down only, one at a time.
 - Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
 
+## The calculator
+
+The same table, with the visitor's own numbers on it. `quick-calc-core.js` works them out, `quick-calc.js` writes them in words, and `live-table.js` draws them. The picture is `aria-hidden`: the answer, the receipt and the transfers are all real text beside it.
+
+| | Equal split | Who paid what |
+|---|---|---|
+| In the box | The bill with its tip, or what rounding collects | The box is full |
+| At a seat | That person's share | Their name, and what they're owed (+) or owe (−) |
+| The stack | Their share: one coin up to 10 riyals, six from about 320 | What they paid, next to whoever paid most |
+| What runs | Gold arcs from the box to everyone | Coral arcs from whoever owes to whoever is owed |
+| The stamp | Never | «خالصين», only when nobody owes anything |
+
+- Numbers change with every key. Coins set off once the visitor pauses for 280 ms, so nothing flies while they type.
+- The amount is written on an arc only when neither end already shows it, and only where it touches nothing. The tickets below have all of them.
+- The table is lower than the one in the hero (`measure(width, { compact: true })`), so the answer fits on a phone's screen. In the equal split nobody has a name, so one line goes under each seat and the table gets lower still.
+- The number over the box has no currency sign: there's no room for one between two seats, and the answer above has it.
+- On phones the table comes first, then the form, so it's in sight while typing. From 900 px it stands beside the form and stays there while the page scrolls.
+- Whoever's row is being typed in stands out at the table.
+- On the dashboard nothing travels: changes take 240 ms.
+
 ## The table
 
 ```html
@@ -169,7 +190,8 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 
 - Up to five people have set places. From six on, neighbours are equally far apart measured in seats, not in degrees.
 - Long names end in «…». Amounts drop their decimals from 10,000 and become «1.25M» from a million; the exact figure is in the text.
-- `tests/table.test.js` checks 1 to 50 people at 14 widths: no seat overlaps another, leaves the table's box, or covers the pot.
+- Money runs over the box, in front of it, or round the outside between neighbours (`table.transfer`), and never through another seat's face, name or amount.
+- `tests/table.test.js` checks 1 to 50 people at 14 widths: no seat overlaps another, leaves the table's box, or covers the pot. For 2 to 10 people it also checks every possible transfer, in both directions of reading.
 
 ## Other shared pieces
 

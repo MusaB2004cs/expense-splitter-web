@@ -67,10 +67,8 @@ const MARKS = {
   '--wordmark': ['--bg', '--glow'],
   '--viz-pos': ['--bg', '--surface', '--surface-2'],
   '--viz-owe': ['--bg', '--surface', '--surface-2'],
-  '--viz-tip': ['--surface'],
   '--ink-viz-pos': ['--ink'],
   '--ink-viz-owe': ['--ink'],
-  '--ink-viz-tip': ['--ink'],
   '--field-border': ['--bg', '--surface', '--surface-2', '--field-bg'],
 };
 

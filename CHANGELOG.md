@@ -4,6 +4,23 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### The calculator's table
+
+The calculator used to be a form with a list of results. Now the answer happens on the same table as in the hero and the story, with the visitor's own numbers.
+
+**Added**
+- **Everyone has a seat** (`live-table.js`). Change the number of people and the table makes room. The bill stands above the box, each share lands in front of its seat, and coins bring it there.
+- **«مين دفع كم» as a picture:** what each one paid is stacked in front of them, what they're owed or owe is written at their seat, and the transfers run from one to the other. When nobody owes anything, «خالصين» is pressed on the table.
+- The amounts in the answer roll to their new value. Screen readers hear the finished number, once.
+- Three tests for the ways money takes, for 2 to 10 people at 14 widths, on the hero's table and on this lower one: no arc crosses anybody's face, name or amount.
+
+**Changed**
+- The bill's field is the largest one, because it's where everybody starts.
+- On phones the table stays above the form. On wider screens it stands beside it and stays in view while you type.
+- The ribbon of shares is gone; the table says the same.
+
+The calculations and their tests are unchanged.
+
 ### Smooth on weak phones
 
 The scroll story froze for a moment when its first act came in, and it dropped frames on slow processors. Now it runs at 60 frames a second even with the processor slowed six times, and no task holds up the scroll. All the numbers, before and after, are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
