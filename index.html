@@ -668,6 +668,17 @@
     box-shadow: 0 calc(var(--disc) * 0.13) 0 #b9791f;
   }
 
+  /* ---- Loading: a window keeps passing over the Sadu band, so it looks woven. Two transforms, no repaint ------- */
+  .loader { display: inline-block; width: 108px; height: 16px; overflow: hidden; border-radius: 3px; }
+  .loader > span { display: block; height: 100%; overflow: hidden; animation: weave 1500ms var(--ease-in-out) infinite; }
+  .loader svg { display: block; width: 100%; height: 100%; animation: weave 1500ms var(--ease-in-out) infinite reverse; }
+  @keyframes weave {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  html[dir="rtl"] .loader > span { animation-direction: reverse; }
+  html[dir="rtl"] .loader svg { animation-direction: normal; }
+
   /* ---- Home page ------------------------------------------------------------------------------------- */
   .view-home {
     position: relative;
@@ -800,7 +811,8 @@
      intro-out       the intro is leaving: its overlay fades and the page shows through
      intro-held      ...over the same picture on the home page, so the fade is quick and nothing moves under it
      boot-app, boot-tool  a signed-in visitor, or a guest opening a tool's address: the home page stays out of
-                     sight until app.js and hub.js have put up the right view */
+                     sight until app.js and hub.js have put up the right view. Until then, and while the
+                     stylesheets such a page needs are missing (boot-css), the woven band shows instead */
   html.intro-veil::after {
     content: '';
     position: fixed;
@@ -814,6 +826,9 @@
   html.intro-wait .hero-table { content-visibility: hidden; }
   html.styles-pending :is(.needs-css, .modal-overlay) { display: none !important; }
   html.boot-app #view-auth, html.boot-tool #home-hub { display: none !important; }
+  .boot { display: none; position: fixed; inset: 0; z-index: 1; place-content: center; justify-items: center; gap: 20px; pointer-events: none; }
+  .boot .brand-word { height: 46px; }
+  html:is(.boot-app, .boot-tool, .boot-css.styles-pending) .boot { display: grid; animation: fadeIn var(--t-ui) linear 300ms backwards; } /* nothing flashes if it's quick */
 
   /* Touch screens: bigger targets */
   @media (pointer: coarse) { :root { --control-h: 48px; --control-h-sm: 44px; } }
@@ -836,6 +851,7 @@
       transition-duration: 0.001ms !important;
     }
     .btn:not(:disabled):hover, .icon-toggle:hover, .lang-toggle:hover, .seat-add .seat-av:hover { transform: none !important; }
+    .loader > span, .loader svg { animation: none !important; transform: none; } /* the calm loader: the whole band, still */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   }
 </style>
@@ -843,10 +859,12 @@
   /* Before the first paint: theme, language, and which page this visitor is about to see. Then the hand-off
      between the intro and the page: the intro plays over the page, which is already there underneath, and when
      it leaves the page takes over from its last frame (hero.js), or simply fades in. gatta-intro.js itself is
-     only ever played and watched, never changed. */
+     only ever played and watched, never changed. The page never depends on it: if the intro hasn't started
+     PATIENCE ms after this line (blocked, very slow, broken), the page shows itself and the intro is dropped. */
   (function () {
-    var root = document.documentElement, waiting = [], left = false, settled = false;
+    var root = document.documentElement, started = false, left = false, dropped = false, settled = false;
     var HOLD = 200; // ms the hero keeps the intro's last picture still, while the one fades into the other
+    var PATIENCE = 2500;
     function saved(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
     var member = !!(saved('localStorage', 'gatta_token') && saved('localStorage', 'gatta_user'));
     var tool = !member && /^#\/tools\//.test(location.hash);
@@ -861,9 +879,10 @@
     if (first) root.classList.add('intro-veil', 'intro-wait');
     else if (home) root.classList.add('is-back');
     if (!styled) root.classList.add('styles-pending');
+    if (!home) root.classList.add('boot-css');
+    if (first) setTimeout(function () { if (!started) reveal(); }, PATIENCE);
 
     function showing() { return !!document.getElementById('gatta-intro'); }
-    function whenReady(fn) { if (home || styled) fn(); else waiting.push(fn); }
     function draw() { root.classList.remove('intro-wait'); }
     function settle() {
       if (settled) return;
@@ -873,7 +892,7 @@
       root.classList.add('intro-settled');
       window.dispatchEvent(new CustomEvent('gatta:intro-settled'));
     }
-    /* No hand-off happened (the intro didn't play, or the page wasn't ready in time): fade the veil away */
+    /* No hand-off happened (the intro didn't play, or was skipped too early for one): fade the veil away */
     function lift() {
       draw();
       if (settled) return;
@@ -883,64 +902,79 @@
         setTimeout(settle, 260);
       });
     }
+    /* The page, now: the intro didn't start in time, or it broke */
+    function reveal() {
+      if (settled) return;
+      dropped = true;
+      var stuck = document.getElementById('gatta-intro');
+      if (stuck) stuck.remove();
+      root.classList.remove('gt-intro-lock', 'intro-out', 'intro-held');
+      window.gattaStartup.load();
+      lift();
+    }
     /* The intro is leaving. Its overlay stays opaque until it is removed, so the page fades it out right now:
        over the hero, which starts where the intro ends, or over whatever else is open. */
     function leave(landing) {
       if (left || settled) return;
       left = true;
       draw();
-      whenReady(function () {
-        if (!showing()) return; // it has already gone: gatta-intro:end lifts the veil
-        var hero = landing && window.Gatta && window.Gatta.hero;
-        try { if (hero && hero.land(document.getElementById('gatta-intro'), HOLD)) root.classList.add('intro-held'); } catch (e) { /* a plain fade, then */ }
-        root.classList.add('intro-out');
-        root.classList.remove('intro-veil');
-      });
+      if (!showing()) return; // it has already gone: gatta-intro:end lifts the veil
+      var hero = landing && window.Gatta && window.Gatta.hero;
+      try { if (hero && hero.land(document.getElementById('gatta-intro'), HOLD)) root.classList.add('intro-held'); } catch (e) { /* a plain fade, then */ }
+      root.classList.add('intro-out');
+      root.classList.remove('intro-veil');
     }
     /* Its exit starts 3.5 s after it does (1.2 s in its reduced-motion version), or when the visitor skips it.
        Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip.
        It stands still before its exit, so the hero takes over HOLD ms sooner: two equal pictures, nothing to see. */
     window.addEventListener('gatta-intro:start', function () {
       var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced'), landing = home && !calm;
+      started = true;
+      setTimeout(function () { if (showing()) reveal(); }, 5500); // it ends after 3.9 s: still there means it's stuck
       requestAnimationFrame(function () { setTimeout(draw); }); // its first frame is out: now draw the page under it
       setTimeout(leave, calm ? 1200 : 3500 - (landing ? HOLD : 0), landing);
       if (window.MutationObserver) new MutationObserver(function () {
         if (intro.classList.contains('gt-skip')) leave(false);
       }).observe(intro, { attributes: true, attributeFilter: ['class'] });
     });
-    window.addEventListener('gatta-intro:end', function () { whenReady(lift); });
+    window.addEventListener('gatta-intro:end', lift);
 
     window.gattaStartup = {
       first: first, home: home, blocking: styled,
+      load: function () {}, // fetches the stylesheets that were waiting for the intro (set below)
       styled: function () { // the stylesheets are in
-        if (styled) return;
-        styled = true;
         root.classList.remove('styles-pending');
-        waiting.splice(0).forEach(function (fn) { fn(); });
       },
       play: function () { // the intro has downloaded; the veil is painted first, so the screen is never blank
-        function go() { if (settled || window.GattaIntro.play({ theme: root.getAttribute('data-theme') }) === false) whenReady(lift); }
+        function go() {
+          if (dropped || settled) return; // too late: the page is already showing
+          if (!document.body) { setTimeout(go, 20); return; }
+          var plays = false;
+          try { plays = window.GattaIntro.play({ theme: root.getAttribute('data-theme') }) !== false; } catch (e) { /* broken: no intro today */ }
+          if (!plays) reveal();
+        }
         if (document.hidden || !window.performance || performance.getEntriesByType('paint').length) go();
         else requestAnimationFrame(function () { setTimeout(go); });
       },
-      skip: function () { whenReady(lift); } // the intro couldn't be loaded
+      skip: reveal // the intro couldn't be loaded
     };
-    if (!first) whenReady(settle);
-    setTimeout(function () { if (!showing()) settle(); }, 8000); // never leave the page covered
-    window.addEventListener('load', function () { root.classList.remove('boot-app', 'boot-tool'); });
+    if (!first) settle();
+    /* The app's own scripts have run by now, and have put up the right view; without them the home page is better than nothing */
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { root.classList.remove('boot-app', 'boot-tool'); }); });
   })();
 </script>
 <!-- Stylesheets, in cascade order. On the guest home page the first screen is styled above, so they never
      block it; on a first visit they also wait until the intro has started, so nothing competes with its
-     download. Signed-in pages and tools need them for the first paint, so there they block as usual.
+     download. Signed-in pages and tools can't do without them: there they load at once, behind the intro on a
+     first visit, and block the first paint otherwise.
      forgot-password.css and group-tools.css are not part of any first view, so they never block. -->
 <script>
   (function () {
-    var start = window.gattaStartup, root = document.documentElement, left = 0, started = false, html = '';
+    var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=0532f5fe2d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=61db4d5fd9', 1], ['scenes.css?v=53df0b5879', 1]].forEach(function (s) {
+    [['styles.css?v=0532f5fe2d', 1], ['quick-calc.css?v=16de5d3dbe', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=61db4d5fd9', 1], ['scenes.css?v=a68ad2a89d', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
-      else { left++; html += '<link rel="stylesheet" ' + (start.first ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
+      else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
     /* Coming back: the first screen's fonts, so its words don't change shape */
     if (!start.first && start.home) (root.lang === 'en'
@@ -951,22 +985,21 @@
        priority: it is the first thing a visitor sees. Once it has played, the rest of the session doesn't
        download it again. */
     if (start.first) html += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-      '<script src="gatta-intro/gatta-intro.js?v=602903882d" defer fetchpriority="high" data-autoplay="false" data-dir="auto" data-once="session" onload="gattaStartup.play()" onerror="gattaStartup.skip()"><\/script>';
+      '<script src="gatta-intro/gatta-intro.js?v=602903882d" async fetchpriority="high" data-autoplay="false" data-dir="auto" data-once="session" onload="gattaStartup.play()" onerror="gattaStartup.skip()"><\/script>';
     document.write(html); /* parser-inserted on purpose: only those can block the first paint when they should */
-    if (start.blocking || !start.first) return;
+    if (!hold) return;
     function load() {
-      if (started) return;
-      started = true;
+      if (asked) return;
+      asked = true;
       document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); });
     }
+    start.load = load; /* also if the intro is dropped */
     window.addEventListener('gatta-intro:start', load);
-    window.addEventListener('gatta:intro-settled', load);
     window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') load(); }, true);
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
-    setTimeout(load, 2500); /* a very slow intro download doesn't hold the page's styles back */
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=0532f5fe2d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=61db4d5fd9"><link rel="stylesheet" href="scenes.css?v=53df0b5879"><style>.act-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=0532f5fe2d"><link rel="stylesheet" href="quick-calc.css?v=16de5d3dbe"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=61db4d5fd9"><link rel="stylesheet" href="scenes.css?v=a68ad2a89d"><style>.act-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -990,6 +1023,9 @@
   <symbol id="g-box-empty" viewBox="-172 -140 344 180"><use href="#g-back"/><path d="M-126 -115L18.6 -137.5L126.3 -114.6L-24.2 -85.3Z" fill="#063F39" opacity=".42"/><use href="#g-front"/></symbol>
   <symbol id="g-box-front" viewBox="-172 -140 344 180"><use href="#g-front"/></symbol>
 </svg>
+
+<!-- Only seen if a signed-in page, or a tool's own address, takes a moment to get ready -->
+<div class="boot" role="status"><svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg><span class="loader" aria-hidden="true"><span><svg focusable="false"><rect width="100%" height="100%" fill="url(#g-weave)"/></svg></span></span><span class="sr-only" data-i18n="loading" data-en="Loading…">لحظة…</span></div>
 
 <!-- Toast notifications -->
 <div id="toast-container" class="toast-container" aria-live="polite"></div>

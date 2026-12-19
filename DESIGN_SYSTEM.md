@@ -112,7 +112,13 @@ The hero is painted under the intro, finished: its words at once, its table righ
 | Reduced motion | The intro's own calm version, then a fade. Nothing travels. |
 | Same session again | No intro, and it isn't downloaded. The words are there with the first paint; the box settles in 720 ms. |
 | Signed in, or a tool's address | The overlay fades to that page. |
-| `hero.js` is late, or the intro can't load | A plain fade. After 8 s the page shows whatever happens. |
+| `hero.js` is late | A plain fade. |
+| The intro is blocked or broken | The page shows as soon as the download fails or the script throws, normally within 0.3 s. |
+| The intro is slow or hangs | It has 2.5 s to start, counted from the first lines of the page. Then the page shows and the intro is dropped; it never appears later, over the page. |
+| The intro starts but never ends | Its overlay is removed after 5.5 s, and scrolling is unlocked. |
+| A signed-in page or a tool isn't ready when the intro is over | The woven band on the page's own background (`.boot`), until it is. |
+
+The intro loads with `async`, so nothing on the page waits for it: not the app, not the stylesheets of a signed-in page.
 
 `LAST` in `hero.js` holds the intro's last frame in the intro's own units. If a new intro is ever exported, measure it again there.
 
