@@ -11,6 +11,9 @@
 node_modules/
 *.log
 
+# Recordings are too big for git
+concept/checkpoint/*.mp4
+
 # OS, editor, temp and backup files
 .DS_Store
 Thumbs.db
