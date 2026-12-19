@@ -25,6 +25,11 @@
 const translations = {
   ar: {
     authTagline: 'قسّم المصاريف مع شلّتك بدون إحراج',
+    authLoginTitle: 'مكانك محجوز',
+    authLoginLead: 'ادخل وكمّل من وين ما وقفت.',
+    authRegisterTitle: 'لك مكان على السفرة',
+    authRegisterLead: 'دقيقة وحدة، وتبدأ أول قطّة.',
+    authYourSeat: 'مكانك',
     tryGuest: 'جرّب الحساب التجريبي',
     orDivider: 'أو',
     loginTab: 'تسجيل الدخول',
@@ -561,6 +566,11 @@ const translations = {
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
+    authLoginTitle: 'Your seat is saved',
+    authLoginLead: 'Log in and pick up where you left off.',
+    authRegisterTitle: 'Pull up a seat',
+    authRegisterLead: 'One minute, and your first group is on the table.',
+    authYourSeat: 'You',
     tryGuest: 'Try the demo account',
     orDivider: 'or',
     loginTab: 'Log In',
@@ -1857,6 +1867,7 @@ document.addEventListener('input', (e) => {
 async function withButtonLoading(btn, task) {
   if (!btn) return task();
   const original = btn.innerHTML;
+  const focused = document.activeElement === btn; // a disabled button loses the focus
   btn.style.minWidth = btn.offsetWidth + 'px';
   btn.disabled = true;
   btn.setAttribute('aria-busy', 'true');
@@ -1869,6 +1880,7 @@ async function withButtonLoading(btn, task) {
     btn.style.minWidth = '';
     btn.removeAttribute('aria-busy');
     translateWithin(btn); // in case the language changed mid-request
+    if (focused && document.activeElement === document.body) btn.focus();
   }
 }
 
@@ -2037,6 +2049,12 @@ function switchAuthTab(which) {
   $('tab-register').setAttribute('aria-selected', String(!isLogin));
   $('form-login').classList.toggle('hidden', !isLogin);
   $('form-register').classList.toggle('hidden', isLogin);
+  const title = $('auth-modal-title');
+  const lead = $('auth-modal-lead');
+  title.dataset.i18n = isLogin ? 'authLoginTitle' : 'authRegisterTitle';
+  lead.dataset.i18n = isLogin ? 'authLoginLead' : 'authRegisterLead';
+  [title, lead].forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  title.closest('[role="dialog"]').setAttribute('aria-labelledby', 'auth-modal-title ' + (isLogin ? 'tab-login' : 'tab-register'));
 }
 $('tab-login').addEventListener('click', () => switchAuthTab('login'));
 $('tab-register').addEventListener('click', () => switchAuthTab('register'));
@@ -2049,6 +2067,21 @@ function openAuthModal(which = 'login') {
   const field = $(which === 'register' ? 'register-name' : 'login-email');
   if (field) field.focus();
 }
+/* The free seat at the dialog's table is the visitor's: it takes their initial as they type. A picture only */
+const yourSeat = document.querySelector('#auth-table .seat-you');
+function syncYourSeat() {
+  const field = $(document.querySelector('.auth-card.is-resetting') ? 'fp-email' : $('form-register').classList.contains('hidden') ? 'login-email' : 'register-name');
+  const typed = field.value.trim();
+  const face = yourSeat.firstElementChild;
+  const letter = typed ? initials(typed) : '+';
+  if (face.textContent === letter) return;
+  face.textContent = letter;
+  yourSeat.classList.toggle('is-taken', !!typed);
+  const { motion } = window.Gatta || {};
+  if (typed && motion) motion.play(face, [{ transform: 'scale(0.8)' }, { transform: 'none' }], { easing: motion.ease.soft });
+}
+if (yourSeat) ['input', 'focusin', 'click'].forEach((type) => $('modal-auth').addEventListener(type, syncYourSeat));
+
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open-auth]');
   if (opener) openAuthModal(opener.dataset.openAuth);

@@ -26,8 +26,9 @@
   const panes = { 1: $('fp-step-email'), 2: $('fp-step-code'), 3: $('fp-step-password'), 4: $('fp-step-done') };
   const steps = [...view.querySelectorAll('.fp-step')];
   const boxes = [...view.querySelectorAll('.fp-otp-box')];
+  const stitches = [...view.querySelectorAll('.fp-weave > span')]; // a piece of the band for each box
   const ruleItems = [...view.querySelectorAll('.fp-rule')];
-  const reveals = [...view.querySelectorAll('.fp-reveal')];
+  const reveals = [...card.querySelectorAll('.fp-reveal')]; // in every password field of the card
   const requestNewButtons = [...view.querySelectorAll('.fp-request-new')];
   const emailInput = $('fp-email');
   const passwordInput = $('fp-new-password');
@@ -310,8 +311,9 @@
   }
 
   function syncBoxes() {
-    boxes.forEach((box) => {
+    boxes.forEach((box, i) => {
       box.classList.toggle('is-filled', Boolean(box.value));
+      stitches[i].classList.toggle('is-in', Boolean(box.value));
       box.dataset.prev = box.value;
     });
   }
@@ -385,11 +387,11 @@
     });
 
     box.addEventListener('paste', (event) => {
-      event.preventDefault();
       if (box.readOnly) return;
       const clipboard = event.clipboardData || window.clipboardData;
       const digits = digitsOnly(clipboard ? clipboard.getData('text') : '').slice(0, CODE_LENGTH);
-      if (!digits) return;
+      if (!digits) return; // an ordinary paste; the input handler drops whatever isn't a digit
+      event.preventDefault();
       clearBoxErrors();
       fillBoxes(digits.length === CODE_LENGTH ? 0 : index, digits);
     });
@@ -584,6 +586,9 @@
     btn.setAttribute('aria-pressed', String(show));
   }));
 
+  /* Masked again on the way out as well: password managers look for a password field, and browsers remember what was typed in a text one */
+  card.addEventListener('submit', maskPasswords, true);
+
   function maskPasswords() {
     reveals.forEach((btn) => {
       $(btn.getAttribute('aria-controls')).type = 'password';
@@ -672,7 +677,10 @@
 
   // A tab chosen from elsewhere (the calculator's "create account" button clicks #tab-register)
   // closes the flow; app.js's own handler has already switched the tab.
-  ['tab-login', 'tab-register'].forEach((id) => $(id).addEventListener('click', () => leaveFlow({ toLogin: false })));
+  ['tab-login', 'tab-register'].forEach((id) => $(id).addEventListener('click', () => {
+    leaveFlow({ toLogin: false });
+    maskPasswords(); // the dialog opens through these tabs: never on a password that is still shown
+  }));
 
   // Leaving the page drops the token too (a page restored from the back/forward cache starts clean)
   window.addEventListener('pagehide', () => leaveFlow());

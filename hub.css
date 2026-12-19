@@ -249,7 +249,6 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
   inset-inline-end: var(--space-3);
   z-index: 2;
 }
-.auth-card-modal .auth-brand { margin-bottom: var(--space-4); }
 
 /* ---------- Tool views ---------- */
 

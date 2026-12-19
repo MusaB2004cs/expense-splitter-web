@@ -50,7 +50,6 @@ const TEXT = {
   '--accent-text': ['--bg', '--glow', '--surface', '--surface-2', '--accent-soft', '--table', '--paper'],
   '--wordmark': ['--surface'],
   '--on-accent': ['--accent-solid'],
-  '--on-accent-2': ['--accent-2-solid'],
   '--positive': ['--bg', '--surface', '--positive-soft', '--stub-pos', '--paper', '--table'],
   '--owe': ['--bg', '--glow', '--surface', '--owe-soft', '--stub-owe', '--paper', '--table'],
   '--negative': ['--bg', '--surface', '--negative-soft'],

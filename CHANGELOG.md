@@ -4,6 +4,26 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Your seat at the table
+
+Signing in used to be a plain card. Now it's the free seat from the hero: four friends are at the table, and the fifth place takes your initial as you type.
+
+**Added**
+- **The table in the dialog**, beside the form on wide screens and above it on phones. Titles that say where you are: «مكانك محجوز» to sign in, «لك مكان على السفرة» for a new account.
+- The demo account is a ticket with a stub.
+- **The six-digit code is woven:** each digit adds a piece of Sadu band under its box. The steps of a password reset are sewn together with a running stitch.
+- A button that shows the password, when signing in and signing up too. It's masked again as the form is sent.
+
+**Changed**
+- A new account fits on a laptop screen: the password and its confirmation stand side by side.
+- Pasting into the code boxes is only taken over when there are digits to fill in.
+
+**Fixed**
+- After a wrong password, the keyboard focus returns to the button instead of getting lost.
+- The strip where the scrollbar was stayed bright next to the dimmed page.
+
+How sign-in works, and what is sent, is unchanged.
+
 ### The calculator's table
 
 The calculator used to be a form with a list of results. Now the answer happens on the same table as in the hero and the story, with the visitor's own numbers.

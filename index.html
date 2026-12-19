@@ -49,7 +49,6 @@
     --accent-2-solid: #ff6a45;
     --accent-2-strong: #b03a1b;
     --accent-2-soft: #ffe7dc;
-    --on-accent-2: #2a1006;
     --owe: var(--accent-2-strong);
     --owe-soft: var(--accent-2-soft);
     --owe-solid: var(--accent-2);
@@ -112,7 +111,6 @@
     --focus-ring: rgba(8, 128, 111, 0.26);
     --focus-stitch: 2.5px dashed var(--accent);
     --shadow-accent: 0 10px 24px -10px rgba(8, 128, 111, 0.6);
-    --shadow-accent-2: 0 10px 24px -10px rgba(232, 84, 48, 0.5);
     --shadow-ink: 0 1px 2px rgba(10, 61, 55, 0.2), 0 18px 40px -22px rgba(10, 61, 55, 0.6);
     --shadow-xs: 0 1px 0 rgba(var(--shadow-rgb), 0.04);
     --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.08);
@@ -235,7 +233,6 @@
 
     --focus-ring: rgba(52, 228, 206, 0.32);
     --shadow-accent: 0 10px 28px -10px rgba(52, 228, 206, 0.4);
-    --shadow-accent-2: 0 10px 28px -10px rgba(255, 155, 120, 0.34);
     --shadow-ink: inset 0 1px 0 rgba(111, 240, 221, 0.08), 0 24px 60px -28px rgba(0, 0, 0, 0.8);
     /* Shadows read faintly at night, so raised layers also get a 1px top highlight */
     --shadow-xs: inset 0 1px 0 rgba(255, 255, 255, 0.03);
@@ -967,7 +964,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=93309e1e6f', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=72dad46b47', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=87f3fdb51a', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
+    [['styles.css?v=94da68905f', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=3b6dc7491c', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -994,7 +991,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=93309e1e6f"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=72dad46b47"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=87f3fdb51a"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=94da68905f"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=3b6dc7491c"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -1583,21 +1580,40 @@
 
   <!-- Sign in / register / forgot password (the former home card, opened from the header) -->
   <div class="modal-overlay hidden" id="modal-auth">
-    <div class="auth-card auth-card-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-card auth-card-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title tab-login">
       <button type="button" class="modal-close auth-modal-close" data-close-modal="modal-auth" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
-      <div class="auth-brand">
-        <svg class="box-art brand-box" aria-hidden="true" focusable="false"><use href="#g-box"/></svg>
-        <h2 class="brand brand-stacked" id="auth-modal-title">
-          <span class="sr-only">قطّة</span>
-          <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
-          <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
-        </h2>
+      <!-- The free seat of the hero's table, kept for whoever signs in: it takes their initial as they type (app.js). A picture only -->
+      <div class="auth-scene">
+        <span class="brand brand-stacked" aria-hidden="true"><svg class="brand-word" focusable="false"><use href="#g-word"/></svg><svg class="brand-latin" focusable="false"><use href="#g-gatta"/></svg></span>
+        <div class="table auth-table" id="auth-table" aria-hidden="true">
+          <div class="table-top"></div>
+          <svg class="runner" focusable="false"><use href="#g-runner"/></svg>
+          <span class="stack" style="--c:.906;--s:.423"><span class="discs"><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i><i class="disc"></i></span></span>
+          <span class="stack is-back" style="--c:.602;--s:-.799"><span class="discs"><i class="disc"></i><i class="disc"></i></span></span>
+          <span class="stack is-back" style="--c:-.602;--s:-.799"><span class="discs"><i class="disc"></i><i class="disc"></i></span></span>
+          <div class="pot"><svg class="box-art" focusable="false"><use href="#g-box"/></svg></div>
+          <ul class="seats">
+            <li class="seat" style="--c:.906;--s:.423;--i:0"><span class="seat-av" data-i18n="heroInitial1">ر</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName1">ريم</span></span></li>
+            <li class="seat is-back" style="--c:.602;--s:-.799;--i:1"><span class="seat-av" data-i18n="heroInitial2">ن</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName2">نواف</span></span></li>
+            <li class="seat is-back" style="--c:-.602;--s:-.799;--i:2"><span class="seat-av" data-i18n="heroInitial3">س</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName3">سارة</span></span></li>
+            <li class="seat" style="--c:-.906;--s:.423;--i:3"><span class="seat-av" data-i18n="heroInitial4">ف</span><span class="seat-tag"><span class="seat-name" data-i18n="heroName4">فهد</span></span></li>
+            <li class="seat seat-add seat-you" style="--c:0;--s:1;--i:4"><span class="seat-av">+</span><span class="seat-tag"><span class="seat-name" data-i18n="authYourSeat">مكانك</span></span></li>
+          </ul>
+        </div>
         <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
       </div>
 
-      <button type="button" class="btn btn-guest" id="btn-guest-login">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
-        <span data-i18n="tryGuest">جرّب الحساب التجريبي</span>
+      <div class="auth-body">
+      <div class="auth-head">
+        <h2 class="auth-title" id="auth-modal-title" data-i18n="authLoginTitle">مكانك محجوز</h2>
+        <p class="auth-lead" id="auth-modal-lead" data-i18n="authLoginLead">ادخل وكمّل من وين ما وقفت.</p>
+      </div>
+
+      <!-- The demo account is a ticket -->
+      <button type="button" class="guest-pass" id="btn-guest-login">
+        <svg class="guest-pass-coin" aria-hidden="true" focusable="false"><use href="#g-coin"/></svg>
+        <span class="guest-pass-text" data-i18n="tryGuest">جرّب الحساب التجريبي</span>
+        <svg class="guest-pass-go" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
 
       <div class="auth-divider"><span data-i18n="orDivider">أو</span></div>
@@ -1615,13 +1631,19 @@
         </div>
         <div class="field">
           <label for="login-password" data-i18n="passwordLabel">كلمة المرور</label>
-          <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••">
+          <div class="fp-password">
+            <input type="password" class="input-ltr" id="login-password" autocomplete="current-password" placeholder="••••••••">
+            <button type="button" class="fp-reveal" aria-controls="login-password" aria-pressed="false" aria-label="إظهار كلمة المرور" data-i18n-aria-label="fpShowPassword">
+              <svg class="fp-icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="fp-icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
           <button type="button" class="fp-link fp-forgot-link" id="btn-forgot-password" data-i18n="fpForgotLink">نسيت كلمة المرور؟</button>
         </div>
         <button type="submit" class="btn btn-primary btn-block" data-i18n="loginSubmit">دخول</button>
       </form>
 
-      <form id="form-register" class="auth-form hidden" novalidate>
+      <form id="form-register" class="auth-form auth-form-pair hidden" novalidate>
         <div class="form-error" id="register-error" role="alert" hidden></div>
         <div class="field">
           <label for="register-name" data-i18n="nameLabel">اسمك</label>
@@ -1631,13 +1653,25 @@
           <label for="register-email" data-i18n="emailLabel">الإيميل</label>
           <input type="email" id="register-email" autocomplete="email" inputmode="email" maxlength="255" placeholder="you@example.com">
         </div>
-        <div class="field">
+        <div class="field is-half">
           <label for="register-password" data-i18n="passwordLabel">كلمة المرور</label>
-          <input type="password" id="register-password" autocomplete="new-password" placeholder="••••••••">
+          <div class="fp-password">
+            <input type="password" class="input-ltr" id="register-password" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="fp-reveal" aria-controls="register-password" aria-pressed="false" aria-label="إظهار كلمة المرور" data-i18n-aria-label="fpShowPassword">
+              <svg class="fp-icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="fp-icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="field">
+        <div class="field is-half">
           <label for="register-confirm" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
-          <input type="password" id="register-confirm" autocomplete="new-password" placeholder="••••••••">
+          <div class="fp-password">
+            <input type="password" class="input-ltr" id="register-confirm" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="fp-reveal" aria-controls="register-confirm" aria-pressed="false" aria-label="إظهار كلمة المرور" data-i18n-aria-label="fpShowPassword">
+              <svg class="fp-icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="fp-icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block" data-i18n="registerSubmit">أنشئ حسابي</button>
       </form>
@@ -1706,6 +1740,8 @@
               <input class="fp-otp-box" id="fp-code-4" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
               <input class="fp-otp-box" id="fp-code-5" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
               <input class="fp-otp-box" id="fp-code-6" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="fp-code-hint fp-code-error">
+              <!-- The band is woven one piece for each digit (a picture only) -->
+              <span class="fp-weave" aria-hidden="true"><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span><span><span><svg focusable="false"><rect width="100%" height="20" fill="url(#g-weave)"/></svg></span></span></span>
             </div>
             <p class="field-hint fp-otp-hint" id="fp-code-hint" data-i18n="fpCodeHint">الرمز صالح 10 دقائق، وتقدر تلصقه كامل مرة وحدة.</p>
           </fieldset>
@@ -1769,6 +1805,7 @@
       </section>
 
       <p class="auth-footnote" data-i18n="demoNote">مشروع للعرض بس، وكل البيانات فيه وهمية</p>
+      </div>
     </div>
   </div>
 
@@ -1860,14 +1897,14 @@
 <script src="motion.js?v=5596c7b98f" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=d1fda6ff38" defer></script>
-<script src="app.js?v=dc99063bfd" defer></script>
+<script src="app.js?v=5f240eb0aa" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
 <script src="table.js?v=11b587d50b" defer></script>
 <script src="live-table.js?v=ac5e3a8883" defer></script>
 <script src="quick-calc.js?v=8cf97fb4d0" defer></script>
 <!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
-<script src="forgot-password.js?v=99a396d635" defer></script>
+<script src="forgot-password.js?v=f7cf89f3fd" defer></script>
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
 <script src="group-tools.js?v=08cc7a00aa" defer></script>
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->

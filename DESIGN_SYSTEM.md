@@ -162,6 +162,16 @@ The same table, with the visitor's own numbers on it. `quick-calc-core.js` works
 - Whoever's row is being typed in stands out at the table.
 - On the dashboard nothing travels: changes take 240 ms.
 
+## Signing in
+
+The hero keeps a free seat. The sign-in dialog is that seat: four friends are at the table, and the fifth place is yours. It takes your initial while you type your name or email. The table is a picture only (`aria-hidden`), and `app.js` does the one thing it can do, in `syncYourSeat()`.
+
+- From 860 px the table stands beside the form. On phones it's on top, and it gets lower on short screens. It leaves when a phone lies on its side, and during a password reset on a short phone, because the form needs the height.
+- The demo account is a ticket (`.guest-pass`): its name on the main part, the way in on the stub.
+- Every password can be shown, with the same eye button. All of them are masked again when the form is sent or a tab is chosen.
+- The three steps of a password reset are sewn together with a running stitch, in teal as far as you have got. Under the six boxes of the code a Sadu band is woven, one piece for each digit. Each piece is a window that slides one way while its band slides the other, so the pattern stands still and only `transform` moves.
+- A button that was busy gets the focus back if nothing else took it.
+
 ## The table
 
 ```html
