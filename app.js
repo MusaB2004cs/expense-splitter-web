@@ -138,7 +138,7 @@ const translations = {
     errNotFound: 'اللي تدوّر عليه ما عاد موجود، يمكن انحذف',
     createdByYouSuffix: '(أنت)',
     seatYou: 'أنت',
-    errNetwork: 'ما قدرنا نتصل بالسيرفر، تأكد إن الـ API شغّال.',
+    errNetwork: 'ما قدرنا نوصل للسيرفر. شيّك على النت وجرّب مرة ثانية.',
     errSession: 'انتهت جلستك، سجّل دخولك مرة ثانية.',
     errGeneric: 'صار خطأ، جرّب مرة ثانية.',
 
@@ -398,6 +398,12 @@ const translations = {
     openCalcLabel: 'الحاسبة السريعة',
     backToHome: 'رجوع للرئيسية',
     backToDashboard: 'رجوع للرئيسية',
+    lostTitle: 'القطّة فاضية…',
+    lostDesc: 'الصفحة اللي تدورها مو هنا.',
+    groupGoneTitle: 'هذي القطّة مو موجودة',
+    groupGoneDesc: 'يمكن انحذفت، أو الرابط ناقص.',
+    groupClosedTitle: 'مالك مكان على هذي السفرة',
+    groupClosedDesc: 'اطلب من صاحب القطّة يضيفك بإيميلك.',
     toolLedger: 'دفتر الذمة',
     toolBudget: 'مصاريف قطّاتي هالشهر',
     descPolls: 'محتارين وين تروحون؟ صوّتوا، ولو تعادلتوا القرعة تحسمها.',
@@ -677,7 +683,7 @@ const translations = {
     errNotFound: "We couldn't find that group or item",
     createdByYouSuffix: '(you)',
     seatYou: 'You',
-    errNetwork: 'Cannot reach the server. Make sure the API is running.',
+    errNetwork: "We couldn't reach the server. Check your connection and try again.",
     errSession: 'Your session expired. Please sign in again.',
     errGeneric: 'Something went wrong. Please try again.',
 
@@ -927,6 +933,12 @@ const translations = {
     openCalcLabel: 'Quick calculator',
     backToHome: 'Back to home',
     backToDashboard: 'Back to home',
+    lostTitle: 'The pot is empty…',
+    lostDesc: "The page you're looking for isn't here.",
+    groupGoneTitle: "This group isn't here",
+    groupGoneDesc: 'It may have been deleted, or the link is incomplete.',
+    groupClosedTitle: "You don't have a seat at this table",
+    groupClosedDesc: 'Ask whoever started the group to add you by email.',
     toolLedger: 'IOU ledger',
     toolBudget: 'My Qattat this month',
     descPolls: "Can't agree where to go? Vote, and let a draw break any tie.",
@@ -1112,7 +1124,7 @@ const GUEST_EMAIL = 'guest@gatta.demo';
 const GUEST_PASSWORD = 'guest12345';
 const GUEST_NAME = 'ضيف';
 
-const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped' };
+const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped', groupCount: 'gatta_group_count' };
 const LEGACY_STORAGE_KEYS = ['gatta_user_id']; // left over from the mock-data build
 
 /* localStorage can throw (private mode, disabled storage) — never let that crash the app */
@@ -1130,6 +1142,7 @@ const session = {
   clear() {
     storage.remove(STORAGE_KEYS.token);
     storage.remove(STORAGE_KEYS.user);
+    storage.remove(STORAGE_KEYS.groupCount);
     LEGACY_STORAGE_KEYS.forEach((key) => storage.remove(key));
   },
   token() {
@@ -1713,8 +1726,15 @@ function tableArt(count, tone = '') {
   return `<svg class="table-art${tone && ' is-' + tone}" viewBox="0 0 64 34" aria-hidden="true" focusable="false"><ellipse cx="32" cy="17" rx="20" ry="8.4"/><path d="M16 17h32"/>${seats}</svg>`;
 }
 
-/** The intro's box, open and empty: the picture for "nothing here yet". */
-const EMPTY_BOX = '<svg class="box-art" aria-hidden="true" focusable="false"><use href="#g-box-empty"/></svg>';
+/** The table with nobody at it and the box open and empty: "nothing here yet", and a page that isn't there. */
+const EMPTY_TABLE = '<div class="table table-empty" aria-hidden="true"><div class="table-top"></div><svg class="runner" focusable="false"><use href="#g-runner"/></svg>' +
+  '<div class="pot"><svg class="box-art" focusable="false"><use href="#g-box-empty"/></svg></div>' +
+  [[0.766, -0.643], [0.906, 0.423], [0, 1], [-0.906, 0.423], [-0.766, -0.643]].map(([c, s]) => `<span class="seat" style="--c:${c};--s:${s}"><span class="seat-av"></span></span>`).join('') + '</div>';
+
+/** A Sadu band that snapped, with its threads showing: "this didn't load". */
+const CUT_BAND = '<svg class="cut-band" viewBox="0 0 252 46" aria-hidden="true" focusable="false">' +
+  '<g transform="translate(3 13) rotate(-4 48 10)"><rect width="96" height="20" fill="url(#g-weave)"/><path d="M96 1.5q6 1 10-2M96 6h13M96 10q7 1 11 4M96 14h10M96 18.5q5 0 12 4"/></g>' +
+  '<g transform="translate(153 10) rotate(7 48 10)"><rect width="96" height="20" fill="url(#g-weave)"/><path d="M0 1.5q-7 1-11-1M0 6h-9M0 10q-8 1-13 5M0 14h-10M0 18.5q-6 1-10 5"/></g></svg>';
 
 function renderSpinner() {
   return `<div class="center-py"><span class="loader" role="status" aria-label="${escapeHtml(t('loading'))}"><span><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#g-weave)"/></svg></span></span></div>`;
@@ -1723,8 +1743,8 @@ function renderSpinner() {
 function renderEmptyState(titleKey, descKey, actionHtml = '') {
   return `
     <div class="empty-state">
-      <div class="empty-illustration">${EMPTY_BOX}</div>
-      <h3>${t(titleKey)}</h3>
+      ${EMPTY_TABLE}
+      <p class="empty-title">${t(titleKey)}</p>
       <p>${t(descKey)}</p>
       ${actionHtml}
     </div>`;
@@ -1733,10 +1753,23 @@ function renderEmptyState(titleKey, descKey, actionHtml = '') {
 function renderErrorState(action, err) {
   const key = errorKey(err);
   return `
-    <div class="error-state" role="alert">
-      <p class="error-state-title">${t('loadErrorTitle')}</p>
-      ${key !== 'errGeneric' ? `<p class="error-state-detail">${escapeHtml(t(key))}</p>` : ''}
+    <div class="empty-state error-state" role="alert">
+      ${CUT_BAND}
+      <p class="empty-title">${t('loadErrorTitle')}</p>
+      ${key !== 'errGeneric' ? `<p>${escapeHtml(t(key))}</p>` : ''}
       <button type="button" class="btn btn-primary btn-sm" data-action="${action}">${t('retry')}</button>
+    </div>`;
+}
+
+/** A page with nothing at its address: 'lost' (the address itself), 'groupGone' or 'groupClosed' (a group you can't open).
+    404.html is the same page for addresses the server doesn't know. */
+function renderLost(kind = 'lost') {
+  return `
+    <div class="lost">
+      ${EMPTY_TABLE}
+      <h1 class="lost-title" tabindex="-1">${t(kind + 'Title')}</h1>
+      <p>${t(kind + 'Desc')}</p>
+      <a class="btn btn-primary" href="#/">${t('backToHome')}</a>
     </div>`;
 }
 
@@ -2152,7 +2185,8 @@ function onLoginSuccess(user) {
   resetAuthForms(); // never leave a typed password in the DOM
   renderUserChip();
   showAppSection();
-  routeFromLocation('replace'); // honours a deep link (e.g. after a session expired)
+  if (parseRoute().view === 'lost') goToDashboard('replace');
+  else routeFromLocation('replace'); // honours a deep link (e.g. after a session expired)
   showToast(t('toastWelcome', { name: isolate(localizedName(user)) }), 'success');
   document.dispatchEvent(new CustomEvent('gatta:login', { detail: { user } }));
 }
@@ -2231,6 +2265,8 @@ function setLang(lang) {
     renderGroupDetail();
   } else if (state.currentGroupId) {
     loadGroup(state.currentGroupId);
+  } else if (!state.currentTool) {
+    renderToolView(); // the lost page; the tools are hub.js's
   }
 
   if (isModalOpen('modal-add-expense')) {
@@ -2279,7 +2315,7 @@ function parseRoute() {
   }
   const tool = location.hash.match(/^#\/tools\/([a-z]+)\/?$/);
   if (tool && TOOL_IDS.includes(tool[1])) return { view: 'tool', id: tool[1] };
-  return { view: 'dashboard' };
+  return { view: /^#\/(?!$|dashboard\/?$)/.test(location.hash) ? 'lost' : 'dashboard' };
 }
 
 /** mode: 'push' | 'replace' | 'none' */
@@ -2326,18 +2362,24 @@ function goToGroup(id, historyMode) {
   loadGroup(id);
 }
 
+/** id = null: an address that leads nowhere. It stays in the address bar, so it can be corrected. */
 function goToTool(id, historyMode) {
   closeAllModals();
   Object.assign(state, { currentGroupId: null, currentGroupData: null, tabCache: {}, pendingSettlement: null, currentTool: id });
   state.groupVersion++;
   showView('tool');
-  updateHistory(historyMode, { view: 'tool', id });
+  if (id) updateHistory(historyMode, { view: 'tool', id });
   renderToolView();
 }
 
-/** Draws the current tool, or a spinner until hub.js (deferred) has registered it. */
+/** Draws the current tool (a spinner until hub.js, which is deferred, has registered it), or the lost page. */
 function renderToolView() {
   const content = $('tool-content');
+  if (!state.currentTool) {
+    content.innerHTML = renderLost();
+    focusTitle(content.querySelector('h1'));
+    return;
+  }
   const view = TOOL_VIEWS[state.currentTool];
   if (view) view.render(content);
   else content.innerHTML = renderSpinner();
@@ -2347,6 +2389,7 @@ function routeFromLocation(historyMode) {
   const route = parseRoute();
   if (route.view === 'group') goToGroup(route.id, historyMode);
   else if (route.view === 'tool') goToTool(route.id, historyMode);
+  else if (route.view === 'lost') goToTool(null);
   else goToDashboard(historyMode);
 }
 
@@ -2371,12 +2414,13 @@ async function loadDashboard() {
   const content = $('dashboard-content');
   const cached = state.groups;
   if (cached) renderDashboard(cached);
-  else content.innerHTML = renderSkeletonGrid();
+  else content.innerHTML = renderSkeletons();
 
   try {
     const groups = await api.getGroups(state.currentUser.id);
     if (requestId !== state.dashboardRequest) return; // a newer load (or logout) superseded this one
     state.groups = groups;
+    storage.set(STORAGE_KEYS.groupCount, groups.length);
     if (!cached || JSON.stringify(cached) !== JSON.stringify(groups)) {
       renderDashboard(groups, { animate: !cached });
     }
@@ -2387,8 +2431,14 @@ async function loadDashboard() {
   }
 }
 
-function renderSkeletonGrid() {
-  return `<div class="skeleton-grid" aria-busy="true" aria-label="${escapeHtml(t('loading'))}">${'<div class="skeleton-card"></div>'.repeat(3)}</div>`;
+function renderSkeletons() {
+  const last = storage.get(STORAGE_KEYS.groupCount);
+  if (last === '0') return renderSpinner();
+  const tickets = '<div class="skeleton skeleton-ticket"></div>'.repeat(Math.min(Number(last) || 2, 8));
+  return `<div role="status" aria-label="${escapeHtml(t('loading'))}">
+      <div class="dash-summary"><div class="skeleton skeleton-main"></div><div class="dash-summary-split"><div class="skeleton"></div><div class="skeleton"></div></div></div>
+      <div class="groups-grid">${tickets}</div>
+    </div>`;
 }
 
 function renderDashboard(groups, { animate = true } = {}) {
@@ -2557,8 +2607,10 @@ async function loadGroup(groupId, { silent = false } = {}) {
     return true;
   } catch (err) {
     if (!sameId(state.currentGroupId, groupId) || err.message === 'errSession') return false;
+    const lost = { 403: 'groupClosed', 404: 'groupGone' }[err.status];
     if (keepContent) showToast(t(errorKey(err)), 'error');
-    else content.innerHTML = renderErrorState('retry-group', err);
+    else content.innerHTML = lost ? renderLost(lost) : renderErrorState('retry-group', err);
+    if (lost && !keepContent) focusTitle(content.querySelector('h1'));
     return false;
   }
 }
@@ -2913,7 +2965,7 @@ function renderSettledState() {
   return `
     <div class="empty-state settled-state">
       ${groupTable ? '' : `<span class="stamp stamp-lg" aria-hidden="true">${t('stampAllSettled')}</span>`}
-      <h3>${t('allSettledTitle')}</h3>
+      <p class="empty-title">${t('allSettledTitle')}</p>
       <p>${t('allSettledDesc')}</p>
     </div>`;
 }

@@ -1022,16 +1022,24 @@
     return m && TOOLS[m[1]] ? m[1] : null;
   }
 
+  const isLost = () => isGuest() && parseRoute().view === 'lost';
+
   function guestRoute() {
     if (!isGuest()) return;
     const id = guestToolFromHash();
+    const lost = isLost();
     const wasHub = !$('home-hub').classList.contains('hidden');
-    $('home-hub').classList.toggle('hidden', !!id);
-    guestView.classList.toggle('hidden', !id);
+    $('home-hub').classList.toggle('hidden', !!id || lost);
+    guestView.classList.toggle('hidden', !id && !lost);
     document.documentElement.classList.remove('boot-tool'); // index.html held the home page back for a tool's address
     if (id) {
       window.scrollTo(0, 0);
       drawTool(id, $('guest-tool-content'));
+    } else if (lost) {
+      current = null;
+      window.scrollTo(0, 0);
+      $('guest-tool-content').innerHTML = renderLost();
+      focusTitle($('guest-tool-content').querySelector('h1'));
     } else {
       current = null;
       renderHomeCards(!wasHub);
@@ -1098,6 +1106,7 @@
   document.querySelectorAll('.lang-toggle').forEach((el) => el.addEventListener('click', () => {
     if (isGuest()) {
       if (!$('home-hub').classList.contains('hidden')) renderHomeCards(false);
+      else if (isLost()) guestRoute();
     } else if (isDashboardVisible()) {
       $('dashboard-tools').innerHTML = dashboardCardsHtml();
       renderSyncBanner();

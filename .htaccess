@@ -1,7 +1,12 @@
-# Gatta static site: compression and caching.
+# Gatta static site: the page for wrong addresses, compression and caching.
 #
-# Every rule sits inside <IfModule>, so a module the server doesn't have is skipped instead of breaking
-# the site. The file needs "AllowOverride FileInfo" (or All) for this folder: see DEPLOY.md.
+# What needs a module sits inside <IfModule>, so a module the server doesn't have is skipped instead of
+# breaking the site. The file needs "AllowOverride FileInfo" (or All) for this folder: see DEPLOY.md.
+
+# ---- An address that isn't there, or a folder nobody may list --------------------------------------------
+# Both paths start at the domain's root. If the site sits in a folder, see "In a folder" in DEPLOY.md.
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
 
 # ---- File types some servers don't know ----------------------------------------------------------------
 <IfModule mod_mime.c>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1614" media="(prefers-color-scheme: dark)">
+<title>القطّة فاضية… | قطّة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='10.5' r='8.5' fill='%23f3c25a' stroke='%23b9791f' stroke-width='1.4'/%3E%3Ccircle cx='24' cy='10.5' r='4.4' fill='%23eef2f3'/%3E%3Cpath d='M7 22 23 27.5V46L8.5 38.5Z' fill='%2308806f'/%3E%3Cpath d='M41 22 23 27.5V46L39.5 38.5Z' fill='%230ea99a'/%3E%3Cpath d='M7 22 1.5 28.5 17 35 23 27.5ZM41 22 46.5 28.5 30 35 23 27.5Z' fill='%232bc2b1'/%3E%3C/svg%3E">
+<!-- What the server shows for an address it doesn't know (ErrorDocument in .htaccess). It can be shown at any
+     depth, so every address in it starts with a slash, and it stands on its own: no stylesheet, no script file.
+     Its words, colours, rules and drawings are copies from app.js, index.html and styles.css, and
+     tests/not-found.test.js keeps them the same. renderLost() in app.js is this page inside the site. -->
+<script>
+  (function () {
+    var root = document.documentElement, dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, theme, lang;
+    try { theme = localStorage.getItem('gatta_theme'); lang = localStorage.getItem('gatta_lang'); } catch (e) { /* private window */ }
+    root.setAttribute('data-theme', theme || (dark ? 'dark' : 'light'));
+    if (lang === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+  })();
+</script>
+<style>
+  /* ---- Tokens: the ones this page uses ---- */
+  :root {
+    color-scheme: light;
+    --bg: #fff7ec;
+    --glow: #ffe9cc;
+    --surface: #ffffff;
+    --surface-2: #fdf5e9;
+    --text: #123b37;
+    --text-muted: #5c6b68;
+    --border: #eaddc6;
+    --border-strong: #d6c6a8;
+    --shadow-rgb: 18, 59, 55;
+    --teal: #0ea99a;
+    --accent: #08806f;
+    --accent-solid: #08806f;
+    --accent-text: #077566;
+    --on-accent: #ffffff;
+    --wordmark: #08806f;
+    --sadu-cream: #f4ecd8;
+    --sadu-rule: #063f39;
+    --sadu-teal: #0ea99a;
+    --sadu-heart: #e0a63a;
+    --table: #f6e6c8;
+    --table-rim: #e3c896;
+    --table-hi: rgba(255, 255, 255, 0.55);
+    --table-shadow: rgba(10, 61, 55, 0.13);
+    --pot-shadow: rgba(8, 90, 80, 0.3);
+    --focus-stitch: 2.5px dashed var(--accent);
+    --shadow-accent: 0 10px 24px -10px rgba(8, 128, 111, 0.6);
+    --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb), 0.08);
+    --shadow-md: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 12px 28px -12px rgba(var(--shadow-rgb), 0.2);
+    --font: 'IBM Plex Sans Arabic', 'Tajawal Arabic', 'Tajawal Latin', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Gatta Display Arabic', 'Gatta Display Latin', 'Gatta Standby Windows', 'Gatta Standby Apple', 'Gatta Standby Android', 'Tajawal Arabic', 'Segoe UI', system-ui, sans-serif;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-7: 48px;
+    --radius-md: 12px;
+    --radius-control: 14px;
+    --control-h: 46px;
+    --control-h-sm: 44px;
+    --t-micro: 120ms;
+    --t-ui: 240ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  :root[lang="en"] {
+    --font: 'IBM Plex Sans Arabic', 'Tajawal Latin', 'Tajawal Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Gatta Display Latin', 'Gatta Display Arabic', 'Tajawal Latin', 'Segoe UI', system-ui, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a1614;
+    --glow: #123430;
+    --surface: #11211e;
+    --surface-2: #172a27;
+    --text: #eafbf8;
+    --text-muted: #9db8b3;
+    --border: #1f3531;
+    --border-strong: #35504b;
+    --shadow-rgb: 0, 6, 5;
+    --teal: #0d9488;
+    --accent: #34e4ce;
+    --accent-solid: #34e4ce;
+    --accent-text: #34e4ce;
+    --on-accent: #04211c;
+    --wordmark: #34e4ce;
+    --sadu-cream: #b9ad90;
+    --sadu-rule: #0b2a26;
+    --sadu-teal: #17766c;
+    --sadu-heart: #b98a35;
+    --table: #16302c;
+    --table-rim: #24463f;
+    --table-hi: rgba(255, 179, 71, 0.2);
+    --table-shadow: rgba(0, 0, 0, 0.45);
+    --pot-shadow: rgba(0, 0, 0, 0.5);
+    --shadow-accent: 0 10px 28px -10px rgba(52, 228, 206, 0.4);
+    --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  @font-face { font-family: 'Gatta Display Arabic'; font-weight: 800; font-display: swap; src: url(/fonts/baloo-bhaijaan-2-800-arabic.woff2?v=a16ec494ae) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+2C-2E, U+2013, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Gatta Display Latin'; font-weight: 800; font-display: swap; src: url(/fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Gatta Standby Windows'; font-weight: 800; font-display: swap; src: local('Segoe UI Bold'), local('SegoeUI-Bold'); size-adjust: 102.3%; ascent-override: 105.5%; descent-override: 61.6%; line-gap-override: 0%; }
+  @font-face { font-family: 'Gatta Standby Apple'; font-weight: 800; font-display: swap; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 120.8%; ascent-override: 89.4%; descent-override: 52.2%; line-gap-override: 0%; }
+  @font-face { font-family: 'Gatta Standby Android'; font-weight: 800; font-display: swap; src: local('NotoNaskhArabicUI-Bold'), local('NotoNaskhArabic-Bold'); size-adjust: 114.2%; ascent-override: 94.6%; descent-override: 55.2%; line-gap-override: 0%; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 400; font-display: swap; src: url(/fonts/tajawal-400-arabic.woff2?v=c433e21efc) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 400; font-display: swap; src: url(/fonts/tajawal-400-latin.woff2?v=b081f7bf79) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 700; font-display: swap; src: url(/fonts/tajawal-700-arabic.woff2?v=33348109c3) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 700; font-display: swap; src: url(/fonts/tajawal-700-latin.woff2?v=de8f431c14) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 800; font-display: swap; src: url(/fonts/tajawal-800-arabic.woff2?v=7576146687) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+45, U+4E, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 800; font-display: swap; src: url(/fonts/tajawal-800-latin.woff2?v=0024126200) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; font-display: swap; src: url(/fonts/plex-arabic-digits-400.woff2?v=a438effbd2) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
+
+  /* ---- This page ---- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    font-family: var(--font);
+    line-height: 1.55;
+    color: var(--text);
+    background: radial-gradient(circle at 50% 46%, var(--glow), var(--bg) 62%) var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, p { margin: 0; }
+  h1 { font-weight: 800; }
+  html[lang="en"] h1 { letter-spacing: -0.012em; }
+  button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+  main.lost { flex: 1; align-content: center; padding-inline: var(--space-5); }
+  html[lang="ar"] main [lang="en"], html[lang="en"] main [lang="ar"] { display: none; } /* both languages are written below; one shows */
+
+  :focus-visible {
+    outline: var(--focus-stitch);
+    outline-offset: 2px;
+  }
+
+  /* ---- Buttons, header and brand ---- */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-h);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 10px 20px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .btn::before,
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--t-ui) ease;
+  }
+  .btn::before { z-index: -2; box-shadow: var(--btn-glow, var(--shadow-md)); }
+  .btn::after { z-index: -1; background: var(--btn-layer, currentColor); }
+  .btn:not(:disabled):active { transform: scale(0.97); transition-duration: var(--t-micro); }
+  .btn:not(:disabled):active::after { opacity: 0.14; }
+  .btn-primary {
+    --btn-glow: var(--shadow-accent);
+    --btn-layer: #000;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .app-header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .app-header-brand { display: flex; align-items: center; min-width: 0; }
+  .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h-sm);
+    min-height: var(--control-h-sm);
+    padding: 0 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  html[lang="ar"] .lang-toggle [data-lang="ar"], html[lang="en"] .lang-toggle [data-lang="en"] { display: none; }
+  .lang-toggle:active { transform: scale(0.94); }
+  .art { position: absolute; }
+  .brand { display: inline-flex; align-items: flex-end; gap: 10px; min-width: 0; }
+  .brand svg { display: block; flex-shrink: 0; }
+  .brand-word { height: 27px; aspect-ratio: 1706 / 872; fill: var(--wordmark); }
+  .brand-latin { height: 8.5px; aspect-ratio: 4052 / 641; fill: var(--text-muted); }
+  .box-art { display: block; aspect-ratio: 344 / 180; overflow: visible; }
+  html[dir="ltr"] .box-art { transform: scaleX(-1); } /* the intro mirrors its box in English as well */
+
+  /* ---- The table: nobody at it, and the box open and empty ---- */
+  .table {
+    --rx: min(50% - 42px, 400px);  /* the ring people sit on: half its width... */
+    --ry: 112px;                   /* ...and half its depth */
+    --tilt: 0.42;                  /* the table top's height for its width */
+    --av: 44px;
+    --tag: 22px;                   /* room for a seat's label */
+    --pot: 150px;
+    --rim: 9px;
+    --disc: 25px;
+    --cy: calc(var(--ry) * 0.643 + var(--av) / 2 + var(--tag) + 5px); /* the table's centre, from the top */
+    position: relative;
+    height: calc(var(--cy) + var(--ry) + var(--av) / 2 + var(--tag) + 5px);
+  }
+  .table-top {
+    position: absolute;
+    left: 50%;
+    top: var(--cy);
+    width: calc(var(--rx) * 2.1);
+    aspect-ratio: 1 / var(--tilt);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse 62% 66% at 50% 34%, var(--table-hi), transparent), var(--table);
+    box-shadow: 0 var(--rim) 0 var(--table-rim), 0 calc(var(--rim) * 3.1) 0 calc(var(--rim) * 0.4) var(--table-shadow);
+  }
+  .table-top::after { /* the stitched edge of a سفرة */
+    content: '';
+    position: absolute;
+    inset: 4.5% 2.6%;
+    border: 1.5px dashed var(--table-rim);
+    border-radius: 50%;
+  }
+  .runner {
+    position: absolute;
+    left: 50%;
+    top: var(--cy);
+    width: calc(var(--rx) * 1.36);
+    aspect-ratio: 560 / 40;
+    translate: -50% -32%;
+    overflow: visible;
+  }
+  .pot {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: var(--cy);
+    width: var(--pot);
+    aspect-ratio: 344 / 180;
+    translate: -49.65% -70%; /* the box's floor, not its picture, is centred on the table */
+  }
+  html[dir="ltr"] .pot { translate: -50.35% -70%; }
+  .pot::before {
+    content: '';
+    position: absolute;
+    inset: 82.8% 10.7% -0.6%; /* where the intro has it */
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--pot-shadow), transparent);
+  }
+  .pot > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .seat, .stack { position: absolute; width: 0; height: 0; } /* a point on the ring; everything hangs off it */
+  .seat {
+    --ring: color-mix(in srgb, var(--teal) 55%, transparent);
+    z-index: 4;
+    inset-inline-start: calc(50% - var(--c) * var(--rx)); /* c > 0 is the start side */
+    top: calc(var(--cy) + var(--s) * var(--ry));
+  }
+  .seat-av {
+    position: absolute;
+    left: calc(var(--av) / -2);
+    top: calc(var(--av) / -2);
+    display: grid;
+    place-items: center;
+    width: var(--av);
+    height: var(--av);
+    border: 2px solid var(--ring);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent-text);
+    font-size: calc(var(--av) * 0.4);
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 8px 18px -12px rgba(var(--shadow-rgb), 0.55);
+  }
+  .table-empty { --rx: 108px; --ry: 50px; --av: 24px; --tag: 0px; --pot: 98px; --rim: 6px; width: 270px; max-width: 100%; margin-inline: auto; }
+  .table-empty .seat-av { border-style: dashed; background: none; box-shadow: none; }
+  .table-empty .runner { width: calc(var(--rx) * 1.5); }
+  .lost { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-5) 0 var(--space-7); text-align: center; }
+  .lost .table-empty { --rx: min(50% - 24px, 210px); --ry: 92px; --av: 42px; --pot: 178px; --rim: 10px; width: min(100%, 480px); margin-bottom: var(--space-4); }
+  .lost .pot { transform-origin: 50% 88%; animation: knock 700ms var(--ease-in-out) 350ms; } /* somebody checks whether it really is empty */
+  .lost-title { font-family: var(--font-display); font-size: clamp(1.9rem, 1.6rem + 1.6vw, 2.6rem); line-height: 1.3; }
+  .lost p { max-width: 36ch; color: var(--text-muted); }
+  .lost .btn { margin-top: var(--space-4); }
+  @keyframes knock {
+    0%, 100% { transform: none; }
+    18% { transform: rotate(-7deg); }
+    42% { transform: rotate(6deg); }
+    64% { transform: rotate(-3.5deg); }
+    84% { transform: rotate(1.5deg); }
+  }
+
+  @media (pointer: coarse) { :root { --control-h: 48px; --control-h-sm: 44px; } }
+  @media (hover: hover) {
+    .btn:not(:disabled):hover { transform: translateY(-1px); }
+    .btn:not(:disabled):hover::after { opacity: 0.07; }
+    .btn:not(:disabled):hover::before { opacity: 1; }
+    .lang-toggle:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  }
+  @media (max-width: 640px) {
+    .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
+    main.lost { padding-inline: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg class="art" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="g-back"><path d="M-126 -115L-150.5 -101.1Q-153.2 -99.5 -149 -100.2L-16.4 -122Q-12.2 -122.7 -9.1 -124.2L18.6 -137.5Z" fill="url(#gf1)"/><path d="M126.3 -114.6L155.6 -99Q158.9 -97.2 154.9 -98.1L55.7 -120.3Q51.7 -121.2 48.4 -122.9L18.6 -137.5Z" fill="url(#gf2)"/><path d="M-125.5 -114.8L19.2 -137.4L18.5 -39.3L-120.2 -5.6Z" fill="url(#gb1)"/><path d="M18 -137.4L125.6 -114.5L120.3 -5.1L17.3 -39.4Z" fill="url(#gb2)"/></g>
+    <g id="g-front"><path d="M-126 -115L-23.5 -85.3L-22.3 38.1L-120.7 -5.8Z" fill="url(#gb4)"/><path d="M-24.2 -85.3L126.3 -114.6L120.9 -5.3L-23 38.1Z" fill="url(#gb3)"/><path d="M-24.2 -85.3L-67.1 -50.5Q-71.9 -46.7 -75.5 -48L-166.3 -81Q-169.9 -82.3 -165.5 -85.6L-126 -115Z" fill="url(#gf3)"/><path d="M-24.2 -85.3L13.1 -47.9Q17.2 -43.7 21.7 -44.8L163 -78.6Q167.5 -79.7 163.4 -83.1L126.3 -114.6Z" fill="url(#gf4)"/></g>
+    <linearGradient id="gf1" gradientUnits="userSpaceOnUse" x1="-53.7" y1="-126.2" x2="-52.1" y2="-115.9"><stop stop-color="#14A797"/><stop offset="1" stop-color="#2BC2B1"/></linearGradient>
+    <linearGradient id="gf2" gradientUnits="userSpaceOnUse" x1="72.4" y1="-126.1" x2="70.4" y2="-116.7"><stop stop-color="#14A797"/><stop offset="1" stop-color="#2BC2B1"/></linearGradient>
+    <linearGradient id="gb1" gradientUnits="userSpaceOnUse" x1="-53.1" y1="-126.1" x2="-37.3" y2="-24.6"><stop stop-color="#0EA99A"/><stop offset="1" stop-color="#0B9586"/></linearGradient>
+    <linearGradient id="gb2" gradientUnits="userSpaceOnUse" x1="71.8" y1="-125.9" x2="50.5" y2="-26.1"><stop stop-color="#0EA99A"/><stop offset="1" stop-color="#0B9586"/></linearGradient>
+    <linearGradient id="gb4" gradientUnits="userSpaceOnUse" x1="-74.7" y1="-100.1" x2="-105.6" y2="6.3"><stop stop-color="#08806F"/><stop offset="1" stop-color="#077566"/></linearGradient>
+    <linearGradient id="gb3" gradientUnits="userSpaceOnUse" x1="51" y1="-99.9" x2="72.8" y2="11.7"><stop stop-color="#0EA99A"/><stop offset="1" stop-color="#0B9586"/></linearGradient>
+    <linearGradient id="gf3" gradientUnits="userSpaceOnUse" x1="-75.1" y1="-100.1" x2="-88.3" y2="-55"><stop stop-color="#14A797"/><stop offset="1" stop-color="#2BC2B1"/></linearGradient>
+    <linearGradient id="gf4" gradientUnits="userSpaceOnUse" x1="51" y1="-99.9" x2="59.7" y2="-55.3"><stop stop-color="#14A797"/><stop offset="1" stop-color="#2BC2B1"/></linearGradient>
+  </defs>
+  <symbol id="g-word" viewBox="30 -860 1706 872"><path d="M352-181l51 75q-20 24-58 43q-39 20-104 20q-100 0-152-50q-52-49-52-132q0-65 28-107q28-41 78-68q50-27 116-47l95-29v150l-85 24q-42 12-57 27q-16 16-16 39q0 22 17 32q17 11 46 11q28 0 53-12q24-12 24-30l-9 64v-315q0-63 85-63q23 0 44 3q21 3 31 6v309q0 34 13 47q13 13 30 13h17v171h-24q-70 0-117-44q-48-43-54-137zM547 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM223-619q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM397-620q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM891-532q-45 0-68-30q-24-30-24-78q0-39 14-60q14-21 44-21q11 0 18 2q6 2 13 7q-3 16-4 28q-2 13-2 32q0 23 7 33q6 10 16 10q9 0 14-6q5-6 4-18l-2-58q8-4 20-7q11-2 24-2q17 0 27 3l6 51q2 10 6 16q4 6 13 6q13 0 17-9q4-9 4-27q0-21-5-42q-5-20-10-34q5-4 16-8q10-3 22-3q32 0 46 26q14 27 14 71q0 50-24 77q-25 27-65 26q-31-1-49-16q-18-14-22-38l6 6q0 24-18 43q-19 20-58 20zM1263 0q-57 0-96-22q-39-22-58-62q-20-39-21-91l87-68q0 30 15 45q14 16 35 21q20 6 38 6h4v171zM1267 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM863-160q87 0 127-18q40-18 40-49q0-31-23-50q-23-19-61-19q-22 0-46 7q-25 8-48 26q-24 18-45 47q-21 29-37 73l-182 9l45-100l95-56q34-82 94-124q59-42 143-42q58 0 108 26q50 26 81 77q31 51 31 126q0 112-83 169q-83 58-275 58q-38 0-74 0q-37 0-73 0q-37 0-74 0q-37 0-75 0v-171h141l60 11q31 0 64 0q33 0 67 0zM619-89l-14-581q11-2 33-5q21-3 43-3q41 0 64 18q23 18 22 53l-6 490zM1308 0h-57v-171h79q57 0 108-7q51-7 85-16q34-9 40-14q3-17 5-40q1-23 1-47l25 51q-22 7-45 9q-24 2-47 2q-91 0-148-43q-57-42-57-135q0-64 30-112q29-47 76-73q47-26 100-26q79 0 128 43q49 44 72 117q23 74 23 165q0 100-23 155q-24 55-71 78q-64 33-150 48q-86 16-174 16zM1517-374q14 0 29-1q14-1 28-4q-7-49-27-75q-20-26-51-26q-25 0-42 18q-18 18-18 42q0 25 22 35q22 11 59 11zM1416-696q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM1590-697q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21z"/></symbol>
+  <symbol id="g-gatta" viewBox="40 -624 4052 641"><path d="M603-299v208q0 28-10 42q-11 15-35 28q-27 15-78 27q-51 11-102 11q-96 0-172-34q-77-33-121-104q-45-70-45-181q0-106 45-178q45-71 122-108q76-36 169-36q62 0 108 13q45 13 70 36q24 23 24 53q0 22-11 39q-12 18-28 27q-25-16-63-30q-38-14-89-14q-55 0-98 23q-44 24-68 68q-24 45-24 106q0 66 24 110q23 44 65 65q41 22 94 22q25 0 46-5q20-5 31-10v-117h-117q-6-10-11-26q-5-15-5-33q0-31 15-46q14-14 38-14h168q27 0 43 15q15 15 15 43zM1253-480h-6q-10 32-23 71q-14 39-28 81q-14 43-27 85l-18 90q-6 19-11 40q-6 21-12 41q-6 20-11 38q-5 18-10 34q-11 3-25 7q-14 3-33 3q-42 0-64-15q-22-15-22-44q0-12 4-25q3-13 8-30q9-33 26-83q16-50 36-109q19-58 40-115q20-57 38-105q17-48 28-75q14-9 45-17q30-7 60-7q43 0 77 12q34 13 43 40q19 53 42 122q22 70 45 146q23 76 45 147q21 72 37 129q-11 12-32 21q-21 8-50 8q-41 0-58-15q-17-15-26-45l-32-112l-17-85q-12-45-25-87q-13-42-24-80q-11-37-20-66zM1084-135l59-118h234l20 118h-313zM2040-484l-1-122h309q6 9 11 25q5 16 5 34q0 32-14 47q-15 16-40 16h-270zM2181-606l1 122h-309q-7-9-11-25q-5-16-5-34q0-33 15-48q14-15 38-15h271zM2032-511h153v510q-10 3-30 6q-20 2-41 2q-45 0-63-16q-19-16-19-56v-446zM2868-484l-1-122h309q6 9 11 25q5 16 5 34q0 32-14 47q-15 16-40 16h-270zM3009-606l1 122h-309q-7-9-11-25q-5-16-5-34q0-33 15-48q14-15 38-15h271zM2860-511h153v510q-10 3-30 6q-20 2-41 2q-45 0-63-16q-19-16-19-56v-446zM3808-480h-6q-10 32-23 71q-14 39-28 81q-14 43-27 85l-18 90q-6 19-11 40q-6 21-12 41q-6 20-11 38q-5 18-10 34q-11 3-25 7q-14 3-33 3q-42 0-64-15q-22-15-22-44q0-12 4-25q3-13 8-30q9-33 26-83q16-50 36-109q19-58 40-115q20-57 38-105q17-48 28-75q14-9 45-17q30-7 60-7q43 0 77 12q34 13 43 40q19 53 42 122q22 70 45 146q23 76 45 147q21 72 37 129q-11 12-32 21q-21 8-50 8q-41 0-58-15q-17-15-26-45l-32-112l-17-85q-12-45-25-87q-13-42-24-80q-11-37-20-66zM3639-135l59-118h234l20 118h-313z"/></symbol>
+  <symbol id="g-runner" viewBox="-280 -1 560 40"><path d="M-240.1 2.1h-11M240.1 2.1h11M-243.4 7.3h-14M243.4 7.3h14M-246.7 12.6h-11M246.7 12.6h11M-250 17.9h-14M250 17.9h14M-253.3 23.4h-11M253.3 23.4h11M-256.6 29h-14M256.6 29h14M-259.9 34.7h-11M259.9 34.7h11" fill="none" stroke="var(--sadu-rule)" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M-238.8 0L238.8 0L261.3 37L-261.3 37Z" fill="var(--sadu-cream)"/><path d="M-241.2 3.9L-215.8 3.9L-233 11.4ZM-258.8 32.7L-231.5 32.7L-240.7 24.7ZM-215.8 3.9L-190.4 3.9L-207.1 11.4ZM-231.5 32.7L-204.3 32.7L-213.9 24.7ZM-190.4 3.9L-165 3.9L-181.2 11.4ZM-204.3 32.7L-177.1 32.7L-187.2 24.7ZM-165 3.9L-139.7 3.9L-155.3 11.4ZM-177.1 32.7L-149.8 32.7L-160.5 24.7ZM-139.7 3.9L-114.3 3.9L-129.4 11.4ZM-149.8 32.7L-122.6 32.7L-133.7 24.7ZM-114.3 3.9L-88.9 3.9L-103.6 11.4ZM-122.6 32.7L-95.3 32.7L-107 24.7ZM-88.9 3.9L-63.5 3.9L-77.7 11.4ZM-95.3 32.7L-68.1 32.7L-80.2 24.7ZM-63.5 3.9L-38.1 3.9L-51.8 11.4ZM-68.1 32.7L-40.9 32.7L-53.5 24.7ZM-38.1 3.9L-12.7 3.9L-25.9 11.4ZM-40.9 32.7L-13.6 32.7L-26.7 24.7ZM-12.7 3.9L12.7 3.9L0 11.4ZM-13.6 32.7L13.6 32.7L0 24.7ZM12.7 3.9L38.1 3.9L25.9 11.4ZM13.6 32.7L40.9 32.7L26.7 24.7ZM38.1 3.9L63.5 3.9L51.8 11.4ZM40.9 32.7L68.1 32.7L53.5 24.7ZM63.5 3.9L88.9 3.9L77.7 11.4ZM68.1 32.7L95.3 32.7L80.2 24.7ZM88.9 3.9L114.3 3.9L103.6 11.4ZM95.3 32.7L122.6 32.7L107 24.7ZM114.3 3.9L139.7 3.9L129.4 11.4ZM122.6 32.7L149.8 32.7L133.7 24.7ZM139.7 3.9L165 3.9L155.3 11.4ZM149.8 32.7L177.1 32.7L160.5 24.7ZM165 3.9L190.4 3.9L181.2 11.4ZM177.1 32.7L204.3 32.7L187.2 24.7ZM190.4 3.9L215.8 3.9L207.1 11.4ZM204.3 32.7L231.5 32.7L213.9 24.7ZM215.8 3.9L241.2 3.9L233 11.4ZM231.5 32.7L258.8 32.7L240.7 24.7Z" fill="var(--sadu-teal)"/><path d="M-238.8 0L238.8 0L241.2 3.9L-241.2 3.9ZM-258.8 32.7L258.8 32.7L261.3 37L-261.3 37ZM-233.2 11.7L-223.7 17.9L-240.5 24.3L-250 17.9ZM-207.3 11.7L-197.4 17.9L-213.7 24.3L-223.7 17.9ZM-181.4 11.7L-171.1 17.9L-187 24.3L-197.4 17.9ZM-155.5 11.7L-144.7 17.9L-160.3 24.3L-171.1 17.9ZM-129.6 11.7L-118.4 17.9L-133.6 24.3L-144.7 17.9ZM-103.7 11.7L-92.1 17.9L-106.9 24.3L-118.4 17.9ZM-77.7 11.7L-65.8 17.9L-80.2 24.3L-92.1 17.9ZM-51.8 11.7L-39.5 17.9L-53.4 24.3L-65.8 17.9ZM-25.9 11.7L-13.2 17.9L-26.7 24.3L-39.5 17.9ZM0 11.7L13.2 17.9L0 24.3L-13.2 17.9ZM25.9 11.7L39.5 17.9L26.7 24.3L13.2 17.9ZM51.8 11.7L65.8 17.9L53.4 24.3L39.5 17.9ZM77.7 11.7L92.1 17.9L80.2 24.3L65.8 17.9ZM103.7 11.7L118.4 17.9L106.9 24.3L92.1 17.9ZM129.6 11.7L144.7 17.9L133.6 24.3L118.4 17.9ZM155.5 11.7L171.1 17.9L160.3 24.3L144.7 17.9ZM181.4 11.7L197.4 17.9L187 24.3L171.1 17.9ZM207.3 11.7L223.7 17.9L213.7 24.3L197.4 17.9ZM233.2 11.7L250 17.9L240.5 24.3L223.7 17.9Z" fill="var(--sadu-rule)"/><path d="M-235.1 15L-230.7 17.9L-238.5 20.9L-243 17.9ZM-209 15L-204.4 17.9L-212 20.9L-216.7 17.9ZM-182.9 15L-178.1 17.9L-185.5 20.9L-190.4 17.9ZM-156.8 15L-151.8 17.9L-159 20.9L-164 17.9ZM-130.6 15L-125.4 17.9L-132.5 20.9L-137.7 17.9ZM-104.5 15L-99.1 17.9L-106 20.9L-111.4 17.9ZM-78.4 15L-72.8 17.9L-79.5 20.9L-85.1 17.9ZM-52.3 15L-46.5 17.9L-53 20.9L-58.8 17.9ZM-26.1 15L-20.2 17.9L-26.5 20.9L-32.5 17.9ZM0 15L6.1 17.9L0 20.9L-6.1 17.9ZM26.1 15L32.5 17.9L26.5 20.9L20.2 17.9ZM52.3 15L58.8 17.9L53 20.9L46.5 17.9ZM78.4 15L85.1 17.9L79.5 20.9L72.8 17.9ZM104.5 15L111.4 17.9L106 20.9L99.1 17.9ZM130.6 15L137.7 17.9L132.5 20.9L125.4 17.9ZM156.8 15L164 17.9L159 20.9L151.8 17.9ZM182.9 15L190.4 17.9L185.5 20.9L178.1 17.9ZM209 15L216.7 17.9L212 20.9L204.4 17.9ZM235.1 15L243 17.9L238.5 20.9L230.7 17.9Z" fill="var(--sadu-heart)"/></symbol>
+  <symbol id="g-box-empty" viewBox="-172 -140 344 180"><use href="#g-back"/><path d="M-126 -115L18.6 -137.5L126.3 -114.6L-24.2 -85.3Z" fill="#063F39" opacity=".42"/><use href="#g-front"/></symbol>
+</svg>
+
+<header>
+  <div class="app-header-inner">
+    <div class="app-header-brand">
+      <span class="brand" role="img" aria-label="قطّة">
+        <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
+        <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
+      </span>
+    </div>
+    <div class="app-header-actions">
+      <button class="lang-toggle" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-ar="غيّر اللغة للإنجليزي، EN" data-en="Switch to Arabic, عربي">
+        <span data-lang="ar" lang="ar">عربي</span>
+        <span data-lang="en" lang="en">EN</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="lost">
+  <div class="table table-empty" aria-hidden="true">
+    <div class="table-top"></div>
+    <svg class="runner" focusable="false"><use href="#g-runner"/></svg>
+    <div class="pot"><svg class="box-art" focusable="false"><use href="#g-box-empty"/></svg></div>
+    <span class="seat" style="--c:0.766;--s:-0.643"><span class="seat-av"></span></span>
+    <span class="seat" style="--c:0.906;--s:0.423"><span class="seat-av"></span></span>
+    <span class="seat" style="--c:0;--s:1"><span class="seat-av"></span></span>
+    <span class="seat" style="--c:-0.906;--s:0.423"><span class="seat-av"></span></span>
+    <span class="seat" style="--c:-0.766;--s:-0.643"><span class="seat-av"></span></span>
+  </div>
+  <h1 class="lost-title"><span lang="ar">القطّة فاضية…</span><span lang="en">The pot is empty…</span></h1>
+  <p><span lang="ar">الصفحة اللي تدورها مو هنا.</span><span lang="en">The page you're looking for isn't here.</span></p>
+  <a class="btn btn-primary" href="/"><span lang="ar">رجوع للرئيسية</span><span lang="en">Back to home</span></a>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement, button = document.querySelector('.lang-toggle');
+    function name() { // what CSS can't switch: the tab's title and the button's label
+      document.title = document.querySelector('h1 [lang=' + root.lang + ']').textContent + (root.lang === 'en' ? ' | Gatta' : ' | قطّة');
+      button.setAttribute('aria-label', button.getAttribute('data-' + root.lang));
+    }
+    name();
+    button.addEventListener('click', function () {
+      root.lang = root.lang === 'en' ? 'ar' : 'en';
+      root.dir = root.lang === 'en' ? 'ltr' : 'rtl';
+      name();
+      try { localStorage.setItem('gatta_lang', root.lang); } catch (e) { /* it just isn't remembered */ }
+    });
+  })();
+</script>
+</body>
+</html>

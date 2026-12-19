@@ -19,7 +19,8 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 | `table.js` | Who sits where at the table, and the way money takes between them (`Gatta.table`) |
 | `live-table.js` | A table that follows its numbers: the calculator's, and a group's (`Gatta.liveTable`) |
 | `sound.js` | Sounds and vibration (`Gatta.sound`) |
-| `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js` | The rules below, checked |
+| `404.html` | The page for a wrong address. It stands on its own, so it holds copies of what it needs |
+| `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js`, `not-found.test.js` | The rules below, checked |
 
 There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
 
@@ -105,6 +106,7 @@ Rules:
 | Scenes follow the scroll | Scenes show their final state |
 | Coin rain | One coin |
 | The loader weaves | The whole band, still |
+| The empty box wobbles once on a lost page | It stands still |
 
 `Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift, aside)`, `ride(arc)` and `wipe(side)`, `press(stamp)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`, `lite()`, `watch(ms)`. Each is described in the file. Frame rates are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
 
@@ -185,6 +187,21 @@ These screens are for daily use, so the table is there for a glance and never in
 - After a transfer is recorded, its ticket is stamped and the dialog closes by itself after half a second, or at the next tap or key.
 - No sounds here, because their switch is on the home page.
 
+## Nothing here, not found, not loaded
+
+Four states, each with its own picture, so they are told apart before a word is read.
+
+| State | Picture | What it offers |
+|---|---|---|
+| Nothing yet: no groups, no expenses, no IOUs | The table without people and an open, empty box, in a dashed frame (`EMPTY_TABLE` in `renderEmptyState`) | The first step, as a button, when there is one |
+| No such page, or a group you can't open | The same table, large and without a frame. The box wobbles once, as if somebody checked it (`renderLost`) | One way back home. The address stays in the bar, so it can be corrected |
+| It didn't load | A Sadu band that snapped (`CUT_BAND` in `renderErrorState`) | What to check, and «جرّب مرة ثانية» |
+| Loading | The shape of what is coming (`.skeleton`), or the woven band when the shape isn't known | Nothing to press |
+
+- The dashboard remembers how many groups there were (`gatta_group_count`), so its skeleton is as tall as the page that replaces it.
+- A group that was deleted and a group you aren't a member of get different words, because what you can do about it differs.
+- `404.html` is the lost page for addresses the server doesn't know. It may be shown at any depth, so its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies, and the test asks for the copy too.
+
 ## The table
 
 ```html
@@ -221,7 +238,7 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Piece | How | Notes |
 |---|---|---|
 | Brand | `.brand` with `#g-word` and `#g-gatta` | `role="img"` with the label «قطّة» |
-| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one is for "nothing here yet" |
+| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one always stands on the empty table: see the section above on empty states |
 | Coins in front of a person | `Gatta.table.stack(n, place)` | Height is a picture, never the only figure |
 | A group from above | `tableArt(count, tone)` | Beside the number of members, never instead of it |
 | Sadu band | `.sadu` with `fill="url(#g-weave)"` | Dividers and the loader. Never behind text |

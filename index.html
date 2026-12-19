@@ -837,7 +837,7 @@
     var STILL = 2750; // ms into the intro: its last piece has landed, and nothing moves until it leaves
     function saved(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
     var member = !!(saved('localStorage', 'gatta_token') && saved('localStorage', 'gatta_user'));
-    var tool = !member && /^#\/tools\//.test(location.hash);
+    var tool = !member && /^#\/(?!$|dashboard\/?$|group\/)/.test(location.hash); // a tool, or an address that leads nowhere
     var home = !member && !tool;                              // its first screen is styled in this file
     var first = !saved('sessionStorage', 'gattaIntroSeen');   // the intro plays once a session
     var styled = !first && !home;                             // only then do the stylesheets hold the first paint
@@ -942,7 +942,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=becb09f346', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=25f8a009c4', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
+    [['styles.css?v=acb88410ef', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=25f8a009c4', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -969,7 +969,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=becb09f346"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=25f8a009c4"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=acb88410ef"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=25f8a009c4"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -1874,7 +1874,7 @@
 <script src="motion.js?v=5596c7b98f" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=d1fda6ff38" defer></script>
-<script src="app.js?v=0c6bd0a62c" defer></script>
+<script src="app.js?v=32e66963c1" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
 <script src="table.js?v=11b587d50b" defer></script>
@@ -1885,7 +1885,7 @@
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
 <script src="group-tools.js?v=9bf49ba7e1" defer></script>
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
-<script src="hub.js?v=f93e694e24" defer></script>
+<script src="hub.js?v=cd6b867de9" defer></script>
 <!-- The story on the home page: who sits where, and the three scenes -->
 <script src="story.js?v=e4f722628b" defer></script>
 </body>

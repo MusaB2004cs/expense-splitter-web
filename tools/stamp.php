@@ -5,15 +5,16 @@
  *
  * The server lets browsers keep a CSS, JS, SVG or font file for a year when its address carries ?v=…
  * (see .htaccess), so that address has to change whenever the file does. This writes a short hash of each
- * file's content into every reference to it, in index.html and inside the stylesheets and scripts.
+ * file's content into every reference to it: in index.html, in 404.html and inside the stylesheets and scripts.
  *
  *   php tools/stamp.php           update the references; run it before every upload
  *   php tools/stamp.php --check   change nothing, list what is out of date, exit with 1 if anything is
  *
- * Files are hashed from the inside out: a font first, then the stylesheet that loads it, then index.html.
+ * Files are hashed from the inside out: a font first, then the stylesheet that loads it, then the pages.
  * gatta-intro.js is only read, never written.
  */
 
+const PAGES = ['index.html', '404.html'];
 const ASSET_FOLDERS = ['', 'gatta-intro/', 'fonts/'];
 const ASSET_TYPES = ['css', 'js', 'svg', 'woff2'];
 const NEVER_WRITE = ['gatta-intro/gatta-intro.js'];
@@ -30,8 +31,8 @@ foreach (ASSET_FOLDERS as $folder) {
     }
 }
 
-// "styles.css", 'styles.css?v=1a2b' or url(fonts/x.woff2): a whole address, not a file name in a comment
-$reference = '~(["\']|url\()(' . implode('|', array_map(fn ($f) => preg_quote($f, '~'), $assets)) . ')(?:\?v=[0-9A-Za-z]+)?(?=["\')#])~';
+// "styles.css", 'styles.css?v=1a2b' or url(/fonts/x.woff2): a whole address, not a file name in a comment
+$reference = '~((?:["\']|url\()/?)(' . implode('|', array_map(fn ($f) => preg_quote($f, '~'), $assets)) . ')(?:\?v=[0-9A-Za-z]+)?(?=["\')#])~';
 
 $versions = [];
 $open = [];
@@ -76,7 +77,7 @@ function version(string $file): string
     return $versions[$file];
 }
 
-foreach (array_merge(['index.html'], $assets) as $file) {
+foreach (array_merge(PAGES, $assets) as $file) {
     $content = stamped($file);
     if (!$checkOnly && isset($outOfDate[$file])) {
         file_put_contents($file, $content);

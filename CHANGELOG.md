@@ -4,6 +4,20 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### When there's nothing to show
+
+A wrong address used to open the home page without a word, and a deleted group showed an error with a button that could never help.
+
+**Added**
+- **A page for wrong addresses:** the table with nobody at it and an empty box, «القطّة فاضية… الصفحة اللي تدورها مو هنا». It's there inside the site, and as `404.html` for addresses the server doesn't know.
+- A deleted group, and a group you aren't a member of, each say so and offer the way home.
+- When something doesn't load, a snapped Sadu band, what to check, and a button to try again.
+
+**Changed**
+- Empty lists show the empty table, the same picture everywhere.
+- While the dashboard loads, it already has the shape it will have, so nothing jumps when your groups arrive.
+- «ما قدرنا نوصل للسيرفر» now tells people to check their connection. It used to ask them whether the API was running.
+
 ### Your groups at the table
 
 The signed-in screens keep their layout and their speed, and the table gives them a picture.
