@@ -1228,9 +1228,7 @@ html[dir="rtl"] .share-slice { background: linear-gradient(to left, var(--ink-vi
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(8, 48, 43, 0.44);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(8, 44, 39, 0.58); /* no blur: it would be redrawn on every frame while the dialog opens */
   display: flex;
   align-items: center;
   justify-content: center;

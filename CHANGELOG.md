@@ -4,6 +4,21 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Smooth on weak phones
+
+The scroll story froze for a moment when its first act came in, and it dropped frames on slow processors. Now it runs at 60 frames a second even with the processor slowed six times, and no task holds up the scroll. All the numbers, before and after, are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
+
+**Changed**
+- Only `transform` and `opacity` move. The arcs used to be redrawn on every frame.
+- The story is built while the page is idle, not during the scroll, and nothing is measured while scrolling.
+- The money in the box is a lighter drawing that looks the same. The old one had 54 pieces with dashed borders and tiny lettering, and drawing it caused the freeze.
+- The header and the dim behind dialogs no longer blur what is beneath them.
+- The page's table is drawn under the intro when the intro stands still, not in its busiest moment.
+
+**Added**
+- **A lighter version** for phones that can't keep up: fewer coins, simpler arcs, no moving shadows. It's chosen from the phone's memory and processor and from Save-Data, or as soon as a visit drops under 45 frames a second.
+- Everything pauses in a background tab.
+
 ### Sign-up from anywhere
 
 **Added**

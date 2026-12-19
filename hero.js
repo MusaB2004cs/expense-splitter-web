@@ -16,7 +16,7 @@
   const hero = document.getElementById('hero');
   if (!hero || !Gatta.motion) return;
 
-  const { play, fade, ease, time, reduced, inView } = Gatta.motion;
+  const { play, fade, ease, time, reduced, inView, lite, watch } = Gatta.motion;
   const one = (selector, root = hero) => root.querySelector(selector);
   const all = (selector, root = hero) => [...root.querySelectorAll(selector)];
   const header = document.querySelector('.home-header');
@@ -103,13 +103,14 @@
     all('.hero-text > *, .hero-cue').forEach((el, i) => arrive(el, 'translateY(18px)', 620 + i * 70, time.scene));
 
     ['pointerdown', 'keydown', 'wheel'].forEach((type) => window.addEventListener(type, finish, { capture: true, passive: true }));
+    watch(hold + 1300); // can this phone keep up?
     Promise.allSettled(landing.map((a) => a.finished)).then(finish);
     return true;
   }
 
   /* ---- The living box ----
      A few coins jump in the box when it lands, when it comes back into view and when a mouse passes over it:
-     never in an endless loop. A tap drops in a coin; five quick taps, and it rains. */
+     never in an endless loop, and never when nobody sees it. A tap drops in a coin; five quick taps, and it rains. */
   const JUMP = [
     { transform: 'translateY(45%) rotate(0deg)', opacity: 0, easing: 'ease-out' },
     { transform: 'translateY(0) rotate(3deg)', opacity: 1, offset: 0.1, easing: 'cubic-bezier(0.2, 0.6, 0.35, 1)' },
@@ -117,11 +118,12 @@
     { transform: 'translateY(0) rotate(26deg)', opacity: 1, offset: 0.86, easing: 'ease-in' },
     { transform: 'translateY(45%) rotate(28deg)', opacity: 0 },
   ];
+  let seen = true; // is the box on screen?
   let jumping = 0;
   function jump(rounds = 1) {
-    if (reduced() || performance.now() < jumping) return;
+    if (reduced() || !seen || document.hidden || performance.now() < jumping) return;
     jumping = performance.now() + rounds * 1900;
-    all('.hop', coins).forEach((coin, i) => play(coin, JUMP, { duration: 680, delay: [0, 150, 420][i] || 0, easing: 'linear' }));
+    all('.hop', coins).slice(0, lite() ? 1 : 3).forEach((coin, i) => play(coin, JUMP, { duration: 680, delay: [0, 150, 420][i] || 0, easing: 'linear' }));
     if (rounds > 1) setTimeout(jump, 1950, rounds - 1);
   }
 
@@ -155,7 +157,7 @@
   });
   pot.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') jump(); });
 
-  /* ---- Coin rain: 1.8 s on one canvas over the hero, then it is gone ---- */
+  /* ---- Coin rain: 1.8 s on one canvas over the hero, then it is gone. A shower in the lighter version ---- */
   function coinPicture(size) { // the two-tone coin, drawn once
     const picture = document.createElement('canvas');
     picture.width = picture.height = size;
@@ -175,7 +177,7 @@
   function rain() {
     if (one('.coin-rain')) return;
     const box = pot.getBoundingClientRect();
-    const sharp = Math.min(2, window.devicePixelRatio || 1);
+    const sharp = Math.min(lite() ? 1 : 2, window.devicePixelRatio || 1);
     const canvas = document.createElement('canvas');
     canvas.className = 'coin-rain';
     canvas.setAttribute('aria-hidden', 'true');
@@ -188,7 +190,7 @@
     const picture = coinPicture(Math.round(size * sharp));
     const gravity = area.height * 3.4;
     const start = { x: box.left - area.left + box.width / 2, y: box.top - area.top + box.height * 0.2 };
-    const flying = Array.from({ length: 44 }, (_, i) => ({
+    const flying = Array.from({ length: lite() ? 16 : 44 }, (_, i) => ({
       wait: (i % 22) * 0.014,
       vx: (Math.random() - 0.5) * Math.min(area.width * 1.5, 1300),
       vy: -area.height * (0.85 + Math.random() * 0.85),
@@ -212,7 +214,7 @@
         c.drawImage(picture, -half, -half, half * 2, half * 2);
       });
       c.setTransform(1, 0, 0, 1, 0, 0);
-      if (t < 1.8) requestAnimationFrame(frame); else canvas.remove();
+      if (t < 1.8 && seen) requestAnimationFrame(frame); else canvas.remove();
     })(began);
     if (Gatta.sound) [0, 90, 200, 330, 480, 700].forEach((ms) => setTimeout(Gatta.sound.tink, ms));
   }
@@ -223,10 +225,11 @@
     let away = false;
     if (typeof IntersectionObserver === 'function') {
       new IntersectionObserver((entries) => {
-        const there = entries[entries.length - 1].isIntersecting;
-        if (there && away) jump();
-        away = !there;
-      }, { threshold: 0.6 }).observe(pot);
+        const share = entries[entries.length - 1].intersectionRatio;
+        seen = share > 0;
+        if (share >= 0.6 && away) jump();
+        away = share < 0.6;
+      }, { threshold: [0, 0.6] }).observe(pot);
     }
   };
   if (document.documentElement.classList.contains('intro-settled')) inView(pot, settled);

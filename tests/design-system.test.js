@@ -133,8 +133,8 @@ test('motion.js uses the same times and curves as the tokens', () => {
   for (const name of ['--ease-out', '--ease-in-out', '--ease-fall']) assert.ok(source.includes(light[name]), name);
 });
 
-test('only transform, opacity and stroke-dashoffset are animated', () => {
-  const allowed = /^(?:transform|translate|rotate|scale|opacity|stroke-dashoffset|visibility|animation-timing-function|offset-distance|--[\w-]+)$/;
+test('only transform and opacity are animated', () => {
+  const allowed = /^(?:transform|translate|rotate|scale|opacity|visibility|animation-timing-function|offset-distance|--[\w-]+)$/;
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) {
     for (const m of source.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) {
       for (const [, prop] of m[2].matchAll(/([\w-]+)\s*:/g)) assert.match(prop, allowed, `${file}: @keyframes ${m[1]} animates ${prop}`);
@@ -146,6 +146,10 @@ test('only transform, opacity and stroke-dashoffset are animated', () => {
       }
     }
   }
+});
+
+test('nothing blurs what scrolls beneath it', () => { // worked out again for every frame: see Motion in DESIGN_SYSTEM.md
+  for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) assert.doesNotMatch(source, /backdrop-filter\s*:/, file);
 });
 
 test('every shared drawing that is used exists', () => {
