@@ -890,8 +890,10 @@
 
   /* Load the font weights the results use now, so typing never triggers a font download */
   if (document.fonts && typeof document.fonts.load === 'function') {
-    ['400', '700', '800'].forEach((weight) => {
-      document.fonts.load(`${weight} 16px Tajawal`, '0123456789.,% ر.س SAR').catch(() => {});
+    // One family at a time (--font starts with the digits, then the page's own language): asked for together, every
+    // file that has a digit would come, the other language's too
+    getComputedStyle(root).fontFamily.split(',').slice(0, 2).forEach((family) => {
+      ['400', '700', '800'].forEach((weight) => document.fonts.load(`${weight} 16px ${family}`, money(0)).catch(() => {}));
     });
   }
 

@@ -58,6 +58,7 @@ Rules:
 | Every number | IBM Plex Sans Arabic digits, tabular | Comes with `--font`, so amounts line up by themselves |
 
 - Arabic is never letter-spaced. Uppercase and tracking are for Latin labels only.
+- Arabic and Latin are separate font files, and `--font` puts the page's own language first. Both have the space and the punctuation, so an Arabic page downloads no Latin file until there is Latin text on it. A test checks every string.
 - Signed amounts are `direction: ltr; unicode-bidi: isolate`, so the sign stays in front in Arabic.
 - The wordmark is drawn (`#g-word`, `#g-gatta`), so it's right before any font loads.
 

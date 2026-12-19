@@ -126,8 +126,8 @@
     --shadow-raise: 0 2px 4px rgba(var(--shadow-rgb), 0.05), 0 22px 44px -18px rgba(var(--shadow-rgb), 0.3);
 
     /* Type: Tajawal for words, Plex's tabular digits for every number, the wordmark's own family for display */
-    --font: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Gatta Display', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    --font: 'IBM Plex Sans Arabic', 'Tajawal Arabic', 'Tajawal Latin', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Gatta Display Arabic', 'Gatta Display Latin', 'Tajawal Arabic', 'Segoe UI', system-ui, sans-serif;
 
     /* Space (base 8), corners, control sizes */
     --space-1: 4px;
@@ -158,6 +158,10 @@
     --ease-fall: cubic-bezier(0.55, 0, 1, 0.45);
     --spring-soft: linear(0, 0.088, 0.285, 0.51, 0.716, 0.877, 0.988, 1.052, 1.08, 1.082, 1.071, 1.053, 1.034, 1.018, 1.006, 0.999, 0.994, 0.993, 0.993, 0.995, 0.996, 0.998, 0.999, 1, 1);
     --spring-firm: linear(0, 0.053, 0.176, 0.324, 0.474, 0.609, 0.723, 0.815, 0.884, 0.934, 0.969, 0.991, 1.005, 1.012, 1.015, 1.015, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.002, 1.001, 1);
+  }
+  :root[lang="en"] { /* the page's own language first: see Fonts */
+    --font: 'IBM Plex Sans Arabic', 'Tajawal Latin', 'Tajawal Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Gatta Display Latin', 'Gatta Display Arabic', 'Tajawal Latin', 'Segoe UI', system-ui, sans-serif;
   }
   /* «ليل المجلس»: teal-black, one warm lamp over the table, the weave in muted wool */
   :root[data-theme="dark"] {
@@ -250,21 +254,22 @@
 
   /* ---- Fonts ------------------------------------------------------------------------------------------
      Self-hosted woff2 in fonts/ (SIL Open Font License, licence texts beside the files), so no third-party
-     stylesheet blocks the first paint. Each family is split into Arabic and Latin, and a page downloads only
-     the files it shows. Tajawal for words; IBM Plex Sans Arabic only for digits and number signs (tabular);
-     'Gatta Display' is Baloo Bhaijaan 2, the wordmark's own family, for display headings. It has its own name
-     because the intro declares the original one from Google Fonts, and the two must not replace each other
-     halfway through a heading. */
-  @font-face { font-family: 'Gatta Display'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-arabic.woff2?v=6607c57381) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
-  @font-face { font-family: 'Gatta Display'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: 'Tajawal'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-arabic.woff2?v=6c9081fd00) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
-  @font-face { font-family: 'Tajawal'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-latin.woff2?v=b081f7bf79) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: 'Tajawal'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2?v=4255019c1c) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
-  @font-face { font-family: 'Tajawal'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-latin.woff2?v=9986de5db8) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: 'Tajawal'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-arabic.woff2?v=fa5e723266) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
-  @font-face { font-family: 'Tajawal'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-latin.woff2?v=de8f431c14) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: 'Tajawal'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2?v=5fa525682b) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
-  @font-face { font-family: 'Tajawal'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2?v=0024126200) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+     stylesheet blocks the first paint. Tajawal for words; IBM Plex Sans Arabic only for digits and number signs
+     (tabular); 'Gatta Display' is Baloo Bhaijaan 2, the wordmark's own family, for display headings. It has its
+     own name because the intro declares the original one from Google Fonts, and the two must not replace each
+     other halfway through a heading.
+     Arabic and Latin are separate families, and --font puts the page's own language first. Both have the space
+     and the punctuation, so neither language downloads the other's files until it really shows that script. */
+  @font-face { font-family: 'Gatta Display Arabic'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-arabic.woff2?v=a16ec494ae) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+2C-2E, U+2013, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Gatta Display Latin'; font-weight: 800; font-display: swap; src: url(fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-arabic.woff2?v=c433e21efc) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 400; font-display: swap; src: url(fonts/tajawal-400-latin.woff2?v=b081f7bf79) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-arabic.woff2?v=cbc4311951) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 500; font-display: swap; src: url(fonts/tajawal-500-latin.woff2?v=9986de5db8) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-arabic.woff2?v=33348109c3) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 700; font-display: swap; src: url(fonts/tajawal-700-latin.woff2?v=de8f431c14) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Tajawal Arabic'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-arabic.woff2?v=7576146687) format('woff2'); unicode-range: U+20-22, U+27-29, U+2F, U+3A, U+3D, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+2026, U+45, U+4E, U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Tajawal Latin'; font-weight: 800; font-display: swap; src: url(fonts/tajawal-800-latin.woff2?v=0024126200) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 400; font-display: swap; src: url(fonts/plex-arabic-digits-400.woff2?v=a438effbd2) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
   @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 500; font-display: swap; src: url(fonts/plex-arabic-digits-500.woff2?v=caa3c7dfe5) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
   @font-face { font-family: 'IBM Plex Sans Arabic'; font-weight: 600; font-display: swap; src: url(fonts/plex-arabic-digits-600.woff2?v=b185068417) format('woff2'); unicode-range: U+25, U+2B-2E, U+30-39, U+2013, U+2212; }
@@ -923,7 +928,7 @@
     /* Coming back: the first screen's fonts, so its words don't change shape */
     if (!start.first && start.home) (root.lang === 'en'
       ? ['fonts/baloo-bhaijaan-2-800-latin.woff2?v=e23687948b', 'fonts/tajawal-400-latin.woff2?v=b081f7bf79', 'fonts/tajawal-700-latin.woff2?v=de8f431c14']
-      : ['fonts/baloo-bhaijaan-2-800-arabic.woff2?v=6607c57381', 'fonts/tajawal-400-arabic.woff2?v=6c9081fd00', 'fonts/tajawal-700-arabic.woff2?v=fa5e723266']
+      : ['fonts/baloo-bhaijaan-2-800-arabic.woff2?v=a16ec494ae', 'fonts/tajawal-400-arabic.woff2?v=c433e21efc', 'fonts/tajawal-700-arabic.woff2?v=33348109c3']
     ).forEach(function (f) { html += '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + f + '">'; });
     /* Gatta startup intro: a self-contained, generated file served as-is (never edit or bundle it). High
        priority: it is the first thing a visitor sees. Once it has played, the rest of the session doesn't
@@ -978,7 +983,7 @@
   <!-- AUTH VIEW -->
   <!-- ============================================================ -->
   <section id="view-auth" class="view view-home">
-    <header class="app-header home-header">
+    <header class="app-header home-header" role="banner">
       <div class="app-header-inner">
         <div class="app-header-brand">
           <span class="brand" role="img" aria-label="قطّة">
@@ -987,7 +992,7 @@
           </span>
         </div>
         <div class="app-header-actions">
-          <button class="lang-toggle lang-one" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي (EN)" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic (عربي)">
+          <button class="lang-toggle lang-one" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic, عربي">
             <span class="lang-toggle-option" data-lang="ar" lang="ar">عربي</span>
             <span class="lang-toggle-option" data-lang="en" lang="en">EN</span>
           </button>
@@ -1790,10 +1795,10 @@
 <script src="motion.js?v=da2179acb7" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=1748e93508" defer></script>
-<script src="app.js?v=25939cb5e4" defer></script>
+<script src="app.js?v=aa96780350" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
-<script src="quick-calc.js?v=24849bb5bf" defer></script>
+<script src="quick-calc.js?v=40138e690d" defer></script>
 <!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
 <script src="forgot-password.js?v=99a396d635" defer></script>
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->

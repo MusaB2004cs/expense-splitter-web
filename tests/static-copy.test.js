@@ -1,7 +1,8 @@
 'use strict';
 /*
  * The page is served in Arabic with its text already in the HTML, and the first screen also carries its English
- * (data-en), so nothing has to wait for app.js. These checks keep those copies the same as the translations.
+ * (data-en), so nothing has to wait for app.js. These checks keep those copies the same as the translations, and
+ * the text within the font files its own language downloads.
  * Run with:  node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -42,3 +43,24 @@ test('every English copy on the first screen is the English translation', () => 
   assert.ok(early.length > 15, early.length + ' found');
   for (const t of early) assert.equal(t.attribute('data-en'), translations.en[t.label || t.key], t.label || t.key);
 });
+
+/* Each language has its own font files, with the space and punctuation in both. One character outside its own files
+   would make every visitor download the other language's as well. */
+const faces = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?unicode-range: ([^;]+);/g)].map(([, family, ranges]) => ({
+  family,
+  has: (code) => ranges.split(',').some((range) => {
+    const [from, to = from] = range.trim().slice(2).split('-').map((hex) => parseInt(hex, 16));
+    return code >= from && code <= to;
+  }),
+}));
+for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'Latin', /[\u0600-\u06FF]/]]) {
+  test(`every character of the ${lang} text is in its own font files`, () => {
+    const files = faces.filter((f) => f.family === 'IBM Plex Sans Arabic' || f.family === 'Tajawal ' + own);
+    assert.ok(files.length >= 5, files.length + ' files');
+    for (const [key, text] of Object.entries(translations[lang])) {
+      for (const char of String(text).replace(/\{\w+\}/g, '')) {
+        if (!otherScript.test(char)) assert.ok(files.some((f) => f.has(char.codePointAt(0))), `${key}: ${JSON.stringify(char)}`);
+      }
+    }
+  });
+}

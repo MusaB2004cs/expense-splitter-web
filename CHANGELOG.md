@@ -15,6 +15,10 @@ Under the hero, one dinner shows how قطّة works: four friends pay, the share
 - «كيف تشتغل قطّة؟» at the bottom of the hero goes to the story.
 - `tests/story.test.js`: the numbers and names in the text match the calculator, in Arabic and English.
 
+**Changed**
+- Pages download only their own language's fonts: 74 KB instead of 122 KB on the Arabic home page. Spaces and full stops used to bring in the Latin files.
+- The language button's spoken name contains what it shows («EN»), and the header is a landmark for screen readers.
+
 ### Hero and hand-off
 
 The intro no longer cuts to a different page. Its box lands on a table, and the wordmark flies to its place in the header.
