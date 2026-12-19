@@ -59,6 +59,7 @@ Rules:
 
 - Arabic is never letter-spaced. Uppercase and tracking are for Latin labels only.
 - Arabic and Latin are separate font files, and `--font` puts the page's own language first. Both have the space and the punctuation, so an Arabic page downloads no Latin file until there is Latin text on it. A test checks every string.
+- Until Baloo arrives, Arabic headings are drawn in a bold font the device already has ('Gatta Standby': Segoe UI on Windows, Arial on Apple devices, Noto Naskh on Android). Each is scaled to Baloo's width, height and baseline, so nothing moves when it takes over.
 - Signed amounts are `direction: ltr; unicode-bidi: isolate`, so the sign stays in front in Arabic.
 - The wordmark is drawn (`#g-word`, `#g-gatta`), so it's right before any font loads.
 
