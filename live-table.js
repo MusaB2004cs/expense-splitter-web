@@ -16,7 +16,6 @@
   const { motion, table, sound } = window.Gatta || {};
   if (!motion || !table || typeof ResizeObserver !== 'function') return; // the words are enough
   const { play, fade, arc, ride, wipe, press, reel, lineAt, ease, time, reduced, lite } = motion;
-  const hear = (name) => { if (sound) sound[name](); };
 
   const PAUSE = 280; // ms without a change before coins set off
   const TONES = ['pos', 'owe', 'zero'];
@@ -58,6 +57,7 @@
     let seen = false;   // is it on screen?
 
     const brisk = () => !!host.closest('#app-shell');
+    const hear = (name) => { if (sound && !brisk()) sound[name](); }; // the switch for it is on the home page
     const moves = () => seen && !reduced() && !document.hidden;
 
     /* ---- Numbers: the old one slides up and the new one in ---- */

@@ -276,7 +276,7 @@
       const tool = TOOLS[id];
       const value = stat(id);
       return `
-        <a href="#/tools/${id}" ${animatedAttrs(`hub-card hub-card-${id}`, animate ? i : -1, 50)} data-hub-tool="${id}">
+        <a href="#/tools/${id}" ${animatedAttrs(`hub-card hub-card-${id}`, animate ? i : -1)} data-hub-tool="${id}">
           <span class="hub-card-icon">${tool.icon}</span>
           <span class="hub-card-text">
             <span class="hub-card-title">${t(tool.titleKey)}</span>
@@ -313,7 +313,8 @@
     dashStatsAt = Date.now();
     const user = state.currentUser;
     Promise.allSettled([ledger.list(), budget.summary()]).then(() => {
-      if (state.currentUser === user && isDashboardVisible()) $('dashboard-tools').innerHTML = dashboardCardsHtml();
+      // By id: on a page load the profile is fetched meanwhile, and it's a new object
+      if (state.currentUser && sameId(state.currentUser.id, user.id) && isDashboardVisible()) $('dashboard-tools').innerHTML = dashboardCardsHtml();
     });
   }
 
@@ -366,7 +367,7 @@
     return `
       <div class="view-header hub-tool-header">
         <div>
-          <h2 class="hub-tool-title" tabindex="-1">${t(tool.titleKey)}</h2>
+          <h1 class="hub-tool-title" tabindex="-1">${t(tool.titleKey)}</h1>
           <p class="view-subtitle">${subtitle}</p>
         </div>
         ${actionHtml}
@@ -553,7 +554,7 @@
           ${cents(last) ? `<span class="hub-muted nowrap">${escapeHtml(t('lastMonthLabel', { amount: fmtAmount(last) }))}</span>` : ''}
         </div>
       </div>
-      <div class="tab-panel-header hub-list-header"><h3>${escapeHtml(t('qattatListTitle', { month: monthName(s.month) }))}</h3></div>
+      <div class="tab-panel-header hub-list-header"><h2>${escapeHtml(t('qattatListTitle', { month: monthName(s.month) }))}</h2></div>
       ${list}`;
   }
 
@@ -595,18 +596,18 @@
       ? `<div class="groups-grid">${groups.map((g, i) => `
           <button type="button" ${rows('group-card hub-pick-card', i)} data-action="hub-open-group" data-group-id="${escapeHtml(g.id)}">
             <span class="group-card-name">${bdi(localizedField(g.name))}</span>
-            <span class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></span>
+            <span class="group-card-members">${tableArt(g.member_count)}<span>${countLabel('memberCount', g.member_count)}</span></span>
           </button>`).join('')}</div>`
       : renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
         `<button type="button" class="btn btn-primary" data-action="hub-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
     return `
       <div class="view-header hub-tool-header">
         <div>
-          <h2 class="hub-tool-title" tabindex="-1">${t(TOOLS[id].titleKey)}</h2>
+          <h1 class="hub-tool-title" tabindex="-1">${t(TOOLS[id].titleKey)}</h1>
           <p class="view-subtitle">${t(TOOLS[id].pickKey)}</p>
         </div>
       </div>
-      <div class="tab-panel-header"><h3>${t('pickGroupTitle')}</h3></div>
+      <div class="tab-panel-header"><h2>${t('pickGroupTitle')}</h2></div>
       ${body}`;
   }
 

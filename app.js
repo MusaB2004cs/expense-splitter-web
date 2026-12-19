@@ -82,6 +82,8 @@ const translations = {
     summaryStatePos: 'لك',
     summaryStateNeg: 'عليك',
     summaryStateZero: 'خالص',
+    summaryStateEven: 'لك قد ما عليك',
+    groupFresh: 'بدون مصاريف للحين',
     youAreOwedLabel: 'لك',
     youOweLabel: 'عليك',
     getsBackLabel: 'له',
@@ -135,13 +137,13 @@ const translations = {
     errForbidden: 'ما عندك صلاحية لهذا',
     errNotFound: 'اللي تدوّر عليه ما عاد موجود، يمكن انحذف',
     createdByYouSuffix: '(أنت)',
+    seatYou: 'أنت',
     errNetwork: 'ما قدرنا نتصل بالسيرفر، تأكد إن الـ API شغّال.',
     errSession: 'انتهت جلستك، سجّل دخولك مرة ثانية.',
     errGeneric: 'صار خطأ، جرّب مرة ثانية.',
 
     closeLabel: 'إغلاق',
     toggleThemeLabel: 'تبديل الوضع الليلي',
-    switchLangLabel: 'غيّر اللغة للإنجليزي',
     phName: 'سارة أحمد',
     phGroupName: 'رحلة جدة',
     phGroupDesc: 'السكن والأكل والبنزين',
@@ -619,6 +621,8 @@ const translations = {
     summaryStatePos: "You're owed",
     summaryStateNeg: 'You owe',
     summaryStateZero: 'All settled',
+    summaryStateEven: 'It evens out',
+    groupFresh: 'No expenses yet',
     youAreOwedLabel: 'owed to you',
     youOweLabel: 'you owe',
     getsBackLabel: 'gets back',
@@ -672,13 +676,13 @@ const translations = {
     errForbidden: "You don't have permission to do that",
     errNotFound: "We couldn't find that group or item",
     createdByYouSuffix: '(you)',
+    seatYou: 'You',
     errNetwork: 'Cannot reach the server. Make sure the API is running.',
     errSession: 'Your session expired. Please sign in again.',
     errGeneric: 'Something went wrong. Please try again.',
 
     closeLabel: 'Close',
     toggleThemeLabel: 'Toggle dark mode',
-    switchLangLabel: 'Switch to Arabic',
     phName: 'Sara Ahmed',
     phGroupName: 'Trip to Jeddah',
     phGroupDesc: 'Travel and accommodation costs',
@@ -1108,7 +1112,7 @@ const GUEST_EMAIL = 'guest@gatta.demo';
 const GUEST_PASSWORD = 'guest12345';
 const GUEST_NAME = 'ضيف';
 
-const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme' };
+const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped' };
 const LEGACY_STORAGE_KEYS = ['gatta_user_id']; // left over from the mock-data build
 
 /* localStorage can throw (private mode, disabled storage) — never let that crash the app */
@@ -1360,8 +1364,10 @@ const api = {
       const group = normalizeGroup(raw);
       group.my_balance = null; // null = unknown (shown as "—"), never a misleading 0
       try {
-        const mine = (await api.getBalances(raw.id)).find((b) => sameId(b.user_id, userId));
+        const balances = await api.getBalances(raw.id);
+        const mine = balances.find((b) => sameId(b.user_id, userId));
         group.my_balance = mine ? mine.balance : 0;
+        group.fresh = balances.every((b) => !b.paid && !b.owed); // nobody has paid anything yet: new, not settled
       } catch (e) {
         if (e.message === 'errSession') throw e;
       }
@@ -1691,10 +1697,20 @@ const ICONS = {
   users: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
 };
 
-/** class + staggered entrance animation; pass index < 0 to skip the animation. */
-function animatedAttrs(baseClass, index, step = 40) {
-  if (index < 0) return `class="${baseClass}"`;
-  return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 10) * step}ms"`;
+/** class + staggered entrance; pass index < 0 to skip it. A whole list has arrived within 300 ms, however long it is. */
+function animatedAttrs(baseClass, index) {
+  if (index < 0 || state.calm) return `class="${baseClass}"`;
+  return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 4) * 15}ms"`;
+}
+
+/** A group from above: a seat for each member (eight at most), yours at the front in the colour of your balance. */
+function tableArt(count, tone = '') {
+  const n = Math.min(Math.max(count, 1), 8);
+  const seats = Array.from({ length: n }, (_, i) => {
+    const a = Math.PI * (0.5 + (2 * i) / n);
+    return `<circle${i ? '' : ' class="is-you"'} cx="${(32 + 27 * Math.cos(a)).toFixed(1)}" cy="${(17 + 12.5 * Math.sin(a)).toFixed(1)}" r="3.5"/>`;
+  }).join('');
+  return `<svg class="table-art${tone && ' is-' + tone}" viewBox="0 0 64 34" aria-hidden="true" focusable="false"><ellipse cx="32" cy="17" rx="20" ry="8.4"/><path d="M16 17h32"/>${seats}</svg>`;
 }
 
 /** The intro's box, open and empty: the picture for "nothing here yet". */
@@ -1747,11 +1763,12 @@ function ticketTone(tr, me) {
   return sameId(tr.from, me) ? ' is-out' : sameId(tr.to, me) ? ' is-in' : '';
 }
 
-/** A transfer as a ticket: from → to on the main part, the amount (and an optional action) on the stub. */
+/** A transfer as a ticket: from → to on the main part, the amount (and an optional action) on the stub. In a list it
+    carries its payer, so pointing at it picks them out at the group's table. */
 function renderTransferTicket(tr, { tag = 'div', index = -1, stubEnd = '' } = {}) {
   const me = state.currentUser ? state.currentUser.id : null;
   return `
-    <${tag} ${animatedAttrs('ticket' + ticketTone(tr, me), index, 60)}>
+    <${tag} ${animatedAttrs('ticket' + ticketTone(tr, me), index)}${index < 0 ? '' : ` data-member-id="${escapeHtml(tr.from)}"`}>
       <div class="ticket-main">
         <div class="ticket-route">
           ${ticketParty('ticketFrom', tr.fromName, sameId(tr.from, me), false)}
@@ -2154,6 +2171,7 @@ function resetAppState() {
   });
   state.dashboardRequest++;
   state.groupVersion++;
+  dropGroupTable();
   $('dashboard-content').innerHTML = '';
   $('group-detail-content').innerHTML = '';
   if (window.QuickCalc) window.QuickCalc.clear(); // the calculator was used signed in
@@ -2209,6 +2227,7 @@ function setLang(lang) {
     if (state.groups) renderDashboard(state.groups, { animate: false });
     else loadDashboard();
   } else if (state.currentGroupData) {
+    state.calm = true;
     renderGroupDetail();
   } else if (state.currentGroupId) {
     loadGroup(state.currentGroupId);
@@ -2267,7 +2286,7 @@ function parseRoute() {
 function updateHistory(mode, route) {
   if (mode !== 'push' && mode !== 'replace') return;
   let hash = '#/dashboard';
-  if (route.view === 'group') hash = '#/group/' + encodeURIComponent(route.id);
+  if (route.view === 'group') hash = groupHref(route.id);
   else if (route.view === 'tool') hash = '#/tools/' + route.id;
   // Absolute path keeps this working even if a <base href> is ever added
   history[mode === 'push' ? 'pushState' : 'replaceState'](route, '', location.pathname + location.search + hash);
@@ -2278,6 +2297,15 @@ function showView(view) {
   $('view-group').classList.toggle('hidden', view !== 'group');
   $('view-tool').classList.toggle('hidden', view !== 'tool');
   window.scrollTo(0, 0);
+  state.calm = false;
+  if (view !== 'group') dropGroupTable();
+  if (view === 'dashboard') focusTitle($('dash-groups-title'));
+}
+
+/** In a new view the title takes the focus, unless something on screen still has it. */
+function focusTitle(title) {
+  const active = document.activeElement;
+  if (title && (!active || active === document.body || !active.offsetParent)) title.focus({ preventScroll: true });
 }
 
 function goToDashboard(historyMode) {
@@ -2395,8 +2423,10 @@ function renderBalanceSummary(groups, animate) {
     else if (cents < 0) { oweCents -= cents; oweGroups++; }
   });
   const tone = balanceState((owedCents - oweCents) / 100);
-  const pill = { pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateZero' }[tone];
-  const pillDot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
+  const settled = !owedCents && !oweCents;
+  const pill = settled
+    ? known.some((g) => !g.fresh) && `<span class="ink-pill ink-stamp">${t('summaryStateZero')}</span>` // nothing to stamp before the first expense
+    : `<span class="ink-pill is-${tone}">${tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : ''}${t({ pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateEven' }[tone])}</span>`;
   // The beam: what you're owed against what you owe (its labels and figures are the tiles beside it)
   const beam = owedCents || oweCents
     ? `<div class="dash-beam" aria-hidden="true">${owedCents ? `<span class="dash-beam-pos" style="flex-grow:${owedCents}"></span>` : ''}${oweCents ? `<span class="dash-beam-owe" style="flex-grow:${oweCents}"></span>` : ''}</div>`
@@ -2413,8 +2443,8 @@ function renderBalanceSummary(groups, animate) {
     <section class="dash-summary${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
       <div class="dash-summary-main ink-surface">
         <div class="dash-summary-head">
-          <h3 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h3>
-          <span class="ink-pill${tone === 'zero' ? ' ink-stamp' : ' is-' + tone}">${pillDot}${t(pill)}</span>
+          <h2 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h2>
+          ${pill || ''}
         </div>
         <p class="dash-summary-amount">${amountHtml((owedCents - oweCents) / 100)}</p>
         <p class="dash-summary-note">${escapeHtml(t('summaryNote', { groups: countLabel('groupCount', known.length) }))}</p>
@@ -2425,15 +2455,20 @@ function renderBalanceSummary(groups, animate) {
     </section>`;
 }
 
-/* A group as a ticket: the group on the main part, your balance on the stub (tinted by its state):
-   a pulse while you owe, a stamp once you're settled. */
+/* A group as a ticket: the group and its table on the main part, your balance on the stub (tinted by its state), a stamp once
+   you're settled. The link covers all of it, so a group opens in a new tab like any other page. */
+const groupHref = (id) => '#/group/' + encodeURIComponent(id);
+
 function renderGroupCard(g, index) {
   const known = g.my_balance != null;
   const tone = known ? balanceState(g.my_balance) : '';
   const status = known ? balanceStatus(g.my_balance, true) : { cls: 'balance-zero', label: '' };
   const desc = localizedField(g.description);
+  const id = escapeHtml(g.id);
   let stub;
-  if (tone === 'zero') {
+  if (g.fresh) {
+    stub = `<span class="balance-label">${t('groupFresh')}</span>`;
+  } else if (tone === 'zero') {
     stub = `<span class="stamp">${t('stampSettled')}</span>`;
   } else {
     const dot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
@@ -2441,33 +2476,35 @@ function renderGroupCard(g, index) {
         <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>`;
   }
   return `
-    <article ${animatedAttrs('group-card group-ticket ticket' + (tone ? ' is-' + tone : ''), index, 50)} tabindex="0" role="link" data-action="open-group" data-group-id="${escapeHtml(g.id)}">
+    <article ${animatedAttrs('group-card group-ticket ticket' + (tone ? ' is-' + tone : ''), index)}>
       <div class="ticket-main">
         <div class="group-card-top">
-          <h3 class="group-card-name">${bdi(localizedField(g.name))}</h3>
+          <h2 class="group-card-name" id="group-name-${id}">${bdi(localizedField(g.name))}</h2>
           ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
         </div>
         ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
-        <div class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></div>
+        <div class="group-card-members">${tableArt(g.member_count, tone)}<span>${countLabel('memberCount', g.member_count)}</span></div>
       </div>
-      <div class="ticket-stub group-card-balance">
+      <div class="ticket-stub group-card-balance" id="group-balance-${id}">
         ${stub}
       </div>
+      <a class="group-card-link" href="${escapeHtml(groupHref(g.id))}" data-group-id="${id}" aria-labelledby="group-name-${id}" aria-describedby="group-balance-${id}"></a>
     </article>`;
 }
 
+/** A click meant for this tab: one with Ctrl, Cmd or Shift is the browser's. */
+const plainClick = (e) => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0);
+
 $('dashboard-content').addEventListener('click', (e) => {
-  const card = e.target.closest('[data-action="open-group"]');
-  if (card) return goToGroup(card.dataset.groupId, 'push');
+  const link = e.target.closest('.group-card-link');
+  if (link) {
+    if (!plainClick(e)) return undefined;
+    e.preventDefault();
+    return goToGroup(link.dataset.groupId, 'push');
+  }
   if (e.target.closest('[data-action="open-new-group"]')) return openModal('modal-new-group');
   if (e.target.closest('[data-action="retry-dashboard"]')) return loadDashboard();
-});
-$('dashboard-content').addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  const card = e.target.closest('[data-action="open-group"]');
-  if (!card || e.target !== card) return;
-  e.preventDefault();
-  goToGroup(card.dataset.groupId, 'push');
+  return undefined;
 });
 
 $('btn-new-group').addEventListener('click', () => openModal('modal-new-group'));
@@ -2504,14 +2541,19 @@ const TABS = [
 async function loadGroup(groupId, { silent = false } = {}) {
   const content = $('group-detail-content');
   const keepContent = silent && state.currentGroupData && sameId(state.currentGroupData.id, groupId);
-  if (!keepContent) content.innerHTML = renderSpinner();
+  if (!keepContent) {
+    const known = (state.groups || []).find((g) => sameId(g.id, groupId));
+    content.innerHTML = (known ? renderGroupHeader(known) : '') + renderSpinner();
+  }
   try {
     const group = await api.getGroupDetail(groupId);
     if (!sameId(state.currentGroupId, groupId)) return false; // user navigated away
     state.currentGroupData = group;
     state.tabCache = {};
     state.groupVersion++;
+    state.calm = !!keepContent; // a refresh doesn't replay the entrances
     renderGroupDetail();
+    if (!keepContent) focusTitle(content.querySelector('.group-detail-title'));
     return true;
   } catch (err) {
     if (!sameId(state.currentGroupId, groupId) || err.message === 'errSession') return false;
@@ -2521,38 +2563,48 @@ async function loadGroup(groupId, { silent = false } = {}) {
   }
 }
 
+/** The top of a group's page. Without `expenses` (the dashboard's copy, while the group loads) the sums are still to come. */
+function renderGroupHeader(g) {
+  const isCreator = sameId(g.created_by, state.currentUser.id);
+  const desc = localizedField(g.description);
+  const wait = '<span class="stat-wait" aria-hidden="true"></span>';
+  const total = g.expenses && g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0) / 100; // summed in halalas: no float drift
+  const people = g.expenses ? g.members.length : g.member_count;
+  return `
+    <div class="group-detail-header">
+      <div class="group-detail-info">
+        <h1 class="group-detail-title" tabindex="-1">${bdi(localizedField(g.name))}</h1>
+        ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
+        ${isCreator ? `<div class="group-detail-meta"><span class="badge badge-creator">${t('creatorBadge')}</span></div>` : ''}
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm btn-refresh" data-action="refresh-group" aria-label="${escapeHtml(t('refresh'))}"${g.expenses ? '' : ' disabled'}>
+        ${ICONS.refresh}<span class="btn-label">${t('refresh')}</span>
+      </button>
+      <dl class="group-stats">
+        <div class="group-stat group-stat-ink ink-surface"><dt>${t('totalSpent')}</dt><dd>${g.expenses ? amountHtml(total) : wait}</dd></div>
+        <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses ? g.expenses.length : wait}</dd></div>
+        <div class="group-stat group-stat-members"><dt>${t('tabMembers')}</dt><dd>${people}${tableArt(people)}</dd></div>
+      </dl>
+    </div>`;
+}
+
 function renderGroupDetail() {
   const g = state.currentGroupData;
   const content = $('group-detail-content');
   if (!g || !content || !state.currentUser) return;
-  const isCreator = sameId(g.created_by, state.currentUser.id);
-  const desc = localizedField(g.description);
-  const totalCents = g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0); // integer maths: no float drift
-  const faces = g.members.slice(0, 4).map((m) => renderAvatar(localizedName(m), sameId(m.id, state.currentUser.id))).join('');
-  const moreFaces = g.members.length > 4 ? `<span class="avatar-circle facepile-more">+${g.members.length - 4}</span>` : '';
+  // Everything is drawn again: whoever was on a button or a tab stays on it
+  const active = document.activeElement;
+  const back = content.contains(active) && (active.dataset.action ? `[data-action="${active.dataset.action}"]` : '.tab-btn.active');
 
   content.innerHTML = `
-    <div class="group-detail-header">
-      <div class="group-detail-info">
-        <h2 class="group-detail-title">${bdi(localizedField(g.name))}</h2>
-        ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
-        ${isCreator ? `<div class="group-detail-meta"><span class="badge badge-creator">${t('creatorBadge')}</span></div>` : ''}
-      </div>
-      <button type="button" class="btn btn-ghost btn-sm btn-refresh" data-action="refresh-group" aria-label="${escapeHtml(t('refresh'))}">
-        ${ICONS.refresh}<span class="btn-label">${t('refresh')}</span>
-      </button>
-      <dl class="group-stats">
-        <div class="group-stat group-stat-ink ink-surface"><dt>${t('totalSpent')}</dt><dd>${amountHtml(totalCents / 100)}</dd></div>
-        <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses.length}</dd></div>
-        <div class="group-stat group-stat-members"><dt>${t('tabMembers')}</dt><dd>${g.members.length}<span class="facepile" aria-hidden="true">${faces}${moreFaces}</span></dd></div>
-      </dl>
-    </div>
-    ${renderGroupGuide(g, isCreator)}
+    ${renderGroupHeader(g)}
+    ${renderGroupGuide(g, sameId(g.created_by, state.currentUser.id))}
     <div class="tabs-nav" role="tablist">${TABS.map(renderTabButton).join('')}</div>
     <div id="tab-panel" role="tabpanel"></div>`;
 
   revealActiveTab();
   renderTabPanel();
+  if (back) (content.querySelector(back) || content.querySelector('.tab-btn.active')).focus({ preventScroll: true });
 }
 
 /* Until a group has friends and a first expense, a guide sits above the tabs: three steps, the next
@@ -2576,7 +2628,7 @@ function renderGroupGuide(g, isCreator) {
       </li>`;
   return `
     <section class="group-guide stagger-in" aria-labelledby="group-guide-title">
-      <h3 class="group-guide-title" id="group-guide-title">${t('guideTitle')}</h3>
+      <h2 class="group-guide-title" id="group-guide-title">${t('guideTitle')}</h2>
       <ol class="guide-steps">
         ${step(1, hasFriends, 'guideStep1', isCreator ? 'guideStep1Desc' : 'guideStep1Wait', isCreator ? button('open-add-member', 'addMemberBtn', current === 1) : '')}
         ${step(2, hasExpense, 'guideStep2', 'guideStep2Desc', button('open-add-expense', 'addExpenseBtn', current === 2))}
@@ -2605,6 +2657,7 @@ function renderTabButton(tab) {
 function selectTab(tabId, { focus = false } = {}) {
   if (!TABS.some((tab) => tab.id === tabId)) return;
   state.currentTab = tabId;
+  state.calm = false;
   document.querySelectorAll('#group-detail-content .tab-btn').forEach((btn) => {
     const active = btn.dataset.tab === tabId;
     btn.classList.toggle('active', active);
@@ -2619,7 +2672,7 @@ function selectTab(tabId, { focus = false } = {}) {
 }
 
 function panelHeader(titleKey, actionHtml = '') {
-  return `<div class="tab-panel-header"><h3>${t(titleKey)}</h3>${actionHtml}</div>`;
+  return `<div class="tab-panel-header"><h2>${t(titleKey)}</h2>${actionHtml}</div>`;
 }
 
 function renderTabPanel() {
@@ -2685,25 +2738,121 @@ function renderExpensesTab(g) {
     </div>`;
 }
 
+/* ---- The group's table (live-table.js): balances and transfers as a picture beside the list that says them. The two
+   tabs share one, so going from one to the other only adds or lifts the arcs, and after a transfer the figures roll
+   on the same table. It shows what the list has already fetched, nothing more. ---- */
+let groupTable = null; // { id, host, picture, order }
+
+function dropGroupTable() {
+  if (groupTable) groupTable.picture.stop();
+  groupTable = null;
+}
+
+/** This group's table, or null where there is nothing to draw yet or the browser can't draw it. */
+function groupTableHost(g) {
+  const { liveTable, table } = window.Gatta || {};
+  if (!liveTable || !table || !g.expenses.length) return null;
+  if (!groupTable || !sameId(groupTable.id, g.id)) {
+    dropGroupTable();
+    const host = document.createElement('div');
+    host.className = 'table live-table group-table';
+    host.setAttribute('aria-hidden', 'true');
+    groupTable = { id: g.id, host, picture: liveTable(host, { compact: true }), order: null };
+  }
+  return groupTable.host;
+}
+
+/** The part of a name that fits under a seat: the first word, or two for names like «عبد الله» and «أبو فهد». */
+function seatName(name) {
+  const words = String(name || '').trim().split(/\s+/);
+  return /^(عبد|أبو|ابو|أم|ام|ابن|بن|بنت|آل|abd|abdul|abdel|abu|um|umm|bin|al)$/i.test(words[0]) && words[1] ? words[0] + ' ' + words[1] : words[0];
+}
+
+/** «خالصين» is pressed once: the first time a group is seen settled. After that it's simply on the table, until something new is owed. */
+function wasStamped(id, even) {
+  let ids = null;
+  try { ids = JSON.parse(storage.get(STORAGE_KEYS.stamped)); } catch (_) { /* not ours: start over */ }
+  if (!Array.isArray(ids)) ids = [];
+  const had = ids.some((x) => sameId(x, id));
+  if (had !== even) storage.set(STORAGE_KEYS.stamped, JSON.stringify(even ? [...ids.slice(-199), id] : ids.filter((x) => !sameId(x, id))));
+  return had;
+}
+
+/** Seats the group and shows `balances` or `transfers`, whichever the open tab has (neither: they are still loading). */
+function drawGroupTable(g, { balances, transfers } = {}) {
+  const { table } = window.Gatta;
+  const me = state.currentUser.id;
+  const members = g.members.filter((m) => !sameId(m.id, me));
+  const you = g.members.find((m) => sameId(m.id, me));
+  if (you) members.splice(Math.min(2, Math.floor(g.members.length / 2)), 0, you); // you sit near the front, everyone else in the group's order
+  const at = (id) => members.findIndex((m) => sameId(m.id, id));
+
+  const paid = members.map(() => 0);
+  g.expenses.forEach((e) => { if (at(e.paid_by) >= 0) paid[at(e.paid_by)] += toCents(e.amount); });
+  const most = Math.max(...paid, 1);
+
+  const cents = members.map(() => 0); // above zero: still to get back
+  if (balances) balances.forEach((b) => { if (at(b.user_id) >= 0) cents[at(b.user_id)] = toCents(b.balance); });
+  const moves = (transfers || []).map((tr) => ({ from: at(tr.from), to: at(tr.to), cents: toCents(tr.amount) })).filter((tr) => tr.from >= 0 && tr.to >= 0);
+  moves.forEach((tr) => { cents[tr.from] -= tr.cents; cents[tr.to] += tr.cents; });
+
+  const known = !!(balances || transfers);
+  const even = known && cents.every((c) => c === 0);
+  const names = members.map((m) => seatName(localizedName(m)));
+  groupTable.order = members.map((m) => String(m.id));
+  groupTable.picture.show({
+    people: members.map((m, i) => {
+      const name = localizedName(m);
+      return {
+        name: m === you ? t('seatYou') : names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : name, // two with the same first name: the whole name
+        initial: initials(name),
+        you: m === you,
+        coins: paid[i] ? Math.max(1, Math.round((6 * paid[i]) / most)) : 0,
+        ...(known && { amount: (cents[i] > 0 ? '+' : cents[i] < 0 ? '−' : '') + table.short(cents[i] / 100), tone: balanceState(cents[i] / 100) }),
+      };
+    }),
+    others: t('qcOthers'),
+    full: true,
+    transfers: moves.map((tr) => ({ from: tr.from, to: tr.to, amount: table.short(tr.cents / 100) })),
+    even,
+    quiet: known && wasStamped(g.id, even) && even,
+  });
+}
+
+/* Pointing at someone in the list picks them out at the table */
+$('group-detail-content').addEventListener('pointerover', (e) => {
+  if (!groupTable || !groupTable.order || e.pointerType !== 'mouse') return;
+  const row = e.target.closest('[data-member-id]');
+  groupTable.picture.point(row ? groupTable.order.indexOf(row.dataset.memberId) : -1);
+});
+
 /* ---- Balances & settlements (fetched on demand, cached per group version) ---- */
 const ASYNC_TABS = {
-  balances: { titleKey: 'tabBalances', load: (id) => api.getBalances(id), render: renderBalances },
-  settlements: { titleKey: 'tabSettlements', load: (id) => api.getSettlements(id), render: renderSettlements },
+  balances: { titleKey: 'tabBalances', load: (id) => api.getBalances(id), render: renderBalances, picture: (balances) => ({ balances }) },
+  settlements: { titleKey: 'tabSettlements', load: (id) => api.getSettlements(id), render: renderSettlements, picture: (transfers) => ({ transfers }) },
 };
 
 async function loadAsyncTab(tab) {
   const config = ASYNC_TABS[tab];
-  const panel = $('tab-panel');
-  if (!config || !panel) return;
+  if (!config || !$('tab-panel')) return;
+  const g = state.currentGroupData;
   const header = panelHeader(config.titleKey, config.action ? config.action() : '');
+  const host = config.picture ? groupTableHost(g) : null;
+  const fill = (body) => {
+    const panel = $('tab-panel');
+    panel.innerHTML = header + (host ? `<div class="tab-split"><div>${body}</div></div>` : body);
+    if (host) panel.lastElementChild.prepend(host);
+  };
+  const draw = (data) => {
+    fill(config.render(data));
+    if (host) drawGroupTable(g, config.picture(data));
+  };
 
   const cached = state.tabCache[tab];
-  if (cached) {
-    panel.innerHTML = header + config.render(cached);
-    return;
-  }
+  if (cached) return draw(cached);
 
-  panel.innerHTML = header + renderSpinner();
+  fill(renderSpinner());
+  if (host && !groupTable.order) drawGroupTable(g); // everybody is seated while the figures load
   const groupId = state.currentGroupId;
   const version = state.groupVersion;
   const stillRelevant = () => state.groupVersion === version && state.currentTab === tab && $('tab-panel');
@@ -2711,7 +2860,7 @@ async function loadAsyncTab(tab) {
     const data = await config.load(groupId);
     if (!stillRelevant()) return;
     state.tabCache[tab] = data;
-    $('tab-panel').innerHTML = header + config.render(data);
+    draw(data);
   } catch (err) {
     if (!stillRelevant() || err.message === 'errSession') return;
     $('tab-panel').innerHTML = header + renderErrorState('retry-tab', err);
@@ -2719,20 +2868,20 @@ async function loadAsyncTab(tab) {
 }
 
 function renderBalances(balances) {
-  if (!balances.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
+  if (balances.every((b) => !b.paid && !b.owed)) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
   const maxCents = Math.max(...balances.map((b) => Math.abs(toCents(b.balance))));
   const rows = balances.map((b, i) => {
     const isYou = sameId(b.user_id, state.currentUser.id);
     const status = balanceStatus(b.balance, isYou); // "you owe" only on your own row
     const name = localizedName(b);
     return `
-      <div ${animatedAttrs('list-row list-row-meter', i)}>
+      <div ${animatedAttrs('list-row list-row-meter', i)} data-member-id="${escapeHtml(b.user_id)}">
         <div class="list-row-main">
           ${renderAvatar(name, isYou)}
           <div class="list-row-text">
             <div class="list-row-name">${bdi(name)}${renderYouTag(isYou)}</div>
             <div class="list-row-sub">
-              <span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span> ·
+              <span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)} ·</span>
               <span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>
             </div>
           </div>
@@ -2758,11 +2907,12 @@ function renderSettlements(transfers) {
   return `<ol class="ticket-grid">${items}</ol>`;
 }
 
-/** No transfers left: the pot gets stamped */
+/** No transfers left. The stamp is on the group's table beside this, or here when there is no table to press it on. */
 function renderSettledState() {
+  if (!state.currentGroupData.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
   return `
     <div class="empty-state settled-state">
-      <span class="stamp stamp-lg stamp-in" aria-hidden="true">${t('stampSettled')}</span>
+      ${groupTable ? '' : `<span class="stamp stamp-lg" aria-hidden="true">${t('stampAllSettled')}</span>`}
       <h3>${t('allSettledTitle')}</h3>
       <p>${t('allSettledDesc')}</p>
     </div>`;
@@ -2771,6 +2921,7 @@ function renderSettledState() {
 /* ---- Group detail interactions ---- */
 async function refreshGroup(btn) {
   if (btn.disabled) return;
+  const focused = document.activeElement === btn; // a disabled button loses the focus
   btn.disabled = true;
   btn.classList.add('is-loading');
   const ok = await loadGroup(state.currentGroupId, { silent: true });
@@ -2780,6 +2931,8 @@ async function refreshGroup(btn) {
     btn.disabled = false;
     btn.classList.remove('is-loading');
   }
+  const again = $('group-detail-content').querySelector('[data-action="refresh-group"]'); // a new one, if the page was drawn again
+  if (focused && again && document.activeElement === document.body) again.focus({ preventScroll: true });
 }
 
 $('group-detail-content').addEventListener('click', (e) => {
@@ -2888,7 +3041,7 @@ function renderSplitVisual(show) {
   const shown = ordered.slice(0, 8);
   el.innerHTML = shown.map((m, i) => {
     const isPayer = m === payer;
-    return `<span class="split-chip${isPayer ? ' is-payer' : ''}" style="animation-delay:${i * 30}ms">${renderAvatar(localizedName(m), sameId(m.id, me))}${isPayer ? `<span class="split-chip-tag">${t('paidWord')}</span>` : ''}</span>`;
+    return `<span class="split-chip${isPayer ? ' is-payer' : ''}" style="animation-delay:${Math.min(i, 4) * 15}ms">${renderAvatar(localizedName(m), sameId(m.id, me))}${isPayer ? `<span class="split-chip-tag">${t('paidWord')}</span>` : ''}</span>`;
   }).join('') + (ordered.length > shown.length ? `<span class="split-chip split-chip-more">+${ordered.length - shown.length}</span>` : '');
   el.hidden = false;
 }
@@ -2931,6 +3084,18 @@ function openSettleModal(index) {
   renderSettleDescription();
 }
 
+/** Waits `ms`, or until the visitor taps or presses something. */
+const pause = (ms) => new Promise((resolve) => {
+  const inputs = ['pointerdown', 'keydown'];
+  const go = () => {
+    clearTimeout(timer);
+    inputs.forEach((type) => removeEventListener(type, go, true));
+    resolve();
+  };
+  const timer = setTimeout(go, ms);
+  inputs.forEach((type) => addEventListener(type, go, true));
+});
+
 $('btn-confirm-settle').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
   const tr = state.pendingSettlement;
@@ -2943,14 +3108,14 @@ $('btn-confirm-settle').addEventListener('click', async (e) => {
     if (err.message !== 'errSession') setFormError('settle-error', errorKey(err));
     return;
   }
-  // Recorded: the ticket gets stamped before the dialog closes (at once with reduced motion).
+  // Recorded: the ticket gets stamped before the dialog closes (at once with reduced motion, or on the next tap or key).
   // pendingSettlement is cleared and the button held, so the moment can't record it twice.
   state.pendingSettlement = null;
   const ticket = document.querySelector('#settle-ticket .ticket');
   if (ticket && !prefersReducedMotion() && isModalOpen('modal-settle')) {
     btn.disabled = true;
     ticket.insertAdjacentHTML('beforeend', `<span class="stamp stamp-lg stamp-in ticket-stamp">${escapeHtml(t('stampSettled'))}</span>`);
-    await new Promise((resolve) => setTimeout(resolve, 760));
+    await pause(520);
     btn.disabled = false;
   }
   closeModal('modal-settle');

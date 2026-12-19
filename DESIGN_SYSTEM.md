@@ -84,7 +84,7 @@ Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dr
 Rules:
 1. Only `transform` and `opacity` animate, so nothing is laid out or painted again while it moves. An arc is drawn with them too: a window slides over the finished line (`wipe`).
 2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished.
-3. Signed-in screens: 300 ms at most, only loading indicators loop, and nothing blocks a tap. The exception is settling up: the «خالص» stamp and its coins take 480 ms.
+3. Signed-in screens: 300 ms at most, a whole list included, only loading indicators loop, and nothing blocks a tap. The exception is settling up: «خالصين» takes 560 ms to press, once for each group.
 4. Scroll scenes follow the visitor's own scrolling. Nothing is pinned, snapped or scrolled for them. Browsers without scroll timelines play a scene once, when it comes into view.
 5. Loops stop while they are off screen (`Gatta.motion.rest`), and decoration never loops for more than 5 seconds: the coins in the box jump when it lands, when it comes back into view and when a mouse passes over it. In a background tab everything pauses.
 6. Nothing is measured or built while the visitor scrolls, and there is no scroll listener that does work. What has to happen at a moment of a scene (a sound, the stamp) is a *mark*: a line on the screen that the browser watches.
@@ -172,6 +172,19 @@ The hero keeps a free seat. The sign-in dialog is that seat: four friends are at
 - The three steps of a password reset are sewn together with a running stitch, in teal as far as you have got. Under the six boxes of the code a Sadu band is woven, one piece for each digit. Each piece is a window that slides one way while its band slides the other, so the pattern stands still and only `transform` moves.
 - A button that was busy gets the focus back if nothing else took it.
 
+## Signed in
+
+These screens are for daily use, so the table is there for a glance and never in the way.
+
+- **A group from above** (`tableArt`) is on its card, in its header and wherever a group is picked: a seat for each member, eight at most, yours filled in the colour of your balance.
+- **The group's table** (`live-table.js`) stands beside Balances and «مين يحوّل لمين», or above them on phones. It draws what the list has already fetched. The two tabs share one table, so going from one to the other only adds or lifts the arcs. You sit near the front. Pointing at a row or a ticket picks that person out.
+- **«خالصين» is pressed once for each group** and then simply stays on its table. It's lifted as soon as somebody owes something again (`gatta_stamped` in `localStorage`). A group without expenses is new, not settled, so it gets no stamp.
+- A group's card is one link over the whole ticket. Its name and its balance are what a screen reader says, and it opens in a new tab like any link.
+- A page that opens puts the focus on its title, the only `h1` in view. A group's title is there at once, from what the dashboard knew, while the sums load.
+- A refresh or a change of language draws the page again without replaying anything (`state.calm`), and the focus stays where it was.
+- After a transfer is recorded, its ticket is stamped and the dialog closes by itself after half a second, or at the next tap or key.
+- No sounds here, because their switch is on the home page.
+
 ## The table
 
 ```html
@@ -210,6 +223,7 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Brand | `.brand` with `#g-word` and `#g-gatta` | `role="img"` with the label «قطّة» |
 | Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one is for "nothing here yet" |
 | Coins in front of a person | `Gatta.table.stack(n, place)` | Height is a picture, never the only figure |
+| A group from above | `tableArt(count, tone)` | Beside the number of members, never instead of it |
 | Sadu band | `.sadu` with `fill="url(#g-weave)"` | Dividers and the loader. Never behind text |
 | Loader | `.loader` with `role="status"` | Buttons keep the small `.spinner` |
 | Stamp | `.stamp`, `.stamp-lg`, `.stamp-in` | **Only when the balance really is zero** |

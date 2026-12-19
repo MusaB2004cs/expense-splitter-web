@@ -374,7 +374,9 @@ html[dir="rtl"] .guest-pass-go { transform: scaleX(-1); }
   margin-bottom: var(--space-6);
   flex-wrap: wrap;
 }
-.view-header h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.05rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+/* The title takes the focus when a page opens, so a screen reader starts there. It needs no ring */
+h1[tabindex="-1"]:focus { outline: none; }
+.view-header h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.05rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
 .view-subtitle { color: var(--text-muted); font-size: 0.95rem; }
 
 /* ==========================================================================
@@ -549,10 +551,10 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   pointer-events: none;
   transition: opacity var(--t-ui) var(--ease-out);
 }
-.group-card:focus-visible {
+.group-card:focus-visible,
+.group-card-link:focus-visible {
   outline: var(--focus-stitch);
   outline-offset: 3px;
-  border-color: var(--accent);
 }
 .group-card:active { transform: scale(0.99); transition-duration: var(--t-micro); }
 @media (hover: hover) {
@@ -582,10 +584,18 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
 .group-card-members {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   color: var(--text-muted);
   font-size: 0.82rem;
 }
+/* The group as a table seen from above: a seat for each member, yours filled */
+.table-art { flex-shrink: 0; width: 56px; aspect-ratio: 64 / 34; }
+.table-art ellipse { fill: var(--table); stroke: var(--table-rim); stroke-width: 1.5; }
+.table-art path { stroke: var(--accent-2); stroke-width: 3; stroke-dasharray: 3 2; }
+.table-art circle { fill: var(--surface); stroke: color-mix(in srgb, var(--teal) 70%, var(--surface)); stroke-width: 1.5; }
+.table-art .is-you { fill: var(--teal); stroke: var(--teal); }
+.table-art.is-pos .is-you { fill: var(--viz-pos); stroke: var(--viz-pos); }
+.table-art.is-owe .is-you { fill: var(--viz-owe); stroke: var(--viz-owe); }
 
 .group-card-balance {
   margin-top: auto;
@@ -646,7 +656,8 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
 .group-ticket.is-pos .balance-label { color: var(--positive); }
 .group-ticket .stamp { --stamp-rot: -5deg; font-size: 0.85rem; }
 html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
-.group-card.group-ticket:focus-visible { border-color: transparent; }
+/* The link lies over the whole ticket */
+.group-card-link { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-md); }
 .balance-positive { color: var(--positive); }
 .balance-negative { color: var(--owe); }
 .balance-zero { color: var(--text-muted); }
@@ -786,23 +797,10 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 .group-stat-ink { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); }
 .group-stat-ink dt { color: var(--ink-muted); }
 .group-stat-ink dd { font-size: 1.85rem; color: var(--ink-text); }
-/* The members tile shows who's in: overlapping initials after the count */
 .group-stat-members dd { display: flex; align-items: center; gap: var(--space-3); }
-.facepile { display: inline-flex; padding-inline-start: 6px; isolation: isolate; }
-.facepile .avatar-circle {
-  position: relative;
-  width: 26px;
-  height: 26px;
-  margin-inline-start: -6px;
-  font-size: 0.7rem;
-  box-shadow: 0 0 0 2px var(--surface-2);
-}
-/* The first face stays whole; each later one tucks under the one before it */
-.facepile .avatar-circle:nth-child(1) { z-index: 4; }
-.facepile .avatar-circle:nth-child(2) { z-index: 3; }
-.facepile .avatar-circle:nth-child(3) { z-index: 2; }
-.facepile .avatar-circle:nth-child(4) { z-index: 1; }
-.facepile-more { background: var(--surface); color: var(--text-muted); }
+.group-stat-members .table-art { width: 64px; }
+/* A sum that is on its way */
+.stat-wait { display: inline-block; width: 3.2em; height: 0.62em; border-radius: var(--radius-full); background: currentColor; opacity: 0.18; }
 
 /* A new group walks you through it: add friends, add the first expense, we split it */
 .group-guide {
@@ -848,7 +846,7 @@ html[dir="rtl"] .skeleton-card::after { animation-direction: reverse; }
 }
 .guide-step.is-current .guide-num { border-color: var(--accent); color: var(--accent-text); }
 .guide-step.is-done .guide-num { border-color: var(--positive); background: var(--positive); color: var(--surface); }
-.guide-step.is-done .guide-num svg { animation: stamp-in var(--t-scene) var(--spring-firm) backwards; --stamp-rot: 0deg; }
+.guide-step.is-done .guide-num svg { animation: stamp-in var(--t-ui) var(--spring-firm) backwards; --stamp-rot: 0deg; }
 .guide-step-title { font-weight: 800; color: var(--text); line-height: 1.4; }
 .guide-step-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
 .guide-step.is-done .guide-step-title { color: var(--text-muted); }
@@ -908,7 +906,7 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
   flex-wrap: wrap;
   min-height: var(--control-h-sm);
 }
-.tab-panel-header h3 { font-size: 1.1rem; font-weight: 800; }
+.tab-panel-header h2 { font-size: 1.1rem; font-weight: 800; }
 
 .panel-card {
   background: var(--surface);
@@ -916,6 +914,15 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+}
+
+/* Balances and transfers: the list, and the group's table (live-table.js) beside it. On phones the table comes first */
+.tab-split { display: grid; gap: var(--space-5); }
+.tab-split > * { min-width: 0; }
+.group-table { --tag: 36px; } /* a name and an amount under each seat */
+@media (min-width: 900px) {
+  .tab-split { grid-template-columns: minmax(340px, 4fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
+  .group-table { order: 1; position: sticky; top: calc(70px + var(--space-3)); }
 }
 
 /* Generic list rows (members, expenses, balances, transfers) */
@@ -1130,7 +1137,7 @@ html[lang="en"] .ticket-label { text-transform: uppercase; letter-spacing: 0.08e
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: coin-travel var(--t-ui) var(--ease-out) var(--t-micro) both;
+  animation: coin-travel var(--t-ui) var(--ease-out) 60ms both;
 }
 .ticket-coin::after {
   content: '';
@@ -1206,7 +1213,7 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
 html[lang="en"] .stamp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .stamp-lg { padding: 2px 22px; border-width: 3px; border-radius: 10px; outline-width: 1.5px; outline-offset: 3px; font-size: 1.5rem; }
 html[lang="en"] .stamp-lg { font-size: 1.15rem; }
-.stamp-in { animation: stamp-in var(--t-scene) var(--spring-firm) var(--t-micro) backwards; }
+.stamp-in { animation: stamp-in var(--t-ui) var(--spring-firm) backwards; }
 @keyframes stamp-in {
   0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(1.9); }
   55% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(0.92); }
@@ -1260,6 +1267,7 @@ html[dir="rtl"] .meter.is-owe .meter-fill { border-radius: 0 4px 4px 0; transfor
 @keyframes meter-grow { from { transform: scaleX(0); } }
 /* The meter runs under a balance row's text, the full width of the row */
 .list-row-meter { flex-wrap: wrap; row-gap: var(--space-2); }
+.list-row-meter > .list-row-main { flex-basis: 0; } /* the amount keeps its place at the end; what was paid wraps instead */
 .list-row-meter > .meter { flex: 1 0 100%; margin-top: 2px; }
 
 /* ==========================================================================
@@ -1305,7 +1313,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--border);
 }
-.modal-header h3 { font-size: 1.15rem; font-weight: 800; }
+.modal-header h2 { font-size: 1.15rem; font-weight: 800; }
 .modal-close {
   flex-shrink: 0;
   border: 1px solid var(--border);
@@ -1360,7 +1368,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-4);
-  pointer-events: none;
+  pointer-events: none; /* a message over the header never takes a tap meant for a button */
 }
 
 .toast {
@@ -1378,7 +1386,6 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   font-weight: 700;
   text-align: start;
   box-shadow: var(--shadow-lg);
-  pointer-events: auto;
   animation: toastIn var(--t-ui) var(--spring-soft);
   transition: opacity var(--t-ui) ease, transform var(--t-ui) ease;
 }

@@ -256,9 +256,6 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
 #view-tool { width: 100%; max-width: 860px; margin-inline: auto; }
 
 .hub-tool-header { margin-bottom: var(--space-5); }
-/* Focus moves to the title when a tool opens (screen readers announce it); a heading needs no ring */
-.hub-tool-title:focus,
-.hub-tool-title:focus-visible { outline: none; }
 
 .hub-tabs { max-width: 440px; margin-bottom: var(--space-4); }
 

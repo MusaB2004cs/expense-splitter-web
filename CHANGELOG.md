@@ -4,6 +4,28 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Your groups at the table
+
+The signed-in screens keep their layout and their speed, and the table gives them a picture.
+
+**Added**
+- **The group's table**, beside Balances and «مين يحوّل لمين»: who paid, who is owed, and the transfers running from seat to seat. It shows what the list says, and on phones it's above the list.
+- **«خالصين» is pressed on it when nobody owes anything.** Each group gets that moment once. After that the stamp is simply there, until a new expense lifts it.
+- A small table seen from above on every group's card, with a seat for each member and yours in the colour of your balance.
+
+**Changed**
+- A group's title appears as soon as you open it, while its sums load.
+- A group without expenses says «بدون مصاريف للحين». It used to be stamped «خالص» before anybody had paid anything.
+- A group's card is a real link, so it can be opened in a new tab.
+- Lists arrive within 300 ms, however long they are, and nothing is replayed after a refresh or a change of language.
+- Each page has one main title, and it takes the keyboard focus when the page opens.
+- In Balances, the amounts line up at the end of each row.
+
+**Fixed**
+- The cards of «دفتر الذمة» and «مصاريف قطّاتي هالشهر» stayed without their figures whenever the page was reloaded.
+- Messages at the top of the screen no longer take a tap meant for the button under them.
+- The refresh button keeps the focus.
+
 ### Your seat at the table
 
 Signing in used to be a plain card. Now it's the free seat from the hero: four friends are at the table, and the fifth place takes your initial as you type.

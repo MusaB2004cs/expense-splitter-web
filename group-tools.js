@@ -202,7 +202,7 @@
       <article ${rowAttrs('panel-card gt-poll', i)} data-poll-card="${escapeHtml(p.id)}" aria-labelledby="gt-poll-title-${escapeHtml(p.id)}">
         <header class="gt-poll-head">
           <div class="gt-poll-heading">
-            <h4 class="gt-poll-title" id="gt-poll-title-${escapeHtml(p.id)}">${bdi(p.title)}</h4>
+            <h3 class="gt-poll-title" id="gt-poll-title-${escapeHtml(p.id)}">${bdi(p.title)}</h3>
             <p class="list-row-sub">${meta}</p>
           </div>
           ${badge}

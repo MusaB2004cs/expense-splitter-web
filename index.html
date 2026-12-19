@@ -438,36 +438,24 @@
 
   .app-header-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
 
+  /* The language switch is one button that names the other language */
   .lang-toggle {
     display: inline-flex;
-    align-items: stretch;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-h-sm);
     min-height: var(--control-h-sm);
+    padding: 0 10px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 3px;
-    font-size: 0.76rem;
+    color: var(--text);
+    font-size: 0.84rem;
     font-weight: 800;
     cursor: pointer;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    direction: ltr; /* "AR / EN" reads the same in both languages */
     transition: transform var(--t-ui) var(--ease-out);
   }
-  .lang-toggle-sep { display: none; }
-  .lang-toggle-option {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 7px;
-    border-radius: 9px;
-  }
-  html[lang="ar"] .lang-toggle-option[data-lang="ar"],
-  html[lang="en"] .lang-toggle-option[data-lang="en"] {
-    color: var(--accent-text);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm), 0 0 0 1px var(--accent);
-  }
+  html[lang="ar"] .lang-toggle [data-lang="ar"], html[lang="en"] .lang-toggle [data-lang="en"] { display: none; }
 
   /* Theme toggle: both icons share one cell; the outgoing one turns away as the other turns in */
   .icon-toggle {
@@ -509,20 +497,11 @@
     .home-header .header-signup, .home-header .icon-toggle.sound-toggle { display: none; }
     .menu { display: block; }
   }
-  /* On the home page the language switch is one button that names the other language */
-  .lang-one { min-width: var(--control-h-sm); justify-content: center; align-items: center; padding: 0 10px; font-size: 0.84rem; letter-spacing: 0; color: var(--text); }
-  .lang-one .lang-toggle-option { padding: 0; }
-  html[lang="ar"] .lang-one [data-lang="ar"], html[lang="en"] .lang-one [data-lang="en"] { display: none; }
   /* The sound switch: crossed out while it's off, which is how it starts */
   .sound-toggle .sound-on { opacity: 0; transform: scale(0.6); }
   .sound-toggle[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent); }
   .sound-toggle[aria-pressed="true"] .sound-on { opacity: 1; transform: none; }
   .sound-toggle[aria-pressed="true"] .sound-off { opacity: 0; transform: scale(0.6); }
-  :root[data-theme="dark"][lang="ar"] .lang-toggle-option[data-lang="ar"],
-  :root[data-theme="dark"][lang="en"] .lang-toggle-option[data-lang="en"] {
-    background: var(--surface-hover);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--accent);
-  }
   :root[data-theme="dark"] .btn-ghost { background: var(--surface-2); }
 
   /* ---- Artwork and brand: the drawings at the top of <body>, sized here ---------------------------- */
@@ -831,8 +810,7 @@
   @media (max-width: 359px) { /* 44px controls and the name only fit with tighter spacing */
     .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
     .app-header-actions { gap: 4px; }
-    .lang-toggle { padding: 2px; gap: 0; }
-    .lang-toggle-option { padding: 0 5px; }
+    .lang-toggle { padding: 0 6px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -964,7 +942,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=94da68905f', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=3b6dc7491c', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
+    [['styles.css?v=becb09f346', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=25f8a009c4', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -991,7 +969,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=94da68905f"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=3b6dc7491c"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=becb09f346"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=25f8a009c4"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -1038,9 +1016,9 @@
           </span>
         </div>
         <div class="app-header-actions">
-          <button class="lang-toggle lang-one" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic, عربي">
-            <span class="lang-toggle-option" data-lang="ar" lang="ar">عربي</span>
-            <span class="lang-toggle-option" data-lang="en" lang="en">EN</span>
+          <button class="lang-toggle" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic, عربي">
+            <span data-lang="ar" lang="ar">عربي</span>
+            <span data-lang="en" lang="en">EN</span>
           </button>
           <button class="icon-toggle theme-toggle" id="theme-toggle-auth" type="button" aria-label="تبديل الوضع الليلي" data-i18n-aria-label="toggleThemeLabel" data-en="Toggle dark mode">
             <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1314,10 +1292,9 @@
             <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button class="lang-toggle" id="lang-toggle-app" type="button" aria-label="غيّر اللغة للإنجليزي" data-i18n-aria-label="switchLangLabel">
-            <span class="lang-toggle-option" data-lang="ar">AR</span>
-            <span class="lang-toggle-sep" aria-hidden="true">/</span>
-            <span class="lang-toggle-option" data-lang="en">EN</span>
+          <button class="lang-toggle" id="lang-toggle-app" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-i18n-aria-label="switchLangShort">
+            <span data-lang="ar" lang="ar">عربي</span>
+            <span data-lang="en" lang="en">EN</span>
           </button>
           <div class="user-chip">
             <span class="user-avatar" id="user-avatar" aria-hidden="true">م</span>
@@ -1343,7 +1320,7 @@
             <section class="dash-section dash-groups" aria-labelledby="dash-groups-title">
               <div class="view-header">
                 <div>
-                  <h2 id="dash-groups-title" data-i18n="myGroups">قطّاتي</h2>
+                  <h1 id="dash-groups-title" tabindex="-1" data-i18n="myGroups">قطّاتي</h1>
                   <p class="view-subtitle" data-i18n="myGroupsSubtitle">تابع مصاريفك المشتركة مع شلّتك</p>
                 </div>
                 <button type="button" class="btn btn-primary" id="btn-new-group">
@@ -1399,7 +1376,7 @@
   <div class="modal-overlay hidden" id="modal-new-group">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-new-group-title">
       <div class="modal-header">
-        <h3 id="modal-new-group-title" data-i18n="newGroupTitle">قطّة جديدة</h3>
+        <h2 id="modal-new-group-title" data-i18n="newGroupTitle">قطّة جديدة</h2>
         <button type="button" class="modal-close" data-close-modal="modal-new-group" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-new-group" class="modal-form" novalidate>
@@ -1423,7 +1400,7 @@
   <div class="modal-overlay hidden" id="modal-add-member">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-member-title">
       <div class="modal-header">
-        <h3 id="modal-add-member-title" data-i18n="addMemberTitle">إضافة عضو</h3>
+        <h2 id="modal-add-member-title" data-i18n="addMemberTitle">إضافة عضو</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add-member" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-add-member" class="modal-form" novalidate>
@@ -1443,7 +1420,7 @@
   <div class="modal-overlay hidden" id="modal-add-expense">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-expense-title">
       <div class="modal-header">
-        <h3 id="modal-add-expense-title" data-i18n="addExpenseTitle">إضافة مصروف</h3>
+        <h2 id="modal-add-expense-title" data-i18n="addExpenseTitle">إضافة مصروف</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add-expense" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-add-expense" class="modal-form" novalidate>
@@ -1478,7 +1455,7 @@
   <div class="modal-overlay hidden" id="modal-settle">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-settle-title" aria-describedby="settle-description">
       <div class="modal-header">
-        <h3 id="modal-settle-title" data-i18n="settleTitle">أكّد التحويل</h3>
+        <h2 id="modal-settle-title" data-i18n="settleTitle">أكّد التحويل</h2>
         <button type="button" class="modal-close" data-close-modal="modal-settle" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <div class="modal-body">
@@ -1498,7 +1475,7 @@
   <div class="modal-overlay hidden" id="modal-new-poll">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-new-poll-title">
       <div class="modal-header">
-        <h3 id="modal-new-poll-title" data-i18n="newPollTitle">تصويت جديد</h3>
+        <h2 id="modal-new-poll-title" data-i18n="newPollTitle">تصويت جديد</h2>
         <button type="button" class="modal-close" data-close-modal="modal-new-poll" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-new-poll" class="modal-form" novalidate>
@@ -1524,7 +1501,7 @@
   <div class="modal-overlay hidden" id="modal-add-item">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
       <div class="modal-header">
-        <h3 id="modal-add-item-title" data-i18n="addItemTitle">غرض جديد</h3>
+        <h2 id="modal-add-item-title" data-i18n="addItemTitle">غرض جديد</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add-item" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-add-item" class="modal-form" novalidate>
@@ -1552,7 +1529,7 @@
   <div class="modal-overlay hidden" id="modal-tool-expense">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-tool-expense-title" aria-describedby="tool-expense-what">
       <div class="modal-header">
-        <h3 id="modal-tool-expense-title" data-i18n="toolExpenseTitle">أضفه للقطّة</h3>
+        <h2 id="modal-tool-expense-title" data-i18n="toolExpenseTitle">أضفه للقطّة</h2>
         <button type="button" class="modal-close" data-close-modal="modal-tool-expense" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-tool-expense" class="modal-form" novalidate>
@@ -1813,7 +1790,7 @@
   <div class="modal-overlay hidden" id="modal-ledger">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-ledger-title">
       <div class="modal-header">
-        <h3 id="modal-ledger-title" data-i18n="ledgerModalTitle">ذمة جديدة</h3>
+        <h2 id="modal-ledger-title" data-i18n="ledgerModalTitle">ذمة جديدة</h2>
         <button type="button" class="modal-close" data-close-modal="modal-ledger" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-ledger" class="modal-form" novalidate>
@@ -1848,7 +1825,7 @@
   <div class="modal-overlay hidden" id="modal-budget">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-budget-title">
       <div class="modal-header">
-        <h3 id="modal-budget-title" data-i18n="budgetModalTitle">ميزانية قطّاتك الشهرية</h3>
+        <h2 id="modal-budget-title" data-i18n="budgetModalTitle">ميزانية قطّاتك الشهرية</h2>
         <button type="button" class="modal-close" data-close-modal="modal-budget" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-budget" class="modal-form" novalidate>
@@ -1868,7 +1845,7 @@
   <div class="modal-overlay hidden" id="modal-sync">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title" aria-describedby="sync-lead">
       <div class="modal-header">
-        <h3 id="modal-sync-title" data-i18n="syncTitle">عندك بيانات على هذا الجهاز</h3>
+        <h2 id="modal-sync-title" data-i18n="syncTitle">عندك بيانات على هذا الجهاز</h2>
         <button type="button" class="modal-close" data-close-modal="modal-sync" aria-label="إغلاق" data-i18n-aria-label="closeLabel">&times;</button>
       </div>
       <form id="form-sync" class="modal-form" novalidate>
@@ -1897,18 +1874,18 @@
 <script src="motion.js?v=5596c7b98f" defer></script>
 <script src="sound.js?v=26f5908196" defer></script>
 <script src="hero.js?v=d1fda6ff38" defer></script>
-<script src="app.js?v=5f240eb0aa" defer></script>
+<script src="app.js?v=0c6bd0a62c" defer></script>
 <!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
 <script src="quick-calc-core.js?v=6902639a15" defer></script>
 <script src="table.js?v=11b587d50b" defer></script>
-<script src="live-table.js?v=ac5e3a8883" defer></script>
+<script src="live-table.js?v=0060ac74b0" defer></script>
 <script src="quick-calc.js?v=8cf97fb4d0" defer></script>
 <!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
 <script src="forgot-password.js?v=f7cf89f3fd" defer></script>
 <!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
-<script src="group-tools.js?v=08cc7a00aa" defer></script>
+<script src="group-tools.js?v=9bf49ba7e1" defer></script>
 <!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
-<script src="hub.js?v=ca99a5d872" defer></script>
+<script src="hub.js?v=f93e694e24" defer></script>
 <!-- The story on the home page: who sits where, and the three scenes -->
 <script src="story.js?v=e4f722628b" defer></script>
 </body>
