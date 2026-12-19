@@ -121,9 +121,9 @@ One dinner in three acts, always at the same table: نجمع (everyone's money g
 
 - The sentences in `index.html` say everything on their own. The tables beside them are decoration.
 - The scenes are drawn from `quick-calc-core.js`, never from typed numbers. To change the dinner, change `DINNER` and the sentences in both languages; `tests/story.test.js` fails until they agree.
-- A scene follows the scroll, and is finished when its table is a little above the middle of the screen.
+- A scene follows the scroll, and is finished when its table is a little above the middle of the screen. On a low screen (a laptop) it finishes sooner, while the whole table is still clear of the header.
 - «خالصين» is pressed only if every balance is zero, after the last transfer has landed. Scrolling back up lifts it.
-- A scene is built when it is less than a screen away, and again when the width or the language changes.
+- A scene is built when it is less than a screen away, and again when the screen or the language changes.
 - If sound is on, coins, transfers and the stamp are heard on the way down only, one at a time.
 - Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
 

@@ -297,18 +297,29 @@
     return { tracks, onProgress: stampAt, settle: 62 };
   }
 
-  /* ---- Putting them up: built a little before they are needed, and again when the width or the language changes ---- */
+  /* ---- Putting them up: built a little before they are needed, and again when the screen or the language changes ---- */
+  const header = document.querySelector('.home-header');
+  /** Where a scene ends, as scene() counts it: while its whole table is clear of the header, so sooner on a low screen. */
+  function endOf(root, usual) {
+    const screen = window.innerHeight;
+    const clear = (screen - (header ? header.offsetHeight : 0) - 12) / (screen + root.offsetHeight);
+    return Math.max(36, Math.min(usual, clear * 100));
+  }
   const acts = [['pool', pool], ['count', count], ['settle', settle]].map(([name, build]) => {
     const root = document.querySelector(`#act-${name} .act-table`);
     const title = document.querySelector(`#act-${name} .act-word`);
     let running = null;
     let width = 0;
+    let usual = 58;
+    let end = 0;
     const put = () => {
       if (running) running.cancel();
       width = root.clientWidth;
       root.classList.remove('is-settled');
-      const { tracks, onProgress, settle: until = 58 } = build(root);
-      running = scene(root, tracks, { onProgress, settle: until });
+      const built = build(root);
+      usual = built.settle || 58;
+      end = endOf(root, usual);
+      running = scene(root, built.tracks, { onProgress: built.onProgress, settle: end });
     };
     // The dots of the title drop into place, like the wordmark's do in the intro
     if (title) {
@@ -319,7 +330,8 @@
         { opacity: 1, transform: 'translateY(0)' },
       ], i * 0.16, 0.5 + i * 0.16]), { enter: 14, settle: 40, duration: 900 });
     }
-    return { root, put, built: () => width > 0, stale: () => root.clientWidth !== width };
+    // A phone's address bar sliding away changes the end by a point or so: not worth drawing everything again
+    return { root, put, built: () => width > 0, stale: () => root.clientWidth !== width || Math.abs(endOf(root, usual) - end) > 2 };
   });
 
   const near = new IntersectionObserver((entries) => entries.forEach((e) => {
