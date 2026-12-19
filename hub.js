@@ -1050,6 +1050,24 @@
     }
   });
 
+  /* The menu in the phone header: an outside tap, Esc or a choice closes it */
+  const menu = $('home-menu');
+  const closeMenu = (focus) => {
+    if (focus) menu.querySelector('summary').focus(); // a dialog opened from the menu also comes back here
+    menu.open = false;
+  };
+  document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) closeMenu(false); });
+  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) closeMenu(false); });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(true); });
+  menu.addEventListener('click', (e) => {
+    const link = e.target.closest('.menu-links a');
+    if (link && !guestView.classList.contains('hidden')) { // from a tool's page: back to the home page first
+      history.pushState(null, '', location.pathname + location.search);
+      guestRoute();
+    }
+    if (link || e.target.closest('[data-open-auth]')) closeMenu(!link);
+  }, true);
+
   document.addEventListener('gatta:login', (e) => {
     remote = { ledger: null, budget: null };
     current = null;

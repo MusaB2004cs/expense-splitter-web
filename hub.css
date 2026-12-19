@@ -13,6 +13,45 @@
 .home-tools-head h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; color: var(--text); }
 .home-tools-head .view-subtitle { margin-top: var(--space-2); font-size: 1rem; }
 
+/* ---------- The menu in the phone header (its button is styled in index.html) ---------- */
+
+.menu-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: var(--space-2);
+  width: min(264px, calc(100vw - 32px));
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: menu-in 160ms var(--ease-out);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+.menu-links { display: grid; padding-block: var(--space-1); border-bottom: 1px solid var(--border); }
+.menu-links a, .menu-sound {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+}
+.menu-links a:active, .menu-sound:active { background: var(--surface-hover); }
+@media (hover: hover) { .menu-links a:hover, .menu-sound:hover { background: var(--surface-hover); } }
+.menu-icon { display: grid; }
+.menu-icon svg { grid-area: 1 / 1; transition: opacity var(--t-ui) ease, transform var(--t-ui) var(--ease-out); }
+
 /* ---------- Tool cards ---------- */
 
 .hub-grid {

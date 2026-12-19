@@ -362,14 +362,13 @@
   weave();
   new MutationObserver(() => { refresh(() => true); weave(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  /* «كيف تشتغل قطّة؟» is a plain link to #story. This only makes the way there smooth */
-  const cue = document.querySelector('.hero-cue');
-  if (cue) cue.addEventListener('click', () => {
+  /* «كيف تشتغل قطّة؟» (in the hero and the menu) is a plain link to #story. This only makes the way there smooth */
+  document.querySelectorAll('a[href="#story"]').forEach((cue) => cue.addEventListener('click', () => {
     if (reduced()) return;
     const page = document.documentElement.style;
     const done = () => { page.scrollBehavior = ''; };
     page.scrollBehavior = 'smooth';
     window.addEventListener('scrollend', done, { once: true });
     setTimeout(done, 1500);
-  });
+  }));
 })();

@@ -4,6 +4,11 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Sign-up from anywhere
+
+**Added**
+- «إنشاء حساب» is in the header, which stays on screen while you scroll. On phones it's the first thing in a new menu, with links to the calculator, the tools and «كيف تشتغل قطّة؟». The sound switch moved into that menu on phones, with its name beside it.
+
 ### The intro can no longer hold the page back
 
 **Changed**
@@ -11,7 +16,7 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 - **It has 2.5 s to start.** If it's blocked, broken or too slow, the page shows itself and the intro is dropped, for guests and signed-in visitors alike. If it starts and gets stuck, its overlay is removed after 5.5 s.
 - A signed-in page that needs a moment shows the woven band instead of nothing.
 
-Tested with the file blocked, hanging, at 4 KB a second, cut off, empty, and throwing at every stage: 15 kinds of failure on the home page, signed in, and on a tool's address. All 45 end on the right page, with scrolling unlocked.
+Tested with the file blocked, hanging, at 4 KB a second, cut off, empty, and throwing at every stage: 14 kinds of failure, each on the home page, signed in, and on a tool's address. All of them end on the right page, with scrolling unlocked.
 
 ### Scroll story
 
