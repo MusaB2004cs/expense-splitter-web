@@ -4,6 +4,11 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
+### Final checks
+
+**Fixed**
+- In Windows' high-contrast themes, the selected tab looked like the others, and the field being typed in wasn't marked.
+
 ### The first screen comes first
 
 On the home page, twelve scripts and six stylesheets used to download next to the few things a visitor sees first.

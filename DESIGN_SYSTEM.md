@@ -47,6 +47,7 @@ Rules:
 - **Teal is what you can press, or money coming to you. Coral is money you owe. Red is only for errors. Gold is money itself.**
 - `--teal` and the golds are for drawings. Words use `--accent-text`, `--owe`, `--positive` or `--gold-text`.
 - Focus is a running stitch (`--focus-stitch`), like the edge of the table.
+- High-contrast themes (Windows) remove every background and shadow. Whatever only those show, such as the selected tab, needs the system's `Highlight` there. The rules are at the end of `styles.css`.
 - Colour never carries a meaning alone: an amount also has a sign or a word («لك», «عليك», «خالص»).
 - Text keeps 4.5:1 on every background it is used on, and marks keep 3:1. The test lists every pair.
 - No gradients except where the intro has them: box shading, coin metal, the page glow and the headline panel.

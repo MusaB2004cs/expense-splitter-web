@@ -1555,3 +1555,17 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .group-card.group-ticket:hover::after { transform: scaleX(0.85) !important; }
   html[dir="rtl"] .btn-back:hover svg { transform: scaleX(-1) !important; }
 }
+
+/* High-contrast themes repaint every colour and drop backgrounds and shadows. What is chosen, and the field being
+   typed in, are only shown by those, so there they get the system's own highlight */
+@media (forced-colors: active) {
+  .auth-tab.active,
+  .tab-btn.active,
+  .qc-seg input:checked + span,
+  .hub-segment input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid Highlight !important; outline-offset: 1px; }
+}
