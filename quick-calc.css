@@ -75,7 +75,7 @@
 
 /* Phones: the table, the form, the answer, so the table is in sight while typing. From 900px the form is at the start
    side, and the table with the answer under it at the end side */
-.qc-grid { display: grid; gap: var(--space-4); }
+.qc-grid { display: grid; gap: var(--space-4); container-type: inline-size; } /* as wide as the table: its size before live-table.js measures it (scenes.css) */
 .qc-inputs {
   container: qc-inputs / inline-size;
   min-width: 0;
@@ -89,7 +89,7 @@
 #qc-table { order: -1; min-width: 0; }
 @media (min-width: 900px) {
   .qc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px; align-items: start; }
-  .qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ }
+  .qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ container-type: inline-size; }
   #qc-table { order: 0; }
 }
 

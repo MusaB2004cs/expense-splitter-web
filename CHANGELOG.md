@@ -18,6 +18,7 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 - If the window changed size, or the language changed, while a tool was open, the story on the home page kept the arcs of the old one.
 - On a 320 px phone, the delete button of a very large amount in «دفتر الذمة» was cut off.
 - The button «باقي» is read out with that word first, so it can be pressed by voice. Delete buttons say what they delete, and the visitors' polls have headings in the right order.
+- When its script arrived, the calculator's table could change height (by 46 px on phones narrower than 352 px, a few pixels at some wider sizes), and a group's table did at almost every width. Whatever was under it moved. Both tables now start at the height they're drawn at.
 
 ### The first screen comes first
 

@@ -143,3 +143,40 @@ test('amounts on a seat stay short', () => {
 test('names are escaped', () => {
   assert.ok(!table.seat({ name: '<img src=x onerror=alert(1)>', amount: '"' }, table.place(90)).includes('<img'));
 });
+
+test('a live table starts at the size table.js will give it: scenes.css works it out from the table\'s width', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const scenes = read('scenes.css');
+  const block = scenes.slice(scenes.indexOf('@supports (width: 1cqw)'));
+  const numbers = (text, re) => {
+    const m = text.match(re);
+    assert.ok(m, `not found: ${re}`);
+    return m.slice(1).map(Number);
+  };
+  const [rxOff, rxMax, oneLine] = numbers(scenes, /\.live-table \{ --rx: min\(50% - ([\d.]+)px, ([\d.]+)px\); --ry: [^;]+; --tag: ([\d.]+)px;/);
+  const [ryMin, ryK, ryMax] = numbers(block, /\.live-table \{ --ry-cq: clamp\(([\d.]+)px, ([\d.]+)cqw, ([\d.]+)px\)/);
+  const [potMax, potOff, potK] = numbers(block, /\.live-table \{ --ry-cq: [^;]+; --pot-cq: min\(([\d.]+)px, \(50cqw - ([\d.]+)px\) \* ([\d.]+)\)/);
+  const [lowAt, lowMin, lowK, lowMax] = numbers(block, /@container \(min-width: ([\d.]+)px\) \{ \.live-table \{ --ry-cq: clamp\(([\d.]+)px, ([\d.]+)cqw, ([\d.]+)px\)/);
+  const [wideAt, wideAv, wideRxOff, wideRxMax, wideTagW, widePotMax, widePotOff, widePotK] = numbers(block,
+    /@container \(min-width: ([\d.]+)px\) \{ \.live-table \{ --av: ([\d.]+)px; --rx: min\(50% - ([\d.]+)px, ([\d.]+)px\); --tag-w: ([\d.]+)px; --pot-cq: min\(([\d.]+)px, \(50cqw - ([\d.]+)px\) \* ([\d.]+)\)/);
+  const [twoLines] = numbers(read('styles.css'), /\.table\.group-table \{ --tag: ([\d.]+)px; \}/);
+  const [av] = numbers(read('index.html'), /\.table \{[^}]*?--av: ([\d.]+)px;/);
+  const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
+  for (let width = 240; width <= 1600; width++) {
+    const wide = width >= wideAt;
+    const guess = {
+      ry: Math.round(width >= lowAt ? clamp(lowMin, (width * lowK) / 100, lowMax) : clamp(ryMin, (width * ryK) / 100, ryMax)),
+      pot: Math.round(wide ? Math.min(widePotMax, (width / 2 - widePotOff) * widePotK) : Math.min(potMax, (width / 2 - potOff) * potK)),
+      rx: wide ? Math.min(width / 2 - wideRxOff, wideRxMax) : Math.min(width / 2 - rxOff, rxMax),
+      avatar: wide ? wideAv : av,
+    };
+    const drawn = table.measure(width, { compact: true });
+    assert.deepEqual(guess, { ry: drawn.ry, pot: drawn.pot, rx: drawn.rx, avatar: drawn.avatar }, `a ${width} px table`);
+    if (wide) assert.equal(wideTagW, drawn.tag.w, `a ${width} px table: room for a label`);
+  }
+  // The calculator's seats start without names (one line under each), a group's have a name and an amount (two)
+  assert.equal(oneLine, table.measure(400, { compact: true, amounts: false }).tag.h);
+  assert.equal(twoLines, table.measure(400, { compact: true, amounts: true }).tag.h);
+});

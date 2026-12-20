@@ -927,10 +927,11 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
 /* Balances and transfers: the list, and the group's table (live-table.js) beside it. On phones the table comes first */
 .tab-split { display: grid; gap: var(--space-5); }
 .tab-split > * { min-width: 0; }
-.group-table { --tag: 36px; } /* a name and an amount under each seat */
+.group-table-box { container-type: inline-size; } /* as wide as the table: its size before live-table.js measures it (scenes.css) */
+.table.group-table { --tag: 36px; } /* a name and an amount under each seat (over .live-table's one line) */
 @media (min-width: 900px) {
   .tab-split { grid-template-columns: minmax(340px, 4fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
-  .group-table { order: 1; position: sticky; top: calc(70px + var(--space-3)); }
+  .group-table-box { order: 1; position: sticky; top: calc(70px + var(--space-3)); }
 }
 
 /* Generic list rows (members, expenses, balances, transfers) */

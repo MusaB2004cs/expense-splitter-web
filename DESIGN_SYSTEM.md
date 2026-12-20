@@ -165,6 +165,7 @@ The same table, with the visitor's own numbers on it. `quick-calc-core.js` works
 - Numbers change with every key. Coins set off once the visitor pauses for 280 ms, so nothing flies while they type.
 - The amount is written on an arc only when neither end already shows it, and only where it touches nothing. The tickets below have all of them.
 - The table is lower than the one in the hero (`measure(width, { compact: true })`), so the answer fits on a phone's screen. In the equal split nobody has a name, so one line goes under each seat and the table gets lower still.
+- Before `live-table.js` has measured a table, it already has the height it will be drawn at: `scenes.css` works out `measure()`'s sizes from the table's width (`100cqw`), so nothing under it moves. Every live table needs a box as wide as itself with `container-type: inline-size` (`.qc-grid` or `.qc-output`, `.group-table-box`). If `measure()` changes, change those rules too: `tests/table.test.js` checks that they agree.
 - The number over the box has no currency sign: there's no room for one between two seats, and the answer above has it.
 - On phones the table comes first, then the form, so it's in sight while typing. From 900 px it stands beside the form and stays there while the page scrolls.
 - Whoever's row is being typed in stands out at the table.

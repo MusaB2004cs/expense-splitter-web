@@ -2820,14 +2820,14 @@ function renderExpensesTab(g) {
 /* ---- The group's table (live-table.js): balances and transfers as a picture beside the list that says them. The two
    tabs share one, so going from one to the other only adds or lifts the arcs, and after a transfer the figures roll
    on the same table. It shows what the list has already fetched, nothing more. ---- */
-let groupTable = null; // { id, host, picture, order }
+let groupTable = null; // { id, box, picture, order }
 
 function dropGroupTable() {
   if (groupTable) groupTable.picture.stop();
   groupTable = null;
 }
 
-/** This group's table, or null where there is nothing to draw yet or the browser can't draw it. */
+/** This group's table in its box, or null where there is nothing to draw yet or the browser can't draw it. */
 function groupTableHost(g) {
   const { liveTable, table } = window.Gatta || {};
   if (!liveTable || !table || !g.expenses.length) return null;
@@ -2836,9 +2836,12 @@ function groupTableHost(g) {
     const host = document.createElement('div');
     host.className = 'table live-table group-table';
     host.setAttribute('aria-hidden', 'true');
-    groupTable = { id: g.id, host, picture: liveTable(host, { compact: true }), order: null };
+    const box = document.createElement('div'); // as wide as the table, which takes its first size from this width (scenes.css)
+    box.className = 'group-table-box';
+    box.append(host);
+    groupTable = { id: g.id, box, picture: liveTable(host, { compact: true }), order: null };
   }
-  return groupTable.host;
+  return groupTable.box;
 }
 
 /** The part of a name that fits under a seat: the first word, or two for names like «عبد الله» and «أبو فهد». */
@@ -2916,22 +2919,22 @@ async function loadAsyncTab(tab) {
   if (!config || !$('tab-panel')) return;
   const g = state.currentGroupData;
   const header = panelHeader(config.titleKey, config.action ? config.action() : '');
-  const host = config.picture ? groupTableHost(g) : null;
+  const tableBox = config.picture ? groupTableHost(g) : null;
   const fill = (body) => {
     const panel = $('tab-panel');
-    panel.innerHTML = header + (host ? `<div class="tab-split"><div>${body}</div></div>` : body);
-    if (host) panel.lastElementChild.prepend(host);
+    panel.innerHTML = header + (tableBox ? `<div class="tab-split"><div>${body}</div></div>` : body);
+    if (tableBox) panel.lastElementChild.prepend(tableBox);
   };
   const draw = (data) => {
     fill(config.render(data));
-    if (host) drawGroupTable(g, config.picture(data));
+    if (tableBox) drawGroupTable(g, config.picture(data));
   };
 
   const cached = state.tabCache[tab];
   if (cached) return draw(cached);
 
   fill(renderSpinner());
-  if (host && !groupTable.order) drawGroupTable(g); // everybody is seated while the figures load
+  if (tableBox && !groupTable.order) drawGroupTable(g); // everybody is seated while the figures load
   const groupId = state.currentGroupId;
   const version = state.groupVersion;
   const stillRelevant = () => state.groupVersion === version && state.currentTab === tab && $('tab-panel');

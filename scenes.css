@@ -108,8 +108,19 @@ html[lang="ar"] .act-name { position: absolute; width: 1px; height: 1px; overflo
 }
 
 /* ---- A live table: the calculator, a group's balances (live-table.js) ----
-   The script sets the exact sizes for its width (table.js); these are close, so nothing jumps when it does */
+   The script sets the exact sizes for the table's width: table.measure(width, { compact: true }) in table.js. Until it has,
+   these work them out the same way, so nothing under the table moves when it does. They need the table in a box as wide
+   as itself with container-type: inline-size (.qc-grid or .qc-output, .group-table-box), where 100cqw is its width.
+   The first line is only close: it's for browsers that don't know container units */
 .live-table { --rx: min(50% - 38px, 400px); --ry: clamp(76px, 18vw, 130px); --tag: 18px; --pot: 148px; }
+@supports (width: 1cqw) {
+  .live-table { --ry-cq: clamp(104px, 27cqw, 150px); --pot-cq: min(150px, (50cqw - 38px) * 1.05); --ry: var(--ry-cq); --pot: var(--pot-cq); }
+  @container (min-width: 320px) { .live-table { --ry-cq: clamp(76px, 20cqw, 130px); } }
+  @container (min-width: 768px) { .live-table { --av: 52px; --rx: min(50% - 50px, 400px); --tag-w: 92px; --pot-cq: min(190px, (50cqw - 50px) * 0.72); } }
+  @supports (width: round(1.5px, 1px)) { /* to the pixel, as table.js rounds them */
+    .live-table { --ry: round(var(--ry-cq), 1px); --pot: round(var(--pot-cq), 1px); }
+  }
+}
 .live-table .seat-tag { line-height: 18px; }
 .live-table .seat-name:empty, .live-table .seat-amt:empty { display: none; }
 .live-table .seat-name:empty + .seat-amt { font-size: 0.95rem; color: var(--text); }
