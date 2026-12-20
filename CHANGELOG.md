@@ -4,9 +4,17 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ## Unreleased: creative redesign
 
-### The heading's own font
+### The first screen comes first
 
-- The heading of the home page is the first thing to read, so it has a font file with only its own letters: 4 KB instead of 21, and the browser asks for it before any other. It looks exactly the same.
+On the home page, twelve scripts and six stylesheets used to download next to the few things a visitor sees first.
+
+**Changed**
+- **They now start once the first screen has been painted.** That screen is complete in `index.html`, so nothing on it changes when they arrive. Signed-in pages still load everything at once, because they can't show anything without it.
+- The heading is the first thing to read, so it has a font file with only its own letters: 4 KB instead of 21, and the browser asks for it before any other. It looks exactly the same.
+
+**Added**
+- **A button pressed too early is no longer lost.** On a slow phone the first screen is there about two seconds before the app. «دخول» pressed in that time stays down, and opens the moment the app is ready.
+- `tests/loading.test.js`: no file is missing from the list of what to load, and nothing else on the page can hold it back.
 
 ### When there's nothing to show
 

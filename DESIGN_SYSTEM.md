@@ -131,6 +131,10 @@ The hero is painted under the intro, finished: its words at once, its table 2.75
 
 The intro loads with `async`, so nothing on the page waits for it: not the app, not the stylesheets of a signed-in page.
 
+**What loads when.** The guest home page's first screen is finished by `index.html` alone: its styles are in the page, and it looks the same before any script has run. So the scripts and the other stylesheets start once that screen has been painted (`gattaStartup.painted`); on a first visit the stylesheets also wait for the intro to start. Signed-in pages and tools can't show anything without them, so there everything starts at once. Both lists are at the end of `<head>`, in the order the files need each other, and `tests/loading.test.js` checks that nothing is missing from them.
+
+A button pressed before `app.js` has run stays down (`.is-down`) and is pressed again as soon as it has, once. Links work without it.
+
 `LAST` in `hero.js` holds the intro's last frame in the intro's own units. If a new intro is ever exported, measure it again there.
 
 ## The story

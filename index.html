@@ -397,6 +397,8 @@
   .btn:not(:disabled):active::after { opacity: 0.14; }
   .btn:disabled { cursor: not-allowed; opacity: 0.5; }
   .btn[aria-busy="true"] { cursor: progress; opacity: 0.9; }
+  .btn.is-down { transform: scale(0.97); } /* pressed before app.js was ready: it stays down until then */
+  .btn.is-down::after { opacity: 0.14; }
 
   .btn-primary {
     --btn-glow: var(--shadow-accent);
@@ -918,6 +920,14 @@
     window.gattaStartup = {
       first: first, home: home, blocking: styled,
       load: function () {}, // fetches the stylesheets that were waiting for the intro (set below)
+      painted: function (then) { // runs `then` once the first screen has been painted, or at once in a tab nobody is looking at
+        var done = false, types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;
+        function go() { if (!done) { done = true; then(); } }
+        if (document.hidden) { go(); return; }
+        if (types && types.indexOf('paint') >= 0) new PerformanceObserver(go).observe({ type: 'paint', buffered: true });
+        else requestAnimationFrame(function () { setTimeout(go); });
+        setTimeout(go, 1000);
+      },
       styled: function () { // the stylesheets are in
         root.classList.remove('styles-pending');
       },
@@ -935,22 +945,55 @@
       skip: reveal // the intro couldn't be loaded
     };
     if (!first) settle();
-    /* The app's own scripts have run by now, and have put up the right view; without them the home page is better than nothing */
+    /* On a signed-in page or a tool the app's scripts have run by now, and have put up the right view; without them the home page is better than nothing */
     document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { root.classList.remove('boot-app', 'boot-tool'); }); });
   })();
 </script>
-<!-- Stylesheets, in cascade order. On the guest home page the first screen is styled above, so they never
-     block it; on a first visit they also wait until the intro has started, so nothing competes with its
-     download. Signed-in pages and tools can't do without them: there they load at once, behind the intro on a
-     first visit, and block the first paint otherwise.
-     forgot-password.css and group-tools.css are not part of any first view, so they never block. -->
+<!-- Stylesheets, in cascade order, and the app's scripts, in the order they need each other.
+     The guest home page's first screen is styled above and is finished without any script, so it waits for none
+     of them: they start once it has been painted, the stylesheets first. On a first visit the stylesheets also
+     wait until the intro has started, so nothing competes with its download. Signed-in pages and tools can't do
+     without either: there they load at once, behind the intro on a first visit; otherwise the stylesheets hold
+     the first paint. forgot-password.css and group-tools.css are not part of any first view, so they never do. -->
 <script>
   (function () {
-    var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.first && start.home;
+    var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
+    var scripts = [
+      'motion.js?v=5596c7b98f', 'sound.js?v=26f5908196', 'hero.js?v=d1fda6ff38', // small, and the hand-off from the intro needs them
+      'app.js?v=32e66963c1',
+      'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=0060ac74b0', 'quick-calc.js?v=8cf97fb4d0', // the calculator: its maths, the table, its form
+      'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=9bf49ba7e1', 'hub.js?v=cd6b867de9', // they use app.js
+      'story.js?v=e4f722628b'
+    ];
+    start.app = function () { // called at the end of <body>
+      if (!start.home) { document.write(scripts.map(function (f) { return '<script src="' + f + '" defer><\/script>'; }).join('')); return; }
+      /* A button pressed before app.js has run stays down, and is pressed again as soon as it has. Links work without it. */
+      var early = null;
+      function press(e) {
+        var button = e.target.closest('button');
+        if (!button) return;
+        e.stopImmediatePropagation();
+        if (early) early.classList.remove('is-down');
+        (early = button).classList.add('is-down');
+      }
+      function ready() {
+        document.removeEventListener('click', press, true);
+        if (early) { early.classList.remove('is-down'); early.click(); }
+      }
+      document.addEventListener('click', press, true);
+      start.painted(function () {
+        scripts.forEach(function (f) {
+          var s = document.createElement('script');
+          s.src = f; s.async = false; // in order
+          if (/^app\./.test(f)) s.onload = s.onerror = ready;
+          document.body.appendChild(s);
+        });
+      });
+    };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
     [['styles.css?v=acb88410ef', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=25f8a009c4', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
-      else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
+      else { left++; html += '<link rel="stylesheet" ' + (!hold ? '' : start.first ? 'data-' : 'fetchpriority="high" data-') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
     /* The heading's own font, and when coming back the first screen's other two, so its words don't change shape.
        On a first visit those two wait: the intro is on top, and its download comes first. */
@@ -963,6 +1006,7 @@
        download it again. */
     if (start.first) html += '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<script src="gatta-intro/gatta-intro.js?v=602903882d" async fetchpriority="high" data-autoplay="false" data-dir="auto" data-once="session" onload="gattaStartup.play()" onerror="gattaStartup.skip()"><\/script>';
+    if (!start.home) scripts.forEach(function (f) { html += '<link rel="preload" as="script" href="' + f + '">'; });
     document.write(html); /* parser-inserted on purpose: only those can block the first paint when they should */
     if (!hold) return;
     function load() {
@@ -970,6 +1014,7 @@
       asked = true;
       document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); });
     }
+    if (!start.first) { start.painted(load); return; }
     start.load = load; /* also if the intro is dropped */
     window.addEventListener('gatta-intro:start', load);
     window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') load(); }, true);
@@ -1875,25 +1920,7 @@
 
 </div>
 
-<!-- The app. Deferred so it no longer holds up parsing (and with it the intro); deferred scripts keep
-     their order, so it still runs before the scripts below, which use its helpers. -->
-<!-- Motion, sound and the hero come first: they are small, and the hand-off from the intro needs them -->
-<script src="motion.js?v=5596c7b98f" defer></script>
-<script src="sound.js?v=26f5908196" defer></script>
-<script src="hero.js?v=d1fda6ff38" defer></script>
-<script src="app.js?v=32e66963c1" defer></script>
-<!-- Quick Gatta calculator (home page): pure maths, then its UI. Deferred, so they run after the intro script. -->
-<script src="quick-calc-core.js?v=6902639a15" defer></script>
-<script src="table.js?v=11b587d50b" defer></script>
-<script src="live-table.js?v=0060ac74b0" defer></script>
-<script src="quick-calc.js?v=8cf97fb4d0" defer></script>
-<!-- Forgot password flow in the auth card; uses app.js's request() / t() helpers -->
-<script src="forgot-password.js?v=f7cf89f3fd" defer></script>
-<!-- Group tools: polls («فكّنا من الحيرة») and the shared checklist («مين بيجيب وش؟») as group tabs -->
-<script src="group-tools.js?v=9bf49ba7e1" defer></script>
-<!-- Home hub: the four tools for guests (localStorage) and signed-in users (API), plus moving guest data into an account -->
-<script src="hub.js?v=cd6b867de9" defer></script>
-<!-- The story on the home page: who sits where, and the three scenes -->
-<script src="story.js?v=e4f722628b" defer></script>
+<!-- The app's scripts: the list is at the end of <head>, with when they load -->
+<script>gattaStartup.app();</script>
 </body>
 </html>
