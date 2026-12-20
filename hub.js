@@ -376,8 +376,8 @@
   }
   const actionButton = (action, labelKey) =>
     `<button type="button" class="btn btn-primary" data-action="${action}">${ICONS.plus}<span>${t(labelKey)}</span></button>`;
-  const deleteButton = (action, id, label) =>
-    `<button type="button" class="gt-icon-btn" data-action="${action}" data-entry-id="${escapeHtml(id)}" aria-label="${escapeHtml(label)}" title="${escapeHtml(t('deleteLabel'))}">${ICON_TRASH}</button>`;
+  const deleteButton = (action, id, name) => // the name is in the label, so the buttons of a list don't all read the same
+    `<button type="button" class="gt-icon-btn" data-action="${action}" data-entry-id="${escapeHtml(id)}" aria-label="${escapeHtml(`${t('deleteLabel')}: ${isolate(name)}`)}" title="${escapeHtml(t('deleteLabel'))}">${ICON_TRASH}</button>`;
 
   const VIEWS = {
     polls: {
@@ -385,7 +385,7 @@
       load: () => (isGuest() ? guestData().polls.map(pollView) : api.getGroupList()),
       draw(data) {
         if (!isGuest()) return groupPicker('polls', data);
-        const body = GT ? GT.renderPolls(data) : '';
+        const body = GT ? GT.renderPolls(data, 'h2') : '';
         return header('polls', actionButton('poll-new', 'newPollBtn')) + body;
       },
     },
@@ -496,9 +496,11 @@
         </div>
         <div class="hub-row-end">
           <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
-          <button type="button" class="hub-status${e.settled ? ' is-settled' : ''}" data-action="ledger-toggle" data-entry-id="${escapeHtml(e.id)}"
-            aria-pressed="${e.settled}" aria-label="${escapeHtml(t(e.settled ? 'markPendingLabel' : 'markSettledLabel', { name: isolate(e.person) }))}">${t(e.settled ? 'ledgerSettled' : 'ledgerPending')}</button>
-          ${deleteButton('ledger-delete', e.id, t('deleteLabel'))}
+          <span class="hub-row-actions">
+            <button type="button" class="hub-status${e.settled ? ' is-settled' : ''}" data-action="ledger-toggle" data-entry-id="${escapeHtml(e.id)}"
+              data-settled="${e.settled}" aria-label="${escapeHtml(t(e.settled ? 'markPendingLabel' : 'markSettledLabel', { name: isolate(e.person) }))}">${t(e.settled ? 'ledgerSettled' : 'ledgerPending')}</button>
+            ${deleteButton('ledger-delete', e.id, e.person)}
+          </span>
         </div>
       </div>`;
   }
@@ -560,18 +562,19 @@
 
   /* A bill saved from the calculator (guest) */
   function guestQattaRow(q, i) {
-    const sub = `${escapeHtml(t('qattaOfTotal', { total: fmtAmount(q.total) }))} · <span class="nowrap">${escapeHtml(dayName(q.date))}</span>`;
+    const sub = `${escapeHtml(t('qattaOfTotal', { total: fmtAmount(q.total) }))}<span class="hub-sub-dot"> · </span><span class="nowrap">${escapeHtml(dayName(q.date))}</span>`;
+    const title = q.title || t('qattaDefaultTitle', { n: q.people });
     return `
       <div ${rows('list-row hub-row', i)}>
         <div class="list-row-main">
           <div class="list-row-text">
-            <div class="list-row-name">${bdi(q.title || t('qattaDefaultTitle', { n: q.people }))}</div>
+            <div class="list-row-name">${bdi(title)}</div>
             <div class="list-row-sub">${sub}</div>
           </div>
         </div>
         <div class="hub-row-end">
           <span class="expense-row-amount">${fmtAmount(q.amount)}</span>
-          ${deleteButton('qatta-delete', q.id, t('deleteLabel'))}
+          ${deleteButton('qatta-delete', q.id, title)}
         </div>
       </div>`;
   }
@@ -660,7 +663,7 @@
         return redraw({ focus: `[data-action="ledger-tab"][data-dir="${ledgerTab}"]` });
       case 'ledger-new': return openLedgerModal();
       case 'ledger-toggle': {
-        const settled = el.getAttribute('aria-pressed') !== 'true';
+        const settled = el.dataset.settled !== 'true';
         return change(el, () => ledger.setSettled(guest ? id : Number(id), settled), { toast: settled ? 'toastLedgerSettled' : 'toastLedgerPending' });
       }
       case 'ledger-delete': {

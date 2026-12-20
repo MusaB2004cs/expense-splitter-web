@@ -259,13 +259,18 @@ html[lang="en"] .hub-group-label { font-size: 0.72rem; text-transform: uppercase
 
 .hub-tabs { max-width: 440px; margin-bottom: var(--space-4); }
 
+/* The text wraps in a column of its own and the amount keeps its place at the end;
+   only when that column would get too narrow does the end go to a second line */
 .hub-row { flex-wrap: wrap; }
+.hub-row > .list-row-main { flex-basis: 14rem; }
+.receipt-list > .hub-row > .list-row-main { flex-basis: 6rem; }
 .hub-row-end {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   margin-inline-start: auto;
 }
+.hub-row-actions { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
 .hub-row.is-settled .list-row-name { color: var(--text-muted); }
 .hub-row.is-settled .expense-row-amount { color: var(--text-muted); text-decoration: line-through; }
 
@@ -505,9 +510,12 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   .hub-grid-compact .hub-card-desc { display: none; }
   .hub-grid-compact .hub-card-stat { min-height: calc(var(--space-2) + 3em); }
   .dash-layout, .dash-main { gap: var(--space-6); }
-  /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line */
-  .hub-row:has(.hub-status) .hub-row-end { flex-basis: 100%; margin-inline-start: 0; }
-  .hub-row:has(.hub-status) .expense-row-amount { margin-inline-end: auto; }
+  /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line
+     (or of a third one, when the amount needs the second to itself) */
+  .hub-row:has(.hub-status) .hub-row-end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
+  /* A saved bill: its date on a line of its own, so no dot is left hanging where the line breaks */
+  .hub-sub-dot { display: none; }
+  .hub-sub-dot + .nowrap { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -960,9 +960,9 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=5596c7b98f', 'sound.js?v=26f5908196', 'hero.js?v=d1fda6ff38', // small, and the hand-off from the intro needs them
-      'app.js?v=6753854e3e',
+      'app.js?v=63070dd6b9',
       'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=0060ac74b0', 'quick-calc.js?v=8cf97fb4d0', // the calculator: its maths, the table, its form
-      'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=9bf49ba7e1', 'hub.js?v=cd6b867de9', // they use app.js
+      'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=b12af6b6c5', 'hub.js?v=18838dd4c4', // they use app.js
       'story.js?v=b61a514b4f'
     ];
     start.app = function () { // called at the end of <body>
@@ -991,7 +991,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=7ff65764d9', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c08776270a', 0], ['hub.css?v=25f8a009c4', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
+    [['styles.css?v=7ff65764d9', 1], ['quick-calc.css?v=73143763ab', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c426989b16', 0], ['hub.css?v=429edad4b1', 1], ['scenes.css?v=a7775af0bf', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (!hold ? '' : start.first ? 'data-' : 'fetchpriority="high" data-') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -1021,7 +1021,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=7ff65764d9"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c08776270a"><link rel="stylesheet" href="hub.css?v=25f8a009c4"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=7ff65764d9"><link rel="stylesheet" href="quick-calc.css?v=73143763ab"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c426989b16"><link rel="stylesheet" href="hub.css?v=429edad4b1"><link rel="stylesheet" href="scenes.css?v=a7775af0bf"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 

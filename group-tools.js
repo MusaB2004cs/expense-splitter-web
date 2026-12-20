@@ -146,20 +146,22 @@
   const headerButton = (action, labelKey) =>
     `<button type="button" class="btn btn-primary btn-sm" data-action="${action}">${ICONS.plus}<span>${t(labelKey)}</span></button>`;
 
-  const deleteButton = (action, idAttr, id) =>
-    `<button type="button" class="gt-icon-btn" data-action="${action}" ${idAttr}="${escapeHtml(id)}" aria-label="${escapeHtml(t('deleteLabel'))}" title="${escapeHtml(t('deleteLabel'))}">${ICON_TRASH}</button>`;
+  /** `name`: what gets deleted, so the buttons of a list don't all read the same. */
+  const deleteButton = (action, idAttr, id, name) =>
+    `<button type="button" class="gt-icon-btn" data-action="${action}" ${idAttr}="${escapeHtml(id)}" aria-label="${escapeHtml(`${t('deleteLabel')}: ${isolate(name)}`)}" title="${escapeHtml(t('deleteLabel'))}">${ICON_TRASH}</button>`;
 
   /* ==========================================================================
      «فكّنا من الحيرة» — polls
      ========================================================================== */
 
-  function renderPolls(polls) {
+  /** `heading`: h3 under a group's tab title; the visitors' page has no heading in between, so hub.js asks for h2. */
+  function renderPolls(polls, heading = 'h3') {
     if (!polls.length) return renderEmptyState('noPollsTitle', 'noPollsDesc');
     const sorted = [...polls].sort((a, b) => (a.closed - b.closed) || (Number(b.id) - Number(a.id))); // open first, newest first
-    return `<div class="gt-list">${sorted.map(renderPoll).join('')}</div>`;
+    return `<div class="gt-list">${sorted.map((p, i) => renderPoll(p, i, heading)).join('')}</div>`;
   }
 
-  function renderPoll(p, i) {
+  function renderPoll(p, i, heading) {
     const winner = p.options.find((o) => sameId(o.id, p.winnerId)) || null;
     const votes = `<span class="nowrap">${escapeHtml(plural('pollVotes', p.totalVotes))}</span>`;
     const meta = p.local ? votes : `${escapeHtml(t('pollByName', { name: isolate(localizedName(p.createdBy)) }))} · ${votes}`;
@@ -202,11 +204,11 @@
       <article ${rowAttrs('panel-card gt-poll', i)} data-poll-card="${escapeHtml(p.id)}" aria-labelledby="gt-poll-title-${escapeHtml(p.id)}">
         <header class="gt-poll-head">
           <div class="gt-poll-heading">
-            <h3 class="gt-poll-title" id="gt-poll-title-${escapeHtml(p.id)}">${bdi(p.title)}</h3>
+            <${heading} class="gt-poll-title" id="gt-poll-title-${escapeHtml(p.id)}">${bdi(p.title)}</${heading}>
             <p class="list-row-sub">${meta}</p>
           </div>
           ${badge}
-          ${p.canManage ? deleteButton('poll-delete', 'data-poll-id', p.id) : ''}
+          ${p.canManage ? deleteButton('poll-delete', 'data-poll-id', p.id, p.title) : ''}
         </header>
         <div class="gt-options" role="group" aria-labelledby="gt-poll-title-${escapeHtml(p.id)}">
           ${p.options.map((o) => renderOption(p, o)).join('')}
@@ -488,7 +490,7 @@
       actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="item-expense" data-item-id="${id}">${t('addToGattaBtn')}</button>`);
       actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-unclaim" data-item-id="${id}">${t('unclaimBtn')}</button>`);
     }
-    if (it.canDelete) actions.push(deleteButton('item-delete', 'data-item-id', it.id));
+    if (it.canDelete) actions.push(deleteButton('item-delete', 'data-item-id', it.id, it.name));
 
     return `
       <div ${rowAttrs(`list-row gt-item gt-item-${it.status}`, i)} data-item-row="${id}">

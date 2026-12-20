@@ -174,7 +174,11 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
 
 /* ---------- Checklist ---------- */
 
+/* On a phone a long item takes the full line and its buttons go below; with more room it wraps beside them */
 .gt-item { flex-wrap: wrap; }
+@media (min-width: 561px) {
+  .gt-item > .list-row-main { flex-basis: 14rem; }
+}
 .gt-row-actions {
   display: flex;
   flex-wrap: wrap;
