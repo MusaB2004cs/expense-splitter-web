@@ -2248,10 +2248,30 @@ function isModalOpen(id) {
   return !$(id).classList.contains('hidden');
 }
 
+/* In the other language every word is laid out again, and all of them at once kept a weak phone busy for a third of a
+   second before anything changed. So the parts that are off screen keep their height for now, and take their turns right
+   after the next picture, one at a time. Those above only where the browser keeps what's being read in its place when
+   something above it changes its height */
+const steady = !!(window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto'));
+function offScreenLater() {
+  const parts = [...document.querySelectorAll('.act, .qc, .home-tools, .dash-section')]
+    .map((el) => ({ el, box: el.getBoundingClientRect() }))
+    .filter(({ box }) => box.top > window.innerHeight || (steady && box.bottom < 0));
+  const set = ({ el }, height, show) => { el.style.height = height; el.style.contentVisibility = show; };
+  parts.forEach((part) => set(part, `${part.box.height}px`, 'hidden'));
+  const next = () => requestAnimationFrame(() => setTimeout(() => {
+    if (!parts.length) return;
+    set(parts.shift(), '', '');
+    next();
+  }));
+  next();
+}
+
 function setLang(lang) {
   if (!translations[lang] || lang === state.lang) return;
   state.lang = lang;
   storage.set(STORAGE_KEYS.lang, lang);
+  offScreenLater();
   applyStaticTranslations();
   if (!state.currentUser) return;
 

@@ -146,7 +146,7 @@ One dinner in three acts, always at the same table: نجمع (everyone's money g
 - The scenes are drawn from `quick-calc-core.js`, never from typed numbers. To change the dinner, change `DINNER` and the sentences in both languages; `tests/story.test.js` fails until they agree.
 - A scene follows the scroll, and is finished when its table is a little above the middle of the screen. On a low screen (a laptop) it finishes sooner, while the whole table is still clear of the header.
 - «خالصين» is pressed only if every balance is zero, after the last transfer has landed. Scrolling back up lifts it.
-- The acts are built one at a time while the page is idle, from 1.3 s after the landing, so nothing is built during a scroll. Whoever scrolls there sooner gets them just ahead of time. They are built again when the screen or the language changes.
+- The acts are built one at a time while the page is idle, from 1.3 s after the landing, so nothing is built during a scroll. Whoever scrolls there sooner gets them just ahead of time. They are built again when the screen or the language changes; if a tool is open then, as soon as the home page is back.
 - If sound is on, coins, transfers and the stamp are heard on the way down only, one at a time.
 - Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
 
@@ -244,7 +244,7 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Piece | How | Notes |
 |---|---|---|
 | Brand | `.brand` with `#g-word` and `#g-gatta` | `role="img"` with the label «قطّة» |
-| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one always stands on the empty table: see the section above on empty states |
+| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one always stands on the empty table: see the section above on empty states. The money in the full one is a single picture inside `#g-in`, so each box on the page is a few shapes instead of hundreds |
 | Coins in front of a person | `Gatta.table.stack(n, place)` | Height is a picture, never the only figure |
 | A group from above | `tableArt(count, tone)` | Beside the number of members, never instead of it |
 | Sadu band | `.sadu` with `fill="url(#g-weave)"` | Dividers and the loader. Never behind text |
@@ -257,5 +257,6 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 
 - Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right, except in the password fields, which are always left to right.
 - Pictures drawn in pixels (arcs, coins in flight) measure the seats on screen, so they mirror too.
+- Changing the language lays out every word again. What's on screen goes first. The sections that are off screen keep their height for a moment and follow one at a time (`offScreenLater` in `app.js`), so the button answers at once on weak phones too, and nothing moves under the reader.
 - The page is served in Arabic. The first screen also carries its English (`data-en`), so it is right before `app.js` runs; a test keeps both the same as the translations.
 - Decorative scenes are `aria-hidden`. The same facts are always in real text next to them.

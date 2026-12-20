@@ -319,7 +319,7 @@
     }
     // A phone's address bar sliding away changes the end by a point or so: not worth drawing everything again
     return {
-      root, put, built: () => width > 0, measure: () => running.measure(),
+      root, put, built: () => width > 0, drop: () => { width = 0; }, measure: () => running.measure(),
       stale: () => root.clientWidth !== width || Math.abs(endOf(root, usual) - end) > 2,
     };
   });
@@ -345,16 +345,16 @@
   if (document.documentElement.classList.contains('intro-settled')) begin();
   else window.addEventListener('gatta:intro-settled', begin, { once: true });
 
-  const refresh = (which) => acts.forEach((act) => {
-    if (!act.built()) return;
-    if (!which(act)) act.measure();
-    else if (act.root.clientWidth) act.put();
-    else near.observe(act.root);
-  });
+  const later = (act) => { act.drop(); near.observe(act.root); }; // again, but only once it's near or its turn comes
   let waiting = 0;
   window.addEventListener('resize', () => {
     cancelAnimationFrame(waiting);
-    waiting = requestAnimationFrame(() => refresh((act) => act.stale()));
+    waiting = requestAnimationFrame(() => acts.forEach((act) => {
+      if (!act.built()) return;
+      if (!act.stale()) act.measure();
+      else if (act.root.clientWidth) act.put();
+      else later(act); // a tool or the app is open
+    }));
   });
 
   /* Frames are counted while the story itself is being scrolled (motion.js). If it turns out to be too much, the acts that
@@ -382,7 +382,13 @@
     woven = scene(band.parentElement, [[band, slide(side), 0, 1], [band.firstElementChild, slide(-side), 0, 1]], { enter: 6, settle: 34, duration: 1200 });
   };
   weave();
-  new MutationObserver(() => { refresh(() => true); weave(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  /* In the other language: first the words, then the act on screen, and the others one at a time */
+  new MutationObserver(() => {
+    const drawn = acts.filter((act) => act.built());
+    drawn.forEach(later);
+    if (drawn.length) setTimeout(idle, 500, prepare);
+    requestAnimationFrame(() => setTimeout(weave));
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   /* «كيف تشتغل قطّة؟» (in the hero and the menu) is a plain link to #story. This only makes the way there smooth */
   document.querySelectorAll('a[href="#story"]').forEach((cue) => cue.addEventListener('click', () => {

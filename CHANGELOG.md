@@ -6,8 +6,13 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 
 ### Final checks
 
+**Changed**
+- **The language button answers about twice as fast on a slow phone:** in 0.13 to 0.22 s, where it took 0.31 to 0.42. What's on screen changes first, and the rest of the page right after it. Nothing moves under whoever is reading.
+- The money in the box is one picture instead of 54 drawn pieces. It looks the same, and weak phones open the page and the sign-in dialog a little sooner.
+
 **Fixed**
 - In Windows' high-contrast themes, the selected tab looked like the others, and the field being typed in wasn't marked.
+- If the window changed size, or the language changed, while a tool was open, the story on the home page kept the arcs of the old one.
 
 ### The first screen comes first
 

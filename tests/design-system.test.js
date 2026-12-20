@@ -149,6 +149,19 @@ test('nothing blurs what scrolls beneath it', () => { // worked out again for ev
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) assert.doesNotMatch(source, /backdrop-filter\s*:/, file);
 });
 
+test('the money in the box is a whole picture: well formed, and it needs nothing from the page', () => {
+  const uri = html.match(/<image [^>]*href="(data:image\/svg\+xml,[^"]+)"/)[1];
+  const svg = decodeURIComponent(uri.slice(uri.indexOf(',') + 1));
+  const open = [];
+  for (const [, end, name, self] of svg.matchAll(/<(\/?)([a-zA-Z]+)[^>]*?(\/?)>/g)) {
+    if (end) assert.equal(open.pop(), name, 'closed in the wrong order'); else if (!self) open.push(name);
+  }
+  assert.deepEqual(open, [], 'left open');
+  const ids = new Set([...svg.matchAll(/ id='([\w-]+)'/g)].map((m) => m[1]));
+  for (const [, id] of svg.matchAll(/(?:href='|url\()#([\w-]+)/g)) assert.ok(ids.has(id), `#${id} isn't in the picture`);
+  assert.doesNotMatch(svg, /var\(|https?:(?!\/\/www\.w3\.org\/2000\/svg')/); // the page's colours and files don't reach in there
+});
+
 test('every shared drawing that is used exists', () => {
   const ids = new Set([...html.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1]));
   const sources = [html, ...fs.readdirSync(root).filter((f) => /\.(js|css)$/.test(f)).map(read)].join('\n');
