@@ -243,32 +243,40 @@
       <button type="button" class="hub-link" data-open-auth="login">${t('guestBannerCta')}</button>`;
   }
 
+  /** The line at the foot of a tool's card, as HTML */
   function stat(id) {
     if (!isGuest()) {
-      if (id === 'polls' || id === 'checklist') return t('statPickGroup');
+      if (id === 'polls' || id === 'checklist') return escapeHtml(t('statPickGroup'));
       if (id === 'ledger') return remote.ledger ? ledgerStat(remote.ledger) : '';
       return remote.budget ? budgetStat(remote.budget) : '';
     }
     const d = guestData();
-    if (id === 'polls') return d.polls.length ? (GT ? GT.plural('statPollsOpen', openPolls(d).length) : '') : t('statEmpty');
+    if (id === 'polls') return escapeHtml(d.polls.length ? (GT ? GT.plural('statPollsOpen', openPolls(d).length) : '') : t('statEmpty'));
     if (id === 'checklist') {
-      if (!d.checklist.length) return t('statEmpty');
+      if (!d.checklist.length) return escapeHtml(t('statEmpty'));
       const left = pendingItems(d).length;
-      return left ? (GT ? GT.plural('statItemsLeft', left) : '') : t('statAllReady');
+      return escapeHtml(left ? (GT ? GT.plural('statItemsLeft', left) : '') : t('statAllReady'));
     }
-    if (id === 'ledger') return d.ledger.length ? ledgerStat(d.ledger.map(normLedger)) : t('statEmpty');
-    return d.qattat.length || d.budget != null ? budgetStat(guestSummary()) : t('statEmpty');
+    if (id === 'ledger') return d.ledger.length ? ledgerStat(d.ledger.map(normLedger)) : escapeHtml(t('statEmpty'));
+    return d.qattat.length || d.budget != null ? budgetStat(guestSummary()) : escapeHtml(t('statEmpty'));
+  }
+  /** A translated sentence whose amounts never break between the figure and the currency */
+  function withAmounts(key, amounts) {
+    const names = Object.keys(amounts);
+    let html = escapeHtml(t(key, Object.fromEntries(names.map((name, i) => [name, `\u0001${i}\u0001`]))));
+    names.forEach((name, i) => { html = html.split(`\u0001${i}\u0001`).join(`<span class="nowrap">${escapeHtml(fmtAmount(amounts[name]))}</span>`); });
+    return html;
   }
   function ledgerStat(entries) {
     const open = entries.filter((e) => !e.settled);
     const owed = sumCents(open.filter((e) => e.direction === 'owed_to_me')) / 100;
     const owe = sumCents(open.filter((e) => e.direction === 'i_owe')) / 100;
-    return t('statLedger', { owed: fmtAmount(owed), owe: fmtAmount(owe) });
+    return factsHtml(...withAmounts('statLedger', { owed, owe }).split(' · ')); // «لك … · عليك …»: two facts
   }
   function budgetStat(s) {
     return s.budget != null
-      ? t('statBudgetOf', { amount: fmtAmount(s.thisMonth.total), budget: fmtAmount(s.budget) })
-      : t('statBudget', { amount: fmtAmount(s.thisMonth.total) });
+      ? withAmounts('statBudgetOf', { amount: s.thisMonth.total, budget: s.budget })
+      : withAmounts('statBudget', { amount: s.thisMonth.total });
   }
 
   function cardsHtml(animate, ids = TOOL_ORDER) {
@@ -281,7 +289,7 @@
           <span class="hub-card-text">
             <span class="hub-card-title">${t(tool.titleKey)}</span>
             <span class="hub-card-desc">${t(tool.descKey)}</span>
-            <span class="hub-card-stat">${value ? escapeHtml(value) : ''}</span>
+            <span class="hub-card-stat">${value}</span>
           </span>
         </a>`;
     }).join('');
