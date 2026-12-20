@@ -162,6 +162,7 @@ test('a live table starts at the size table.js will give it: scenes.css works it
   const [wideAt, wideAv, wideRxOff, wideRxMax, wideTagW, widePotMax, widePotOff, widePotK] = numbers(block,
     /@container \(min-width: ([\d.]+)px\) \{ \.live-table \{ --av: ([\d.]+)px; --rx: min\(50% - ([\d.]+)px, ([\d.]+)px\); --tag-w: ([\d.]+)px; --pot-cq: min\(([\d.]+)px, \(50cqw - ([\d.]+)px\) \* ([\d.]+)\)/);
   const [twoLines] = numbers(read('styles.css'), /\.table\.group-table \{ --tag: ([\d.]+)px; \}/);
+  const [namedCalc] = numbers(read('quick-calc.css'), /html\.qc-named #qc-table \{ --tag: ([\d.]+)px; \}/);
   const [av] = numbers(read('index.html'), /\.table \{[^}]*?--av: ([\d.]+)px;/);
   const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
   for (let width = 240; width <= 1600; width++) {
@@ -176,7 +177,8 @@ test('a live table starts at the size table.js will give it: scenes.css works it
     assert.deepEqual(guess, { ry: drawn.ry, pot: drawn.pot, rx: drawn.rx, avatar: drawn.avatar }, `a ${width} px table`);
     if (wide) assert.equal(wideTagW, drawn.tag.w, `a ${width} px table: room for a label`);
   }
-  // The calculator's seats start without names (one line under each), a group's have a name and an amount (two)
+  // The calculator's seats start without names (one line under each), unless it was left on «مين دفع كم»; a group's have a name and an amount (two)
   assert.equal(oneLine, table.measure(400, { compact: true, amounts: false }).tag.h);
   assert.equal(twoLines, table.measure(400, { compact: true, amounts: true }).tag.h);
+  assert.equal(namedCalc, table.measure(400, { compact: true, amounts: true }).tag.h);
 });

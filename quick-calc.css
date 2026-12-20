@@ -87,6 +87,7 @@
 }
 .qc-output { display: contents; }
 #qc-table { order: -1; min-width: 0; }
+html.qc-named #qc-table { --tag: 36px; } /* two lines under each seat, a name and an amount, before quick-calc.js has drawn them (index.html) */
 @media (min-width: 900px) {
   .qc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px; align-items: start; }
   .qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ container-type: inline-size; }

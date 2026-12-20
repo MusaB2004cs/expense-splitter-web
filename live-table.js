@@ -261,7 +261,12 @@
         const first = !scene;
         const names = next.people.some((person) => person.name);
         scene = next;
-        if (!size || names === named) { named = names; if (size) update(!first && moves()); return; }
+        if (!size || names === named) {
+          named = names;
+          if (size) update(!first && moves());
+          else host.style.setProperty('--tag', table.measure(0, { compact, amounts: named }).tag.h + 'px'); // no width yet, but the room under each seat is known: nothing moves when it comes
+          return;
+        }
         named = names;
         fit(size.width);
       },
