@@ -1,55 +1,85 @@
 # Lighthouse record
 
-Lighthouse 12.8.2, Chrome 159, its standard mobile settings (slow 4G, CPU slowed 4×) and desktop settings.
+Lighthouse 12.8.2, Chrome 159, its standard mobile settings (slow 4G, CPU slowed 4×) and desktop settings. Measured on 2026-12-20 with the laptop plugged in, the two versions always in turns. A run only counts if Lighthouse's own CPU benchmark is above 2,000; they were all above 3,000.
 
-**Reading the numbers:** this laptop runs on battery and its speed drifts, which moves the score by 10 points or more on its own. A run was only kept if Lighthouse's own CPU benchmark was above 2,000 (they were all between 2,600 and 3,100). The versions are always measured in turns.
+"Before" is the site before any of this work (`3c51dec`), "after" is `24cccb2`.
 
-## Checkpoint: the original site against the new hero, hand-off and story
+## Before and after
 
-Mobile, gzip, middle value of 3 runs each. "Original" is the site before the loading fixes (`3c51dec`), "now" is `54fa0af`.
+**Mobile** (gzip, middle value of 5 runs)
 
-| | First visit, original | First visit, now | Intro already seen, original | Intro already seen, now |
+| | First visit, before | after | Intro already seen, before | after |
 |---|---|---|---|---|
-| **Performance** | 81 | **94** | 92 | **96** |
-| First paint (FCP) | 3.6 s | 1.6 s | 1.7 s | 1.4 s |
-| Largest paint (LCP) | 3.6 s | 2.8 s | 3.3 s | 2.7 s |
-| Blocking time (TBT) | 0 ms | 6 ms | 2 ms | 39 ms |
-| Layout shift (CLS) | 0.06 | 0.07 | 0.00 | 0.00 |
+| **Performance** | 82 | **98** | 92 | **100** |
+| First paint (FCP) | 3.6 s | 1.6 s | 1.6 s | 1.2 s |
+| Largest paint (LCP), budget 2.5 s | 3.6 s | **2.1 s** | 3.3 s | **1.4 s** |
+| Blocking time (TBT) | 0 ms | 2 ms | 0 ms | 0 ms |
+| Layout shift (CLS), budget 0.1 | 0.000 | 0.001 | 0.002 | 0.000 |
 
-- "First visit" means arriving from another site, as from a search result or a shared link. "Intro already seen" is a second visit in the same tab, with the browser cache emptied as Lighthouse does.
-- The single runs: first visit 80, 82, 81 → 99, 94, 94. Intro already seen 92, 92, 91 → 96, 96, 96.
-- On a real Apache with the `.htaccess` (Brotli), one run each: first visit 87, intro already seen 96. The 87 is explained below.
-- Accessibility and SEO are 100 in every run. Best Practices is 69, for two reasons: the test server has no HTTPS, and the six code boxes of the password reset block pasting (fixed in Phase 4, step 4).
+**Desktop** (gzip, middle value of 3 runs)
 
-### Not measured since the last changes
+| | First visit, before | after | Intro already seen, before | after |
+|---|---|---|---|---|
+| **Performance** | 90 | **100** | 100 | **100** |
+| Largest paint (LCP) | 1.5 s | **0.4 s** | 0.5 s | **0.3 s** |
+| Blocking time (TBT) | 0 ms | 0 ms | 0 ms | 0 ms |
+| Layout shift (CLS) | 0.011 | 0.000 | 0.027 | 0.000 |
 
-The battery ran down, and Windows then slows the processor too far for valid runs. These are the last valid numbers; the originals are from step 1.
+**A repeat visit with the browser's cache kept,** which is what returning visitors have (Apache, middle value of 3 runs)
 
-| | Original | Last valid | Measured on |
-|---|---|---|---|
-| Desktop, first visit | 92 | 94 (3 runs) | `a3697fd`, before the intro's earlier start and the smoother hand-off |
-| Desktop, intro already seen | 100 | 100 (3 runs) | `a3697fd` |
-| Intro already seen, browser cache kept (what returning visitors get), mobile and desktop | – | 100 | `ab6537a`, after the loading fixes |
+| | Mobile, before | after | Desktop, before | after |
+|---|---|---|---|---|
+| **Performance** | 100 | **100** | 100 | **100** |
+| Largest paint (LCP) | 0.2 s | 0.7 s | 0.1 s | 0.2 s |
+
+The half second is the price of always showing the latest version. An Apache without rules lets the browser reuse an old page for a while without asking; the new `.htaccess` has it ask every time, and the answer is usually "nothing new".
+
+**Other categories:** Accessibility and SEO are 100 in every run. Best Practices went from 69 to 79; what's left is that the test server has no HTTPS.
+
+- "First visit" means arriving from another site, as from a search result or a shared link. "Intro already seen" is a second visit in the same tab with the browser cache emptied, as Lighthouse does.
+- The single runs on mobile: first visit 82, 83, 81, 81, 82 → 100, 98, 98, 98, 98. Intro already seen 92, 92, 92, 95, 96 → 100 five times.
+- On Apache with the new `.htaccess` (Brotli), mobile: first visit 99, 99, 99, intro already seen 100, 100, 100.
+- Started from an empty tab, as Lighthouse does when you run it yourself: 81, 82, 82 → 99, 99, 98.
+- Layout shift was 0.06 in one of the 31 runs: the intro's own font came late from Google. It can't be seen, and it can't be changed from outside the intro.
+
+## With a slow phone really applied
+
+On mobile, Lighthouse calculates its times from a fast run. These are measured, with the delays really there: 562.5 ms latency, 1.47 Mbps, CPU slowed 4×, gzip, empty cache, middle value of 5 visits.
+
+| | Before | After |
+|---|---|---|
+| First visit: the intro starts | 2.4 s | **1.4 s** |
+| First visit: the page is shown | 6.8 s | **5.3 s** |
+| Intro already seen: the largest text is there | 2.9 s | **1.0 s** |
+
+On a first visit the heading is painted under the intro, and Chrome counts it as the largest paint although the intro covers it. What a visitor sees first is the intro, so the first two rows are the ones that matter there.
+
+## What was tried for the LCP
+
+It stood at 2.8 s on a first visit, above the budget of 2.5.
+
+| Tried (mobile, 3 runs or more each) | Performance, first visit | LCP, first visit | LCP, intro already seen | |
+|---|---|---|---|---|
+| Starting point: the first screen's styles are in the page, its fonts are requested first | 94–96 | 2.6–2.9 s | 2.9 s | |
+| A font file with only the heading's letters (4 KB), requested before any other | 94–96 | 2.8–2.9 s | 2.9 s | kept: it's less to download, even if it can't be measured |
+| The same font written into the page itself | 94–95 | 2.9–3.0 s | 2.9–3.0 s | dropped |
+| Making sure the first screen needs no script | – | – | – | it already didn't: without any script file it looks the same, to the pixel |
+| **Starting the scripts and the other stylesheets after the first paint** | **98–100** | **1.4–2.1 s** | **1.4 s** | kept |
+
+Why only the last one helped: the heading was already painted as early as it could be, but twelve scripts and six stylesheets finished downloading in the same moment, and Lighthouse assumes that the heading had to wait for them. So this step improved the estimate. With the slow phone really applied, the heading and the intro came just as soon without it; what that phone gained, in the table above, comes from the earlier steps. The design wasn't changed for any of this.
+
+The price is that the buttons on the first screen work a little later than the words appear. A button pressed in between isn't lost: it stays down, and does its job as soon as the app is ready.
 
 ## Which element is the LCP
 
-| | Original | After the loading fixes | Now |
+| | Before | After the loading fixes (step 1) | Now |
 |---|---|---|---|
 | First visit, mobile | the intro's banknote, `div.gt-note` | the same banknote | **the hero's heading**, `h1#hero-title` |
 | First visit, desktop | the banknote | the page's paper texture, behind the intro | the heading |
 | Intro already seen, mobile | the tagline, `p.brand-tagline` | the tagline | the heading |
-| Intro already seen, desktop | the old title, `h1.brand-title` | the old title | the heading |
+| Intro already seen, desktop | the old title or the calculator's | the old title | the heading |
 
-**One exception, now fixed.** In 1 of 4 first visits on mobile, the intro's banknote was still picked, and that run scored 87. The cause was a font: until Baloo arrived, the heading was drawn in the device's own font, which made it slightly smaller (12,643 px²) than the banknote at its largest (13,593 px²). It now starts in a stand-in of the same size as the final heading (19,320 px², `e6ddebc`). In a test of 10 first visits the browser picked the heading every time. The scores above are from just before that fix.
-
-## Was there a score drop?
-
-**No.** Nothing was traded away: not the faster first paint, not the intro. What still costs points:
-
-- **LCP is 2.7 to 2.9 s in Lighthouse's estimate, above the 2.5 s budget.** On mobile Lighthouse calculates this number: it assumes that everything downloaded before the heading appeared had to come first, including the intro. With the slow connection and processor really applied, the heading appears after 1.7 s.
-- **CLS of 0.06 to 0.07 on first visits** is the intro's own font arriving from Google halfway through. The original has the same, it isn't visible, and it can't be changed from outside the intro. The limit is 0.1.
-
-**Run the usual way, Lighthouse gives a first visit anything from 75 to 91** (original: 80 and 81). It opens the site from an empty tab, and Chrome waits about 0.3 s to close that tab just as the intro starts. Nearly all of it is waiting, but Lighthouse counts it four times over as blocking time. The original had the same wait, hidden before its late first paint. Visitors coming from another page don't have it, which is why the table above measures it that way.
+The heading was picked in all 31 runs of the new version. An earlier version sometimes lost to the banknote (1 run in 4, and that run scored 87), because the heading started in the device's own, smaller font. It now has the right size from its first moment.
 
 ## Step 1 (loading fixes), for reference
 

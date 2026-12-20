@@ -16,6 +16,8 @@ On the home page, twelve scripts and six stylesheets used to download next to th
 - **A button pressed too early is no longer lost.** On a slow phone the first screen is there about two seconds before the app. «دخول» pressed in that time stays down, and opens the moment the app is ready.
 - `tests/loading.test.js`: no file is missing from the list of what to load, and nothing else on the page can hold it back.
 
+Lighthouse on a phone, original site against this one: 82 → 98 on a first visit, 92 → 100 on a later one. On a desktop: 90 → 100, and 100 both times. Every run, and what was tried, is in [concept/qa/lighthouse.md](concept/qa/lighthouse.md).
+
 ### When there's nothing to show
 
 A wrong address used to open the home page without a word, and a deleted group showed an error with a button that could never help.
