@@ -573,7 +573,7 @@
             <span class="avatar-circle" aria-hidden="true">${esc(initial(p.name))}</span>
             <div class="list-row-text">
               <div class="list-row-name"><bdi>${esc(p.name)}</bdi></div>
-              <div class="list-row-sub">${esc(`${tr('paidWord')} ${money(p.paidHalalas)} · ${tr('shareWord')} ${money(p.shareHalalas)}`)}</div>
+              <div class="list-row-sub"><span class="facts"><span>${esc(`${tr('paidWord')} ${money(p.paidHalalas)}`)}</span> <span>${esc(`${tr('shareWord')} ${money(p.shareHalalas)}`)}</span></span></div>
             </div>
           </div>
           <div class="list-row-end"><span class="qc-balance ${chip.cls}">${esc(chip.text)}</span></div>

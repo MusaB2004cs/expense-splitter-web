@@ -484,7 +484,7 @@
 
   function ledgerRow(e, i) {
     const date = e.createdAt ? fmtDate(e.createdAt) : '';
-    const sub = [e.note ? bdi(e.note) : '', date ? `<span class="nowrap">${escapeHtml(date)}</span>` : ''].filter(Boolean).join(' · ');
+    const sub = factsHtml(e.note && bdi(e.note), date && `<span class="nowrap">${escapeHtml(date)}</span>`);
     return `
       <div ${rows(`list-row hub-row${e.settled ? ' is-settled' : ''}`, i)}>
         <div class="list-row-main">
@@ -547,7 +547,7 @@
 
     return `
       <div class="panel-card ink-surface hub-budget-card">
-        <p class="hub-budget-label">${t('budgetSpentLabel')} · <span class="nowrap">${escapeHtml(monthName(s.month))}</span></p>
+        <p class="hub-budget-label">${factsHtml(t('budgetSpentLabel'), `<span class="nowrap">${escapeHtml(monthName(s.month))}</span>`)}</p>
         <p class="hub-budget-total">${amountHtml(total)}</p>
         <p class="hub-muted">${escapeHtml(GT ? GT.plural('budgetQattatCount', s.thisMonth.count) : '')}</p>
         <div class="hub-budget-target">${target}</div>
@@ -562,7 +562,7 @@
 
   /* A bill saved from the calculator (guest) */
   function guestQattaRow(q, i) {
-    const sub = `${escapeHtml(t('qattaOfTotal', { total: fmtAmount(q.total) }))}<span class="hub-sub-dot"> · </span><span class="nowrap">${escapeHtml(dayName(q.date))}</span>`;
+    const sub = factsHtml(escapeHtml(t('qattaOfTotal', { total: fmtAmount(q.total) })), `<span class="nowrap">${escapeHtml(dayName(q.date))}</span>`);
     const title = q.title || t('qattaDefaultTitle', { n: q.people });
     return `
       <div ${rows('list-row hub-row', i)}>

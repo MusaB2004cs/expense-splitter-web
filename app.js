@@ -1617,6 +1617,12 @@ function amountHtml(value) {
   return `<span class="amt">${amountFormatter.format(Math.abs(round2(value)))}<span class="amt-cur"> ${escapeHtml(t('currency'))}</span></span>`;
 }
 
+/** Facts side by side, with a dot between two on the same line (.facts in styles.css). `parts`: HTML, empty ones are left out. */
+function factsHtml(...parts) {
+  const facts = parts.filter(Boolean).map((part) => `<span>${part}</span>`);
+  return facts.length ? `<span class="facts">${facts.join(' ')}</span>` : '';
+}
+
 function parseDate(value) {
   if (!value) return null;
   let s = String(value).trim();
@@ -2798,7 +2804,7 @@ function renderExpensesTab(g) {
           ${renderAvatar(payer, sameId(e.paid_by.id, state.currentUser.id))}
           <div class="list-row-text">
             <div class="list-row-name">${bdi(localizedField(e.description))}</div>
-            <div class="list-row-sub">${escapeHtml(t('paidByName', { name: isolate(payer) }))}${date ? ` · <span class="nowrap">${escapeHtml(date)}</span>` : ''}</div>
+            <div class="list-row-sub">${factsHtml(escapeHtml(t('paidByName', { name: isolate(payer) })), date && `<span class="nowrap">${escapeHtml(date)}</span>`)}</div>
           </div>
         </div>
         <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
@@ -2953,10 +2959,7 @@ function renderBalances(balances) {
           ${renderAvatar(name, isYou)}
           <div class="list-row-text">
             <div class="list-row-name">${bdi(name)}${renderYouTag(isYou)}</div>
-            <div class="list-row-sub">
-              <span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)} ·</span>
-              <span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>
-            </div>
+            <div class="list-row-sub">${factsHtml(`<span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span>`, `<span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>`)}</div>
           </div>
         </div>
         <div class="list-row-end">

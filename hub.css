@@ -513,9 +513,6 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line
      (or of a third one, when the amount needs the second to itself) */
   .hub-row:has(.hub-status) .hub-row-end { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: 0; }
-  /* A saved bill: its date on a line of its own, so no dot is left hanging where the line breaks */
-  .hub-sub-dot { display: none; }
-  .hub-sub-dot + .nowrap { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

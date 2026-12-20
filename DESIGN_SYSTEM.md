@@ -251,6 +251,7 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Loader | `.loader` with `role="status"` | Buttons keep the small `.spinner` |
 | Stamp | `.stamp`, `.stamp-lg`, `.stamp-in` | **Only when the balance really is zero** |
 | Receipt, ticket | `.receipt`, `.ticket` | Paper grain is for these only |
+| Facts in a row | `factsHtml(…)`, `.facts` | «دفعها ريم · 11 ديسمبر»: the dot shows only between two facts on the same line. Don't type «·» between them |
 | Sound switch | any `.sound-toggle` button | Off by default, remembered in `gatta_sound` |
 
 ## Arabic first

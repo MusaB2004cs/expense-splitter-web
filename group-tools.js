@@ -164,7 +164,7 @@
   function renderPoll(p, i, heading) {
     const winner = p.options.find((o) => sameId(o.id, p.winnerId)) || null;
     const votes = `<span class="nowrap">${escapeHtml(plural('pollVotes', p.totalVotes))}</span>`;
-    const meta = p.local ? votes : `${escapeHtml(t('pollByName', { name: isolate(localizedName(p.createdBy)) }))} · ${votes}`;
+    const meta = factsHtml(!p.local && escapeHtml(t('pollByName', { name: isolate(localizedName(p.createdBy)) })), votes);
     const badge = p.closed
       ? `<span class="badge badge-zero">${t('pollClosedBadge')}</span>`
       : `<span class="badge badge-positive">${t('pollOpenBadge')}</span>`;

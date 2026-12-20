@@ -947,6 +947,26 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
 .list-row-text { min-width: 0; overflow-wrap: anywhere; }
 .list-row-name { font-weight: 700; color: var(--text); }
 .list-row-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+/* Facts with a dot between them («دفعها ريم · 11 ديسمبر»). Each one brings its own dot in front. At the start of
+   a line that dot falls outside the box, where it is clipped: none is left hanging where the line breaks */
+.facts {
+  --dot: 0.655em; /* as wide as " · " */
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc(var(--dot) * -1);
+  clip-path: inset(-0.5em -0.5em -0.5em var(--dot));
+}
+html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
+.facts > * { position: relative; min-width: 0; padding-inline-start: var(--dot); }
+.facts > *::before {
+  content: '·';
+  content: '·' / ''; /* not read out */
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--dot);
+  text-align: center;
+}
 .list-row-end { flex-shrink: 0; text-align: end; }
 .you-tag { color: var(--text-muted); font-weight: 500; font-size: 0.85em; }
 
