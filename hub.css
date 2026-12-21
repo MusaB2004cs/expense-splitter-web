@@ -146,6 +146,10 @@
 @media (min-width: 1080px) {
   .dash-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-6); }
 }
+/* The groups' first load (app.js): the tools wait out of sight until the groups are in, and so does the calculator where it
+   comes under them, so neither moves when the groups take their real height. Beside them, the calculator can be used at once */
+.dash-layout.is-loading .dash-tools { visibility: hidden; }
+@media (max-width: 1079px) { .dash-layout.is-loading .dash-calc { visibility: hidden; } }
 
 .dash-groups .view-header { margin-bottom: var(--space-5); }
 /* Section title with a hairline running to the far edge */

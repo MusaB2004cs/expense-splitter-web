@@ -44,8 +44,8 @@ const contrast = (theme, a, b) => {
 
 /* Every colour that carries words, with every ground it is used on (WCAG AA: 4.5:1) */
 const TEXT = {
-  '--text': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--field-bg', '--table'],
-  '--text-muted': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--table'],
+  '--text': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--field-bg', '--table', '--accent-soft', '--positive-soft'], // the soft two: under a poll's vote bars
+  '--text-muted': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--table', '--accent-soft', '--positive-soft'],
   '--text-faint': ['--bg', '--surface', '--surface-2', '--field-bg', '--paper-2'],
   '--accent-text': ['--bg', '--glow', '--surface', '--surface-2', '--accent-soft', '--table', '--paper'],
   '--wordmark': ['--surface'],

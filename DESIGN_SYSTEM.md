@@ -205,7 +205,7 @@ Four states, each with its own picture, so they are told apart before a word is 
 | It didn't load | A Sadu band that snapped (`CUT_BAND` in `renderErrorState`) | What to check, and «جرّب مرة ثانية» |
 | Loading | The shape of what is coming (`.skeleton`), or the woven band when the shape isn't known | Nothing to press |
 
-- The dashboard remembers how many groups there were (`gatta_group_count`), so its skeleton is as tall as the page that replaces it.
+- The dashboard remembers how many groups there were (`gatta_group_count`), so its skeleton is as tall as the page that replaces it. The count can still be wrong (a first visit on this device, groups added elsewhere, or no groups yet behind a loading band), so during the groups' first load the tools wait out of sight (`.dash-layout.is-loading`), and so does the calculator where it comes under them. Nothing under the groups moves when they arrive.
 - A group that was deleted and a group you aren't a member of get different words, because what you can do about it differs.
 - `404.html` is the lost page for addresses the server doesn't know. It may be shown at any depth, so its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies, and the test asks for the copy too.
 

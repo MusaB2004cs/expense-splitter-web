@@ -961,7 +961,7 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=5596c7b98f', 'sound.js?v=26f5908196', 'hero.js?v=d1fda6ff38', // small, and the hand-off from the intro needs them
-      'app.js?v=30d346211e',
+      'app.js?v=a3c843a36b',
       'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=e467441345', 'quick-calc.js?v=a9e06a99c4', // the calculator: its maths, the table, its form
       'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=ebc173cebe', 'hub.js?v=859b702042', // they use app.js
       'story.js?v=b61a514b4f'
@@ -992,7 +992,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=11d18e7d27', 1], ['quick-calc.css?v=77296f1204', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c426989b16', 0], ['hub.css?v=8d84b39488', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
+    [['styles.css?v=11d18e7d27', 1], ['quick-calc.css?v=77296f1204', 1], ['forgot-password.css?v=e6dc000ecc', 0], ['group-tools.css?v=c426989b16', 0], ['hub.css?v=090e570802', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (!hold ? '' : start.first ? 'data-' : 'fetchpriority="high" data-') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -1022,7 +1022,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=11d18e7d27"><link rel="stylesheet" href="quick-calc.css?v=77296f1204"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c426989b16"><link rel="stylesheet" href="hub.css?v=8d84b39488"><link rel="stylesheet" href="scenes.css?v=0a059c321a"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=11d18e7d27"><link rel="stylesheet" href="quick-calc.css?v=77296f1204"><link rel="stylesheet" href="forgot-password.css?v=e6dc000ecc"><link rel="stylesheet" href="group-tools.css?v=c426989b16"><link rel="stylesheet" href="hub.css?v=090e570802"><link rel="stylesheet" href="scenes.css?v=0a059c321a"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 

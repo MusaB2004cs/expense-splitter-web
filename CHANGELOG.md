@@ -19,6 +19,7 @@ Newest first. The redesign lives on branch `creative-redesign`; the plan is in [
 - On a 320 px phone, the delete button of a very large amount in «دفتر الذمة» was cut off.
 - The button «باقي» is read out with that word first, so it can be pressed by voice. Delete buttons say what they delete, and the visitors' polls have headings in the right order.
 - When its script arrived, the calculator's table could change height (by 46 px on phones narrower than 352 px, a few pixels at some wider sizes), and a group's table did at almost every width. Whatever was under it moved. Both tables now start at the height they're drawn at, also when the calculator comes back on «مين دفع كم» with a name under each seat.
+- On a wide screen, the tools under your groups jumped down as the groups loaded: on every visit for somebody with no groups yet, on a first visit on a device, and after groups were added elsewhere. They now appear in their place once the groups are in. The calculator beside them can be used at once, as before.
 
 ### The first screen comes first
 

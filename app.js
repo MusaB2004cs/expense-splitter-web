@@ -2436,12 +2436,19 @@ $('btn-back-tool').addEventListener('click', () => goToDashboard('push'));
    11. DASHBOARD
    ========================================================================== */
 
+/* While the groups' first load shows a placeholder, what comes after them waits out of sight (hub.css), so nothing moves when
+   they take their real height, however many there turn out to be. */
+function dashLoading(on) {
+  const layout = document.querySelector('#view-dashboard .dash-layout');
+  if (layout) layout.classList.toggle('is-loading', on);
+}
+
 async function loadDashboard() {
   const requestId = ++state.dashboardRequest;
   const content = $('dashboard-content');
   const cached = state.groups;
   if (cached) renderDashboard(cached);
-  else content.innerHTML = renderSkeletons();
+  else { content.innerHTML = renderSkeletons(); dashLoading(true); }
 
   try {
     const groups = await api.getGroups(state.currentUser.id);
@@ -2454,7 +2461,7 @@ async function loadDashboard() {
   } catch (err) {
     if (requestId !== state.dashboardRequest || err.message === 'errSession') return;
     if (cached) showToast(t(errorKey(err)), 'error');
-    else content.innerHTML = renderErrorState('retry-dashboard', err);
+    else { content.innerHTML = renderErrorState('retry-dashboard', err); dashLoading(false); }
   }
 }
 
@@ -2470,6 +2477,7 @@ function renderSkeletons() {
 
 function renderDashboard(groups, { animate = true } = {}) {
   const content = $('dashboard-content');
+  dashLoading(false);
   if (!groups.length) {
     content.innerHTML = renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
       `<button type="button" class="btn btn-primary" data-action="open-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
