@@ -34,7 +34,7 @@
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
   padding: var(--space-2) var(--space-3);
@@ -82,13 +82,13 @@
 .seat-you.is-taken .seat-av { border-style: solid; border-color: var(--accent-solid); background: var(--accent-solid); color: var(--on-accent); font-size: calc(var(--av) * 0.42); font-weight: 800; }
 .auth-body { padding: var(--space-4) var(--space-5) var(--space-5); }
 .auth-head { margin-bottom: var(--space-4); text-align: center; }
-.auth-title { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.3; }
-.auth-lead { margin-top: 2px; font-size: 0.95rem; color: var(--text-muted); }
+.auth-title { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.3; }
+.auth-lead { margin-top: 2px; font-size: var(--fs-md); color: var(--text-muted); }
 @media (min-width: 860px) {
   .auth-card { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); max-width: 900px; }
   .auth-scene { order: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5); padding: 40px var(--space-5); }
   .auth-scene .brand { display: inline-flex; }
-  .auth-scene .brand-tagline { display: block; font-size: 1.02rem; }
+  .auth-scene .brand-tagline { display: block; font-size: var(--fs-md); }
   .auth-table { --rx: min(50% - 40px, 190px); --ry: 84px; --av: 46px; --tag: 20px; --pot: 168px; --disc: 25px; --rim: 10px; width: 100%; }
   .auth-table .seat:not(.seat-you) .seat-tag { display: grid; }
   .auth-body { align-self: center; padding: var(--space-6) var(--space-6) var(--space-5); }
@@ -115,7 +115,7 @@
 .brand-stacked { flex-direction: column; align-items: center; gap: 5px; margin-bottom: var(--space-3); }
 .brand-stacked .brand-word { height: 52px; }
 .brand-stacked .brand-latin { height: 10.5px; }
-.brand-tagline { color: var(--text-muted); font-size: 0.95rem; }
+.brand-tagline { color: var(--text-muted); font-size: var(--fs-md); }
 
 .auth-divider {
   display: flex;
@@ -123,7 +123,7 @@
   gap: var(--space-3);
   margin: var(--space-4) 0;
   color: var(--text-faint);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 .auth-divider::before, .auth-divider::after {
@@ -150,7 +150,7 @@
   border-radius: var(--radius-md);
   background: none;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: var(--fs-md);
   font-weight: 800;
   text-align: start;
   cursor: pointer;
@@ -200,8 +200,8 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   border: none;
   background: transparent;
   padding: 8px 10px;
-  border-radius: 9px;
-  font-size: 0.9rem;
+  border-radius: calc(var(--radius-md) - 3px); /* inside the 3px rim of its 12px track */
+  font-size: var(--fs-sm);
   font-weight: 700;
   white-space: nowrap;
   color: var(--text-muted);
@@ -232,7 +232,7 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
 .auth-footnote {
   text-align: center;
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   margin-top: var(--space-4);
 }
 
@@ -241,14 +241,14 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
    ========================================================================== */
 
 .field { display: flex; flex-direction: column; gap: 6px; text-align: start; min-width: 0; }
-.field label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.field label { font-size: var(--fs-sm); font-weight: 700; color: var(--text); }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
   min-height: var(--control-h);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   padding: 10px 14px;
   border-radius: var(--radius-control);
   border: 1px solid var(--field-border);
@@ -279,15 +279,15 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
 .field .input-ltr { direction: ltr; text-align: -webkit-match-parent; text-align: match-parent; }
 
 .split-hint { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
-.field-hint { font-size: 0.82rem; color: var(--text-muted); }
-.share-preview { font-size: 0.88rem; font-weight: 700; color: var(--accent-text); }
+.field-hint { font-size: var(--fs-sm); color: var(--text-muted); }
+.share-preview { font-size: var(--fs-sm); font-weight: 700; color: var(--accent-text); }
 /* Who it's split between: every member's initial, the payer first, ringed in gold */
 .split-visual { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 4px; }
 .split-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; animation: fadeInUp var(--t-ui) var(--ease-out) backwards; }
-.split-chip .avatar-circle { width: 32px; height: 32px; font-size: 0.8rem; }
+.split-chip .avatar-circle { width: 32px; height: 32px; font-size: var(--fs-xs); }
 .split-chip.is-payer { margin-inline-end: 6px; }
 .split-chip.is-payer .avatar-circle { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
-.split-chip-tag { font-size: 0.72rem; font-weight: 800; line-height: 1.2; color: var(--text-muted); }
+.split-chip-tag { font-size: var(--fs-xs); font-weight: 800; line-height: 1.2; color: var(--text-muted); }
 .split-chip-more {
   display: inline-grid;
   place-items: center;
@@ -297,7 +297,7 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
 }
 
@@ -307,7 +307,7 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   border: 1px solid color-mix(in srgb, var(--negative) 45%, transparent);
   border-radius: var(--radius-md);
   padding: 10px 14px;
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   animation: fadeInUp var(--t-ui) var(--ease-out) both;
 }
@@ -340,8 +340,8 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
 .user-caret { color: var(--text-muted); transition: transform var(--t-ui) var(--ease-out); }
 .user-menu[open] .user-caret { transform: rotate(180deg); }
 .user-menu-who { display: grid; gap: 2px; padding: var(--space-2) var(--space-3) var(--space-3); border-bottom: 1px solid var(--border); }
-.user-menu-who strong { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
-.user-menu-who span { font-size: 0.875rem; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; text-align: start; }
+.user-menu-who strong { font-size: var(--fs-md); line-height: 1.4; overflow-wrap: anywhere; }
+.user-menu-who span { font-size: var(--fs-sm); line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; text-align: start; }
 .user-menu-who span:empty { display: none; }
 .user-avatar {
   width: 32px;
@@ -354,7 +354,7 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border);
 }
 .user-name {
@@ -362,7 +362,7 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
 }
@@ -385,8 +385,8 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
 }
 /* The title takes the focus when a page opens, so a screen reader starts there. It needs no ring */
 h1[tabindex="-1"]:focus { outline: none; }
-.view-header h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.05rem); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
-.view-subtitle { color: var(--text-muted); font-size: 0.95rem; }
+.view-header h1 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+.view-subtitle { color: var(--text-muted); font-size: var(--fs-md); }
 
 /* ==========================================================================
    Group cards / dashboard
@@ -448,12 +448,12 @@ h1[tabindex="-1"]:focus { outline: none; }
 }
 .bento-tile.is-pos { --edge: var(--viz-pos); }
 .bento-tile.is-owe { --edge: var(--viz-owe); }
-.bento-tile dt { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-.bento-amount { margin: 4px 0 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; color: var(--text); white-space: nowrap; }
+.bento-tile dt { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
+.bento-amount { margin: 4px 0 0; font-size: var(--fs-xl); font-weight: 700; line-height: 1.15; color: var(--text); white-space: nowrap; }
 .bento-tile.is-pos .bento-amount { color: var(--positive); }
 .bento-tile.is-owe .bento-amount { color: var(--owe); }
 .bento-amount .amt-cur { opacity: 1; } /* mint and amber on white: at the usual 80% the currency drops below 4.5:1 */
-.bento-meta { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
+.bento-meta { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-muted); }
 .dash-summary.no-entrance .dash-summary-main,
 .dash-summary.no-entrance .bento-tile { animation: none; } /* re-rendered from cache or for a language switch */
 .dash-summary-title { color: var(--ink-muted); }
@@ -466,12 +466,12 @@ h1[tabindex="-1"]:focus { outline: none; }
 }
 .dash-summary-amount {
   margin-top: var(--space-3);
-  font-size: clamp(2.1rem, 1.7rem + 1.6vw, 2.9rem);
+  font-size: var(--fs-3xl);
   font-weight: 700;
   line-height: 1.05;
   color: var(--ink-text);
 }
-.dash-summary-note { margin-top: var(--space-2); color: var(--ink-muted); font-size: 0.88rem; }
+.dash-summary-note { margin-top: var(--space-2); color: var(--ink-muted); font-size: var(--fs-sm); }
 .ink-pill {
   display: inline-flex;
   align-items: center;
@@ -480,7 +480,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   background: var(--ink-chip);
   border: 1px solid var(--ink-line);
   color: var(--ink-text);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -515,7 +515,7 @@ html[dir="rtl"] .dash-beam-owe { transform-origin: right center; }
   font-weight: 800;
   transform: rotate(-6deg);
 }
-html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; }
+html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--fs-xs); }
 .ink-pill .pulse-dot { margin-inline-end: 6px; }
 
 .group-card {
@@ -573,14 +573,14 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
 .group-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
 .group-card-name {
   min-width: 0;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--text);
   overflow-wrap: anywhere;
 }
 .group-card-desc {
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   overflow: hidden;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -594,7 +594,7 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   align-items: center;
   gap: 10px;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 /* The group as a table seen from above: a seat for each member, yours filled */
 .table-art { flex-shrink: 0; width: 56px; aspect-ratio: 64 / 34; }
@@ -614,8 +614,8 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
   justify-content: space-between;
   gap: var(--space-2);
 }
-.balance-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
-.balance-amount { font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+.balance-label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-muted); font-weight: 700; }
+.balance-amount { font-size: var(--fs-xl); font-weight: 700; white-space: nowrap; }
 
 /* Group cards as tickets: the group on the main part, your balance on a stub tinted by its state.
    A ringed dot for what you owe, a stamp once it's settled. */
@@ -662,8 +662,8 @@ html[lang="en"] .ink-pill.ink-stamp { text-transform: uppercase; letter-spacing:
 .group-ticket .group-card-members { margin-top: auto; }
 .group-ticket.is-owe .balance-label { color: var(--owe); }
 .group-ticket.is-pos .balance-label { color: var(--positive); }
-.group-ticket .stamp { --stamp-rot: -5deg; font-size: 0.85rem; }
-html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
+.group-ticket .stamp { --stamp-rot: -5deg; font-size: var(--fs-sm); }
+html[lang="en"] .group-ticket .stamp { font-size: var(--fs-xs); }
 /* The link lies over the whole ticket */
 .group-card-link { position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-md); }
 .balance-positive { color: var(--positive); }
@@ -677,7 +677,7 @@ html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
   white-space: nowrap;
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -698,8 +698,8 @@ html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
   border-radius: var(--radius-lg);
 }
 .empty-state .table { margin-bottom: var(--space-4); }
-.empty-state p { font-size: 0.92rem; max-width: 38ch; margin-inline: auto; }
-.empty-state .empty-title { margin-bottom: var(--space-2); font-size: 1.15rem; font-weight: 800; line-height: 1.4; color: var(--text); }
+.empty-state p { font-size: var(--fs-sm); max-width: 38ch; margin-inline: auto; }
+.empty-state .empty-title { margin-bottom: var(--space-2); font-size: var(--fs-lg); font-weight: 800; line-height: 1.4; color: var(--text); }
 .empty-state .btn { margin-top: var(--space-5); }
 
 /* Nobody is at the table and the box is open: "nothing here yet" */
@@ -715,7 +715,7 @@ html[lang="en"] .group-ticket .stamp { font-size: 0.72rem; }
 .lost { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-5) 0 var(--space-7); text-align: center; }
 .lost .table-empty { --rx: min(50% - 24px, 210px); --ry: 92px; --av: 42px; --pot: 178px; --rim: 10px; width: min(100%, 480px); margin-bottom: var(--space-4); }
 .lost .pot { transform-origin: 50% 88%; animation: knock 700ms var(--ease-in-out) 350ms; } /* somebody checks whether it really is empty */
-.lost-title { font-family: var(--font-display); font-size: clamp(1.9rem, 1.6rem + 1.6vw, 2.6rem); line-height: 1.3; }
+.lost-title { font-family: var(--font-display); font-size: var(--fs-3xl); line-height: 1.3; }
 .lost p { max-width: 36ch; color: var(--text-muted); }
 .lost .btn { margin-top: var(--space-4); }
 @keyframes knock {
@@ -790,8 +790,8 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   gap: var(--space-4);
 }
 .group-detail-info { min-width: 0; }
-.group-detail-title { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); font-weight: 800; line-height: 1.25; margin-bottom: 6px; overflow-wrap: anywhere; }
-.group-detail-desc { color: var(--text-muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+.group-detail-title { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.25; margin-bottom: 6px; overflow-wrap: anywhere; }
+.group-detail-desc { color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .group-detail-meta { display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
 .group-detail-meta:empty { display: none; }
 
@@ -809,11 +809,11 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-4);
 }
-.group-stat dt { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
-.group-stat dd { margin-top: 2px; font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--text); white-space: nowrap; }
+.group-stat dt { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
+.group-stat dd { margin-top: 2px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.25; color: var(--text); white-space: nowrap; }
 .group-stat-ink { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); }
 .group-stat-ink dt { color: var(--ink-muted); }
-.group-stat-ink dd { font-size: 1.85rem; color: var(--ink-text); }
+.group-stat-ink dd { font-size: var(--fs-2xl); color: var(--ink-text); }
 .group-stat-members dd { display: flex; align-items: center; gap: var(--space-3); }
 .group-stat-members .table-art { width: 64px; }
 /* A sum that is on its way */
@@ -827,7 +827,7 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   background: var(--surface);
   border: 1px dashed var(--border-strong);
 }
-.group-guide-title { font-size: 1.05rem; font-weight: 800; margin-bottom: var(--space-4); }
+.group-guide-title { font-size: var(--fs-lg); font-weight: 800; margin-bottom: var(--space-4); }
 .guide-steps {
   list-style: none;
   margin: 0;
@@ -858,14 +858,14 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   border-radius: 50%;
   border: 2px solid var(--border-strong);
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 800;
 }
 .guide-step.is-current .guide-num { border-color: var(--accent); color: var(--accent-text); }
 .guide-step.is-done .guide-num { border-color: var(--positive); background: var(--positive); color: var(--surface); }
 .guide-step.is-done .guide-num svg { animation: stamp-in var(--t-ui) var(--spring-firm) backwards; --stamp-rot: 0deg; }
 .guide-step-title { font-weight: 800; color: var(--text); line-height: 1.4; }
-.guide-step-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+.guide-step-desc { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; }
 .guide-step.is-done .guide-step-title { color: var(--text-muted); }
 .guide-step .btn { margin-top: auto; }
 
@@ -887,7 +887,7 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   border: none;
   background: none;
   padding: var(--space-2) var(--space-4);
-  font-size: 0.93rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
@@ -923,7 +923,7 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
   flex-wrap: wrap;
   min-height: var(--control-h-sm);
 }
-.tab-panel-header h2 { font-size: 1.1rem; font-weight: 800; }
+.tab-panel-header h2 { font-size: var(--fs-lg); font-weight: 800; }
 
 .panel-card {
   background: var(--surface);
@@ -956,7 +956,7 @@ html[dir="rtl"] .tab-btn::after { transform-origin: right center; }
 .list-row-main { display: flex; align-items: center; gap: var(--space-3); flex: 1 1 auto; min-width: 0; }
 .list-row-text { min-width: 0; overflow-wrap: anywhere; }
 .list-row-name { font-weight: 700; color: var(--text); }
-.list-row-sub { font-size: 0.82rem; color: var(--text-muted); }
+.list-row-sub { font-size: var(--fs-sm); color: var(--text-muted); }
 
 /* Facts with a dot between them («دفعها ريم · 11 ديسمبر»). Each one brings its own dot in front. At the start of
    a line that dot falls outside the box, where it is clipped: none is left hanging where the line breaks */
@@ -990,18 +990,18 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
   flex-shrink: 0;
 }
 /* You: on ink, like the avatar in the header */
 .avatar-circle.avatar-you { background: var(--ink); color: var(--ink-text); }
 
-.expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: 1.02rem; color: var(--text); white-space: nowrap; }
-.balance-row-value { font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
+.expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
+.balance-row-value { font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
 
 /* Expenses on a receipt: the paid-by line and the amount, the total under a double rule */
 .expense-receipt .list-row { padding-block: var(--space-3); }
-.expense-receipt .avatar-circle { width: 36px; height: 36px; font-size: 0.85rem; }
+.expense-receipt .avatar-circle { width: 36px; height: 36px; font-size: var(--fs-sm); }
 
 /* ==========================================================================
    Ink panels: the anchor surfaces behind headline numbers
@@ -1075,7 +1075,7 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
   font-weight: 800;
   color: var(--text);
 }
-.receipt-total-amount { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+.receipt-total-amount { font-size: var(--fs-lg); font-weight: 700; white-space: nowrap; }
 
 /* ---- Ticket: a main part and a stub, split by a perforated tear line ----
    Each half cuts its own half-notches where they meet, so nothing depends on their heights,
@@ -1138,13 +1138,13 @@ html[dir="rtl"] .ink-surface::before { background: radial-gradient(110% 120% at 
 }
 .ticket-party { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ticket-party-to { align-items: flex-end; text-align: end; }
-.ticket-label { font-size: 0.74rem; font-weight: 700; line-height: 1.3; color: var(--text-muted); }
-html[lang="en"] .ticket-label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; }
+.ticket-label { font-size: var(--fs-xs); font-weight: 700; line-height: 1.3; color: var(--text-muted); }
+html[lang="en"] .ticket-label { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--fs-xs); }
 /* Like a boarding pass: the label, then the avatar, then the name, so even a long name gets the
    party's full width (one line; past that an ellipsis, with the full name in its title) */
 .ticket-person { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
 .ticket-party-to .ticket-person { align-items: flex-end; }
-.ticket-person .avatar-circle { width: 34px; height: 34px; font-size: 0.85rem; }
+.ticket-person .avatar-circle { width: 34px; height: 34px; font-size: var(--fs-sm); }
 .ticket-name { min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 800; line-height: 1.35; color: var(--text); }
 .ticket-name .you-tag { display: block; font-size: 0.78rem; }
 /* The path between them: a dotted line ending in an arrowhead, and a coin that travels it once */
@@ -1200,7 +1200,7 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
   80% { opacity: 1; }
   100% { opacity: 0; transform: none; }
 }
-.ticket-amount { font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
+.ticket-amount { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
 /* The smaller size alone sets the currency apart here: at the usual 80% opacity, amber or mint on a
    tinted stub drops below 4.5:1 in light mode */
 .ticket-amount .amt-cur { opacity: 1; }
@@ -1242,15 +1242,15 @@ html[dir="rtl"] .ticket-coin { animation-name: coin-travel-rtl; }
   outline-offset: 2px;
   color: var(--positive);
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 800;
   line-height: 1.6;
   white-space: nowrap;
   transform: rotate(var(--stamp-rot));
 }
-html[lang="en"] .stamp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
-.stamp-lg { padding: 2px 22px; border-width: 3px; border-radius: 10px; outline-width: 1.5px; outline-offset: 3px; font-size: 1.5rem; }
-html[lang="en"] .stamp-lg { font-size: 1.15rem; }
+html[lang="en"] .stamp { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.12em; }
+.stamp-lg { padding: 2px 22px; border-width: 3px; border-radius: 10px; outline-width: 1.5px; outline-offset: 3px; font-size: var(--fs-xl); }
+html[lang="en"] .stamp-lg { font-size: var(--fs-lg); }
 .stamp-in { animation: stamp-in var(--t-ui) var(--spring-firm) backwards; }
 @keyframes stamp-in {
   0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(1.9); }
@@ -1351,7 +1351,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--border);
 }
-.modal-header h2 { font-size: 1.15rem; font-weight: 800; }
+.modal-header h2 { font-size: var(--fs-lg); font-weight: 800; }
 .modal-close {
   flex-shrink: 0;
   border: 1px solid var(--border);
@@ -1359,7 +1359,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  font-size: 1.3rem;
+  
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;
@@ -1375,7 +1375,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 .modal-body { display: flex; flex-direction: column; gap: var(--space-3); }
 .modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
 .modal-body + .modal-footer { margin-top: var(--space-5); }
-.settle-description { font-size: 0.98rem; color: var(--text); line-height: 1.8; }
+.settle-description { font-size: var(--fs-md); color: var(--text); line-height: 1.8; }
 /* The transfer being confirmed, as its ticket; once it's recorded the stub gets stamped */
 .settle-ticket-slot { padding: var(--space-1) 2px var(--space-2); }
 .settle-ticket-slot:empty { display: none; }
@@ -1420,7 +1420,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   color: var(--bg);
   padding: 11px 18px;
   border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-align: start;
   box-shadow: var(--shadow-lg);
@@ -1483,7 +1483,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 /* Touch devices: bigger targets, and 16px inputs so iOS doesn't zoom on focus */
 @media (pointer: coarse) {
   .modal-close { width: 44px; height: 44px; }
-  .field input, .field select, .field textarea { font-size: 16px; }
+  .field input, .field select, .field textarea { font-size: var(--fs-md); }
 }
 
 /* Tablet */
@@ -1509,13 +1509,13 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .view-header { flex-direction: column; align-items: stretch; margin-bottom: var(--space-5); }
 
   .auth-body { padding: var(--space-4) var(--space-4) var(--space-5); }
-  .auth-tab { padding-inline: 6px; font-size: 0.86rem; }
+  .auth-tab { padding-inline: 6px; font-size: var(--fs-sm); }
 
   .dash-summary { grid-template-columns: minmax(0, 1fr); }
   .dash-summary-main { padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-lg); }
   .dash-summary-split { grid-template-rows: none; grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr)); }
   .bento-tile { padding: var(--space-3); padding-inline-start: calc(var(--space-3) + 5px); }
-  .bento-amount { font-size: 1.12rem; }
+  .bento-amount { font-size: var(--fs-lg); }
 
   .group-ticket .ticket-main { padding: var(--space-4) var(--space-4) var(--space-3); min-height: 104px; }
   .group-ticket .ticket-stub { padding: var(--space-3) var(--space-4); }
@@ -1530,15 +1530,15 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .group-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .group-stat-ink { grid-column: 1 / -1; }
   .group-stat { padding: var(--space-2) var(--space-3); }
-  .group-stat dd { font-size: 1.15rem; }
-  .group-stat-ink dd { font-size: 1.6rem; }
+  .group-stat dd { font-size: var(--fs-lg); }
+  .group-stat-ink dd { font-size: var(--fs-2xl); }
 
   .tabs-nav { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); }
   .tab-btn { padding: var(--space-2) var(--space-3); }
   .tab-btn::after { inset-inline: var(--space-2); }
 
   .list-row { padding: var(--space-3) var(--space-4); }
-  .avatar-circle { width: 36px; height: 36px; font-size: 0.85rem; }
+  .avatar-circle { width: 36px; height: 36px; font-size: var(--fs-sm); }
   .empty-state { padding: var(--space-7) var(--space-4); }
   .skeleton-main { min-height: 171px; }
   .dash-summary-split > .skeleton { min-height: 92px; }

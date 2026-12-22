@@ -25,10 +25,10 @@
   height: var(--control-h-sm);
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--text-muted);
-  font-size: 1.3rem;
+  
   line-height: 1;
   cursor: pointer;
   transition: transform var(--t-ui) var(--spring-soft);
@@ -52,7 +52,7 @@
 
 .gt-poll-head { display: flex; align-items: flex-start; gap: var(--space-2); }
 .gt-poll-heading { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.gt-poll-title { margin: 0 0 2px; font-size: 1.02rem; font-weight: 800; color: var(--text); }
+.gt-poll-title { margin: 0 0 2px; font-size: var(--fs-lg); font-weight: 800; color: var(--text); }
 .gt-poll-head .badge { flex-shrink: 0; margin-top: 2px; }
 .gt-poll-head .gt-icon-btn { margin-top: -6px; margin-inline-end: -8px; }
 
@@ -124,7 +124,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
 }
 .gt-option-label { font-weight: 700; }
 .gt-voters {
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -136,14 +136,14 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   border-radius: var(--radius-full);
   background: var(--surface);
   color: var(--accent-text);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   white-space: nowrap;
   vertical-align: middle;
 }
 .gt-option-count { flex-shrink: 0; min-width: 1.5em; font-weight: 700; text-align: center; }
 
-.gt-note { font-size: 0.9rem; font-weight: 700; color: var(--owe); }
+.gt-note { font-size: var(--fs-sm); font-weight: 700; color: var(--owe); }
 .gt-winner {
   display: flex;
   flex-wrap: wrap;
@@ -166,7 +166,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   background: var(--field-bg);
   color: var(--text);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 .gt-input::placeholder { color: var(--text-faint); opacity: 1; }
 .gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
@@ -194,7 +194,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   border: 2px dashed var(--border-strong);
   border-radius: 50%;
 }
-.gt-status { margin-top: 2px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+.gt-status { margin-top: 2px; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
 .gt-status-claimed { color: var(--owe); }
 .gt-status-bought { color: var(--positive); }
 .gt-item-bought .list-row-name { color: var(--text-muted); }
@@ -205,7 +205,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
 .gt-options-field legend {
   margin-bottom: 6px;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
 }
@@ -223,7 +223,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   color: var(--text);
   overflow-wrap: anywhere;
 }
-.gt-expense-payer { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+.gt-expense-payer { font-size: var(--fs-sm); font-weight: 500; color: var(--text-muted); }
 
 @media (max-width: 640px) {
   .gt-poll { padding: var(--space-4); }

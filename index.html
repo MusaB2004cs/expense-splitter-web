@@ -123,6 +123,16 @@
     --font: 'IBM Plex Sans Arabic', 'Tajawal Arabic', 'Tajawal Latin', 'Segoe UI', system-ui, sans-serif;
     --font-display: 'Gatta Display Arabic', 'Gatta Display Latin', 'Gatta Standby Windows', 'Gatta Standby Apple', 'Gatta Standby Android', 'Tajawal Arabic', 'Segoe UI', system-ui, sans-serif;
     --font-hero: 'Gatta Hero Arabic', var(--font-display);
+    /* The type scale (BRAND_GUIDELINES.md, section 4): eight steps, the bigger ones growing with the window.
+       The drawn tables, the hero and the story size their words with their drawings instead. */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --fs-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    --fs-3xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    --fs-4xl: clamp(2.625rem, 2rem + 2.6vw, 4.2rem);
 
     /* Space (base 8), corners, control sizes */
     --space-1: 4px;
@@ -328,12 +338,12 @@
 
   /* Small label above a value or a section ("eyebrow"): uppercase only in English */
   .eyebrow {
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     line-height: 1.4;
     color: var(--text-muted);
   }
-  html[lang="en"] .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  html[lang="en"] .eyebrow { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; }
 
   /* An amount split into figure + currency, so the currency can sit smaller beside it */
   .amt { white-space: nowrap; }
@@ -370,7 +380,7 @@
     justify-content: center;
     gap: var(--space-2);
     min-height: var(--control-h);
-    font-size: 0.95rem;
+    font-size: var(--fs-md);
     font-weight: 700;
     line-height: 1.2;
     padding: 10px 20px;
@@ -420,7 +430,7 @@
     box-shadow: var(--shadow-xs);
   }
 
-  .btn-sm { min-height: var(--control-h-sm); padding: 6px 14px; font-size: 0.85rem; border-radius: 10px; }
+  .btn-sm { min-height: var(--control-h-sm); padding: 6px 14px; font-size: var(--fs-sm); border-radius: var(--radius-md); }
   /* Hover effects only for devices that really hover (no "sticky" hover on touch) */
   @media (hover: hover) {
     .btn:not(:disabled):hover { transform: translateY(-1px); }
@@ -462,7 +472,7 @@
     border: 0;
     border-radius: var(--radius-md);
     color: var(--text);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     font-weight: 800;
     cursor: pointer;
     transition: transform var(--t-ui) var(--ease-out);
@@ -739,7 +749,7 @@
   .hero-title .is-settle { color: var(--gold-text); }
   .hero-lede { max-width: 25em; font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.22rem); line-height: 1.6; color: var(--text-muted); text-wrap: balance; }
   .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(2px, 0.8vh, 8px); }
-  .hero-ctas .btn { min-height: 52px; padding-inline: 24px; font-size: 1.02rem; }
+  .hero-ctas .btn { min-height: 52px; padding-inline: 24px; font-size: var(--fs-md); }
 
   @media (max-width: 767px) {
     .hero { --header: 61px; }
@@ -762,7 +772,7 @@
     padding-inline: 14px;
     border-radius: var(--radius-control);
     color: var(--text-muted);
-    font-size: 0.92rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     text-decoration: none;
   }
@@ -1022,7 +1032,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=32816e6d67', 1], ['quick-calc.css?v=77296f1204', 1], ['forgot-password.css?v=9535f11028', 0], ['group-tools.css?v=c426989b16', 0], ['hub.css?v=1f7dbccd3b', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
+    [['styles.css?v=28432953a4', 1], ['quick-calc.css?v=0a3810a636', 1], ['forgot-password.css?v=f0ad5832f8', 0], ['group-tools.css?v=eeb56dda32', 0], ['hub.css?v=58242011e2', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (!hold ? '' : start.first ? 'data-' : 'fetchpriority="high" data-') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -1052,7 +1062,7 @@
     document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 400); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=32816e6d67"><link rel="stylesheet" href="quick-calc.css?v=77296f1204"><link rel="stylesheet" href="forgot-password.css?v=9535f11028"><link rel="stylesheet" href="group-tools.css?v=c426989b16"><link rel="stylesheet" href="hub.css?v=1f7dbccd3b"><link rel="stylesheet" href="scenes.css?v=0a059c321a"><style>.act-table, .live-table { display: none; }</style></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=28432953a4"><link rel="stylesheet" href="quick-calc.css?v=0a3810a636"><link rel="stylesheet" href="forgot-password.css?v=f0ad5832f8"><link rel="stylesheet" href="group-tools.css?v=eeb56dda32"><link rel="stylesheet" href="hub.css?v=58242011e2"><link rel="stylesheet" href="scenes.css?v=0a059c321a"><style>.act-table, .live-table { display: none; }</style></noscript>
 </head>
 <body>
 
