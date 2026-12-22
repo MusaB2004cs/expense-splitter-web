@@ -79,6 +79,7 @@ Open the live address in a private tab, with the sound on.
 
 - [ ] **First visit:** the intro plays, with the welcome sound when the first coin lands (or at your first tap). An iPhone on silent stays silent; that's on purpose. Then the home page, with nothing jumping.
 - [ ] **Turn the phone sideways:** nothing sits under the notch or the rounded corners.
+- [ ] **Scroll the home page down and back up:** as the browser's address bar hides and comes back, nothing jumps and no gap opens at the bottom. A tap on a button shows no grey box.
 - [ ] **Calculator:** tap the amount. The number keypad opens and the page doesn't zoom in. Split a bill, then try «حصص مختلفة» and the «مين دفع كم» tab.
 - [ ] **«فكّنا من الحيرة»:** add three suggestions with the keyboard's Enter key, spin, then «استبعد هذا ولفّ».
 - [ ] **Create an account** with a real email → «قروب جديد» → add an expense → «الأرصدة» → «مين يحوّل لمين» → record a transfer.
