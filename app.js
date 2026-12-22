@@ -2081,6 +2081,9 @@ function placeQuickCalc(signedIn) {
   const target = signedIn ? slot : quickCalcHome;
   if (calc.parentNode !== target) target.appendChild(calc);
   calc.classList.toggle('is-member', signedIn);
+  // One teal button a screen: on the dashboard that is «قروب جديد», so the calculator's copy button steps back
+  const copy = $('qc-copy');
+  if (copy) { copy.classList.toggle('btn-primary', !signedIn); copy.classList.toggle('btn-ghost', signedIn); }
 }
 
 /* Header button: the calculator from any signed-in view, in one tap */
@@ -2704,6 +2707,7 @@ function renderGroupDetail() {
     <div id="tab-panel" role="tabpanel"></div>`;
 
   revealActiveTab();
+  watchTabEdges(content.querySelector('.tabs-nav'));
   renderTabPanel();
   if (back) (content.querySelector(back) || content.querySelector('.tab-btn.active')).focus({ preventScroll: true });
 }
@@ -2747,6 +2751,22 @@ function revealActiveTab() {
   const b = btn.getBoundingClientRect();
   if (b.left < n.left) nav.scrollLeft -= n.left - b.left + 16;
   else if (b.right > n.right) nav.scrollLeft += b.right - n.right + 16;
+}
+
+/* A tab bar wider than the screen fades out at an edge that has more tabs behind it (the mask is in styles.css) */
+const tabEdges = typeof ResizeObserver === 'function' ? new ResizeObserver((list) => list.forEach((e) => markTabEdges(e.target))) : null;
+let watchedTabs = null;
+function markTabEdges(nav) {
+  const pos = Math.abs(nav.scrollLeft), max = nav.scrollWidth - nav.clientWidth;
+  nav.classList.toggle('more-start', pos > 1);
+  nav.classList.toggle('more-end', max - pos > 1);
+}
+function watchTabEdges(nav) {
+  if (!nav) return;
+  if (tabEdges) { if (watchedTabs) tabEdges.unobserve(watchedTabs); tabEdges.observe(nav); }
+  watchedTabs = nav;
+  nav.addEventListener('scroll', () => markTabEdges(nav), { passive: true });
+  markTabEdges(nav);
 }
 
 function renderTabButton(tab) {
@@ -3000,10 +3020,11 @@ function renderBalances(balances) {
 /* Each transfer is a ticket; the ones you pay or receive get a tinted stub */
 function renderSettlements(transfers) {
   if (!transfers.length) return renderSettledState();
+  const me = state.currentUser.id; // only the transfer you make is the teal button; the others are there for whoever records them
   const items = transfers.map((tr, i) => renderTransferTicket(tr, {
     tag: 'li',
     index: i,
-    stubEnd: `<button type="button" class="btn btn-primary btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>`,
+    stubEnd: `<button type="button" class="btn ${sameId(tr.from, me) ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>`,
   })).join('');
   return `<ol class="ticket-grid">${items}</ol>`;
 }

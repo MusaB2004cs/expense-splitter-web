@@ -108,10 +108,7 @@
   color: var(--accent-text);
   transition: transform var(--t-ui) var(--spring-soft);
 }
-.hub-card-checklist .hub-card-icon { background: var(--accent-2-soft); color: var(--accent-2-strong); }
-.hub-card-ledger .hub-card-icon { background: var(--positive-soft); color: var(--positive); }
-.hub-card-budget .hub-card-icon { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold-deep); }
-:root[data-theme="dark"] .hub-card-budget .hub-card-icon { color: var(--gold); }
+/* All four tools wear teal: coral and gold mean money in this app, so they don't decorate (BRAND_GUIDELINES.md, section 5) */
 
 .hub-card-text { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .hub-card-title { font-size: var(--fs-lg); font-weight: 800; }
@@ -247,11 +244,13 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   overscroll-behavior: contain;
   animation: rise var(--t-ui) var(--ease-out);
 }
-.auth-modal-close {
+.auth-modal-close { /* over the drawing, so it keeps a plate of its own */
   position: absolute;
   top: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ---------- Tool views ---------- */
