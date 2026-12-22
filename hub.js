@@ -27,19 +27,18 @@
   const GT = window.GroupTools || null;
 
   const TOOL_ORDER = ['polls', 'checklist', 'ledger', 'budget'];
-  const svg = (paths) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const TOOLS = {
     polls: { titleKey: 'tabPolls', descKey: 'descPolls', pickKey: 'pickGroupPolls',
-      icon: svg('<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/><path d="M19 4.5l1.2 1.2L22.5 3"/>') },
+      icon: Gatta.icon('wheel', 24) },
     checklist: { titleKey: 'tabChecklist', descKey: 'descChecklist', pickKey: 'pickGroupChecklist',
-      icon: svg('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>') },
+      icon: Gatta.icon('checklist', 24) },
     ledger: { titleKey: 'toolLedger', descKey: 'descLedger', subtitleKey: 'ledgerSubtitle',
-      icon: svg('<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5M10 16h3"/>') },
+      icon: Gatta.icon('ledger', 24) },
     budget: { titleKey: 'toolBudget', descKey: 'descBudget', subtitleKey: 'budgetSubtitle',
-      icon: svg('<path d="M20.5 13A8.5 8.5 0 1 1 11 3.5V13z"/><path d="M14.5 3.3A8.5 8.5 0 0 1 20.7 9.5h-6.2z"/>') },
+      icon: Gatta.icon('pie', 24) },
   };
-  const ICON_TRASH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-  const ICON_DEVICE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+  const ICON_TRASH = Gatta.icon('trash', 20);
+  const ICON_DEVICE = Gatta.icon('device', 16);
 
   const isGuest = () => !state.currentUser;
   const isDemo = () => state.currentUser && String(state.currentUser.email || '').toLowerCase() === GUEST_EMAIL;

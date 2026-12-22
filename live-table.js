@@ -19,7 +19,7 @@
 
   const PAUSE = 280; // ms without a change before coins set off
   const TONES = ['pos', 'owe', 'zero'];
-  const PERSON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><circle cx="12" cy="8.2" r="4"/><path d="M4.6 20c.5-4.3 3.5-6.4 7.4-6.4s6.9 2.1 7.4 6.4z"/></svg>';
+  const PERSON = Gatta.icon('user', 20);
   const COIN = '<span class="coin"><svg focusable="false"><use href="#g-coin"/></svg></span>';
   const SETTING = '<div class="table-top"></div><svg class="runner" focusable="false"><use href="#g-runner"/></svg>' +
     '<div class="pot"><svg class="box-art" focusable="false"><use href="#g-box-empty"/></svg><svg class="box-art pot-full" focusable="false"><use href="#g-box"/></svg></div>' +

@@ -42,6 +42,7 @@ const translations = {
     registerSubmit: 'أنشئ حسابي',
     demoNote: 'مشروع للعرض بس، وكل البيانات فيه وهمية',
     logout: 'تسجيل الخروج',
+    accountLabel: 'حسابك',
     myGroups: 'قطّاتي',
     myGroupsSubtitle: 'تابع مصاريفك المشتركة مع شلّتك',
     newGroup: 'قطّة جديدة',
@@ -547,7 +548,7 @@ const translations = {
     heroLede: 'قطّة تقسم مصاريف الطلعة بينكم بالعدل… ومحد يدفع أكثر من حقّه.',
     heroSignup: 'حساب جديد',
     menuLabel: 'القائمة',
-    menuSignup: 'إنشاء حساب',
+    menuSignup: 'حساب جديد',
     menuCalc: 'الحاسبة',
     heroAdd: 'أضف',
     heroAddLabel: 'أضف شلّتك واحسبوها',
@@ -582,16 +583,17 @@ const translations = {
     authYourSeat: 'You',
     tryGuest: 'Try the demo account',
     orDivider: 'or',
-    loginTab: 'Log In',
+    loginTab: 'Log in',
     registerTab: 'Register',
     emailLabel: 'Email',
     passwordLabel: 'Password',
-    loginSubmit: 'Log In',
+    loginSubmit: 'Log in',
     nameLabel: 'Full Name',
     confirmPasswordLabel: 'Confirm Password',
     registerSubmit: 'Create Account',
     demoNote: 'This is a portfolio demo — all data is mock',
-    logout: 'Log Out',
+    logout: 'Log out',
+    accountLabel: 'Your account',
     myGroups: 'My Groups',
     myGroupsSubtitle: 'Track shared expenses with your friends',
     newGroup: 'New Group',
@@ -1072,7 +1074,7 @@ const translations = {
     heroAct2: 'we count,',
     heroAct3: 'we settle.',
     heroLede: 'Gatta splits the cost of an outing fairly, so nobody pays more than their share.',
-    heroSignup: 'Create an account',
+    heroSignup: 'Create account',
     menuLabel: 'Menu',
     menuSignup: 'Create account',
     menuCalc: 'The calculator',
@@ -1712,9 +1714,9 @@ function validateAmount(raw, fieldId) {
 
 /* ---- Markup ---- */
 const ICONS = {
-  plus: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  refresh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
-  users: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  plus: Gatta.icon('plus', 16),
+  refresh: Gatta.icon('refresh', 16),
+  users: Gatta.icon('users', 16),
 };
 
 /** class + staggered entrance; pass index < 0 to skip it. A whole list has arrived within 300 ms, however long it is. */
@@ -2227,7 +2229,18 @@ function handleSessionExpired() {
   document.dispatchEvent(new CustomEvent('gatta:logout'));
 }
 
+/* The account menu in the header: an outside tap, Esc or a choice closes it */
+const userMenu = $('user-menu');
+const closeUserMenu = (focus) => {
+  if (focus) userMenu.querySelector('summary').focus();
+  userMenu.open = false;
+};
+document.addEventListener('pointerdown', (e) => { if (userMenu.open && !userMenu.contains(e.target)) closeUserMenu(false); });
+userMenu.addEventListener('focusout', (e) => { if (e.relatedTarget && !userMenu.contains(e.relatedTarget)) closeUserMenu(false); });
+userMenu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && userMenu.open) closeUserMenu(true); });
+
 $('btn-logout').addEventListener('click', () => {
+  closeUserMenu(false);
   resetAppState();
   showAuthSection();
   history.replaceState(null, '', location.pathname + location.search);
@@ -2241,7 +2254,8 @@ function renderUserChip() {
   const name = localizedName(user);
   $('user-avatar').textContent = initials(name);
   $('user-name-label').textContent = name;
-  document.querySelector('.user-chip').setAttribute('title', user.email ? `${name} — ${user.email}` : name);
+  $('user-menu-name').textContent = name;
+  $('user-menu-email').textContent = user.email || '';
 }
 
 /* ==========================================================================
@@ -2701,7 +2715,7 @@ function renderGroupGuide(g, isCreator) {
   const hasExpense = g.expenses.length > 0;
   if (hasFriends && hasExpense) return '';
   const current = hasFriends ? 2 : 1;
-  const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const check = Gatta.icon('check', 16);
   const button = (action, labelKey, primary) =>
     `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="${action}">${ICONS.plus}<span>${t(labelKey)}</span></button>`;
   const step = (n, done, titleKey, descKey, action) => `

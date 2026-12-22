@@ -22,8 +22,9 @@
   if (!content || !$('modal-new-poll')) return;
 
   const MAX_POLL_OPTIONS = 20;   // same limit as the API
-  const ICON_TRASH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-  const ICON_DICE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
+  const ICON_TRASH = Gatta.icon('trash', 20);
+  const ICON_DICE = Gatta.icon('dice', 16);
+  const ICON_X = Gatta.icon('x', 16);
 
   let animateRows = true;      // entrance animation on first render only, not after every tap
   let pendingExpense = null;   // { kind: 'poll' | 'item', id, what }
@@ -384,7 +385,7 @@
       return `
         <div class="gt-option-input">
           <input type="text" id="poll-option-${n}" maxlength="80" autocomplete="off" value="${escapeHtml(value)}" placeholder="${label}" aria-label="${label}">
-          ${canRemove ? `<button type="button" class="gt-icon-btn" data-remove-option="${i}" aria-label="${escapeHtml(t('removeOptionLabel'))}">&times;</button>` : ''}
+          ${canRemove ? `<button type="button" class="gt-icon-btn" data-remove-option="${i}" aria-label="${escapeHtml(t('removeOptionLabel'))}">${ICON_X}</button>` : ''}
         </div>`;
     }).join('');
     $('btn-poll-add-row').hidden = values.length >= MAX_POLL_OPTIONS;

@@ -179,7 +179,6 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
 .guest-pass-coin { flex-shrink: 0; width: 26px; height: 26px; }
 .guest-pass-text { flex: 1; min-width: 0; }
 .guest-pass-go { flex: 0 0 auto; width: var(--stub); height: 20px; color: var(--accent-text); }
-html[dir="rtl"] .guest-pass-go { transform: scaleX(-1); }
 .guest-pass:not(:disabled):active { transform: scale(0.98); }
 .guest-pass:disabled { cursor: progress; }
 .guest-pass > .spinner { margin-inline: auto calc(50% - 10px); }
@@ -327,13 +326,23 @@ html[dir="rtl"] .guest-pass-go { transform: scaleX(-1); }
     var(--bg);
 }
 
-.user-chip {
+.user-chip { /* opens the account menu: the avatar, the name on wide screens, a caret */
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  padding-inline: var(--space-1);
+  min-height: var(--control-h-sm);
+  padding-inline: 6px 10px;
+  border-radius: var(--radius-full);
+  color: var(--text);
+  transition: transform var(--t-ui) var(--ease-out);
 }
+.user-caret { color: var(--text-muted); transition: transform var(--t-ui) var(--ease-out); }
+.user-menu[open] .user-caret { transform: rotate(180deg); }
+.user-menu-who { display: grid; gap: 2px; padding: var(--space-2) var(--space-3) var(--space-3); border-bottom: 1px solid var(--border); }
+.user-menu-who strong { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.user-menu-who span { font-size: 0.875rem; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; text-align: start; }
+.user-menu-who span:empty { display: none; }
 .user-avatar {
   width: 32px;
   height: 32px;
@@ -1431,12 +1440,12 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   animation: toastIcon var(--t-scene) var(--spring-soft) 90ms backwards;
 }
 .toast-success {
-  --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M7.5 12.5l3 3 6-6.5'/%3E%3C/svg%3E");
+  --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E");
   background: var(--accent-solid);
   color: var(--on-accent);
 }
 .toast-error {
-  --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E");
+  --toast-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
   background: var(--negative-solid);
   color: #fff;
 }
@@ -1492,8 +1501,9 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 /* Mobile */
 @media (max-width: 640px) {
   .user-name { display: none; }
-  .btn-logout, .btn-open-calc { width: var(--control-h-sm); padding: 0; }
-  .btn-logout .btn-label, .btn-open-calc .btn-label { display: none; }
+  .user-chip { padding-inline: 6px; }
+  .btn-open-calc { width: var(--control-h-sm); padding: 0; }
+  .btn-open-calc .btn-label { display: none; }
 
   .app-main { padding: var(--space-4) var(--space-4) var(--space-7); }
   .view-header { flex-direction: column; align-items: stretch; margin-bottom: var(--space-5); }
@@ -1541,7 +1551,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 
 /* Very small phones (≤ 380px): drop non-essential header items */
 @media (max-width: 380px) {
-  .user-chip { display: none; }
+  .user-caret { display: none; }
   .group-card { padding: var(--space-4); }
   .group-card::before { inset-block: var(--space-4); }
 }
