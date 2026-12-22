@@ -5,8 +5,9 @@
    deferred script): TABS / ASYNC_TABS, api.*, state, t(), handleSubmit(),
    openModal(), withButtonLoading(), loadGroup()…
 
-     «فكّنا من الحيرة»  quick poll: vote, add options, close, «قرّع لنا» draw
-                         among tied options, turn the winner into an expense.
+     «فكّنا من الحيرة»  the raffle wheel first (wheel.js, a list per group), then
+                         the group's polls: vote, add options, close, «قرّع لنا»
+                         draw among tied options, turn the winner into an expense.
      «مين بيجيب وش؟»    shared checklist: «عليّ» to claim, «مو عليّ» to drop,
                          «أضفه للقطّة» logs it as an expense paid by you.
 
@@ -138,6 +139,27 @@
     if ([403, 404, 409, 422].includes(err.status)) refetch(tab);
   }
 
+  /* The tab opens on the raffle wheel (wheel.js); the group's polls are behind «التصويت» */
+  const wheel = () => window.GattaWheel || null;
+  const onWheel = () => !!wheel() && wheel().mode === 'wheel';
+
+  function renderPollsTab(polls) {
+    const w = wheel();
+    if (!w) return renderPolls(polls);
+    const id = 'g' + String(state.currentGroupId).replace(/[^\w-]/g, '');
+    const body = onWheel()
+      ? w.render({ key: id, heading: 'h3', names: () => members().map(localizedName) })
+      : renderPolls(polls);
+    return w.modeTabs(id, polls.filter((p) => !p.closed).length) + w.panel(id, body);
+  }
+
+  function switchMode(mode) {
+    const w = wheel();
+    if (!w) return;
+    w.mode = mode;
+    rerender('polls', `[data-action="poll-mode"][data-mode="${w.mode}"]`);
+  }
+
   /** Runs `task` with the button's loading state; ignores taps while it's busy. */
   function run(btn, task) {
     if (!btn || btn.disabled || btn.getAttribute('aria-busy') === 'true') return undefined;
@@ -186,13 +208,13 @@
       actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="poll-close" data-poll-id="${escapeHtml(p.id)}">${t('closePollBtn')}</button>`);
     }
     if (!winner && p.tiedIds.length && p.canManage) {
-      actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="poll-draw" data-poll-id="${escapeHtml(p.id)}">${ICON_DICE}<span>${t('drawBtn')}</span></button>`);
+      actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="poll-draw" data-poll-id="${escapeHtml(p.id)}">${ICON_DICE}<span>${t('drawBtn')}</span></button>`);
     }
     if (!p.closed && p.local && p.canUndo) {
       actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="poll-undo" data-poll-id="${escapeHtml(p.id)}">${t('undoVoteBtn')}</button>`);
     }
     if (winner && !p.expenseId && !p.local) {
-      actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="poll-expense" data-poll-id="${escapeHtml(p.id)}">${t('toExpenseBtn')}</button>`);
+      actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="poll-expense" data-poll-id="${escapeHtml(p.id)}">${t('toExpenseBtn')}</button>`);
     }
 
     const addOption = !p.closed && p.options.length < MAX_POLL_OPTIONS ? `
@@ -657,6 +679,7 @@
     const el = e.target.closest('[data-action]');
     if (!el || !content.contains(el)) return undefined;
     switch (el.dataset.action) {
+      case 'poll-mode': return switchMode(el.dataset.mode);
       case 'poll-new': return openNewPoll(null);
       case 'poll-vote': return vote(el);
       case 'poll-close': return closePoll(el);
@@ -683,8 +706,8 @@
   ASYNC_TABS.polls = {
     titleKey: 'tabPolls',
     load: async (groupId) => (await api.getPolls(groupId)).map(normalizePoll),
-    render: renderPolls,
-    action: () => headerButton('poll-new', 'newPollBtn'),
+    render: renderPollsTab,
+    action: () => (onWheel() ? '' : headerButton('poll-new', 'newPollBtn')),
   };
   ASYNC_TABS.checklist = {
     titleKey: 'tabChecklist',

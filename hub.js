@@ -2,7 +2,8 @@
    قطّة / Gatta — home hub & personal tools
    --------------------------------------------------------------------------
    The four tools, reachable straight from the home page:
-     «فكّنا من الحيرة»          polls        (guest: one-phone tally · signed in: inside a group)
+     «فكّنا من الحيرة»          polls        (the raffle wheel first, wheel.js; then polls · guest:
+                                                one-phone tally · signed in: inside a group)
      «مين بيجيب وش؟»           checklist    (guest: local list     · signed in: inside a group)
      «دفتر الذمة»              ledger       (guest: localStorage   · signed in: /me/ledger)
      «حصّتي هالشهر»    budget       (guest: bills saved from the calculator · signed in: the
@@ -14,8 +15,9 @@
    budget in one idempotent POST /me/sync (each entry keeps its local id as client_id),
    open polls and unfinished items into a group the user picks, via the group endpoints.
 
-   Built on app.js (api.*, state, t(), handleSubmit(), openModal()…) and group-tools.js
-   (window.GroupTools: the poll / checklist renderers and their modals).
+   Built on app.js (api.*, state, t(), handleSubmit(), openModal()…), group-tools.js
+   (window.GroupTools: the poll / checklist renderers and their modals) and wheel.js
+   (window.GattaWheel: the raffle wheel and the wheel ⇄ vote tabs).
    ========================================================================== */
 (() => {
   'use strict';
@@ -245,12 +247,13 @@
   /** The line at the foot of a tool's card, as HTML */
   function stat(id) {
     if (!isGuest()) {
-      if (id === 'polls' || id === 'checklist') return escapeHtml(t('statPickGroup'));
+      if (id === 'polls') return escapeHtml(t('statWheelReady'));
+      if (id === 'checklist') return escapeHtml(t('statPickGroup'));
       if (id === 'ledger') return remote.ledger ? ledgerStat(remote.ledger) : '';
       return remote.budget ? budgetStat(remote.budget) : '';
     }
     const d = guestData();
-    if (id === 'polls') return escapeHtml(d.polls.length ? (GT ? GT.plural('statPollsOpen', openPolls(d).length) : '') : t('statEmpty'));
+    if (id === 'polls') return escapeHtml(openPolls(d).length && GT ? GT.plural('statPollsOpen', openPolls(d).length) : t('statWheelReady'));
     if (id === 'checklist') {
       if (!d.checklist.length) return escapeHtml(t('statEmpty'));
       const left = pendingItems(d).length;
@@ -368,9 +371,19 @@
   let ledgerTab = 'owed_to_me';
   const rows = (cls, i) => animatedAttrs(cls, animate ? i : -1);
 
+  /* «فكّنا من الحيرة» opens on the raffle wheel (wheel.js); its polls are the second tab */
+  const W = () => window.GattaWheel || null;
+  const onWheel = () => !!W() && W().mode === 'wheel';
+
+  function subtitleKey(id) {
+    const tool = TOOLS[id];
+    if (id === 'polls' && W()) return onWheel() ? 'wheelSubtitle' : isGuest() ? 'voteSubtitle' : tool.pickKey;
+    return isGuest() || tool.subtitleKey ? tool.subtitleKey || tool.descKey : tool.pickKey;
+  }
+
   function header(id, actionHtml = '') {
     const tool = TOOLS[id];
-    const subtitle = isGuest() || tool.subtitleKey ? t(tool.subtitleKey || tool.descKey) : t(tool.pickKey);
+    const subtitle = t(subtitleKey(id));
     return `
       <div class="view-header hub-tool-header">
         <div>
@@ -388,19 +401,22 @@
 
   const VIEWS = {
     polls: {
-      needsLoad: () => !isGuest(),
-      load: () => (isGuest() ? guestData().polls.map(pollView) : api.getGroupList()),
+      needsLoad: () => !isGuest() && !onWheel(),
+      load: () => (isGuest() ? guestData().polls.map(pollView) : onWheel() ? [] : api.getGroupList()),
       draw(data) {
-        if (!isGuest()) return groupPicker('polls', data);
-        const body = GT ? GT.renderPolls(data, 'h2') : '';
-        return header('polls', actionButton('poll-new', 'newPollBtn')) + body;
+        const w = W();
+        const vote = isGuest() ? (GT ? GT.renderPolls(data, 'h2') : '') : groupPickerBody(data);
+        const action = isGuest() && !onWheel() ? actionButton('poll-new', 'newPollBtn') : '';
+        if (!w) return header('polls', action) + vote;
+        const body = onWheel() ? w.render({ key: 'tools', heading: 'h2' }) : vote;
+        return header('polls', action) + w.modeTabs('tools', isGuest() ? openPolls(guestData()).length : 0) + w.panel('tools', body);
       },
     },
     checklist: {
       needsLoad: () => !isGuest(),
       load: () => (isGuest() ? guestData().checklist.map(itemView) : api.getGroupList()),
       draw(data) {
-        if (!isGuest()) return groupPicker('checklist', data);
+        if (!isGuest()) return header('checklist') + groupPickerBody(data);
         const body = GT ? GT.renderChecklist(data) : '';
         return header('checklist', actionButton('item-new', 'addItemBtn')) + body;
       },
@@ -601,7 +617,7 @@
   }
 
   /* ---- Signed in: polls and the checklist live in a group, so pick one ---- */
-  function groupPicker(id, groups) {
+  function groupPickerBody(groups) {
     const body = groups.length
       ? `<div class="groups-grid">${groups.map((g, i) => `
           <button type="button" ${rows('group-card hub-pick-card', i)} data-action="hub-open-group" data-group-id="${escapeHtml(g.id)}">
@@ -610,15 +626,7 @@
           </button>`).join('')}</div>`
       : renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
         `<button type="button" class="btn btn-primary" data-action="hub-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
-    return `
-      <div class="view-header hub-tool-header">
-        <div>
-          <h1 class="hub-tool-title" tabindex="-1">${t(TOOLS[id].titleKey)}</h1>
-          <p class="view-subtitle">${t(TOOLS[id].pickKey)}</p>
-        </div>
-      </div>
-      <div class="tab-panel-header"><h2>${t('pickGroupTitle')}</h2></div>
-      ${body}`;
+    return `<div class="tab-panel-header"><h2>${t('pickGroupTitle')}</h2></div>${body}`;
   }
 
   /* ==========================================================================
@@ -654,6 +662,12 @@
     const guest = isGuest();
     switch (el.dataset.action) {
       case 'hub-retry': return current && drawTool(current.id, current.container);
+      case 'poll-mode': {
+        const w = W();
+        if (!w || !current) return undefined;
+        w.mode = el.dataset.mode;
+        return drawTool(current.id, current.container, { quiet: true, focus: `[data-action="poll-mode"][data-mode="${w.mode}"]` });
+      }
       case 'hub-open-group': {
         const tab = current && current.id;
         goToGroup(el.dataset.groupId, 'push');

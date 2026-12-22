@@ -106,7 +106,10 @@ test('every custom property that is used is defined somewhere', () => {
 
 test('RTL first: no physical left/right where a logical property exists', () => {
   const physical = /(?:^|[\s;{])(?:margin|padding|border)-(?:left|right)\s*:|text-align:\s*(?:left|right)|float:\s*(?:left|right)/;
-  const exceptions = { 'forgot-password.css': /\.fp-password input/ }; // an always-LTR field, see the comment there
+  const exceptions = {
+    'forgot-password.css': /\.fp-password input/, // an always-LTR field, see the comment there
+    'hub.css': /\.wheel-label/, // the raffle wheel's labels lie in a turned slice: there right is the rim, not a reading direction
+  };
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) {
     for (const rule of source.split('}')) {
       if (exceptions[file] && exceptions[file].test(rule)) continue;

@@ -103,6 +103,65 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: «صار خطأ» / "Something went wrong. Please try again."
 - Why: the voice rules ban «حدث خطأ» and its cousins; a short, friendly sentence that says what to do next is the same voice in both languages.
 
+## Screens
+
+**D18. The account lives in a small menu.**
+- Choice: the avatar (and the name, on wide screens) opens a menu with the name, the email and Log out; the theme and language buttons lose their boxes.
+- Alternatives: the name and a Log out button in the header row, as in round 1; an icon-only Log out.
+- Why: on a phone round 1's header wrapped into two rows, and Log out sat next to buttons used every day. A `<details>` menu needs no ARIA menu roles, works with the keyboard as it is, and closes on Escape, a tap outside, or when focus leaves.
+
+**D19. One teal button a screen.**
+- Choice: the screen's main action is the only filled teal button; everything else is a ghost button or a link. In lists the row buttons are ghost; on «مين يحوّل لمين» only the transfer you make is teal; signed in, the dashboard's calculator copy button is ghost (New group is the action); with no groups, New group appears once, in the empty state.
+- Alternatives: teal for every "positive" action, as in round 1.
+- Why: you asked for one clear primary action per screen, and eight teal buttons on a checklist said nothing about which one mattered.
+
+**D20. The group's tab bar fades at the edge where more tabs wait.**
+- Choice: a soft fade (mask) on the side that scrolls, on the start side too once scrolled.
+- Alternatives: arrow buttons; two rows of tabs; a select on phones.
+- Why: it says "more this way" without adding controls, and the open tab is already scrolled into view.
+
+## Raffle wheel
+
+**D21. The wheel is the first tab of «فكّنا من الحيرة», everywhere.**
+- Choice: on the tools page and in every group's tab, two tabs: «العجلة» (open first) and «التصويت» (the polls, with the number open). The choice holds for the visit, so Vote → pick a group lands on that group's polls. «تصويت جديد» shows beside the title only on the Vote tab.
+- Alternatives: a fifth tool; the wheel only on the tools page; remembering the tab across visits.
+- Why: the brief makes the wheel the tool's default and keeps polls as the second way. One tool with two ways keeps the four-tile grid, and a fresh visit always opens on the wheel.
+
+**D22. The winner is drawn before anything moves.**
+- Choice: `crypto.getRandomValues` with rejection sampling (values that would favour the first slices are thrown away), then the rotation that stops inside that slice, at a random point within ±35% of its centre.
+- Alternatives: `Math.random()`; letting an eased spin decide where it stops.
+- Why: as the brief asks; and a winner decided by the animation would depend on frame timing. The landing is tested (4,000 random spins, 2 to 12 slices).
+
+**D23. Four examples on a first visit.**
+- Choice: «مندي، شاورما، برجر، بيتزا» / "Mandi, Shawarma, Burger, Pizza", with a note that they go when you add your own. They aren't saved: the first thing you type replaces them (removing one example keeps the other three).
+- Alternatives: an empty wheel; examples that stay until deleted one by one.
+- Why: an empty wheel can't spin and teaches nothing; deleting four chips before typing your own would be a chore.
+
+**D24. 2 to 12 suggestions, 60 characters, no duplicates.**
+- Choice: Enter adds and keeps the cursor in the box; a pasted list goes in line by line; duplicates are found ignoring case, spaces, harakat, tatweel and the forms of alef and yaa; the 13th is refused with «العجلة تشيل 12 اقتراح بس.». Long text ends in … on the wheel and shows whole in the result.
+- Alternatives: up to 20, like polls; one big text box.
+- Why: past 12 the labels can't be read on a 280-px wheel. «أكلة» and «اكلة» are the same word typed two ways. Chips with a remove button are easier on a phone than editing lines in a text box.
+
+**D25. How it spins.**
+- Choice: 3.8 s, one curve (`cubic-bezier(0.16, 0.84, 0.3, 1)`: a strong push, a long even slow-down), 4 to 6 turns, transform only. The labels turn to read upright where it will stop 160 ms in, at full speed, where nobody can see it. A tap on the wheel spins it too.
+- Alternatives: a bounce at the end; a tick sound.
+- Why: the brief asks for 3–4 s and natural easing. A bounce reads as a toy, and a sound would need a new file and the browser's audio rules; the welcome stays the site's one sound (D2).
+
+**D26. The result.**
+- Choice: a card in place of the spin button (where you were already looking): «العجلة اختارت», the full text, «لفّها مرة ثانية» (teal) and «استبعد هذا ولفّ» (only from three suggestions up: with two, one would be left). The other slices dim to half. A live region reads the winner; focus moves to «لفّها مرة ثانية». Reduced motion: no spin, and the card fades in over 0.2 s.
+- Alternatives: a dialog; a toast; confetti.
+- Why: a dialog interrupts friends deciding around one phone, a toast vanishes, and confetti is motion for its own sake.
+
+**D27. Each place keeps its own list, on the device.**
+- Choice: localStorage `gatta_wheel_v1`: one list for the tools page and one per group (the latest 20 groups). In a group «أضف أسماء القروب» puts the members on the wheel. Logging out deletes the groups' lists (they hold members' names); the tools page's list stays.
+- Alternatives: one shared list; saving lists to the account.
+- Why: a group's names don't belong on the tools page, and saving to the account would need the API, which this round doesn't change.
+
+**D28. The wheel's labels use physical right and left.**
+- Choice: inside a turned slice, "right" is the rim, not a reading direction, so the labels align right (left when turned round). The RTL check in tests/design-system.test.js makes an exception for `.wheel-label` only, with that reason.
+- Alternatives: logical `end`, which flips with the text's direction and would push Arabic labels to the hub.
+- Why: the labels must hug the rim in both languages.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

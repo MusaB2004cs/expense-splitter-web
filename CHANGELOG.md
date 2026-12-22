@@ -44,9 +44,20 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **Group page, who pays whom:** a teal button on every transfer → teal only on the transfer you make.
 - **Group page, settled; big group; new group with the guide:** fine as they were; icons and sizes follow the scale.
 - **Group page, checklist:** a teal button on every row → row buttons are secondary, Add item is the action.
+- **«فكّنا من الحيرة» (tools page and group tab):** polls were the only way to decide, and a poll card could carry two teal buttons → the raffle wheel opens first (below); polls are the second tab, where «قرّع لنا» and «أضفه للقطّة» are secondary and «تصويت جديد» is the one teal button.
 - **Tools (IOU ledger, My share this month, checklist, group picker), signed in and as a guest:** the budget tool was «مصاريف قطّاتي هالشهر» / My Qattat this month → «حصّتي هالشهر» / My share this month; teal icons.
 - **Dialogs (new group, add member, add expense, confirm transfer, new IOU, budget, poll, item):** a boxed × that turned red on hover → a quiet close button with the icon set's x.
 - **Not found, no access, failed to load, the 404 page:** «تدورها» without its shadda; the 404 page's language button didn't match the site's → fixed.
+
+### The raffle wheel («فكّنا من الحيرة»)
+
+- **Added:** the wheel is the tool's first tab, on the tools page and in every group; «التصويت» (the polls, with the number open) is the second.
+- **Suggestions:** Enter adds the next one and a pasted list goes in line by line; 2 to 12, up to 60 characters; blanks and duplicates are refused (case, spaces, harakat, tatweel and the forms of alef and yaa don't count); long ones end in … on the wheel and show whole in the result. A first visit shows four examples that go when you add your own; in a group, «أضف أسماء القروب» puts the members on it.
+- **Fair:** the winner is drawn first with `crypto.getRandomValues` (no modulo bias); the spin (3.8 s, 4 to 6 turns, one ease-out curve, transform only) only shows it and stops inside that slice. Space or Enter on «لفّ العجلة» spins, and so does a tap on the wheel.
+- **Result:** a card with the full text, «لفّها مرة ثانية» and «استبعد هذا ولفّ», read out by a live region; focus moves to «لفّها مرة ثانية». Reduced motion: no spin, the card fades in.
+- **Look:** the brand board's three tones in turn, never two alike side by side; labels along the slice, turned round on the left half so none reads upside down; the pointer and rim in the text colour.
+- **Kept on the device:** one list for the tools page and one per group; logging out forgets the groups' lists.
+- **Tests:** `tests/wheel.test.js` (fairness over 2 to 12 slices, 4,000 landings, colours, cleaning and limits), plus a browser run of 38 checks (keyboard, paste, limits, reduced motion, tabs, group names, log out, no console errors).
 
 ## Round 1: creative redesign (tag `redesign-v1`)
 

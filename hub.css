@@ -262,6 +262,200 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 
 .hub-tabs { max-width: 440px; margin-bottom: var(--space-4); }
 
+/* ---------- «فكّنا من الحيرة»: the raffle wheel (wheel.js) ----------
+   The brand board's wheel: three tones in turn (teal, the table's cream, ink), a rim and pointer in the text
+   colour, gaps in the surface colour. No gold (money) and no coral (owing). Only the disc turns. */
+
+.wheel-modes { max-width: 360px; }
+.wheel-modes .auth-tab { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
+.tab-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel-tool {
+  --wheel: clamp(232px, calc(100vw - 80px), 340px);
+  --w0: var(--accent-solid);
+  --w0-text: var(--on-accent);
+  --w1: var(--table);
+  --w1-text: var(--text);
+  --w2: var(--ink);
+  --w2-text: var(--ink-text);
+  --w-rim: var(--text);
+  --w-gap: var(--surface);
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+}
+:root[data-theme="dark"] .wheel-tool { --w1: var(--surface-hover); --w2: var(--text-muted); --w2-text: var(--bg); }
+.wheel-tool .t0 { --tone: var(--w0); --tone-text: var(--w0-text); }
+.wheel-tool .t1 { --tone: var(--w1); --tone-text: var(--w1-text); }
+.wheel-tool .t2 { --tone: var(--w2); --tone-text: var(--w2-text); }
+@media (min-width: 800px) {
+  .wheel-tool { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); }
+}
+
+.wheel-stage { display: grid; justify-items: center; gap: var(--space-4); }
+.wheel {
+  position: relative;
+  width: var(--wheel);
+  height: var(--wheel);
+  margin-top: 8px; /* room for the pointer */
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.wheel-disc { position: absolute; inset: 0; border-radius: 50%; }
+.wheel-disc > svg { display: block; width: 100%; height: 100%; }
+.wheel-rim { fill: var(--w-rim); }
+.wheel-slice { fill: var(--tone); stroke: var(--w-gap); stroke-width: 1.2; stroke-linejoin: round; }
+.wheel-peg { fill: var(--w-gap); }
+.wheel-hub { fill: var(--w-rim); stroke: var(--w-gap); stroke-width: 3; }
+/* A label lies along its slice, from near the hub to near the rim; on the left half it is turned round to read upright */
+.wheel-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 0;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--a) - 90deg));
+  color: var(--tone-text);
+  pointer-events: none;
+}
+.wheel-label > span {
+  position: absolute;
+  top: 0;
+  left: 21%;
+  right: 12%;
+  overflow: hidden;
+  transform: translateY(-50%);
+  font-size: max(var(--fs-xs), calc(var(--wheel) * 0.046));
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wheel-label.is-flipped > span { transform: translateY(-50%) rotate(180deg); text-align: left; }
+.wheel.is-crowded .wheel-label > span { left: 25%; font-size: max(var(--fs-xs), calc(var(--wheel) * 0.04)); }
+.wheel.has-result .wheel-slice:not(.is-picked),
+.wheel.has-result .wheel-label:not(.is-picked) { opacity: 0.5; animation: wheel-dim 360ms var(--ease-out) backwards; }
+@keyframes wheel-dim { from { opacity: 1; } }
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 13px); /* centred, whichever way the page reads */
+  width: 26px;
+  height: 27px;
+  overflow: visible;
+  fill: var(--w-rim);
+  stroke: var(--w-gap);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.wheel-tool.is-spinning .wheel { cursor: progress; }
+
+.wheel-actions { display: grid; gap: var(--space-2); width: min(100%, var(--wheel)); text-align: center; }
+.wheel-spin { width: 100%; }
+.wheel-spin[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+.wheel-spin[aria-disabled="true"]::before,
+.wheel-spin[aria-disabled="true"]::after { opacity: 0 !important; }
+.wheel-tool.is-spinning .wheel-spin { opacity: 0.8; cursor: progress; }
+.wheel-few { margin: 0; }
+.wheel-result {
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  animation: wheel-result-in 280ms var(--ease-out) both;
+}
+.wheel-result-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
+.wheel-result-label {
+  margin: 2px 0 var(--space-3);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.wheel-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.wheel-result-actions .btn { flex: 1 1 auto; }
+@keyframes wheel-result-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes wheel-fade { from { opacity: 0; } }
+
+.wheel-editor { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+.wheel-tool.is-spinning .wheel-editor { opacity: 0.6; transition: opacity var(--t-ui) ease; }
+.wheel-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.wheel-editor-title { margin: 0; color: var(--text); font-size: var(--fs-lg); font-weight: 800; }
+.wheel-count { flex-shrink: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wheel-add { display: flex; gap: var(--space-2); }
+.wheel-add .btn { flex-shrink: 0; }
+.wheel-input { min-height: var(--control-h); font-size: var(--fs-md); } /* 16 px: iPhones don't zoom in on it */
+.wheel-error { margin: calc(var(--space-1) * -1) 0 0; color: var(--negative); font-size: var(--fs-sm); font-weight: 700; }
+.wheel-error:empty { display: none; }
+.wheel-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.wheel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: 44px;
+  padding-inline-start: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.wheel-chip-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent);
+}
+.wheel-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wheel-chip-x {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -1px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: transform var(--t-ui) var(--spring-soft);
+}
+.wheel-chip-x:active { transform: scale(0.92); }
+@media (hover: hover) { .wheel-chip-x:hover { background: var(--negative-soft); color: var(--negative); } }
+.wheel-editor-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.wheel-sample-note { flex: 1 1 100%; margin: 0; }
+.wheel-clear { margin-inline-start: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-result { animation: wheel-fade 200ms ease-out both !important; } /* the result just fades in */
+}
+@media (forced-colors: active) {
+  .wheel { forced-color-adjust: none; } /* its own colours already contrast; the system's would make it one flat disc */
+}
+
 /* The text wraps in a column of its own and the amount keeps its place at the end;
    only when that column would get too narrow does the end go to a second line */
 .hub-row { flex-wrap: wrap; }
