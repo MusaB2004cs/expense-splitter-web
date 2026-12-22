@@ -81,6 +81,28 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: a rainbow; the brand's teal, gold and coral.
 - Why: gold means money and coral means "you owe", so a wheel stopping on coral would read as a debt. Three tones in turn always keep neighbours apart and look like the rest of the brand.
 
+## Copy
+
+**D14. The words, applied everywhere.**
+- Choice: every place that meant a group now says «القروب» («قروباتي», «قروب جديد», «صاحب القروب», «رجوع لقروباتي»); «القطّة» stays where it means the money («القطّة لسه فاضية»، «أضفه للقطّة»، «حط ريال في القطّة») and for the brand («كيف تشتغل قطّة؟»). In English: sentence case everywhere ("New group", not "New Group"), and one pair of words for accounts: "Log in" and "Create account" (round 1 mixed in "Sign in", "Register" and "Create an account"). Arabic: «حساب جديد» and «دخول» on every button.
+- Alternatives: keep round 1's mix; "Sign in" in English.
+- Why: one thing, one word. "Log in" is what the buttons already said, so it changed the fewest places people see first.
+
+**D15. The budget tool is «حصّتي هالشهر» / "My share this month".**
+- Choice: the tool, its button under the calculator («أضفها لحصّتي» / "Add to my share") and its messages use "share". Inside it, one outing's bill is still «قطّة» in Arabic (the money pooled), and a "split" in English.
+- Alternatives: «مصاريف قطّاتي هالشهر» / "My Qattat this month", as in round 1.
+- Why: «قطّاتي» now reads as "my groups" to nobody, and "Qattat" means nothing to an English reader. The tool shows what your share of everything cost you this month, so it says that.
+
+**D16. The note under the login form stays, reworded.**
+- Choice: «مشروع للعرض، فلا تكتب فيه بيانات حقيقية.» / "A portfolio project, so please don't enter real data."
+- Alternatives: delete it; keep «مشروع للعرض بس، وكل البيانات فيه وهمية» / "all data is mock".
+- Why: it has been there since the first commit, so it is your message, not mine to remove. But "all the data is fake" isn't true once someone signs up, and it read as if the whole site were broken. **If the site goes live as a real product, delete this line** (the key `demoNote` in app.js and its copy in index.html).
+
+**D17. Errors in plain words.**
+- Choice: «ما زبطت هالمرة، جرّب مرة ثانية.» / "That didn't work. Try again." for the generic error; English errors lose their "Please" and say what to do ("Enter a group name").
+- Alternatives: «صار خطأ» / "Something went wrong. Please try again."
+- Why: the voice rules ban «حدث خطأ» and its cousins; a short, friendly sentence that says what to do next is the same voice in both languages.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

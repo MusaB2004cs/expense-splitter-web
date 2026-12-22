@@ -5,7 +5,7 @@
      «فكّنا من الحيرة»          polls        (guest: one-phone tally · signed in: inside a group)
      «مين بيجيب وش؟»           checklist    (guest: local list     · signed in: inside a group)
      «دفتر الذمة»              ledger       (guest: localStorage   · signed in: /me/ledger)
-     «مصاريف قطّاتي هالشهر»    budget       (guest: bills saved from the calculator · signed in: the
+     «حصّتي هالشهر»    budget       (guest: bills saved from the calculator · signed in: the
                                                                       user's share of group expenses, from /me/outings)
    Guests open a tool at #/tools/<id> inside the home view. Signed-in users get the
    same route in the app shell (app.js routes it to TOOL_VIEWS, filled below).
@@ -118,7 +118,7 @@
     settled: !!e.settled,
     createdAt: e.created_at ?? e.createdAt ?? null,
   });
-  // «مصاريف قطّاتي»: your share of each Qatta (guest: a bill saved from the calculator; signed in: a group this month)
+  // «حصّتي هالشهر»: your share of each Qatta (guest: a bill saved from the calculator; signed in: a group this month)
   const normQatta = (q) => ({ id: q.id, title: q.title || '', amount: round2(q.share), total: round2(q.total), people: q.people || 0, date: q.date || '' });
   const normGroupQatta = (g) => ({ id: g.group_id, groupId: g.group_id, title: localizedField(bilingual(g.name)), amount: round2(g.share), expenses: g.expenses || 0 });
   const normTotals = (x) => ({ total: round2(x && x.groups), count: (x && x.qattat) || 0 });
@@ -159,7 +159,7 @@
     },
   };
 
-  /** The guest's month, from the bills saved with «أضفها لقطّاتي» (same shape as the signed-in summary). */
+  /** The guest's month, from the bills saved with «أضفها لحصّتي» (same shape as the signed-in summary). */
   function guestSummary() {
     const month = monthKey(new Date());
     const d = guestData();
@@ -874,7 +874,7 @@
     if (field && field.offsetParent !== null) field.focus({ preventScroll: true });
   }
 
-  /* «أضفها لقطّاتي» under the calculator result: saves your share of the bill for this month */
+  /* «أضفها لحصّتي» under the calculator result: saves your share of the bill for this month */
   const saveMonthBtn = $('qc-save-month');
   if (saveMonthBtn) saveMonthBtn.addEventListener('click', () => {
     const r = window.QuickCalc && window.QuickCalc.result();
@@ -950,7 +950,7 @@
     let failed = false;
 
     // 1. Ledger + budget: one idempotent request. Bills saved from the calculator stay on this
-    //    device: signed in, the month is worked out from the user's real Qattat.
+    //    device: signed in, the month is worked out from the expenses in the user's groups.
     const payload = {
       ledger: d.ledger.map((e) => ({
         client_id: String(e.id), direction: e.direction === 'i_owe' ? 'i_owe' : 'owed_to_me',

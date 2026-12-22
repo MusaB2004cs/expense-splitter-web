@@ -1001,9 +1001,9 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=fc2b6ec281', 'hero.js?v=8f0363ccc6', // small, and the hand-off from the intro needs them
-      'app.js?v=d482cf0ae9',
-      'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=041e4daddd', 'quick-calc.js?v=1d176c394e', // the calculator: its maths, the table, its form
-      'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=5dbba61778', 'hub.js?v=7184924b42', // they use app.js
+      'app.js?v=e9d037a846',
+      'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=041e4daddd', 'quick-calc.js?v=4a76d182f1', // the calculator: its maths, the table, its form
+      'forgot-password.js?v=f7cf89f3fd', 'group-tools.js?v=5dbba61778', 'hub.js?v=8dc4ba0179', // they use app.js
       'story.js?v=0732210cf6'
     ];
     start.app = function () { // called at the end of <body>
@@ -1158,7 +1158,7 @@
             <div class="menu-panel needs-css">
               <button type="button" class="btn btn-primary" data-open-auth="register" data-i18n="menuSignup" data-en="Create account">حساب جديد</button>
               <nav class="menu-links" aria-label="القائمة" data-i18n-aria-label="menuLabel" data-en="Menu">
-                <a href="#quick-calc" data-i18n="menuCalc" data-en="The calculator">الحاسبة</a>
+                <a href="#quick-calc" data-i18n="menuCalc" data-en="Calculator">الحاسبة</a>
                 <a href="#home-tools" data-i18n="toolsTitle" data-en="Outing tools">قائمة الأدوات</a>
                 <a href="#story" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
               </nav>
@@ -1247,7 +1247,7 @@
         <p class="qc-privacy">
           <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
           <span class="qc-guest-only" data-i18n="qcPrivacy">بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات</span>
-          <span class="qc-member-only" data-i18n="qcPrivacyMember">الحسبة هنا على جهازك بس، وما تنضاف لقطّاتك</span>
+          <span class="qc-member-only" data-i18n="qcPrivacyMember">الحسبة هنا على جهازك بس، وما تنضاف لقروباتك</span>
         </p>
       </header>
 
@@ -1302,7 +1302,7 @@
               <div class="qc-people-head" aria-hidden="true">
                 <span data-i18n="qcColName">الاسم</span>
                 <span data-i18n="qcColPaid">دفع (ر.س)</span>
-                <span class="qc-col-weight" data-i18n="qcColWeight">الحصة</span>
+                <span class="qc-col-weight" data-i18n="qcColWeight">الحصّة</span>
               </div>
               <ol class="qc-people" id="qc-people-list"></ol>
               <p class="qc-error" id="qc-weights-error" aria-live="polite"></p>
@@ -1343,7 +1343,7 @@
               </button>
               <button type="button" class="btn btn-ghost qc-guest-only" id="qc-save-month" disabled>
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-pie"/></svg>
-                <span data-i18n="qcSaveMonth">أضفها لقطّاتي</span>
+                <span data-i18n="qcSaveMonth">أضفها لحصّتي</span>
               </button>
               <button type="button" class="btn btn-ghost" id="qc-reset" data-qc-action="reset">
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
@@ -1357,7 +1357,7 @@
             <!-- Signed in: the next step is a real قطّة (app.js opens the new-group dialog) -->
             <p class="qc-cta qc-member-only">
               <span data-i18n="qcCtaMemberText">تبي تسجّلها مع الشلّة وتتابع مين دفع؟</span>
-              <button type="button" class="qc-cta-link" id="qc-new-group" data-i18n="qcCtaMemberLink">سوّ قطّة جديدة</button>
+              <button type="button" class="qc-cta-link" id="qc-new-group" data-i18n="qcCtaMemberLink">سوّ قروب جديد</button>
             </p>
           </div>
         </div>
@@ -1448,12 +1448,12 @@
             <section class="dash-section dash-groups" aria-labelledby="dash-groups-title">
               <div class="view-header">
                 <div>
-                  <h1 id="dash-groups-title" tabindex="-1" data-i18n="myGroups">قطّاتي</h1>
+                  <h1 id="dash-groups-title" tabindex="-1" data-i18n="myGroups">قروباتي</h1>
                   <p class="view-subtitle" data-i18n="myGroupsSubtitle">تابع مصاريفك المشتركة مع شلّتك</p>
                 </div>
                 <button type="button" class="btn btn-primary" id="btn-new-group">
                   <svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
-                  <span data-i18n="newGroup">قطّة جديدة</span>
+                  <span data-i18n="newGroup">قروب جديد</span>
                 </button>
               </div>
 
@@ -1473,7 +1473,7 @@
         </div>
       </section>
 
-      <!-- TOOL VIEW (#/tools/<id>): IOU ledger, monthly Qattat, or a group picker for polls / checklist -->
+      <!-- TOOL VIEW (#/tools/<id>): IOU ledger, my share this month, or a group picker for polls / checklist -->
       <section id="view-tool" class="view hidden">
         <button class="btn-back" id="btn-back-tool" type="button">
           <svg class="icon icon-20 icon-flip" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>
@@ -1486,7 +1486,7 @@
       <section id="view-group" class="view hidden">
         <button class="btn-back" id="btn-back-dashboard" type="button">
           <svg class="icon icon-20 icon-flip" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>
-          <span data-i18n="backToGroups">رجوع لقطّاتي</span>
+          <span data-i18n="backToGroups">رجوع لقروباتي</span>
         </button>
 
         <div id="group-detail-content">
@@ -1504,13 +1504,13 @@
   <div class="modal-overlay hidden" id="modal-new-group">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-new-group-title">
       <div class="modal-header">
-        <h2 id="modal-new-group-title" data-i18n="newGroupTitle">قطّة جديدة</h2>
+        <h2 id="modal-new-group-title" data-i18n="newGroupTitle">قروب جديد</h2>
         <button type="button" class="modal-close" data-close-modal="modal-new-group" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
       </div>
       <form id="form-new-group" class="modal-form" novalidate>
         <div class="form-error" id="new-group-error" role="alert" hidden></div>
         <div class="field">
-          <label for="new-group-name" data-i18n="groupNameLabel">اسم القطّة</label>
+          <label for="new-group-name" data-i18n="groupNameLabel">اسم القروب</label>
           <input type="text" id="new-group-name" maxlength="100" autocomplete="off" placeholder="رحلة جدة" data-i18n-placeholder="phGroupName">
         </div>
         <div class="field">
@@ -1616,7 +1616,7 @@
           <legend data-i18n="pollOptionsLabel">الخيارات</legend>
           <div class="gt-option-inputs" id="poll-option-inputs"></div>
           <button type="button" class="btn btn-ghost btn-sm gt-add-option-row" id="btn-poll-add-row" data-i18n="addOptionBtn">أضف خيار</button>
-          <p class="field-hint" data-i18n="pollOptionsHint">خيارين على الأقل، وأي أحد في القطّة يقدر يضيف بعدين.</p>
+          <p class="field-hint" data-i18n="pollOptionsHint">خيارين على الأقل، وأي أحد في القروب يقدر يضيف بعدين.</p>
         </fieldset>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-new-poll" data-i18n="cancel">إلغاء</button>
@@ -1860,7 +1860,7 @@
         <form id="fp-step-password" class="auth-form fp-pane hidden" novalidate>
           <div class="fp-head">
             <h2 class="fp-title" tabindex="-1" data-i18n="fpPasswordTitle">كلمة مرور جديدة</h2>
-            <p class="fp-lead" data-i18n="fpPasswordLead">اختر كلمة مرور غير اللي تستخدمها الحين.</p>
+            <p class="fp-lead" data-i18n="fpPasswordLead">اختار كلمة مرور غير اللي تستخدمها الحين.</p>
           </div>
           <div class="form-error" id="fp-password-error" role="alert" hidden></div>
           <button type="button" class="btn btn-ghost btn-block fp-request-new hidden" id="fp-password-request-new" data-i18n="fpRequestNew">اطلب رمز جديد</button>
@@ -1909,16 +1909,16 @@
         </div>
       </section>
 
-      <p class="auth-footnote" data-i18n="demoNote">مشروع للعرض بس، وكل البيانات فيه وهمية</p>
+      <p class="auth-footnote" data-i18n="demoNote">مشروع للعرض، فلا تكتب فيه بيانات حقيقية.</p>
       </div>
     </div>
   </div>
 
-  <!-- Personal tools (hub.js): «دفتر الذمة» + «مصاريف قطّاتي هالشهر», and moving guest data into an account -->
+  <!-- Personal tools (hub.js): «دفتر الذمّة» + «حصّتي هالشهر», and moving guest data into an account -->
   <div class="modal-overlay hidden" id="modal-ledger">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-ledger-title">
       <div class="modal-header">
-        <h2 id="modal-ledger-title" data-i18n="ledgerModalTitle">ذمة جديدة</h2>
+        <h2 id="modal-ledger-title" data-i18n="ledgerModalTitle">ذمّة جديدة</h2>
         <button type="button" class="modal-close" data-close-modal="modal-ledger" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
       </div>
       <form id="form-ledger" class="modal-form" novalidate>
@@ -1953,7 +1953,7 @@
   <div class="modal-overlay hidden" id="modal-budget">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-budget-title">
       <div class="modal-header">
-        <h2 id="modal-budget-title" data-i18n="budgetModalTitle">ميزانية قطّاتك الشهرية</h2>
+        <h2 id="modal-budget-title" data-i18n="budgetModalTitle">ميزانيتك الشهرية</h2>
         <button type="button" class="modal-close" data-close-modal="modal-budget" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
       </div>
       <form id="form-budget" class="modal-form" novalidate>
@@ -1981,7 +1981,7 @@
         <p id="sync-lead" class="hub-sync-lead" data-i18n="syncLead">سجّلتها وأنت ضيف. تبي ننقلها لحسابك عشان تلقاها من أي جهاز؟</p>
         <ul class="hub-sync-list" id="sync-list"></ul>
         <div class="field" id="sync-group-field" hidden>
-          <label for="sync-group" data-i18n="syncGroupLabel">التصويتات والأغراض تروح لأي قطّة؟</label>
+          <label for="sync-group" data-i18n="syncGroupLabel">التصويتات والأغراض تروح لأي قروب؟</label>
           <select id="sync-group"></select>
           <p class="field-hint" data-i18n="syncVotesNote">الأصوات ما تنتقل، بس الأسئلة والخيارات.</p>
         </div>

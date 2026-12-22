@@ -152,7 +152,7 @@
     details: q('#qc-details'),
     copy: q('#qc-copy'),
     share: q('#qc-share'),
-    saveMonth: q('#qc-save-month'), // «أضفها لقطّاتي» (hub.js saves it for guests)
+    saveMonth: q('#qc-save-month'), // «أضفها لحصّتي» (hub.js saves it for guests)
   };
   const jumpLinks = document.querySelectorAll('a[href="#quick-calc"]');
   const { motion, table, liveTable } = window.Gatta || {};
@@ -953,7 +953,7 @@
   detailsKey = '';
 
   /* Hooks for the other scripts: reveal() / clear() for app.js (signed-in dashboard), and
-     result() for «مصاريف قطّاتي هالشهر» (hub.js): the bill and your share of it.
+     result() for «حصّتي هالشهر» (hub.js): the bill and your share of it.
      Equal split: one person's share (after rounding, if any); who-paid-what: the bill ÷ people. */
   window.QuickCalc = Object.freeze({
     /** Scrolls to the calculator and moves focus to its heading (the signed-in header button, app.js) */
