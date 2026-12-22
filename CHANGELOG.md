@@ -72,6 +72,9 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **Punctuation:** every error, hint and page subtitle that is a sentence ends with a full stop in both languages (35 Arabic and 32 English messages fixed); a test keeps it that way.
 - **[LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md):** launch day in order: the site's address, stamping, the API's `.env` and mail, HTTPS, the upload, the server checks (compression, cache, headers, 404), a mail test and ten minutes on your own phone.
 - **One name per action:** buttons are imperatives everywhere («أضف عضو», «احفظ كلمة المرور», «سوّ القروب»); the vote's «حوّلها لمصروف» is «أضفه للقطّة», like the checklist and the dialog both open; «دفعها ريم» and «جابه ريم» became «من جيب ريم» and «من عند ريم», with no verb to get a woman's name wrong.
+- **The wheel on phones:** after a spin inside a group, the page could slide up to 23 px sideways; the disc now turns inside a round frame that clips it.
+- **A group that's gone:** a member's button says «رجوع لقروباتي», where it goes; a guest's still says «رجوع للرئيسية».
+- **The calculator at 360 px:** a rounding option keeps its number with its currency («لأقرب» / «1 ر.س»).
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
 

@@ -258,3 +258,21 @@ The brief asked me to review my own work strictly, as an award jury would, inste
 - Hierarchy and consistency: one teal button per screen, colours with one job each, one icon style, one type scale. Every colour pair passes AA in both themes (the lowest is 4.8:1 for text).
 - Arabic type: no letter-spacing on Arabic, Arabic commas and question marks, numbers isolated so they never flip, line heights loose enough for the dots and marks.
 - Left as is: the browser-tab card is shorter than the file card beside it, so it has some white space at the bottom. Not worth another round.
+
+### The whole site, as a picky first-time visitor
+I went through every screen on a 390 px phone (Arabic, light), then on a desktop (English, dark), then at 360, 768 and 1920 px, as someone opening it for the first time would. What I found:
+- After a spin inside a group, the page could slide up to 23 px sideways on a phone: the turned disc's square box reached past the screen's edge. Changed: the disc turns inside a round frame that clips it (`.wheel-face`). Checked at 360 and 390 px, in both languages, before, during and after a spin.
+- The same action had two names: the vote's «حوّلها لمصروف» opened a dialog called «أضفه للقطّة». Changed: one name (D39).
+- The older screens' buttons were nouns («إضافة», «إنشاء»), the newer ones imperatives. Changed: imperatives everywhere but Cancel and Close (D39).
+- «دفعها ريم الحربي» on the first group anyone opens. Changed: no gendered verb next to a name (D39).
+- On a group that's gone, a member's button said «رجوع للرئيسية» and went to their groups. Changed: it says «رجوع لقروباتي», where it goes; a guest's still says «رجوع للرئيسية».
+- A signed-out visitor's group link silently showed the home page, and back left a guest's dialog open. Changed: D37.
+- The tab said «قروباتي» on a group that isn't there. Changed: it names the problem (D37).
+- At 360 px the calculator's rounding options broke as «لأقرب 1 / ر.س». Changed: a no-break space keeps the number with its currency («لأقرب» / «1 ر.س»), as every other amount on the site already did.
+- The vote's "add an option" field was 14 px, so an iPhone zoomed in on it. Changed: 16 px (D36).
+- About half the messages ended with a full stop. Changed: D38.
+- Left as is: digits come from Plex in both languages, so amounts line up in columns; next to Tajawal's Latin letters a digit looks a little larger ("5 SAR"). It's the same in every amount, so it reads as a style, not a slip.
+
+## Blocked
+
+- **Two console lines the browser writes itself.** When the API answers 404 (a group that isn't there) or 401 (a session that ended), Chrome logs "Failed to load resource: the server responded with a status of 404/401". The site's own code logs nothing on those screens: it shows the right page or dialog. A page can't silence the browser's network log, and avoiding it would mean the API answering those cases with 200, which this round must not change. Every other screen has a clean console.
