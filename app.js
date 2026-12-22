@@ -2285,6 +2285,7 @@ function resetAppState() {
   state.groupVersion++;
   dropGroupTable();
   $('dashboard-content').innerHTML = '';
+  dashboardDrawn = '';
   $('group-detail-content').innerHTML = '';
   if (window.QuickCalc) window.QuickCalc.clear(); // the calculator was used signed in
 }
@@ -2519,6 +2520,11 @@ $('btn-back-tool').addEventListener('click', () => goToDashboard('push'));
    11. DASHBOARD
    ========================================================================== */
 
+/* The dashboard stays drawn while a group or a tool is open. `dashboardDrawn` says which groups, in which language, it shows:
+   coming back to it redraws nothing unless they changed (a group's own changes empty state.groups, so those reload it). */
+let dashboardDrawn = '';
+const dashboardKey = (groups) => state.lang + '|' + JSON.stringify(groups);
+
 /* While the groups' first load shows a placeholder, what comes after them waits out of sight (hub.css), so nothing moves when
    they take their real height, however many there turn out to be. */
 function dashLoading(on) {
@@ -2530,8 +2536,14 @@ async function loadDashboard() {
   const requestId = ++state.dashboardRequest;
   const content = $('dashboard-content');
   const cached = state.groups;
-  if (cached) renderDashboard(cached);
-  else { content.innerHTML = renderSkeletons(); dashLoading(true); }
+  if (cached) {
+    if (dashboardDrawn !== dashboardKey(cached)) renderDashboard(cached);
+    else settleDashboard(content);
+  } else {
+    content.innerHTML = renderSkeletons();
+    dashboardDrawn = '';
+    dashLoading(true);
+  }
 
   try {
     const groups = await api.getGroups(state.currentUser.id);
@@ -2544,8 +2556,15 @@ async function loadDashboard() {
   } catch (err) {
     if (requestId !== state.dashboardRequest || err.message === 'errSession') return;
     if (cached) showToast(t(errorKey(err)), 'error');
-    else { content.innerHTML = renderErrorState('retry-dashboard', err); dashLoading(false); }
+    else { content.innerHTML = renderErrorState('retry-dashboard', err); dashboardDrawn = ''; dashLoading(false); }
   }
+}
+
+/** The dashboard shown again as it was: a view back from display:none would replay its entrance, so that goes. */
+function settleDashboard(content) {
+  content.querySelectorAll('.stagger-in').forEach((el) => el.classList.remove('stagger-in'));
+  const summary = content.querySelector('.dash-summary');
+  if (summary) summary.classList.add('no-entrance');
 }
 
 function renderSkeletons() {
@@ -2561,6 +2580,7 @@ function renderSkeletons() {
 function renderDashboard(groups, { animate = true } = {}) {
   const content = $('dashboard-content');
   dashLoading(false);
+  dashboardDrawn = dashboardKey(groups);
   $('btn-new-group').hidden = !groups.length; // with no groups yet, the empty state's button is the one to press
   if (!groups.length) {
     content.innerHTML = renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',

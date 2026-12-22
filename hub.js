@@ -313,10 +313,19 @@
       </div>`).join('');
   }
 
+  /** Writes `html` into `el` unless it already shows exactly that: going back to the dashboard redraws nothing. */
+  const drawn = new WeakMap();
+  function writeOnce(el, html) {
+    if (el && drawn.get(el) !== html) {
+      el.innerHTML = html;
+      drawn.set(el, html);
+    }
+  }
+
   let dashStatsAt = 0;
   function renderDashboardTools({ refresh = false } = {}) {
     if (isGuest()) return;
-    $('dashboard-tools').innerHTML = dashboardCardsHtml();
+    writeOnce($('dashboard-tools'), dashboardCardsHtml());
     renderSyncBanner();
     // Stats for the personal tools: from cache, refreshed in the background now and then
     if (!refresh && Date.now() - dashStatsAt < 30000 && remote.ledger && remote.budget) return;
@@ -324,17 +333,15 @@
     const user = state.currentUser;
     Promise.allSettled([ledger.list(), budget.summary()]).then(() => {
       // By id: on a page load the profile is fetched meanwhile, and it's a new object
-      if (state.currentUser && sameId(state.currentUser.id, user.id) && isDashboardVisible()) $('dashboard-tools').innerHTML = dashboardCardsHtml();
+      if (state.currentUser && sameId(state.currentUser.id, user.id) && isDashboardVisible()) writeOnce($('dashboard-tools'), dashboardCardsHtml());
     });
   }
 
   function renderSyncBanner() {
-    const slot = $('dashboard-sync-slot');
-    if (!slot) return;
-    slot.innerHTML = !isGuest() && !isDemo() && guestHasData()
+    writeOnce($('dashboard-sync-slot'), !isGuest() && !isDemo() && guestHasData()
       ? `<div class="hub-sync-banner" role="status">${ICON_DEVICE}<span>${t('syncBannerText')}</span>
-           <button type="button" class="btn btn-primary btn-sm" data-action="hub-sync-open">${t('syncBannerCta')}</button></div>`
-      : '';
+           <button type="button" class="btn btn-ghost btn-sm" data-action="hub-sync-open">${t('syncBannerCta')}</button></div>`
+      : '');
   }
 
   /* Card clicks: route without a full hash round-trip (the href still works for new tabs) */
@@ -1132,7 +1139,7 @@
       if (!$('home-hub').classList.contains('hidden')) renderHomeCards(false);
       else if (isLost()) guestRoute();
     } else if (isDashboardVisible()) {
-      $('dashboard-tools').innerHTML = dashboardCardsHtml();
+      writeOnce($('dashboard-tools'), dashboardCardsHtml());
       renderSyncBanner();
     }
     if (current && current.container.offsetParent !== null) redraw();
