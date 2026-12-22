@@ -1,6 +1,8 @@
 # Putting the site online
 
-The site is plain files: there is nothing to build. `.htaccess` turns on compression and caching, and shows `404.html` for wrong addresses.
+The site is plain files: there is nothing to build. `.htaccess` turns on compression, caching and security headers, and shows `404.html` for wrong addresses.
+
+Launching for the first time? Start with [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md): it covers the API's mail settings, HTTPS and a test on your phone too, and comes back here for the upload.
 
 ## Every time you upload
 

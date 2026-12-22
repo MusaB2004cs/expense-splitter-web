@@ -70,6 +70,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **iPhones held sideways:** the page keeps clear of the notch (it already reached the screen's edges, but nothing kept the content off it).
 - **Addresses and back:** a group's address, signed out, opens the log-in dialog (after the intro) and logging in opens the group; when a session ends the dialog opens with the toast; back or forward closes a guest's open dialog; a missing or closed group names itself in the tab.
 - **Punctuation:** every error, hint and page subtitle that is a sentence ends with a full stop in both languages (35 Arabic and 32 English messages fixed); a test keeps it that way.
+- **[LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md):** launch day in order: the site's address, stamping, the API's `.env` and mail, HTTPS, the upload, the server checks (compression, cache, headers, 404), a mail test and ten minutes on your own phone.
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
 
