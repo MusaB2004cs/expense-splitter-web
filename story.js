@@ -18,12 +18,12 @@
 
   if (typeof document === 'undefined') { module.exports = { DINNER }; return; }
   const story = document.getElementById('story');
-  const { motion, table, sound } = window.Gatta || {};
+  const { motion, table } = window.Gatta || {};
   const maths = window.GattaQuickCalc;
   if (!story || !motion || !table || !maths || typeof IntersectionObserver !== 'function') return; // the text is enough
 
   const { scene, reel, dial, lineAt, arc, ride, wipe, press, ease, reduced, fade, inView, lite, watch } = motion;
-  const hear = (name) => { if (sound) sound[name](); };
+
 
   /* ---- The dinner, worked out ---- */
   const bill = maths.settleUp(DINNER.map((paid) => ({ paidHalalas: paid * 100 })));
@@ -112,11 +112,6 @@
     return [strip, frames, first, last];
   }
 
-  /** Marks for scene(): a sound when it passes one of these moments on the way down, but not for those it opens past. */
-  const beats = (moments, name) => moments.map((at) => {
-    let known = false;
-    return [at, (past) => { if (past && known) hear(name); known = true; }];
-  });
 
   const pill = (inside) => `<span class="act-sum">${inside}</span>`;
   const currency = () => `<span class="amt-cur">${t('currency')}</span>`;
@@ -132,7 +127,6 @@
     const s = stage(root, { amounts: DINNER.map((paid) => [String(paid)]), coins, fills: true, sum: pill(`${counter.html} ${currency()}`) });
 
     const tracks = [];
-    const landings = [];
     const payers = DINNER.map((paid, i) => i).filter((i) => DINNER[i]);
     const windows = [[0, 0.46], [0.36, 0.72], [0.62, 1]]; // each payer's part of the scene, overlapping a little
     const small = s.size * 0.46;
@@ -149,7 +143,7 @@
         const off = start + length * 0.12 + n * gap;
         const land = off + length * 0.4;
         tracks.push(vanish(disc, off, off + 0.012), flight(s.coin(), path, off, land, small, 0.7));
-        landings.push(land);
+
       });
       const landed = start + length * 0.94;
       tracks.push([s.root.querySelector('.pot-full'), [{ opacity: k / payers.length }, { opacity: (k + 1) / payers.length }], start + length * 0.5, landed]);
@@ -169,7 +163,7 @@
       restAt(strips[i], column.stops[column.stops.length - 1], n);
       tracks.push([strips[i], frames, 0, 1]);
     });
-    return { tracks: joined(tracks), marks: beats(landings, 'tink') };
+    return { tracks: joined(tracks) };
   }
 
   /** Several fades of one element (the box filling up) become one animation, so they don't cover each other. */
@@ -194,7 +188,6 @@
       sum: pill(reel([`${total} ${t('currency')}`, { text: `${total} ÷ ${DINNER.length} = ${share}`, cls: 'is-sum' }, t('storyShare', { amount: share })])),
     });
     const tracks = [steps(s.root.querySelector('.act-sum .reel-strip'), 3, [[0.04, 0.14], [0.34, 0.46]])];
-    const landings = [];
     const order = [1, 2, 0, 3]; // the back of the table first
     order.forEach((i, k) => {
       const start = 0.14 + k * 0.1;
@@ -206,9 +199,8 @@
       tracks.push(...draw(s.line(path), start, start + 0.2), flight(s.coin(), path, start + 0.08, start + 0.36, s.size * 0.46, 0.85));
       tracks.push(steps(s.seats[i].querySelector('.reel-strip'), 2, [[start + 0.33, start + 0.48]]));
       tracks.push(appear(s.seats[i].querySelector('.seat-ring'), start + 0.34, start + 0.44));
-      landings.push(start + 0.36);
     });
-    return { tracks, marks: beats(landings, 'tok') };
+    return { tracks };
   }
 
   /* ==========================================================================
@@ -228,7 +220,6 @@
       stamp: `<span class="stamp stamp-lg act-stamp">${t('stampAllSettled')}</span>`,
     });
     const tracks = [];
-    const landings = [];
     const rolls = people.map(() => []);
     const part = 0.84 / bill.transfers.length;
     const peak = s.mouth.y - s.size * 0.8; // transfers between front seats rise to here, clear of the box
@@ -253,7 +244,7 @@
       tracks.push(flight(s.coin(), path, start + part * 0.28, start + part * 0.78, s.size * 0.5, 0.9));
       const landed = start + part * 0.74;
       [from, to].forEach((i) => rolls[i].push([landed, landed + part * 0.24]));
-      landings.push(landed);
+
     });
     people.forEach((i) => {
       if (!rolls[i].length) return;
@@ -277,9 +268,9 @@
       pressed = on;
       root.classList.toggle('is-settled', on);
       if (!on || !live) return;
-      press(stamp, { onLand: () => hear('thud'), shake: lite() ? [] : [...root.querySelectorAll('.table-top, .runner, .pot, .seat')] });
+      press(stamp, { shake: lite() ? [] : [...root.querySelectorAll('.table-top, .runner, .pot, .seat')] });
     }
-    const marks = [...beats(landings, 'tok'), [0.9, (past) => { if (!past) mark(false); }], [0.95, (past) => { if (past) mark(true); }]];
+    const marks = [[0.9, (past) => { if (!past) mark(false); }], [0.95, (past) => { if (past) mark(true); }]];
     return { tracks, marks, settle: 62 };
   }
 

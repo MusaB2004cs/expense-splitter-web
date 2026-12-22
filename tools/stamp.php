@@ -3,7 +3,7 @@
 /**
  * Cache-busting for the static site (there is no build step).
  *
- * The server lets browsers keep a CSS, JS, SVG or font file for a year when its address carries ?v=…
+ * The server lets browsers keep a CSS, JS, SVG, font or sound file for a year when its address carries ?v=…
  * (see .htaccess), so that address has to change whenever the file does. This writes a short hash of each
  * file's content into every reference to it: in index.html, in 404.html and inside the stylesheets and scripts.
  *
@@ -15,8 +15,8 @@
  */
 
 const PAGES = ['index.html', '404.html'];
-const ASSET_FOLDERS = ['', 'gatta-intro/', 'fonts/'];
-const ASSET_TYPES = ['css', 'js', 'svg', 'woff2'];
+const ASSET_FOLDERS = ['', 'gatta-intro/', 'fonts/', 'sound/'];
+const ASSET_TYPES = ['css', 'js', 'svg', 'woff2', 'ogg', 'mp3'];
 const NEVER_WRITE = ['gatta-intro/gatta-intro.js'];
 
 chdir(dirname(__DIR__));

@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const { motion, table, sound } = window.Gatta || {};
+  const { motion, table } = window.Gatta || {};
   if (!motion || !table || typeof ResizeObserver !== 'function') return; // the words are enough
   const { play, fade, arc, ride, wipe, press, reel, lineAt, ease, time, reduced, lite } = motion;
 
@@ -57,7 +57,7 @@
     let seen = false;   // is it on screen?
 
     const brisk = () => !!host.closest('#app-shell');
-    const hear = (name) => { if (sound && !brisk()) sound[name](); }; // the switch for it is on the home page
+
     const moves = () => seen && !reduced() && !document.hidden;
 
     /* ---- Numbers: the old one slides up and the new one in ---- */
@@ -193,7 +193,6 @@
           const a = play(coin, ride(path, { size: size.avatar * 0.46, turn: 220, land: 0.85 }), { duration: time.arc, delay: k * gap, easing: 'linear' });
           if (a) a.onfinish = () => {
             coin.remove();
-            hear(scene.shares ? 'tink' : 'tok');
             if (sitting[to]) play(sitting[to].seat.firstElementChild, [{ transform: 'scale(1.14)' }, { transform: 'none' }], { easing: ease.soft });
           };
           return coin;
@@ -203,7 +202,7 @@
         if (!seen && sight && !scene.quiet) return; // it waits until somebody is there to see it
         host.classList.add('is-settled');
         if (scene.quiet) return;
-        if (moving) press(stamp, { onLand: () => hear('thud'), shake: lite() || brisk() ? [] : [...host.querySelectorAll('.table-top, .runner, .pot, .seat')] });
+        if (moving) press(stamp, { shake: lite() || brisk() ? [] : [...host.querySelectorAll('.table-top, .runner, .pot, .seat')] });
         else if (seen && reduced()) fade(stamp);
       }
     }

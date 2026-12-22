@@ -2,7 +2,19 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
-## Unreleased: creative redesign
+## Round 2: publish-ready (unreleased)
+
+Started from the tag `redesign-v1`. Choices made along the way are in [DECISIONS.md](DECISIONS.md).
+
+### One sound: the welcome
+
+**Removed**
+- Every sound inside the site (coins, transfers, the stamp), the vibration, the sound switch in the header and in the phone menu, and `sound.js`.
+
+**Added**
+- **A welcome sound with the intro:** 1.4 s, soft, two coins and a plucked string. It plays as the first coin lands, or at the first tap or key during the intro when the browser asks for one. Never later, never twice in a session, never with reduced motion or Save-Data, and not when the intro is skipped in its first second. Nothing is ever shown for it, and the console stays clean. 20 KB for both formats; a browser fetches one.
+
+## Round 1: creative redesign (tag `redesign-v1`)
 
 ### Final checks
 

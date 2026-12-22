@@ -18,7 +18,7 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 | `motion.js` | The motion system (`Gatta.motion`) |
 | `table.js` | Who sits where at the table, and the way money takes between them (`Gatta.table`) |
 | `live-table.js` | A table that follows its numbers: the calculator's, and a group's (`Gatta.liveTable`) |
-| `sound.js` | Sounds and vibration (`Gatta.sound`) |
+| `sound/welcome.ogg`, `sound/welcome.mp3` | The one sound: the welcome, played with the intro by `index.html` (see [Sound](#sound)) |
 | `404.html` | The page for a wrong address. It stands on its own, so it holds copies of what it needs |
 | `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js`, `not-found.test.js` | The rules below, checked |
 
@@ -90,7 +90,7 @@ Rules:
 3. Signed-in screens: 300 ms at most, a whole list included, only loading indicators loop, and nothing blocks a tap. The exception is settling up: «خالصين» takes 560 ms to press, once for each group.
 4. Scroll scenes follow the visitor's own scrolling. Nothing is pinned, snapped or scrolled for them. Browsers without scroll timelines play a scene once, when it comes into view.
 5. Loops stop while they are off screen (`Gatta.motion.rest`), and decoration never loops for more than 5 seconds: the coins in the box jump when it lands, when it comes back into view and when a mouse passes over it. In a background tab everything pauses.
-6. Nothing is measured or built while the visitor scrolls, and there is no scroll listener that does work. What has to happen at a moment of a scene (a sound, the stamp) is a *mark*: a line on the screen that the browser watches.
+6. Nothing is measured or built while the visitor scrolls, and there is no scroll listener that does work. What has to happen at a moment of a scene (the stamp) is a *mark*: a line on the screen that the browser watches.
 7. No `backdrop-filter`, anywhere. The header is a plain sheet and a dialog simply dims the page: a blur is worked out again for every frame that moves beneath it. The test rejects it.
 
 **The lighter version (`html.is-lite`).** For phones that can't keep up: one coin for each payer instead of one per 40 riyals, arcs that simply appear, no shadows on what moves, a third of the coins in the rain, and no bounce of the table under the stamp. Everything else is the same.
@@ -147,7 +147,7 @@ One dinner in three acts, always at the same table: نجمع (everyone's money g
 - A scene follows the scroll, and is finished when its table is a little above the middle of the screen. On a low screen (a laptop) it finishes sooner, while the whole table is still clear of the header.
 - «خالصين» is pressed only if every balance is zero, after the last transfer has landed. Scrolling back up lifts it.
 - The acts are built one at a time while the page is idle, from 1.3 s after the landing, so nothing is built during a scroll. Whoever scrolls there sooner gets them just ahead of time. They are built again when the screen or the language changes; if a tool is open then, as soon as the home page is back.
-- If sound is on, coins, transfers and the stamp are heard on the way down only, one at a time.
+
 - Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
 
 ## The calculator
@@ -192,7 +192,7 @@ These screens are for daily use, so the table is there for a glance and never in
 - A page that opens puts the focus on its title, the only `h1` in view. A group's title is there at once, from what the dashboard knew, while the sums load.
 - A refresh or a change of language draws the page again without replaying anything (`state.calm`), and the focus stays where it was.
 - After a transfer is recorded, its ticket is stamped and the dialog closes by itself after half a second, or at the next tap or key.
-- No sounds here, because their switch is on the home page.
+
 
 ## Nothing here, not found, not loaded
 
@@ -253,7 +253,23 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Stamp | `.stamp`, `.stamp-lg`, `.stamp-in` | **Only when the balance really is zero** |
 | Receipt, ticket | `.receipt`, `.ticket` | Paper grain is for these only |
 | Facts in a row | `factsHtml(…)`, `.facts` | «دفعها ريم · 11 ديسمبر»: the dot shows only between two facts on the same line. Don't type «·» between them |
-| Sound switch | any `.sound-toggle` button | Off by default, remembered in `gatta_sound` |
+
+
+## Sound
+
+There is one sound, and only one: a welcome of 1.4 s that comes with the intro. Two coins drop into the box, then an oud-like string plucks a rising D, A, D. It was computed for this site (`sound/welcome.ogg` 10 KB, `sound/welcome.mp3` 10 KB), so no licence comes with it. Nothing else on the site makes a sound, and there is no switch.
+
+| When | What happens |
+|---|---|
+| The intro starts | The file is fetched. The sound is tried as the intro's first coin lands (610 ms) |
+| The browser refuses (most first visits: no tap yet) | Nothing is shown. The first tap, click or key during the intro plays it |
+| A tap or a skipping key in the intro's first second | No sound at all: the visitor wants to get in |
+| The intro is over | No more tries. A sound that was asked for but is still loading 600 ms later is dropped |
+| Reduced motion, Save-Data, a hidden tab, or the same session again | Never |
+
+- On iPhones the sound is "ambient" (`navigator.audioSession`): it obeys the mute switch and doesn't stop the visitor's music.
+- Firefox says beforehand whether it would allow it (`navigator.getAutoplayPolicy`), so it is only tried there when allowed; elsewhere a refused `play()` is caught. Either way the console stays clean.
+- To change it, replace both files (same length or shorter) and run `php tools/stamp.php`.
 
 ## Arabic first
 

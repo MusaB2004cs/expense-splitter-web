@@ -30,8 +30,8 @@
   animation: menu-in 160ms var(--ease-out);
 }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
-.menu-links { display: grid; padding-block: var(--space-1); border-bottom: 1px solid var(--border); }
-.menu-links a, .menu-sound {
+.menu-links { display: grid; padding-block: var(--space-1); }
+.menu-links a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -47,10 +47,8 @@
   text-align: start;
   cursor: pointer;
 }
-.menu-links a:active, .menu-sound:active { background: var(--surface-hover); }
-@media (hover: hover) { .menu-links a:hover, .menu-sound:hover { background: var(--surface-hover); } }
-.menu-icon { display: grid; }
-.menu-icon svg { grid-area: 1 / 1; transition: opacity var(--t-ui) ease, transform var(--t-ui) var(--ease-out); }
+.menu-links a:active { background: var(--surface-hover); }
+@media (hover: hover) { .menu-links a:hover { background: var(--surface-hover); } }
 
 /* ---------- Tool cards ---------- */
 

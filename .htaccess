@@ -12,6 +12,8 @@ ErrorDocument 403 /404.html
 <IfModule mod_mime.c>
   AddType image/svg+xml .svg
   AddType font/woff2 .woff2
+  AddType audio/ogg .ogg
+  AddType audio/mpeg .mp3
 </IfModule>
 
 # ---- Compression: Brotli when both the server and the browser have it, gzip otherwise --------------------
@@ -29,7 +31,7 @@ ErrorDocument 403 /404.html
 <IfModule mod_headers.c>
   # index.html, and anything asked for without a version: the browser may keep its copy but has to check it
   # every time. A new deploy shows up on the next load, and an unchanged file costs a tiny 304.
-  <FilesMatch "\.(?:html|css|js|json|svg|woff2)$">
+  <FilesMatch "\.(?:html|css|js|json|svg|woff2|ogg|mp3)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
@@ -37,7 +39,7 @@ ErrorDocument 403 /404.html
   <IfModule mod_authz_core.c>
     # ?v=… is a hash of the file's content, written by tools/stamp.php. The address changes whenever the
     # file does, so this one can be kept for a year without asking again.
-    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9A-Za-z]+/ && %{REQUEST_URI} =~ /\.(?:css|js|svg|woff2)$/">
+    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9A-Za-z]+/ && %{REQUEST_URI} =~ /\.(?:css|js|svg|woff2|ogg|mp3)$/">
       Header set Cache-Control "public, max-age=31536000, immutable"
     </If>
 

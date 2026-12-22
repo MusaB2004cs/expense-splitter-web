@@ -560,7 +560,7 @@ const translations = {
     heroInitial2: 'ن',
     heroInitial3: 'س',
     heroInitial4: 'ف',
-    soundLabel: 'الصوت',
+
     switchLangShort: 'غيّر اللغة للإنجليزي، EN',
     heroCue: 'كيف تشتغل قطّة؟',
     storyLabel: 'كيف تشتغل قطّة',
@@ -1087,7 +1087,7 @@ const translations = {
     heroInitial2: 'N',
     heroInitial3: 'S',
     heroInitial4: 'F',
-    soundLabel: 'Sound',
+
     switchLangShort: 'Switch to Arabic, عربي',
     heroCue: 'How does it work?',
     storyLabel: 'How Gatta works',

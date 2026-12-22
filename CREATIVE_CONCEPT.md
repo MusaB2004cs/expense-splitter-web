@@ -152,6 +152,8 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
 
 ### 2.4 Sound and haptics
 
+> **Round 2:** replaced by a single welcome sound with the intro, and no switch. See "Sound" in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). What follows is the round 1 plan.
+
 - **The toggle:** one header button, «الصوت» (`aria-pressed`). It is off by default and the choice is remembered in localStorage (`gatta_sound`).
 - **Sounds** are synthesized with WebAudio, so there are no audio files and the code is about 2 KB. Nothing is created until the visitor turns sound on.
 - **Haptics** use `navigator.vibrate`, only with the toggle on and on devices that support it (Android; iOS has no vibrate API). Patterns are 8 to 15 ms.

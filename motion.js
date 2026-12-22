@@ -179,15 +179,14 @@
     return frames;
   }
 
-  /** The stamp comes down. `onLand` is the moment it touches the table (a sound), and `shake` what jumps a little then. */
-  function press(stamp, { onLand, shake = [] } = {}) {
+  /** The stamp comes down. `shake` is what jumps a little when it touches the table. */
+  function press(stamp, { shake = [] } = {}) {
     const coming = play(stamp, [
       { opacity: 0, transform: 'rotate(var(--stamp-rot)) scale(2.1)', easing: ease.fall },
       { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(0.9)', offset: 0.34, easing: ease.firm },
       { opacity: 1, transform: 'rotate(var(--stamp-rot)) scale(1)' },
     ], { duration: 560, easing: 'linear' });
     if (coming) setTimeout(() => {
-      if (onLand) onLand();
       shake.forEach((el, i) => play(el, [{ transform: 'none' }, { transform: `translateY(${i < 2 ? 3 : -5}px)` }, { transform: 'none' }], { duration: 300, delay: i < 2 ? 0 : 20 + i * 12, easing: 'ease-out' }));
     }, 190);
     return coming;

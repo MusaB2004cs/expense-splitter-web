@@ -133,7 +133,6 @@
     coins.append(coin);
     const landed = () => {
       coin.remove();
-      if (Gatta.sound) Gatta.sound.tink();
       play(pot, [{ transform: 'scale(1.03, 0.955)' }, { transform: 'none' }], { duration: 420, easing: ease.soft });
     };
     const fall = play(coin, [
@@ -216,7 +215,6 @@
       c.setTransform(1, 0, 0, 1, 0, 0);
       if (t < 1.8 && seen) requestAnimationFrame(frame); else canvas.remove();
     })(began);
-    if (Gatta.sound) [0, 90, 200, 330, 480, 700].forEach((ms) => setTimeout(Gatta.sound.tink, ms));
   }
 
   /* The first jumps: once the page is all there, and then whenever the box comes back on screen */
