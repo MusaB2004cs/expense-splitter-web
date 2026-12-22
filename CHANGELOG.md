@@ -14,6 +14,40 @@ Started from the tag `redesign-v1`. Choices made along the way are in [DECISIONS
 **Added**
 - **A welcome sound with the intro:** 1.4 s, soft, two coins and a plucked string. It plays as the first coin lands, or at the first tap or key during the intro when the browser asks for one. Never later, never twice in a session, never with reduced motion or Save-Data, and not when the intro is skipped in its first second. Nothing is ever shown for it, and the console stays clean. 20 KB for both formats; a browser fetches one.
 
+### Identity
+
+**Added**
+- **[BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) and the brand board** ([concept/brand/index.html](concept/brand/index.html)): logo rules, the «ق» app mark, colour roles checked AA in both themes, one type scale, one icon set, drawings, space, motion, voice and a glossary.
+- **App icons and a share image**, made from the mark: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `og-image.png` (1200 × 630).
+
+**Changed**
+- **One icon set:** every icon is now Lucide (ISC, see [LICENSE-icons.txt](LICENSE-icons.txt)) or the drawn wheel, from one sprite, at 16, 20 or 24 px with the same weight. Round 1 had nine sizes and six line widths.
+- **One type scale:** eight size tokens replace 45 sizes; nothing is under 12 px; buttons are 16 px.
+- **Words:** a group is «القروب», the money «القطّة»; the budget tool is «حصّتي هالشهر» / My share this month; English is in sentence case with Log in / Create account everywhere.
+
+### Every screen: what was wrong, and what changed
+
+Phone and desktop, both languages, both themes, checked against the guidelines after each change.
+
+- **Header (every page):** four boxed buttons on phones, and the name and Log out took a row of their own → quiet theme and language buttons, one bordered action, and the account in a small menu (name, email, Log out).
+- **Home, hero:** «حساب جديد» and «إنشاء حساب» for the same thing → one label on every button.
+- **Home, story (three acts):** fine as it was; icons and sizes follow the scale.
+- **Home, calculator (equal, who paid, settled):** remove buttons drew a × of their own and the copy button competed with the hero → the icon set's x; the copy button stays the section's one action.
+- **Home, tools:** coral and gold tool icons used money's colours as decoration → all four teal.
+- **Phone menu:** a filled «إنشاء حساب» inside a 4-button header → the same label as everywhere, in a lighter header.
+- **Log in, create account:** a cramped close button on the drawing, and "Register" next to "Log in" → a close button with its own plate, "Create account".
+- **Reset password (email, code, new password, done):** checks at 12 and 14 px with heavy strokes → the icon set's check in roomier badges.
+- **Dashboard:** two teal buttons (New group and the calculator's copy) → the calculator's copy steps back; tool icons all teal.
+- **Dashboard, no groups:** New group twice, in the header and in the empty state → only the empty state's button.
+- **Dashboard, loading:** unchanged skeleton.
+- **Group page (members, expenses, balances):** the tab bar cut a word in half at the screen's edge → it fades out where more tabs wait.
+- **Group page, who pays whom:** a teal button on every transfer → teal only on the transfer you make.
+- **Group page, settled; big group; new group with the guide:** fine as they were; icons and sizes follow the scale.
+- **Group page, checklist:** a teal button on every row → row buttons are secondary, Add item is the action.
+- **Tools (IOU ledger, My share this month, checklist, group picker), signed in and as a guest:** the budget tool was «مصاريف قطّاتي هالشهر» / My Qattat this month → «حصّتي هالشهر» / My share this month; teal icons.
+- **Dialogs (new group, add member, add expense, confirm transfer, new IOU, budget, poll, item):** a boxed × that turned red on hover → a quiet close button with the icon set's x.
+- **Not found, no access, failed to load, the 404 page:** «تدورها» without its shadda; the 404 page's language button didn't match the site's → fixed.
+
 ## Round 1: creative redesign (tag `redesign-v1`)
 
 ### Final checks
