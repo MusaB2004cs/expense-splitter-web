@@ -38,3 +38,85 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Choice: on iPhones the sound is "ambient" (it obeys the mute switch and doesn't pause the visitor's music). With Save-Data on, it isn't fetched or played.
 - Alternatives: the default audio session, which pauses music and ignores the mute switch.
 - Why: a welcome shouldn't stop somebody's music or ring in a silent meeting.
+
+## Brand
+
+**D6. The app mark is the «ق» of the wordmark, with its two dots as gold coins.**
+- Choice: the «ق» of Baloo Bhaijaan 2 ExtraBold, cream on a teal tile, its dots flat coin gold. No picture at all.
+- Alternatives: the box with a coin dropping in; the whole wordmark squeezed into a tile; the letter on ink or cream tiles; a Sadu band across the tile; coins with a rim and a shine.
+- Why: one letter is what still reads at 16 px and on a home screen; the box and the whole wordmark turned to mush below 48 px when I tried them. «ق» opens «قطّة», and coins for dots put the money idea into the letter itself. Coins with a rim read as two eyes, a face, which a brand that must never suggest a cat can't risk, so they are flat. Ink tiles vanish on dark wallpapers and cream ones wash out on light ones; teal holds on both. The Sadu band was noise at small sizes.
+
+**D7. A soft shade and a bigger letter on the home-screen icons.**
+- Choice: on the home-screen icons the tile is shaded from above (#0D9A86 to #07705F) and the letter fills 68% of it. The favicons stay flat with a 75% letter. The maskable icon keeps the letter at 56% so Android's circle never cuts it.
+- Alternatives: flat everywhere with a 63% letter, my first version.
+- Why: next to the glossy icons on a real home screen (mocked on the board, light and dark), the flat tile looked dull and its letter small. The shade is the same light from above as on the box, so it still looks like us. It's the one gradient outside the intro's drawings, written into the guidelines as an exception.
+
+**D8. Icons: Lucide, adapted, plus one icon drawn for the wheel.**
+- Choice: 33 icons from Lucide 1.95 (ISC licence: free to use and change, notice kept in BRAND_GUIDELINES.md and in the page's sprite), on its 24-px grid with round ends and joins, in one sprite inside the page, plus one wheel icon drawn in the same style. Sizes 16, 20 and 24 px only. The strokes are optically matched: 2.25 at 16 px, 2.1 at 20 px, 2 at 24 px, so every size looks equally heavy.
+- Alternatives: draw all 34 from scratch; Phosphor, Tabler or Heroicons; keep round 1's mix.
+- Why: round 1 had nine sizes and six stroke widths from different sources. Lucide's shapes are plain and its strokes are round like the Baloo wordmark and the Tajawal text, and it has every symbol the site needs. Drawing 34 from scratch would take hours the screens need, and would come out less even than a set drawn as one. Lucide has no plain wheel (its ferris wheel says "fairground"), so I drew one: four spokes, a rim and a pointer.
+
+**D9. Only icons that point along the line turn round in Arabic.**
+- Choice: back, forward, sign out and transfer are mirrored in Arabic. Everything else stays as drawn: the check, the circular arrows, the calculator, share, the eye, the dice.
+- Alternatives: mirror every icon; mirror none.
+- Why: an arrow that means "back" has to point the way Arabic reads back. A mirrored check mark or calculator just looks wrong.
+
+**D10. Warning is a brown amber, and never shown without its icon.**
+- Choice: warning #8F4D11 on light, #FFB347 on dark, with soft tints, from the gold family. Every warning carries the triangle icon and words.
+- Alternatives: a separate orange; yellow.
+- Why: orange sits too close to coral, which already means "you owe", and yellow fails contrast on the paper. Because the brown is near gold, it never relies on colour alone.
+
+**D11. One type scale for the whole site.**
+- Choice: eight steps (12, 14, 16, 18, 20–24, 24–32, 32–44 and 42–67 px), each with its own line height, as tokens. Button text 16 px (14 px on small buttons). Text in fields 16 px.
+- Alternatives: keep round 1's 45 different sizes.
+- Why: so headings, labels and money look related on every screen. 16 px in fields also stops iPhones from zooming in when a field is tapped.
+
+**D12. The share image is Arabic only, and everything sits in the middle.**
+- Choice: 1200 × 630: the lockup, «نجمع، نحسب، ونسوّي.», one line under it, and the box on the table with four seats, centred.
+- Alternatives: separate Arabic and English images; the words on the right and the drawing on the left.
+- Why: the site opens in Arabic, and one image can't carry two languages without crowding. Some chat apps crop link images to a square in the middle, so everything that matters is in the middle.
+
+**D13. The wheel's colours: three tones, no gold, no coral.**
+- Choice: the slices take teal, sand and ink in turn (dark mode: bright teal, deep green, grey-green), each with the text colour that passes AA on it. When the count would put two equal tones side by side, the last slice takes the middle tone.
+- Alternatives: a rainbow; the brand's teal, gold and coral.
+- Why: gold means money and coral means "you owe", so a wheel stopping on coral would read as a debt. Three tones in turn always keep neighbours apart and look like the rest of the brand.
+
+## Self-review critiques
+
+The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.
+
+### App mark, round 1: six versions on light and dark home screens
+- Only the teal tile works on every wallpaper. Ink disappears on dark, cream washes out on light.
+- The Sadu band across the tile is noise below 64 px.
+- Coins with a silver middle read as two eyes, and the «ق» becomes a face. For this brand that rules them out.
+- The box-and-coin mark is lovely at 512 px and a smudge at 32.
+- Changed: kept the teal tile and the letter; dropped the band, the box version and the coin middles.
+
+### App mark, round 2
+- With flat gold dots, the «ق» reads as a letter at 16, 32, 48 and 64 px and inside all four Android shapes.
+- Among bright, glossy neighbours, the flat tile looked quiet and the letter small.
+- Changed: a soft shade and a 68% letter on the home-screen icons; the favicons stay flat (D7).
+
+### Brand board, round 1
+- The wordmarks didn't show at all (an SVG mistake). A jury would stop reading there.
+- The app icon looked dull next to its neighbours.
+- The wheel had no words on its slices, and one gold slice (gold means money).
+- The table drawings were too small to judge.
+- The receipt's English caption came out scrambled inside the Arabic page.
+- Buttons, fields and messages weren't defined anywhere, so the screens would have had nothing to follow.
+- On a phone the page was wider than the screen.
+- Changed: all seven, plus a components section.
+
+### Brand board, round 2
+- The four messages (done, note, warning, error) didn't share one shape: the warning was a tinted box, the others white cards.
+- Arabic amounts put «ر.س» on the wrong side, because the whole amount was set left to right.
+- Browser tabs and the file list still overflowed on a phone.
+- Changed: one shape for all four messages; only the number is isolated now, so «ر.س» follows it as Arabic reads; wrapping on small screens.
+
+### Brand board, round 3
+- The file list sat alone in half a row. Changed: tabs and files side by side, the share image full width under them.
+- On a phone the top links ran into the wordmark. Changed: the links scroll sideways on their own line.
+- Originality and distinctiveness: teal and gold aren't rare in Saudi finance, so the brand can't rely on colour. What sets it apart is the drawn wordmark, the «ق» with coin dots, the warm paper and the Sadu band; next to the purple, mint and blue wallet apps on most phones the icon is still easy to find.
+- Hierarchy and consistency: one teal button per screen, colours with one job each, one icon style, one type scale. Every colour pair passes AA in both themes (the lowest is 4.8:1 for text).
+- Arabic type: no letter-spacing on Arabic, Arabic commas and question marks, numbers isolated so they never flip, line heights loose enough for the dots and marks.
+- Left as is: the browser-tab card is shorter than the file card beside it, so it has some white space at the bottom. Not worth another round.
