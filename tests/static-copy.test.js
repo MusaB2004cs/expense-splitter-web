@@ -16,7 +16,7 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const source = app.slice(app.indexOf('const translations = {') + 'const translations = '.length, app.indexOf('\n};', app.indexOf('const translations = {')) + 2);
 const translations = new Function('return ' + source)();
 
-const plain = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+const plain = (s) => s.replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 const tags = [...html.matchAll(/<[a-z][^<>]*\sdata-(?:i18n|en)[^<>]*>([^<]*)/g)].map(([whole, text]) => {
   const attribute = (name) => { const m = whole.match(new RegExp('\\s' + name + '="([^"]*)"')); return m && plain(m[1]); };
   return { text: plain(text), key: attribute('data-i18n'), label: attribute('data-i18n-aria-label'), hint: attribute('data-i18n-placeholder'), attribute };
