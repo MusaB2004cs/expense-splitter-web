@@ -214,22 +214,28 @@
   function actionsHtml(p) {
     const items = itemsOf(p);
     const winner = p.spinning ? null : items[p.result];
-    if (winner != null) {
-      return `
-        <div class="wheel-result">
-          <p class="wheel-result-kicker">${t('wheelPickedKicker')}</p>
-          <p class="wheel-result-label">${bdi(winner)}</p>
-          <div class="wheel-result-actions">
-            <button type="button" class="btn btn-primary" data-action="wheel-again">${Gatta.icon('refresh', 20)}<span>${t('wheelAgainBtn')}</span></button>
-            ${items.length > MIN ? `<button type="button" class="btn btn-ghost" data-action="wheel-drop">${t('wheelDropBtn')}</button>` : ''}
-          </div>
-        </div>`;
-    }
+    if (p.spinning || winner != null) return resultHtml(p, items, winner);
     const few = items.length < MIN;
     const hint = `wheel-few-${p.key}`;
     return `
-      <button type="button" class="btn btn-primary wheel-spin" data-action="wheel-spin"${few || p.spinning ? ' aria-disabled="true"' : ''}${few ? ` aria-describedby="${hint}"` : ''}>${Gatta.icon('wheel', 20)}<span>${t(p.spinning ? 'wheelSpinningBtn' : 'wheelSpinBtn')}</span></button>
+      <button type="button" class="btn btn-primary wheel-spin" data-action="wheel-spin"${few ? ` aria-disabled="true" aria-describedby="${hint}"` : ''}>${Gatta.icon('wheel', 20)}<span>${t('wheelSpinBtn')}</span></button>
       ${few ? `<p class="field-hint wheel-few" id="${hint}">${t('wheelNeedTwo')}</p>` : ''}`;
+  }
+
+  /* The result's card. It comes as the wheel starts to turn, already the size it will have, with a bar where the
+     winner will go: so when the wheel stops nothing under it moves (a move that late counts as layout shift). */
+  function resultHtml(p, items, winner) {
+    const waiting = winner == null;
+    const main = waiting
+      ? `<button type="button" class="btn btn-primary wheel-spin" data-action="wheel-spin" aria-disabled="true">${Gatta.icon('wheel', 20)}<span>${t('wheelSpinningBtn')}</span></button>`
+      : `<button type="button" class="btn btn-primary" data-action="wheel-again">${Gatta.icon('refresh', 20)}<span>${t('wheelAgainBtn')}</span></button>`;
+    const drop = items.length > MIN ? `<button type="button" class="btn btn-ghost" data-action="wheel-drop"${waiting ? ' disabled' : ''}>${t('wheelDropBtn')}</button>` : '';
+    return `
+        <div class="wheel-result${waiting ? ' is-waiting' : p.revealed ? ' is-revealed' : ''}">
+          <p class="wheel-result-kicker">${t(waiting ? 'wheelWaitKicker' : 'wheelPickedKicker')}</p>
+          <p class="wheel-result-label">${waiting ? '<span class="wheel-result-wait" aria-hidden="true"></span>' : bdi(winner)}</p>
+          <div class="wheel-result-actions">${main}${drop}</div>
+        </div>`;
   }
 
   function editorHtml(p) {
@@ -382,11 +388,13 @@
     p.result = -1;
     p.error = '';
 
-    const show = () => {
+    const show = (revealed) => {
       p.spinning = false;
       p.rotation = mod(to, 360); // the same place, in smaller numbers
       p.result = index;
+      p.revealed = revealed; // the card is already there: only the winner comes in
       const now = redraw(p);
+      p.revealed = false;
       if (!now) return;
       const focusWasHere = now.contains(document.activeElement) || document.activeElement === document.body;
       announce(now, t('wheelPickedLive', { label: isolate(items[index]) }));
@@ -394,11 +402,11 @@
     };
 
     if (calm() || !disc || typeof disc.animate !== 'function') {
-      show();
+      show(false);
       return;
     }
     p.spinning = true;
-    redraw(p, 'actions'); // the spin button, busy, in place of the last result
+    redraw(p, 'actions'); // the result's card, waiting, with the spin button busy in it
     if (hadFocus) focusIn(box, '[data-action="wheel-spin"]');
     box.querySelector('.wheel').classList.remove('has-result');
     disc.style.transform = `rotate(${to.toFixed(3)}deg)`;
@@ -406,7 +414,7 @@
     setTimeout(() => {
       disc.querySelectorAll('.wheel-label').forEach((el, i) => el.classList.toggle('is-flipped', isFlipped(i, n, to)));
     }, TURN_LABELS_AT);
-    setTimeout(show, SPIN_MS + 60);
+    setTimeout(() => show(true), SPIN_MS + 60);
   }
 
   /* ---------- Events ---------- */

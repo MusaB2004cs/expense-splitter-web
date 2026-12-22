@@ -219,6 +219,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: leave the labels as they were; ask for each member's gender; also replace «له» and «عليه» in the balance rows.
 - Why: the older screens (sign-in, groups, calculator) used nouns and the newer ones imperatives, so two dialogs side by side read differently, and the voice rules already ask for the imperative. Half the demo's names are women's, so «دفعها ريم الحربي» showed on the first group anyone opens. «له» and «عليه» stayed: they follow «العضو», the way Arabic speaks of a member, and the replacements («مستحق»، «مطلوب») would turn the friendliest screen into a bank statement.
 
+**D40. The wheel's result card comes with the tap.**
+- Choice: when a spin starts, the result's card appears at once, in a waiting state the same size as the result: «وين بتوقف؟» / "Where will it stop?", a soft bar where the winner will go, the spin button busy and «استبعد هذا ولفّ» disabled. When the wheel stops only the words change, and the winner fades in. The card's two buttons are always one under the other, so their widths can't change its height.
+- Alternatives: keep the card's space empty under the spin button from the start (a gap before anyone has spun); show the winner in a dialog (an extra tap to close it, and it covers the wheel); lay the card over the wheel's lower half.
+- Why: on a phone the list sits under the wheel. A card that appeared 4.6 s after the tap pushed it down 156 px, which counts as an unexpected layout shift (0.076 on that screen; Google's limit is 0.1 for a whole visit, and round 1 kept the site near 0). A move that answers a tap within half a second is expected, by people and by the metric. Measured after the change: no unexpected shift at 360, 390, 768 or 1280 px, in either language, and the wheel's 38 checks pass.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

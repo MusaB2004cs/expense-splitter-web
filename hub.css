@@ -392,8 +392,21 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.wheel-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-.wheel-result-actions .btn { flex: 1 1 auto; }
+.wheel-result-actions { display: grid; gap: var(--space-2); } /* one under the other: the card keeps its size from the spin to the result */
+/* While the wheel turns: a bar where the winner will go */
+.wheel-result-wait {
+  display: inline-block;
+  width: min(9ch, 60%);
+  height: 0.7em;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  vertical-align: middle;
+  animation: wheel-wait 900ms ease-in-out infinite alternate;
+}
+@keyframes wheel-wait { from { opacity: 0.35; } }
+.wheel-result.is-waiting .btn { cursor: progress; }
+.wheel-result.is-revealed { animation: none; }
+.wheel-result.is-revealed .wheel-result-label { animation: wheel-result-in 280ms var(--ease-out) both; }
 @keyframes wheel-result-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes wheel-fade { from { opacity: 0; } }
 
