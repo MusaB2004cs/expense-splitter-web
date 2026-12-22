@@ -481,14 +481,14 @@
 
     const actions = [];
     if (it.local && it.status === 'claimed') {
-      actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="item-done" data-item-id="${id}">${t('markDoneBtn')}</button>`);
+      actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-done" data-item-id="${id}">${t('markDoneBtn')}</button>`);
       if (mine) actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-unclaim" data-item-id="${id}">${t('unclaimBtn')}</button>`);
     } else if (it.local && it.status === 'bought') {
       actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-undone" data-item-id="${id}">${t('undoDoneBtn')}</button>`);
     } else if (it.status === 'open') {
-      actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="item-claim" data-item-id="${id}">${t('claimBtn')}</button>`);
+      actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-claim" data-item-id="${id}">${t('claimBtn')}</button>`);
     } else if (it.status === 'claimed' && mine) {
-      actions.push(`<button type="button" class="btn btn-primary btn-sm" data-action="item-expense" data-item-id="${id}">${t('addToGattaBtn')}</button>`);
+      actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-expense" data-item-id="${id}">${t('addToGattaBtn')}</button>`);
       actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="item-unclaim" data-item-id="${id}">${t('unclaimBtn')}</button>`);
     }
     if (it.canDelete) actions.push(deleteButton('item-delete', 'data-item-id', it.id, it.name));

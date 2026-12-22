@@ -2495,6 +2495,7 @@ function renderSkeletons() {
 function renderDashboard(groups, { animate = true } = {}) {
   const content = $('dashboard-content');
   dashLoading(false);
+  $('btn-new-group').hidden = !groups.length; // with no groups yet, the empty state's button is the one to press
   if (!groups.length) {
     content.innerHTML = renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
       `<button type="button" class="btn btn-primary" data-action="open-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
