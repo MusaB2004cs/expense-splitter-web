@@ -78,6 +78,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **Tools opened by their address:** group-tools.css now loads before the first paint there, as the other stylesheets do, so the wheel no longer jumps across the page when it arrives on a slow connection (layout shift up to 0.18).
 - **The wheel at 320 px** (a page zoomed to 400%): its list of suggestions fits the screen; «أضف» and «امسح الكل» were cut off at its edge.
 - **The calculator at 360 px:** a rounding option keeps its number with its currency («لأقرب» / «1 ر.س»).
+- **The account button says the name it shows:** on wide screens voice control can press it by the person's name; its name was only «حسابك».
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
 

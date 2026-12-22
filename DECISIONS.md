@@ -229,6 +229,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: move the wheel's few rules from group-tools.css into hub.css; hide the tool until the sheet arrives.
 - Why: round 1 loaded group-tools.css late because no first view needed it. Round 2 made «فكّنا من الحيرة» a page people open from a link, and its panel and field use that sheet. With the sheet 1.5 s late (a slow connection), the wheel jumped across the page when it arrived: a layout shift of 0.16 to 0.18 on a desktop, 0.02 to 0.06 on a phone. Found by the QA matrix, where three pages loading at once delayed the sheet. Blocking a 6.9 KB file that loads in parallel costs nothing measurable; moving rules between files would split the tools' styles in two places. Measured after: no shift with the sheet 1.5 s late.
 
+**D42. The account button says the name it shows.**
+- Choice: the account button in the header is now named by the name shown on it, then «حسابك» ("Your account"), through `aria-labelledby`. Its avatar's letter is drawn by CSS from a `data-initial` attribute, so it stays out of the name. It looks exactly as before.
+- Alternatives: keep the fixed label «حسابك»; set the label from the script; name it from its content with a hidden word.
+- Why: on wide screens the button shows the person's name, but its spoken name was only «حسابك». Someone using voice control says what they see ("click Sara") and nothing happened (WCAG 2.5.3, label in name). axe found it on every signed-in page at 1280 px. A label set by the script would be overwritten by the language switch, which re-applies `data-i18n-aria-label`; a name from the content would put the letter badge between the words. `aria-labelledby` follows the language switch by itself. Checked with a test account: its name then «حسابك», or then "Your account" after switching to English, at 390 and 1280 px; axe is clean on it.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.
@@ -282,6 +287,7 @@ I went through every screen on a 390 px phone (Arabic, light), then on a desktop
 - The vote's "add an option" field was 14 px, so an iPhone zoomed in on it. Changed: 16 px (D36).
 - At 320 px (what a page zoomed to 400% gets) the wheel's list of suggestions was 16 px wider than the screen, and «أضف» and «امسح الكل» were cut off at its edge: a form field doesn't shrink below its own width inside an `auto` grid column. Changed: the column is `minmax(0, 1fr)` and the field gives way, so the button keeps its word. Checked at 320 and 360 px, both languages, with the longest texts.
 - About half the messages ended with a full stop. Changed: D38.
+- Left as is: at 320 px the reset code's six boxes are 39 × 56 px, under the site's 44 px aim for touch. They have more area than 44 × 44, far more than WCAG 2.2's 24 px, the focus moves on by itself as you type, and a pasted code fills all six; from 360 px up they are 44 px or wider. Making them 44 px at 320 would mean squeezing the dialog's margins for this one step or splitting the code in two rows, both worse than 5 px.
 - Left as is: digits come from Plex in both languages, so amounts line up in columns; next to Tajawal's Latin letters a digit looks a little larger ("5 SAR"). It's the same in every amount, so it reads as a style, not a slip.
 
 ## Blocked

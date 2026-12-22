@@ -2350,7 +2350,7 @@ function renderUserChip() {
   const user = state.currentUser;
   if (!user) return;
   const name = localizedName(user);
-  $('user-avatar').textContent = initials(name);
+  $('user-avatar').dataset.initial = initials(name); // drawn by CSS: a badge, not part of the words the button says
   $('user-name-label').textContent = name;
   $('user-menu-name').textContent = name;
   $('user-menu-email').textContent = user.email || '';

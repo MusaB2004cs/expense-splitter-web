@@ -357,6 +357,9 @@ html[dir="rtl"] .guest-pass::before { --at: var(--stub); }
   font-size: var(--fs-sm);
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border);
 }
+/* The initial is drawn, not written: the account button's name starts with the name beside it, and a letter in a
+   badge would come between them (WCAG 2.5.3, label in name). */
+.user-avatar::before { content: attr(data-initial); }
 .user-name {
   max-width: 160px;
   overflow: hidden;
