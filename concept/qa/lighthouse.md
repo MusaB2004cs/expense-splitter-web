@@ -1,8 +1,25 @@
 # Lighthouse record
 
-Lighthouse 12.8.2, Chrome 159, its standard mobile settings (slow 4G, CPU slowed 4×) and desktop settings. Measured on 2026-12-20 with the laptop plugged in, the two versions always in turns. A run only counts if Lighthouse's own CPU benchmark is above 2,000; they were all above 3,000.
+Lighthouse 12.8.2, Chrome 159, its standard mobile settings (slow 4G, CPU slowed 4×) and desktop settings. Measured on 2026-12-20 with the laptop plugged in (and the final build again on 2026-12-22), the two versions always in turns. A run only counts if Lighthouse's own CPU benchmark is above 2,000; they were all above 3,000.
 
 "Before" is the site before any of this work (`3c51dec`), "after" is `24cccb2`.
+
+## The final build scores the same (22 December)
+
+The last fixes of Phase 5 came after `24cccb2`. So the final build, `4e8b5b3`, was measured against `24cccb2` on 22 December, the two in turns, with the same settings.
+- **Plugged in for every run:** the power was checked before each one, and a run during which the charger went in or out would have been thrown away. None was.
+- **Benchmark:** Lighthouse's CPU benchmark was between 2,991 and 3,881 in all 32 runs.
+- **Power mode:** Windows was set to "Best performance".
+
+| Middle value (mobile 5 runs, desktop 3) | Mobile, first visit | Mobile, intro already seen | Desktop, first visit | Desktop, intro already seen |
+|---|---|---|---|---|
+| **Performance**, `24cccb2` → final | 98 → **98** | 100 → **100** | 100 → **100** | 100 → **100** |
+| Largest paint (LCP) | 2.1 → 2.1 s | 1.4 → 1.4 s | 0.46 → 0.46 s | 0.34 → 0.33 s |
+| Blocking time (TBT) | 6 → 3 ms | 0 → 0 ms | 0 → 0 ms | 0 → 0 ms |
+| Layout shift (CLS) | 0.001 → 0.001 | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
+
+- The single runs of the final build on mobile: first visit 99, 98, 98, 98, 98; intro already seen 100 five times. On desktop 100 in every run.
+- One thing changed: on a later visit on a phone, the largest element is now the money in the hero's box, at the same moment the heading was (1.4 s). The box became one picture instead of 54 drawn pieces in the final checks, and Chrome counts a picture.
 
 ## Before and after
 
@@ -76,10 +93,10 @@ The price is that the buttons on the first screen work a little later than the w
 |---|---|---|---|
 | First visit, mobile | the intro's banknote, `div.gt-note` | the same banknote | **the hero's heading**, `h1#hero-title` |
 | First visit, desktop | the banknote | the page's paper texture, behind the intro | the heading |
-| Intro already seen, mobile | the tagline, `p.brand-tagline` | the tagline | the heading |
+| Intro already seen, mobile | the tagline, `p.brand-tagline` | the tagline | the heading (in the final build, the money in the box, at the same moment) |
 | Intro already seen, desktop | the old title or the calculator's | the old title | the heading |
 
-The heading was picked in all 31 runs of the new version. An earlier version sometimes lost to the banknote (1 run in 4, and that run scored 87), because the heading started in the device's own, smaller font. It now has the right size from its first moment.
+The heading was picked in all 31 runs of `24cccb2`. An earlier version sometimes lost to the banknote (1 run in 4, and that run scored 87), because the heading started in the device's own, smaller font. It now has the right size from its first moment.
 
 ## Step 1 (loading fixes), for reference
 
