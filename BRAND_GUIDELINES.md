@@ -83,8 +83,8 @@ Colours have jobs. Use the token for the job, never a hex. Every pair below keep
 |---|---|---|---|---|
 | xs | `--fs-xs` | 12 px | 1.35 | Tags, badges, the Latin small capitals |
 | sm | `--fs-sm` | 14 px | 1.5 | Secondary text, hints, dates, small buttons |
-| md | `--fs-md` | 16 px | 1.6 Arabic, 1.5 English | Text, fields, buttons |
-| lg | `--fs-lg` | 18 px | 1.4 | Card titles, the line under a heading |
+| md | `--fs-md` | 16 px | 1.6 Arabic, 1.5 English | Text, fields, buttons, the line under a page title |
+| lg | `--fs-lg` | 18 px | 1.4 | Card, panel and dialog titles; amounts in a list |
 | xl | `--fs-xl` | 20 to 24 px | 1.3 | Section titles |
 | 2xl | `--fs-2xl` | 24 to 32 px | 1.2 | Page titles |
 | 3xl | `--fs-3xl` | 32 to 44 px | 1.15 | Big amounts, the 404 title |
