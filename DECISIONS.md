@@ -224,6 +224,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: keep the card's space empty under the spin button from the start (a gap before anyone has spun); show the winner in a dialog (an extra tap to close it, and it covers the wheel); lay the card over the wheel's lower half.
 - Why: on a phone the list sits under the wheel. A card that appeared 4.6 s after the tap pushed it down 156 px, which counts as an unexpected layout shift (0.076 on that screen; Google's limit is 0.1 for a whole visit, and round 1 kept the site near 0). A move that answers a tap within half a second is expected, by people and by the metric. Measured after the change: no unexpected shift at 360, 390, 768 or 1280 px, in either language, and the wheel's 38 checks pass.
 
+**D41. group-tools.css holds the first paint on pages other than home.**
+- Choice: on a page opened by its address with the intro already seen (a tool, a group, the dashboard), group-tools.css (6.9 KB) now waits with the other stylesheets before the first paint, as styles.css and hub.css already did. The home page is unchanged: nothing holds its first paint.
+- Alternatives: move the wheel's few rules from group-tools.css into hub.css; hide the tool until the sheet arrives.
+- Why: round 1 loaded group-tools.css late because no first view needed it. Round 2 made «فكّنا من الحيرة» a page people open from a link, and its panel and field use that sheet. With the sheet 1.5 s late (a slow connection), the wheel jumped across the page when it arrived: a layout shift of 0.16 to 0.18 on a desktop, 0.02 to 0.06 on a phone. Found by the QA matrix, where three pages loading at once delayed the sheet. Blocking a 6.9 KB file that loads in parallel costs nothing measurable; moving rules between files would split the tools' styles in two places. Measured after: no shift with the sheet 1.5 s late.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

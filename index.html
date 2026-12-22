@@ -1019,7 +1019,9 @@
      of them: they start once it has been painted, the stylesheets first. On a first visit the stylesheets also
      wait until the intro has started, so nothing competes with its download. Signed-in pages and tools can't do
      without either: there they load at once, behind the intro on a first visit; otherwise the stylesheets hold
-     the first paint. forgot-password.css and group-tools.css are not part of any first view, so they never do. -->
+     the first paint. forgot-password.css is not part of any first view, so it never does. group-tools.css is: the
+     wheel's page («فكّنا من الحيرة») and the other tools can be opened by their address, and without it their
+     panels would move when it arrives. -->
 <script>
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
@@ -1056,7 +1058,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=464467e583', 1], ['quick-calc.css?v=0a3810a636', 1], ['forgot-password.css?v=f0ad5832f8', 0], ['group-tools.css?v=0e26b5aed5', 0], ['hub.css?v=b95f735910', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
+    [['styles.css?v=464467e583', 1], ['quick-calc.css?v=0a3810a636', 1], ['forgot-password.css?v=f0ad5832f8', 0], ['group-tools.css?v=0e26b5aed5', 1], ['hub.css?v=b95f735910', 1], ['scenes.css?v=0a059c321a', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (!hold ? '' : start.first ? 'data-' : 'fetchpriority="high" data-') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
