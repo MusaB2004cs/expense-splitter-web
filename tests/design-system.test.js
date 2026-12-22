@@ -109,6 +109,8 @@ test('RTL first: no physical left/right where a logical property exists', () => 
   const exceptions = {
     'forgot-password.css': /\.fp-password input/, // an always-LTR field, see the comment there
     'hub.css': /\.wheel-label/, // the raffle wheel's labels lie in a turned slice: there right is the rim, not a reading direction
+    // a notch's safe area is on a physical side; only this exact rule is let through
+    'index.html': /^\s*body\s*\{\s*padding-left:\s*env\(safe-area-inset-left, 0px\);\s*padding-right:\s*env\(safe-area-inset-right, 0px\);\s*$/,
   };
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) {
     for (const rule of source.split('}')) {

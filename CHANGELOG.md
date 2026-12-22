@@ -59,6 +59,18 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **Kept on the device:** one list for the tools page and one per group; logging out forgets the groups' lists.
 - **Tests:** `tests/wheel.test.js` (fairness over 2 to 12 slices, 4,000 landings, colours, cleaning and limits), plus a browser run of 38 checks (keyboard, paste, limits, reduced motion, tabs, group names, log out, no console errors).
 
+### Ready to publish
+
+- **Back to your groups is instant:** the dashboard stays drawn while a group or tool is open and is redrawn only when something on it changed.
+- **Tab titles name the screen** («قروباتي | قطّة», the group's name, the tool's), in the page's language.
+- **Installable:** a web manifest (standalone, the paper colour), the icon set and an iPhone home-screen title.
+- **Share previews:** Open Graph and Twitter tags with `og-image.jpg`; `tools/stamp.php` makes its address whole once `gatta-site` is filled in.
+- **Security headers** on every response (nosniff, referrer policy, no framing, a permissions policy), and repository files (`concept/`, `tests/`, `tools/`, `.md`…) answer 404 if uploaded by mistake.
+- **Forms on phones:** every field is 16 px, so iPhones no longer zoom in on the vote's "add an option" field; the log-in email is marked as the account's username for password managers.
+- **iPhones held sideways:** the page keeps clear of the notch (it already reached the screen's edges, but nothing kept the content off it).
+- **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
+- Removed an unused date helper from `hub.js`.
+
 ## Round 1: creative redesign (tag `redesign-v1`)
 
 ### Final checks

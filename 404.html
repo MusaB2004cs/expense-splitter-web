@@ -141,6 +141,8 @@
     line-height: 1.55;
     color: var(--text);
     background: radial-gradient(circle at 50% 46%, var(--glow), var(--bg) 62%) var(--bg);
+    padding-left: env(safe-area-inset-left, 0px); /* clear of a notch when the phone is held sideways (viewport-fit=cover) */
+    padding-right: env(safe-area-inset-right, 0px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

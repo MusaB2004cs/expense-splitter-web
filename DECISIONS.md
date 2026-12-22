@@ -194,6 +194,16 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: `Require all denied`.
 - Why: `Require` needs `AllowOverride AuthConfig`, and a host that only allows FileInfo would answer every page with error 500. `/.well-known/` must stay open for the certificate check when HTTPS is switched on.
 
+**D35. The server's mail settings: Gmail's SMTP, with the account left for you.**
+- Choice: in the API's git-ignored `.env.production`, only the mail lines changed: `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587` (STARTTLS, `MAIL_SCHEME` stays null), `MAIL_USERNAME=` and `MAIL_PASSWORD=` empty, `MAIL_FROM_ADDRESS="${MAIL_USERNAME}"` and `MAIL_FROM_NAME="قطّة"`, with a one-line comment above them. Checked by parsing a scratch copy with Laravel's own env parser and a test username: the sender address followed it. No value was printed, and nothing in the API repository changed.
+- Alternatives: keep the old local placeholders (127.0.0.1:2525, which can't send from a server); leave the host and port empty for you too; keep `${APP_NAME}` («Expense Splitter») as the sender's name.
+- Why: Gmail is what already works on your laptop, so filling two lines is enough on launch day (LAUNCH_CHECKLIST.md says how to switch to another provider). Gmail rewrites any sender that isn't the signed-in account, so the sender follows the username instead of a second address to keep in step. The emails themselves say «قطّة», as your local sender name already does.
+
+**D36. Phones: 16 px fields, the notch's safe area, and the browser's own tap colour on text links.**
+- Choice: the one field under 16 px (`.gt-input`, the vote's "add an option") is now 16 px. With `viewport-fit=cover` already set, `body` gets the left and right safe-area insets (0 everywhere but a notched phone held sideways), in a rule of its own that the RTL test lets through by name. Buttons, cards and the group card's link show their own pressed state, so they drop the tap highlight; plain text links keep iOS's. The log-in email has `autocomplete="username"`, as Apple and Chrome ask for on sign-in forms; sign-up keeps `email`.
+- Alternatives: remove `viewport-fit=cover` and let Safari letterbox; pad every section instead of the body; `font-size: 16px` only on iOS; no tap highlight anywhere.
+- Why: iOS zooms in on any field under 16 px and doesn't zoom back. Padding the body is one rule, and in Chrome's notch emulation (47 px each side, landscape) the header, hero and dashboard all start at 47 px; the page's background colour fills the strip, as Safari's own letterbox would. The bottom needed nothing: every page already ends with 48 px or more, above the home bar's 34. A text link with no feedback at all would feel broken.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

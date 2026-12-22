@@ -166,7 +166,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   background: var(--field-bg);
   color: var(--text);
   font: inherit;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md); /* 16 px: iOS zooms in on smaller fields */
 }
 .gt-input::placeholder { color: var(--text-faint); opacity: 1; }
 .gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
