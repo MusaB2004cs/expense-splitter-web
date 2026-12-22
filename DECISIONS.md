@@ -275,6 +275,7 @@ I went through every screen on a 390 px phone (Arabic, light), then on a desktop
 - The tab said «قروباتي» on a group that isn't there. Changed: it names the problem (D37).
 - At 360 px the calculator's rounding options broke as «لأقرب 1 / ر.س». Changed: a no-break space keeps the number with its currency («لأقرب» / «1 ر.س»), as every other amount on the site already did.
 - The vote's "add an option" field was 14 px, so an iPhone zoomed in on it. Changed: 16 px (D36).
+- At 320 px (what a page zoomed to 400% gets) the wheel's list of suggestions was 16 px wider than the screen, and «أضف» and «امسح الكل» were cut off at its edge: a form field doesn't shrink below its own width inside an `auto` grid column. Changed: the column is `minmax(0, 1fr)` and the field gives way, so the button keeps its word. Checked at 320 and 360 px, both languages, with the longest texts.
 - About half the messages ended with a full stop. Changed: D38.
 - Left as is: digits come from Plex in both languages, so amounts line up in columns; next to Tajawal's Latin letters a digit looks a little larger ("5 SAR"). It's the same in every amount, so it reads as a style, not a slip.
 

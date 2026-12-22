@@ -410,14 +410,15 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 @keyframes wheel-result-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes wheel-fade { from { opacity: 0; } }
 
-.wheel-editor { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+/* minmax(0, 1fr): a field won't shrink below its own width in an auto column, so at 320 px the panel grew past the screen */
+.wheel-editor { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
 .wheel-tool.is-spinning .wheel-editor { opacity: 0.6; transition: opacity var(--t-ui) ease; }
 .wheel-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
 .wheel-editor-title { margin: 0; color: var(--text); font-size: var(--fs-lg); font-weight: 800; }
 .wheel-count { flex-shrink: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
 .wheel-add { display: flex; gap: var(--space-2); }
 .wheel-add .btn { flex-shrink: 0; }
-.wheel-input { min-height: var(--control-h); font-size: var(--fs-md); } /* 16 px: iPhones don't zoom in on it */
+.wheel-input { flex: 1 1 auto; min-width: 0; min-height: var(--control-h); font-size: var(--fs-md); } /* 16 px: iPhones don't zoom in on it. It gives way, the button keeps its word */
 .wheel-error { margin: calc(var(--space-1) * -1) 0 0; color: var(--negative); font-size: var(--fs-sm); font-weight: 700; }
 .wheel-error:empty { display: none; }
 .wheel-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }

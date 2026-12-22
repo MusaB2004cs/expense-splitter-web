@@ -75,6 +75,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **The wheel on phones:** after a spin inside a group, the page could slide up to 23 px sideways; the disc now turns inside a round frame that clips it.
 - **The wheel's result:** its card appears as the wheel starts to turn («وين بتوقف؟»), already its final size, so nothing under the wheel jumps when it stops.
 - **A group that's gone:** a member's button says «رجوع لقروباتي», where it goes; a guest's still says «رجوع للرئيسية».
+- **The wheel at 320 px** (a page zoomed to 400%): its list of suggestions fits the screen; «أضف» and «امسح الكل» were cut off at its edge.
 - **The calculator at 360 px:** a rounding option keeps its number with its currency («لأقرب» / «1 ر.س»).
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
