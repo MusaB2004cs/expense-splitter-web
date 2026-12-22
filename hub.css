@@ -314,6 +314,9 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* The disc turns inside a frame that doesn't: turned, its square box reaches past the screen's edges, and the page
+   could then slide sideways. clip, not hidden, so nothing can scroll it either. */
+.wheel-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; overflow: clip; }
 .wheel-disc { position: absolute; inset: 0; border-radius: 50%; }
 .wheel-disc > svg { display: block; width: 100%; height: 100%; }
 .wheel-rim { fill: var(--w-rim); }

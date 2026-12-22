@@ -206,7 +206,7 @@
     const n = itemsOf(p).length;
     return `
       <div class="wheel${p.result >= 0 ? ' has-result' : ''}${n > 8 ? ' is-crowded' : ''}" aria-hidden="true">
-        <div class="wheel-disc" style="transform:rotate(${p.rotation.toFixed(3)}deg)">${discHtml(p)}</div>
+        <div class="wheel-face"><div class="wheel-disc" style="transform:rotate(${p.rotation.toFixed(3)}deg)">${discHtml(p)}</div></div>
         <svg class="wheel-pointer" viewBox="-13 -3 26 27" width="26" height="27" focusable="false"><path d="M-10 0h20L0 20z"/></svg>
       </div>`;
   }
