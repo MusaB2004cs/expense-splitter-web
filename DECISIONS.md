@@ -214,6 +214,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: no full stop on any one-sentence message; leave them mixed.
 - Why: they were split almost in half (33 with, 30 without), the English sometimes disagreed with the Arabic, and two tool pages side by side ended their subtitles differently. The newer half (reset password, tools, wheel) already used full stops, so this was the smaller change.
 
+**D39. One name per action, imperatives on buttons, and no gendered verb next to a name.**
+- Choice: action buttons are imperatives in both places they were nouns: «أضف» (four dialogs), «أضف عضو», «أضف مصروف», «أضف شخص», «سوّ القروب», «احذف», «أكّد الرمز», «احفظ كلمة المرور», and the guide's «أضف شلّتك». Cancel and Close keep «إلغاء» and «إغلاق». A vote's «حوّلها لمصروف» / "Log as expense" opened the dialog called «أضفه للقطّة» / "Add to expenses", which the checklist's button already says: it now says that too, and its badge agrees with «الفايز» («انضاف للقطّة»). Five templates put a masculine verb before any name («دفعها ريم», «جابه ريم», «فتحه ريم»): they became «من جيب {name}», «من عند {name}», «من عند {name} بـ {amount}», «سؤال {name}» and, for screen readers, «المبلغ من جيب {name}». The rules are in BRAND_GUIDELINES.md, section 9.
+- Alternatives: leave the labels as they were; ask for each member's gender; also replace «له» and «عليه» in the balance rows.
+- Why: the older screens (sign-in, groups, calculator) used nouns and the newer ones imperatives, so two dialogs side by side read differently, and the voice rules already ask for the imperative. Half the demo's names are women's, so «دفعها ريم الحربي» showed on the first group anyone opens. «له» and «عليه» stayed: they follow «العضو», the way Arabic speaks of a member, and the replacements («مستحق»، «مطلوب») would turn the friendliest screen into a bank statement.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

@@ -1025,7 +1025,7 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=fc2b6ec281', 'hero.js?v=8f0363ccc6', // small, and the hand-off from the intro needs them
-      'app.js?v=da155d372d',
+      'app.js?v=763c9d663c',
       'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=041e4daddd', 'quick-calc.js?v=4a76d182f1', // the calculator: its maths, the table, its form
       'forgot-password.js?v=f7cf89f3fd', 'wheel.js?v=419fe67978', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b195993095', // they use app.js (and the last two the wheel)
       'story.js?v=0732210cf6'
@@ -1332,7 +1332,7 @@
               <p class="qc-error" id="qc-weights-error" aria-live="polite"></p>
               <button type="button" class="btn btn-ghost btn-block qc-add" id="qc-add-person" data-qc-action="add-person">
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
-                <span data-i18n="qcAddPerson">إضافة شخص</span>
+                <span data-i18n="qcAddPerson">أضف شخص</span>
               </button>
               <p class="field-hint" id="qc-max-note" data-i18n="qcMaxPeople" hidden>وصلت للحد الأقصى: 50 شخص</p>
               <fieldset class="qc-fieldset">
@@ -1543,7 +1543,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-new-group" data-i18n="cancel">إلغاء</button>
-          <button type="submit" class="btn btn-primary" data-i18n="create">إنشاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="create">سوّ القروب</button>
         </div>
       </form>
     </div>
@@ -1552,7 +1552,7 @@
   <div class="modal-overlay hidden" id="modal-add-member">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-member-title">
       <div class="modal-header">
-        <h2 id="modal-add-member-title" data-i18n="addMemberTitle">إضافة عضو</h2>
+        <h2 id="modal-add-member-title" data-i18n="addMemberTitle">أضف عضو</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add-member" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
       </div>
       <form id="form-add-member" class="modal-form" novalidate>
@@ -1563,7 +1563,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-add-member" data-i18n="cancel">إلغاء</button>
-          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">أضف</button>
         </div>
       </form>
     </div>
@@ -1572,7 +1572,7 @@
   <div class="modal-overlay hidden" id="modal-add-expense">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-add-expense-title">
       <div class="modal-header">
-        <h2 id="modal-add-expense-title" data-i18n="addExpenseTitle">إضافة مصروف</h2>
+        <h2 id="modal-add-expense-title" data-i18n="addExpenseTitle">أضف مصروف</h2>
         <button type="button" class="modal-close" data-close-modal="modal-add-expense" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
       </div>
       <form id="form-add-expense" class="modal-form" novalidate>
@@ -1598,7 +1598,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-add-expense" data-i18n="cancel">إلغاء</button>
-          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">أضف</button>
         </div>
       </form>
     </div>
@@ -1672,7 +1672,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-add-item" data-i18n="cancel">إلغاء</button>
-          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">أضف</button>
         </div>
       </form>
     </div>
@@ -1874,7 +1874,7 @@
             </div>
             <p class="field-hint fp-otp-hint" id="fp-code-hint" data-i18n="fpCodeHint">الرمز صالح 10 دقائق، وتقدر تلصقه كامل مرة وحدة.</p>
           </fieldset>
-          <button type="submit" class="btn btn-primary btn-block" id="fp-verify" data-i18n="fpVerify">تأكيد الرمز</button>
+          <button type="submit" class="btn btn-primary btn-block" id="fp-verify" data-i18n="fpVerify">أكّد الرمز</button>
           <div class="fp-resend-row">
             <button type="button" class="fp-link" id="fp-resend" disabled>أرسل الرمز مرة ثانية</button>
           </div>
@@ -1920,7 +1920,7 @@
             <li class="fp-rule" id="fp-rule-numbers" data-rule="numbers"><span class="fp-rule-icon" aria-hidden="true"><svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span data-i18n="fpRuleNumbers">فيها أرقام</span><span class="fp-sr-only fp-rule-state"></span></li>
             <li class="fp-rule" id="fp-rule-match" data-rule="match"><span class="fp-rule-icon" aria-hidden="true"><svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span data-i18n="fpRuleMatch">التأكيد يطابق كلمة المرور</span><span class="fp-sr-only fp-rule-state"></span></li>
           </ul>
-          <button type="submit" class="btn btn-primary btn-block" id="fp-save" data-i18n="fpSavePassword">حفظ كلمة المرور</button>
+          <button type="submit" class="btn btn-primary btn-block" id="fp-save" data-i18n="fpSavePassword">احفظ كلمة المرور</button>
         </form>
 
         <!-- Done -->
@@ -1968,7 +1968,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-ledger" data-i18n="cancel">إلغاء</button>
-          <button type="submit" class="btn btn-primary" data-i18n="add">إضافة</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add">أضف</button>
         </div>
       </form>
     </div>
