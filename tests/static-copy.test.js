@@ -30,6 +30,15 @@ test('both languages have the same keys', () => {
   assert.deepEqual(keys(translations.ar), keys(translations.en));
 });
 
+test('sentences end with a full stop: every error, and every page subtitle (BRAND_GUIDELINES.md, Punctuation)', () => {
+  const sentence = /^(?:err|qcErr|fpErr)|Subtitle$/;
+  for (const lang of ['ar', 'en']) {
+    for (const [key, value] of Object.entries(translations[lang])) {
+      if (sentence.test(key) && typeof value === 'string') assert.match(value.trim(), /[.!?؟…]$/, `${lang}.${key}: ${value}`);
+    }
+  }
+});
+
 test('every static Arabic copy is the Arabic translation', () => {
   for (const { text, key, label, hint, attribute } of tags) {
     for (const [name, value] of [[key, text], [label, attribute('aria-label')], [hint, attribute('placeholder')]]) {

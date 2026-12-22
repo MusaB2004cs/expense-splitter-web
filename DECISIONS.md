@@ -209,6 +209,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: leave group links on the home page with no word about them; a history entry for every dialog, so that back only closes it.
 - Why: a link that silently shows the home page reads as broken. A history entry per dialog is what some apps do, but it touches every dialog's open and close and is easy to get wrong (double backs, stale entries); closing the dialog while going back is what the brief's "sensible" needs. Checked in a browser: 32 checks (both kinds of visitor, back and forward, unknown addresses, the intro, a 401), all pass.
 
+**D38. A sentence ends with a full stop, in both languages.**
+- Choice: every error, hint, description and page subtitle that is a sentence ends with «.» / "."; buttons, labels, titles, placeholders, ranges and one-line confirmations («سجّلنا المصروف») don't. 35 Arabic and 32 English messages changed (30 log-in, group and calculator errors, two page subtitles, three notes). «أكثر شي 1,000,000 ر.س» became «المبلغ لازم يكون 1,000,000 ر.س أو أقل.», so no sentence ends on the abbreviation's letters. The rule is in BRAND_GUIDELINES.md, and a test checks every error and subtitle.
+- Alternatives: no full stop on any one-sentence message; leave them mixed.
+- Why: they were split almost in half (33 with, 30 without), the English sometimes disagreed with the Arabic, and two tool pages side by side ended their subtitles differently. The newer half (reset password, tools, wheel) already used full stops, so this was the smaller change.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

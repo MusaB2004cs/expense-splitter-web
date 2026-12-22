@@ -174,7 +174,7 @@ Talk like the friend in the group who's good with numbers: warm, short, exact.
 - **Arabic**: Saudi white dialect, easy for any Arab to read. Asking is the plain imperative Saudi apps use for everyone («اكتب»، «جرّب»), never «أدخل» or «يرجى». Words for people don't assume a gender: «شلّتك», not «ربعك». What happened is said by us, in the plural («سجّلنا المصروف»), never «تم ... بنجاح» or «حدث خطأ». No blame: «ما قدرنا نحفظ، جرّب مرة ثانية».
 - **Everyday words**: «الإيميل»، «لازم»، «مو»، «الحين»، «بس»، «مرة ثانية». A password's length is counted in «خانات».
 - **English**: plain and friendly, sentence case everywhere ("New group", not "New Group"), contractions are fine. "You", never "the user".
-- **Punctuation**: Arabic text uses «،» «؛» «؟» and «…». Quotation marks are «» in Arabic and "" in English. A button never ends with a full stop.
+- **Punctuation**: Arabic text uses «،» «؛» «؟» and «…». Quotation marks are «» in Arabic and "" in English. A sentence ends with a full stop in both languages: every error, hint, description and page subtitle. Buttons, labels, titles, placeholders, ranges («من 2 إلى 50 شخص») and one-line confirmations («سجّلنا المصروف») never do.
 - **Numbers**: exact, never "about". Names stay as people wrote them.
 
 ### Glossary
