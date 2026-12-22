@@ -1852,8 +1852,8 @@ function renderLost(kind = 'lost') {
       ${EMPTY_TABLE}
       <h1 class="lost-title" tabindex="-1">${t(kind + 'Title')}</h1>
       <p>${t(kind + 'Desc')}</p>
-      <a class="btn btn-primary" href="#/">${t('backToHome')}</a>
-    </div>`;
+      <a class="btn btn-primary" href="#/">${t(state.currentUser ? 'backToGroups' : 'backToHome')}</a>
+    </div>`; // "#/" is a member's groups
 }
 
 function renderAvatar(name, isYou) {
