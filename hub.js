@@ -1055,8 +1055,13 @@
 
   const isLost = () => isGuest() && parseRoute().view === 'lost';
 
+  let guestHash = null; // the address guestRoute last drew: a new one closes any dialog left open
   function guestRoute() {
     if (!isGuest()) return;
+    if (location.hash !== guestHash) {
+      guestHash = location.hash;
+      closeAllModals();
+    }
     const id = guestToolFromHash();
     const lost = isLost();
     const wasHub = !$('home-hub').classList.contains('hidden');
@@ -1077,7 +1082,19 @@
       setPageTitle('');
       renderHomeCards(!wasHub);
       if (!wasHub) window.scrollTo(0, 0);
+      if (parseRoute().view === 'group') askToLogIn();
     }
+  }
+
+  /* A group's address, signed out: the log-in dialog, which says it will open the group (app.js honours the
+     address once logged in). It waits until the page has settled, after the intro and its stylesheets. */
+  function askToLogIn() {
+    const root = document.documentElement;
+    const ready = () => root.classList.contains('intro-settled') && !root.classList.contains('styles-pending');
+    const open = () => { if (isGuest() && parseRoute().view === 'group' && !isModalOpen('modal-auth')) openAuthModal('login'); };
+    if (ready()) { open(); return; }
+    const watch = new MutationObserver(() => { if (ready()) { watch.disconnect(); open(); } });
+    watch.observe(root, { attributes: true, attributeFilter: ['class'] });
   }
   window.addEventListener('popstate', guestRoute);
   window.addEventListener('hashchange', guestRoute); // a typed or pasted #/tools/<id>

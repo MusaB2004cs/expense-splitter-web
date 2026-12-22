@@ -29,6 +29,7 @@ const translations = {
     pageTitle: '{page} | قطّة',
     authLoginTitle: 'مكانك محجوز',
     authLoginLead: 'ادخل وكمّل من وين ما وقفت.',
+    authGroupLead: 'ادخل، ونفتح لك القروب على طول.',
     authRegisterTitle: 'لك مكان على السفرة',
     authRegisterLead: 'دقيقة وحدة، وتسوّي أول قروب.',
     authYourSeat: 'مكانك',
@@ -46,6 +47,7 @@ const translations = {
     logout: 'تسجيل الخروج',
     accountLabel: 'حسابك',
     myGroups: 'قروباتي',
+    pageGroup: 'القروب', // the tab's title while a group's name is still on its way
     myGroupsSubtitle: 'تابع مصاريفك المشتركة مع شلّتك',
     newGroup: 'قروب جديد',
     backToGroups: 'رجوع لقروباتي',
@@ -615,6 +617,7 @@ const translations = {
     pageTitle: '{page} | Gatta',
     authLoginTitle: 'Your seat is saved',
     authLoginLead: 'Log in and pick up where you left off.',
+    authGroupLead: "Log in and we'll take you straight to the group.",
     authRegisterTitle: 'Pull up a seat',
     authRegisterLead: 'One minute, and your first group is on the table.',
     authYourSeat: 'You',
@@ -632,6 +635,7 @@ const translations = {
     logout: 'Log out',
     accountLabel: 'Your account',
     myGroups: 'My groups',
+    pageGroup: 'Group',
     myGroupsSubtitle: 'Track shared expenses with your friends',
     newGroup: 'New group',
     backToGroups: 'Back to my groups',
@@ -1969,7 +1973,7 @@ function syncPageTitle() {
 }
 const groupTitle = () => {
   const g = state.currentGroupData || (state.groups || []).find((x) => sameId(x.id, state.currentGroupId));
-  return g ? localizedField(g.name) : t('myGroups');
+  return g ? localizedField(g.name) : t('pageGroup');
 };
 
 /* ---- Form errors & invalid fields ---- */
@@ -2201,7 +2205,7 @@ function switchAuthTab(which) {
   const title = $('auth-modal-title');
   const lead = $('auth-modal-lead');
   title.dataset.i18n = isLogin ? 'authLoginTitle' : 'authRegisterTitle';
-  lead.dataset.i18n = isLogin ? 'authLoginLead' : 'authRegisterLead';
+  lead.dataset.i18n = !isLogin ? 'authRegisterLead' : parseRoute().view === 'group' ? 'authGroupLead' : 'authLoginLead'; // a group's link waits behind it
   [title, lead].forEach((el) => { el.textContent = t(el.dataset.i18n); });
   title.closest('[role="dialog"]').setAttribute('aria-labelledby', 'auth-modal-title ' + (isLogin ? 'tab-login' : 'tab-register'));
 }
@@ -2318,6 +2322,7 @@ function handleSessionExpired() {
   showAuthSection();
   showToast(t('errSession'), 'error');
   document.dispatchEvent(new CustomEvent('gatta:logout'));
+  if (!isModalOpen('modal-auth')) openAuthModal('login'); // the toast asks for it; the address waits behind it
 }
 
 /* The account menu in the header: an outside tap, Esc or a choice closes it */
@@ -2773,7 +2778,10 @@ async function loadGroup(groupId, { silent = false } = {}) {
     const lost = { 403: 'groupClosed', 404: 'groupGone' }[err.status];
     if (keepContent) showToast(t(errorKey(err)), 'error');
     else content.innerHTML = lost ? renderLost(lost) : renderErrorState('retry-group', err);
-    if (lost && !keepContent) focusTitle(content.querySelector('h1'));
+    if (lost && !keepContent) {
+      setPageTitle(() => t(lost + 'Title'));
+      focusTitle(content.querySelector('h1'));
+    }
     return false;
   }
 }

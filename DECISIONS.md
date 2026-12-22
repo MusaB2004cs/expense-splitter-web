@@ -204,6 +204,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: remove `viewport-fit=cover` and let Safari letterbox; pad every section instead of the body; `font-size: 16px` only on iOS; no tap highlight anywhere.
 - Why: iOS zooms in on any field under 16 px and doesn't zoom back. Padding the body is one rule, and in Chrome's notch emulation (47 px each side, landscape) the header, hero and dashboard all start at 47 px; the page's background colour fills the strip, as Safari's own letterbox would. The bottom needed nothing: every page already ends with 48 px or more, above the home bar's 34. A text link with no feedback at all would feel broken.
 
+**D37. Addresses and the back button.**
+- Choice: a signed-out visitor who opens a group's address gets the log-in dialog once the page has settled (after the intro, if it plays), with the lead «ادخل، ونفتح لك القروب على طول.»; logging in already lands in that group. When a session ends, the toast now comes with the log-in dialog open, and the address waits behind it. A guest's dialog closes when the screen changes (back, forward, a typed address), as a member's already did. A group that isn't there, or isn't yours, names that in the tab's title; while a group's name is on its way the tab says «القروب | قطّة», not «قروباتي».
+- Alternatives: leave group links on the home page with no word about them; a history entry for every dialog, so that back only closes it.
+- Why: a link that silently shows the home page reads as broken. A history entry per dialog is what some apps do, but it touches every dialog's open and close and is easy to get wrong (double backs, stale entries); closing the dialog while going back is what the brief's "sensible" needs. Checked in a browser: 32 checks (both kinds of visitor, back and forward, unknown addresses, the intro, a 401), all pass.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.
