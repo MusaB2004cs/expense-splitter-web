@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Gatta redesign: every screen</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; padding: 32px 20px 64px; background: #fff7ec; color: #12302c; font: 16px/1.6 'Segoe UI', system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; line-height: 1.25; }
+  h2 { margin: 56px 0 12px; font-size: 1.3rem; }
+  h3 { margin: 28px 0 8px; font-size: 1rem; }
+  p { max-width: 70ch; margin: 0 0 8px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; }
+  a { color: #0a6b60; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; }
+  figure { margin: 0; }
+  figure.phone { width: 230px; }
+  figure.desk { flex: 1 1 420px; max-width: 620px; }
+  figcaption { margin-top: 6px; font-size: 0.92rem; color: #4a635e; }
+  video, img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(18, 48, 44, 0.16); background: #e9e2d6; }
+  table { border-collapse: collapse; margin: 8px 0 12px; }
+  th, td { padding: 6px 14px 6px 0; border-bottom: 1px solid rgba(18, 48, 44, 0.16); text-align: start; }
+  td + td, th + th { font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gatta redesign: every screen</h1>
+  <p>Each picture shows one screen four times: Arabic light, English light, Arabic dark, English dark. Phones are 390 px wide, desktops 1280. Click a picture for its full size. The people and amounts are made up.</p>
+  <p>The final build, <code>4e8b5b3</code> on the branch <code>creative-redesign</code>, taken on 22 December. The three acts of the story are shown where their scene ends: on a phone their words have scrolled up under the header by then, as they do for a reader. The recordings show them in full.</p>
+  <nav aria-label="On this page"><a href="#films">Recordings</a><a href="#home">Home</a><a href="#signing-in">Signing in</a><a href="#the-signed-in-app">The signed-in app</a><a href="#the-tools-signed-in">The tools, signed in</a><a href="#the-tools-without-an-account-kept-on-the-device-">The tools without an account (kept on the device)</a><a href="#dialogs">Dialogs</a><a href="#nothing-to-show-loading-and-errors">Nothing to show, loading and errors</a><a href="#calm">Reduced motion</a><a href="#narrow">Narrow phones</a><a href="#numbers">Numbers</a></nav>
+
+  <h2 id="films">Recordings</h2>
+  <p>Filmed frame by frame at 30 frames a second, without sound: the site's own sounds are off until a visitor turns them on. On the last ones, a dot shows where someone taps.</p>
+  <h3>A first visit: the intro, the landing, the story</h3>
+  <div class="row">
+    <figure class="phone"><video src="visit-phone-arabic-light.mp4" poster="visit-phone-arabic-light-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>Phone, Arabic, light</figcaption></figure>
+    <figure class="phone"><video src="visit-phone-english-dark.mp4" poster="visit-phone-english-dark-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>Phone, English, dark</figcaption></figure>
+    <figure class="phone"><video src="visit-phone-calm.mp4" poster="visit-phone-calm-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>Phone, with "reduce motion" on</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top: 20px">
+    <figure class="desk"><video src="visit-desktop-arabic-light.mp4" poster="visit-desktop-arabic-light-cover.jpg" width="1120" height="700" controls playsinline preload="none"></video><figcaption>Desktop, Arabic, light</figcaption></figure>
+    <figure class="desk"><video src="visit-desktop-english-dark.mp4" poster="visit-desktop-english-dark-cover.jpg" width="1120" height="700" controls playsinline preload="none"></video><figcaption>Desktop, English, dark</figcaption></figure>
+  </div>
+  <h3>Using it</h3>
+  <div class="row">
+    <figure class="phone"><video src="calculator-phone.mp4" poster="calculator-phone-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>The calculator</figcaption></figure>
+    <figure class="phone"><video src="signin-phone.mp4" poster="signin-phone-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>A forgotten password, then signing in</figcaption></figure>
+    <figure class="phone"><video src="settle-phone.mp4" poster="settle-phone-cover.jpg" width="1120" height="2424" controls playsinline preload="none"></video><figcaption>Settling a group until «خالصين»</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top: 20px">
+    <figure class="desk"><video src="calculator-desktop.mp4" poster="calculator-desktop-cover.jpg" width="1120" height="700" controls playsinline preload="none"></video><figcaption>The calculator, desktop</figcaption></figure>
+    <figure class="desk"><video src="settle-desktop.mp4" poster="settle-desktop-cover.jpg" width="1120" height="700" controls playsinline preload="none"></video><figcaption>Settling a group, desktop</figcaption></figure>
+  </div>
+
+  <h2 id="home">Home</h2>
+  <h3>The hero</h3>
+  <div class="pair">
+    <a href="phone-hero.webp"><img src="phone-hero.webp" width="1650" height="880" alt="The hero: phone, four versions" loading="lazy"></a>
+    <a href="desk-hero.webp"><img src="desk-hero.webp" width="1654" height="1054" alt="The hero: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>The story, act one: everyone's money goes into the box</h3>
+  <div class="pair">
+    <a href="phone-pool.webp"><img src="phone-pool.webp" width="1650" height="880" alt="The story, act one: everyone's money goes into the box: phone, four versions" loading="lazy"></a>
+    <a href="desk-pool.webp"><img src="desk-pool.webp" width="1654" height="1054" alt="The story, act one: everyone's money goes into the box: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Act two: a fair share for each</h3>
+  <div class="pair">
+    <a href="phone-count.webp"><img src="phone-count.webp" width="1650" height="880" alt="Act two: a fair share for each: phone, four versions" loading="lazy"></a>
+    <a href="desk-count.webp"><img src="desk-count.webp" width="1654" height="1054" alt="Act two: a fair share for each: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Act three: three transfers, and the stamp</h3>
+  <div class="pair">
+    <a href="phone-settle.webp"><img src="phone-settle.webp" width="1650" height="880" alt="Act three: three transfers, and the stamp: phone, four versions" loading="lazy"></a>
+    <a href="desk-settle.webp"><img src="desk-settle.webp" width="1654" height="1054" alt="Act three: three transfers, and the stamp: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Calculator, equal split</h3>
+  <div class="pair">
+    <a href="phone-calcEqual.webp"><img src="phone-calcEqual.webp" width="1650" height="880" alt="Calculator, equal split: phone, four versions" loading="lazy"></a>
+    <a href="desk-calcEqual.webp"><img src="desk-calcEqual.webp" width="1654" height="1054" alt="Calculator, equal split: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Calculator, who paid what</h3>
+  <div class="pair">
+    <a href="phone-calcPaid.webp"><img src="phone-calcPaid.webp" width="1650" height="880" alt="Calculator, who paid what: phone, four versions" loading="lazy"></a>
+    <a href="desk-calcPaid.webp"><img src="desk-calcPaid.webp" width="1654" height="1054" alt="Calculator, who paid what: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Calculator, when nobody owes anything</h3>
+  <div class="pair">
+    <a href="phone-calcSettled.webp"><img src="phone-calcSettled.webp" width="1650" height="880" alt="Calculator, when nobody owes anything: phone, four versions" loading="lazy"></a>
+    <a href="desk-calcSettled.webp"><img src="desk-calcSettled.webp" width="1654" height="1054" alt="Calculator, when nobody owes anything: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>The four tools</h3>
+  <div class="pair">
+    <a href="phone-tools.webp"><img src="phone-tools.webp" width="1650" height="880" alt="The four tools: phone, four versions" loading="lazy"></a>
+    <a href="desk-tools.webp"><img src="desk-tools.webp" width="1654" height="1054" alt="The four tools: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>The menu on phones</h3>
+  <div class="pair">
+    <a href="phone-menu.webp"><img src="phone-menu.webp" width="1650" height="880" alt="The menu on phones: phone, four versions" loading="lazy"></a>
+    
+  </div>
+
+  <h2 id="signing-in">Signing in</h2>
+  <h3>Log in</h3>
+  <div class="pair">
+    <a href="phone-login.webp"><img src="phone-login.webp" width="1650" height="880" alt="Log in: phone, four versions" loading="lazy"></a>
+    <a href="desk-login.webp"><img src="desk-login.webp" width="1654" height="1054" alt="Log in: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New account</h3>
+  <div class="pair">
+    <a href="phone-register.webp"><img src="phone-register.webp" width="1650" height="880" alt="New account: phone, four versions" loading="lazy"></a>
+    <a href="desk-register.webp"><img src="desk-register.webp" width="1654" height="1054" alt="New account: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Password reset: the six-digit code, half typed</h3>
+  <div class="pair">
+    <a href="phone-code.webp"><img src="phone-code.webp" width="1650" height="880" alt="Password reset: the six-digit code, half typed: phone, four versions" loading="lazy"></a>
+    <a href="desk-code.webp"><img src="desk-code.webp" width="1654" height="1054" alt="Password reset: the six-digit code, half typed: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Password reset: the new password</h3>
+  <div class="pair">
+    <a href="phone-newpass.webp"><img src="phone-newpass.webp" width="1650" height="880" alt="Password reset: the new password: phone, four versions" loading="lazy"></a>
+    <a href="desk-newpass.webp"><img src="desk-newpass.webp" width="1654" height="1054" alt="Password reset: the new password: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="the-signed-in-app">The signed-in app</h2>
+  <h3>Dashboard</h3>
+  <div class="pair">
+    <a href="phone-dash.webp"><img src="phone-dash.webp" width="1650" height="3267" alt="Dashboard: phone, four versions" loading="lazy"></a>
+    <a href="desk-dash.webp"><img src="desk-dash.webp" width="1654" height="2102" alt="Dashboard: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A group</h3>
+  <div class="pair">
+    <a href="phone-members.webp"><img src="phone-members.webp" width="1650" height="1011" alt="A group: phone, four versions" loading="lazy"></a>
+    <a href="desk-members.webp"><img src="desk-members.webp" width="1654" height="1278" alt="A group: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Expenses</h3>
+  <div class="pair">
+    <a href="phone-expenses.webp"><img src="phone-expenses.webp" width="1650" height="984" alt="Expenses: phone, four versions" loading="lazy"></a>
+    <a href="desk-expenses.webp"><img src="desk-expenses.webp" width="1654" height="1168" alt="Expenses: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Balances</h3>
+  <div class="pair">
+    <a href="phone-balances.webp"><img src="phone-balances.webp" width="1650" height="1478" alt="Balances: phone, four versions" loading="lazy"></a>
+    <a href="desk-balances.webp"><img src="desk-balances.webp" width="1654" height="1518" alt="Balances: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Who pays whom</h3>
+  <div class="pair">
+    <a href="phone-settlements.webp"><img src="phone-settlements.webp" width="1650" height="1707" alt="Who pays whom: phone, four versions" loading="lazy"></a>
+    <a href="desk-settlements.webp"><img src="desk-settlements.webp" width="1654" height="1799" alt="Who pays whom: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A group where everyone is settled</h3>
+  <div class="pair">
+    <a href="phone-settled.webp"><img src="phone-settled.webp" width="1650" height="1065" alt="A group where everyone is settled: phone, four versions" loading="lazy"></a>
+    <a href="desk-settled.webp"><img src="desk-settled.webp" width="1654" height="1172" alt="A group where everyone is settled: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A group of 13</h3>
+  <div class="pair">
+    <a href="phone-big.webp"><img src="phone-big.webp" width="1650" height="2373" alt="A group of 13: phone, four versions" loading="lazy"></a>
+    <a href="desk-big.webp"><img src="desk-big.webp" width="1654" height="2179" alt="A group of 13: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Polls</h3>
+  <div class="pair">
+    <a href="phone-polls.webp"><img src="phone-polls.webp" width="1650" height="2126" alt="Polls: phone, four versions" loading="lazy"></a>
+    <a href="desk-polls.webp"><img src="desk-polls.webp" width="1654" height="2179" alt="Polls: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Checklist</h3>
+  <div class="pair">
+    <a href="phone-checklist.webp"><img src="phone-checklist.webp" width="1650" height="1210" alt="Checklist: phone, four versions" loading="lazy"></a>
+    <a href="desk-checklist.webp"><img src="desk-checklist.webp" width="1654" height="1462" alt="Checklist: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="the-tools-signed-in">The tools, signed in</h2>
+  <h3>My Qattat this month</h3>
+  <div class="pair">
+    <a href="phone-tBudget.webp"><img src="phone-tBudget.webp" width="1650" height="1028" alt="My Qattat this month: phone, four versions" loading="lazy"></a>
+    <a href="desk-tBudget.webp"><img src="desk-tBudget.webp" width="1654" height="1311" alt="My Qattat this month: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Polls</h3>
+  <div class="pair">
+    <a href="phone-tPolls.webp"><img src="phone-tPolls.webp" width="1650" height="1003" alt="Polls: phone, four versions" loading="lazy"></a>
+    <a href="desk-tPolls.webp"><img src="desk-tPolls.webp" width="1654" height="1054" alt="Polls: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>IOU ledger</h3>
+  <div class="pair">
+    <a href="phone-tLedger.webp"><img src="phone-tLedger.webp" width="1650" height="880" alt="IOU ledger: phone, four versions" loading="lazy"></a>
+    <a href="desk-tLedger.webp"><img src="desk-tLedger.webp" width="1654" height="1054" alt="IOU ledger: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Checklist</h3>
+  <div class="pair">
+    <a href="phone-tChecklist.webp"><img src="phone-tChecklist.webp" width="1650" height="1026" alt="Checklist: phone, four versions" loading="lazy"></a>
+    <a href="desk-tChecklist.webp"><img src="desk-tChecklist.webp" width="1654" height="1054" alt="Checklist: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="the-tools-without-an-account-kept-on-the-device-">The tools without an account (kept on the device)</h2>
+  <h3>My Qattat this month</h3>
+  <div class="pair">
+    <a href="phone-gBudget.webp"><img src="phone-gBudget.webp" width="1650" height="1140" alt="My Qattat this month: phone, four versions" loading="lazy"></a>
+    <a href="desk-gBudget.webp"><img src="desk-gBudget.webp" width="1654" height="1278" alt="My Qattat this month: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Polls</h3>
+  <div class="pair">
+    <a href="phone-gPolls.webp"><img src="phone-gPolls.webp" width="1650" height="1183" alt="Polls: phone, four versions" loading="lazy"></a>
+    <a href="desk-gPolls.webp"><img src="desk-gPolls.webp" width="1654" height="1346" alt="Polls: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>IOU ledger</h3>
+  <div class="pair">
+    <a href="phone-gLedger.webp"><img src="phone-gLedger.webp" width="1650" height="1004" alt="IOU ledger: phone, four versions" loading="lazy"></a>
+    <a href="desk-gLedger.webp"><img src="desk-gLedger.webp" width="1654" height="1054" alt="IOU ledger: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Checklist</h3>
+  <div class="pair">
+    <a href="phone-gChecklist.webp"><img src="phone-gChecklist.webp" width="1650" height="880" alt="Checklist: phone, four versions" loading="lazy"></a>
+    <a href="desk-gChecklist.webp"><img src="desk-gChecklist.webp" width="1654" height="1054" alt="Checklist: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="dialogs">Dialogs</h2>
+  <h3>New group</h3>
+  <div class="pair">
+    <a href="phone-mGroup.webp"><img src="phone-mGroup.webp" width="1650" height="880" alt="New group: phone, four versions" loading="lazy"></a>
+    <a href="desk-mGroup.webp"><img src="desk-mGroup.webp" width="1654" height="1054" alt="New group: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New expense</h3>
+  <div class="pair">
+    <a href="phone-mExpense.webp"><img src="phone-mExpense.webp" width="1650" height="880" alt="New expense: phone, four versions" loading="lazy"></a>
+    <a href="desk-mExpense.webp"><img src="desk-mExpense.webp" width="1654" height="1054" alt="New expense: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New member</h3>
+  <div class="pair">
+    <a href="phone-mMember.webp"><img src="phone-mMember.webp" width="1650" height="880" alt="New member: phone, four versions" loading="lazy"></a>
+    <a href="desk-mMember.webp"><img src="desk-mMember.webp" width="1654" height="1054" alt="New member: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Recording a transfer</h3>
+  <div class="pair">
+    <a href="phone-mSettle.webp"><img src="phone-mSettle.webp" width="1650" height="880" alt="Recording a transfer: phone, four versions" loading="lazy"></a>
+    <a href="desk-mSettle.webp"><img src="desk-mSettle.webp" width="1654" height="1054" alt="Recording a transfer: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New poll</h3>
+  <div class="pair">
+    <a href="phone-mPoll.webp"><img src="phone-mPoll.webp" width="1650" height="880" alt="New poll: phone, four versions" loading="lazy"></a>
+    <a href="desk-mPoll.webp"><img src="desk-mPoll.webp" width="1654" height="1054" alt="New poll: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New checklist item</h3>
+  <div class="pair">
+    <a href="phone-mItem.webp"><img src="phone-mItem.webp" width="1650" height="880" alt="New checklist item: phone, four versions" loading="lazy"></a>
+    <a href="desk-mItem.webp"><img src="desk-mItem.webp" width="1654" height="1054" alt="New checklist item: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>New entry in the IOU ledger</h3>
+  <div class="pair">
+    <a href="phone-mIou.webp"><img src="phone-mIou.webp" width="1650" height="880" alt="New entry in the IOU ledger: phone, four versions" loading="lazy"></a>
+    <a href="desk-mIou.webp"><img src="desk-mIou.webp" width="1654" height="1054" alt="New entry in the IOU ledger: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>This month's budget</h3>
+  <div class="pair">
+    <a href="phone-mBudget.webp"><img src="phone-mBudget.webp" width="1650" height="880" alt="This month's budget: phone, four versions" loading="lazy"></a>
+    <a href="desk-mBudget.webp"><img src="desk-mBudget.webp" width="1654" height="1054" alt="This month's budget: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="nothing-to-show-loading-and-errors">Nothing to show, loading and errors</h2>
+  <h3>No groups yet</h3>
+  <div class="pair">
+    <a href="phone-none.webp"><img src="phone-none.webp" width="1650" height="880" alt="No groups yet: phone, four versions" loading="lazy"></a>
+    <a href="desk-none.webp"><img src="desk-none.webp" width="1654" height="1054" alt="No groups yet: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A group without expenses</h3>
+  <div class="pair">
+    <a href="phone-fresh.webp"><img src="phone-fresh.webp" width="1650" height="1343" alt="A group without expenses: phone, four versions" loading="lazy"></a>
+    <a href="desk-fresh.webp"><img src="desk-fresh.webp" width="1654" height="1496" alt="A group without expenses: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A tool with nothing in it yet</h3>
+  <div class="pair">
+    <a href="phone-toolEmpty.webp"><img src="phone-toolEmpty.webp" width="1650" height="880" alt="A tool with nothing in it yet: phone, four versions" loading="lazy"></a>
+    <a href="desk-toolEmpty.webp"><img src="desk-toolEmpty.webp" width="1654" height="1054" alt="A tool with nothing in it yet: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Dashboard, while it loads</h3>
+  <div class="pair">
+    <a href="phone-loading.webp"><img src="phone-loading.webp" width="1650" height="880" alt="Dashboard, while it loads: phone, four versions" loading="lazy"></a>
+    <a href="desk-loading.webp"><img src="desk-loading.webp" width="1654" height="1054" alt="Dashboard, while it loads: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Something didn't load</h3>
+  <div class="pair">
+    <a href="phone-failed.webp"><img src="phone-failed.webp" width="1650" height="880" alt="Something didn't load: phone, four versions" loading="lazy"></a>
+    <a href="desk-failed.webp"><img src="desk-failed.webp" width="1654" height="1054" alt="Something didn't load: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>A wrong address inside the site</h3>
+  <div class="pair">
+    <a href="phone-lost.webp"><img src="phone-lost.webp" width="1650" height="880" alt="A wrong address inside the site: phone, four versions" loading="lazy"></a>
+    <a href="desk-lost.webp"><img src="desk-lost.webp" width="1654" height="1054" alt="A wrong address inside the site: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>Somebody else's group</h3>
+  <div class="pair">
+    <a href="phone-closed.webp"><img src="phone-closed.webp" width="1650" height="880" alt="Somebody else's group: phone, four versions" loading="lazy"></a>
+    <a href="desk-closed.webp"><img src="desk-closed.webp" width="1654" height="1054" alt="Somebody else's group: desktop, four versions" loading="lazy"></a>
+  </div>
+  <h3>404.html, for addresses the server doesn't know</h3>
+  <div class="pair">
+    <a href="phone-page404.webp"><img src="phone-page404.webp" width="1650" height="880" alt="404.html, for addresses the server doesn't know: phone, four versions" loading="lazy"></a>
+    <a href="desk-page404.webp"><img src="desk-page404.webp" width="1654" height="1054" alt="404.html, for addresses the server doesn't know: desktop, four versions" loading="lazy"></a>
+  </div>
+
+  <h2 id="calm">Reduced motion</h2>
+  <p>With "reduce motion" on, every picture is finished from the start. Only the stamp fades in.</p>
+  <div class="pair">
+    <a href="phone-calm.webp"><img src="phone-calm.webp" width="2466" height="1043" alt="Reduced motion on a phone: the hero, the three acts, the calculator and a settled group" loading="lazy"></a>
+    <a href="desk-calm.webp"><img src="desk-calm.webp" width="1992" height="901" alt="Reduced motion on a desktop: the hero, the three acts, the calculator and a settled group" loading="lazy"></a>
+  </div>
+
+  <h2 id="narrow">Narrow phones</h2>
+  <p>360 px is the narrowest common phone, 320 px is what a page zoomed to 400% gets. Each sheet shows eight screens, Arabic light above and English dark below: the hero, act three, the calculator, logging in, the dashboard, who pays whom, a group of 13, and the IOU ledger.</p>
+  <div class="pair">
+    <a href="narrow-360.webp"><img src="narrow-360.webp" width="2562" height="5474" alt="Eight screens at 360 pixels, Arabic light above, English dark below" loading="lazy"></a>
+    <a href="narrow-320.webp"><img src="narrow-320.webp" width="2322" height="5720" alt="Eight screens at 320 pixels, Arabic light above, English dark below" loading="lazy"></a>
+  </div>
+
+  <h2 id="numbers">Numbers</h2>
+  <h3>Lighthouse: the original site → now</h3>
+  <div class="scroll"><table>
+    <tr><th></th><th>Mobile, first visit</th><th>Mobile, later visit</th><th>Desktop, first visit</th><th>Desktop, later visit</th></tr>
+    <tr><td>Performance</td><td>82 → <b>98</b></td><td>92 → <b>100</b></td><td>90 → <b>100</b></td><td>100 → <b>100</b></td></tr>
+    <tr><td>Largest paint (LCP)</td><td>3.6 → <b>2.1 s</b></td><td>3.3 → <b>1.4 s</b></td><td>1.5 → <b>0.5 s</b></td><td>0.5 → <b>0.3 s</b></td></tr>
+    <tr><td>Blocking time (TBT)</td><td>0 → 3 ms</td><td>0 → 0 ms</td><td>0 → 0 ms</td><td>0 → 0 ms</td></tr>
+    <tr><td>Layout shift (CLS)</td><td>0.000 → 0.001</td><td>0.002 → 0.000</td><td>0.011 → 0.000</td><td>0.027 → 0.000</td></tr>
+  </table></div>
+  <p>Middle value of 5 runs on mobile and 3 on desktop, plugged in. "Now" is the final build, measured on 22 December; it scored the same as on 20 December. Accessibility and SEO are 100 throughout. How it was measured, and what was tried: concept/qa/lighthouse.md.</p>
+  <h3>Frames per second on a phone-sized screen, first visit: before the smoothness pass → the final build</h3>
+  <div class="scroll"><table>
+    <tr><th></th><th>Full speed</th><th>4× slower</th><th>6× slower</th></tr>
+    <tr><td>Scrolling to the first act</td><td>59 → <b>60</b></td><td>54 → <b>60</b></td><td>44 → <b>60</b></td></tr>
+    <tr><td>The slowest act</td><td>52 → <b>60</b></td><td>50 → <b>60</b></td><td>46 → <b>59</b></td></tr>
+    <tr><td>Top to bottom, fast</td><td>58 → <b>60</b></td><td>58 → <b>58</b></td><td>51 → <b>60</b></td></tr>
+    <tr><td>The landing (hand-off)</td><td>60 → <b>60</b></td><td>60 → <b>59</b></td><td>58 → <b>57</b></td></tr>
+    <tr><td>Long tasks while scrolling</td><td>none → <b>none</b></td><td>1 in 3 visits → <b>none</b></td><td>up to 5 a visit → <b>none</b></td></tr>
+  </table></div>
+  <p>Chrome's own frame report, middle of 3 visits. Later visits and the laptop size are in concept/qa/smoothness.md.</p>
+  <h3>Using the site, as seen on screen (the final build, phone size)</h3>
+  <div class="scroll"><table>
+    <tr><th></th><th>Full speed</th><th>4× slower</th><th>6× slower</th></tr>
+    <tr><td>Frames per second: the calculator, signing in, a group, settling up</td><td>56–60, one short tab entrance 42</td><td>54–60</td><td>55–60</td></tr>
+    <tr><td>First change on screen after a tap or key, slowest</td><td>73 ms</td><td>111 ms</td><td>281 ms</td></tr>
+    <tr><td>The intro, in its moving stretches</td><td>58</td><td>58</td><td>58</td></tr>
+  </table></div>
+  <p>Every frame the screen got was copied, and these figures are read from the pictures. The slowest answer at 6× is going back from a group to your groups. The intro is gatta-intro.js, which isn't touched: Chrome's report counts it at 33 to 43 fps from the page's side, and its own pause of about half a second isn't in the figure.</p>
+
+</main>
+</body>
+</html>
