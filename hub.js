@@ -447,6 +447,7 @@
   async function drawTool(id, container, { quiet = false, focus = null } = {}) {
     const view = VIEWS[id];
     if (!view || !container) return;
+    if (!quiet) setPageTitle(() => t(TOOLS[id].titleKey));
     const seq = ++drawSeq;
     const sameView = current && current.id === id && current.container === container;
     current = { id, container };
@@ -1068,11 +1069,13 @@
       drawTool(id, $('guest-tool-content'));
     } else if (lost) {
       current = null;
+      setPageTitle(() => t('lostTitle'));
       window.scrollTo(0, 0);
       $('guest-tool-content').innerHTML = renderLost();
       focusTitle($('guest-tool-content').querySelector('h1'));
     } else {
       current = null;
+      setPageTitle('');
       renderHomeCards(!wasHub);
       if (!wasHub) window.scrollTo(0, 0);
     }

@@ -1,0 +1,17 @@
+{
+  "name": "قطّة | Gatta",
+  "short_name": "قطّة",
+  "description": "قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7ec",
+  "theme_color": "#fff7ec",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

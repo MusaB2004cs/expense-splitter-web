@@ -1,4 +1,4 @@
-# Gatta static site: the page for wrong addresses, compression and caching.
+# Gatta static site: the page for wrong addresses, compression, caching and security headers.
 #
 # What needs a module sits inside <IfModule>, so a module the server doesn't have is skipped instead of
 # breaking the site. The file needs "AllowOverride FileInfo" (or All) for this folder: see DEPLOY.md.
@@ -14,16 +14,17 @@ ErrorDocument 403 /404.html
   AddType font/woff2 .woff2
   AddType audio/ogg .ogg
   AddType audio/mpeg .mp3
+  AddType application/manifest+json .webmanifest
 </IfModule>
 
 # ---- Compression: Brotli when both the server and the browser have it, gzip otherwise --------------------
 # Brotli comes first on purpose: gzip leaves a response alone once it is already compressed.
 <IfModule mod_filter.c>
   <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/x-javascript application/json application/manifest+json image/svg+xml image/x-icon
   </IfModule>
   <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/x-javascript application/json application/manifest+json image/svg+xml image/x-icon
   </IfModule>
 </IfModule>
 
@@ -31,8 +32,13 @@ ErrorDocument 403 /404.html
 <IfModule mod_headers.c>
   # index.html, and anything asked for without a version: the browser may keep its copy but has to check it
   # every time. A new deploy shows up on the next load, and an unchanged file costs a tiny 304.
-  <FilesMatch "\.(?:html|css|js|json|svg|woff2|ogg|mp3)$">
+  <FilesMatch "\.(?:html|css|js|json|webmanifest|svg|woff2|ogg|mp3)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # The app icons and the share image have no version in their address and hardly ever change: a week.
+  <FilesMatch "\.(?:png|jpg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 
   # mod_authz_core only exists from Apache 2.4 on, and so do <If> and "edit*".
@@ -47,4 +53,28 @@ ErrorDocument 403 /404.html
     # sends it back, so it would resend the whole page every time. Remove the mark before it compares.
     RequestHeader edit* If-None-Match '-(?:gzip|br)"' '"'
   </IfModule>
+</IfModule>
+
+# ---- Security headers ------------------------------------------------------------------------------------
+# "always": on the 404 page and other errors too.
+<IfModule mod_headers.c>
+  # Files are only what their type says (a picture can't run as a script).
+  Header always set X-Content-Type-Options "nosniff"
+  # Other sites see where a visitor came from, never the page's address (a #/group/… stays private).
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # No other site may show this one inside a frame (clickjacking): the old header and its CSP successor.
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  # Powerful features the site never uses, off for it and for anything it might embed. Copying, sharing and the
+  # welcome sound are not on the list, so they keep working.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
+
+# ---- Files for the repository, not for visitors -----------------------------------------------------------
+# DEPLOY.md says not to upload them. If they are uploaded anyway, they answer like any missing address.
+# /.well-known/ stays open: certificate authorities use it to check a domain before HTTPS is switched on.
+<IfModule mod_alias.c>
+  RedirectMatch 404 /(?:concept|tests|tools)(?:/|$)
+  RedirectMatch 404 /\.(?!well-known/)
+  RedirectMatch 404 \.(?:md|php|sh|ps1|mjs|log)$
 </IfModule>

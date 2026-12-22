@@ -12,11 +12,11 @@ The site is plain files: there is nothing to build. `.htaccess` turns on compres
 
    Browsers keep CSS, JS and fonts for a year, under an address like `app.js?v=ba30ecde2f`. The version is taken from the file's content, so a changed file gets a new address and everyone downloads it. If you forget this step, returning visitors keep the old file. To check without changing anything, add `--check`.
 
-2. Upload `fonts/`, `gatta-intro/`, every `.css` and `.js` file, `404.html` and `.htaccess`. Names that start with a dot are hidden by default, so turn on "show hidden files" in your file manager or FTP program.
+2. Upload `fonts/`, `gatta-intro/`, `sound/`, every `.css` and `.js` file, the icons and the share image (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg`), `manifest.webmanifest`, `LICENSE-icons.txt`, `404.html` and `.htaccess`. Names that start with a dot are hidden by default, so turn on "show hidden files" in your file manager or FTP program.
 
 3. **Upload `index.html` last.** If it goes up first, someone can open the new page while the old files are still on the server, and their browser then keeps those old files for a year.
 
-Don't upload `concept/`, `tests/`, `tools/`, `.git/` or the `.md` files.
+Don't upload `concept/`, `tests/`, `tools/`, `.git/` or the `.md` files. (If they get uploaded anyway, `.htaccess` answers them with the 404 page.)
 
 ## Check that it works
 
@@ -40,7 +40,7 @@ curl.exe -s -o NUL -D - -H "Accept-Encoding: gzip, br" "https://YOUR-SITE/app.js
 `404.html` is made for a site at the root of its domain. If yours is in a folder, such as `example.com/gatta/`, change two files on the server after uploading them. Leave the originals alone, because the tests and `stamp.php` expect them as they are.
 
 - In `.htaccess`, write the folder in both lines: `ErrorDocument 404 /gatta/404.html`, and the same for 403.
-- In `404.html`, add the folder to every address that starts with a slash: `href="/"` and each `url(/fonts/`.
+- In `404.html`, add the folder to every address that starts with a slash: `href="/"`, each `url(/fonts/`, and the three icon links (`/favicon.ico`, `/favicon.svg…`, `/apple-touch-icon.png`).
 
 ## If it doesn't
 

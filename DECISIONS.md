@@ -162,6 +162,38 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Alternatives: logical `end`, which flips with the text's direction and would push Arabic labels to the hub.
 - Why: the labels must hug the rim in both languages.
 
+## Publish-ready
+
+**D29. Back to your groups reuses the drawn dashboard.**
+- Choice: the dashboard stays drawn while a group or tool is open, and is drawn again only when its groups or the language changed (a change inside a group already empties the cached list). Its entrance doesn't replay, and its tool cards skip identical redraws.
+- Alternatives: keep redrawing from the cache (round 1); cache the HTML string.
+- Why: round 1 measured 0.10 to 0.28 s for this tap on slowed phones, all of it the redraw. Keeping the DOM is the cheapest possible answer, and the data checks keep it from going stale.
+
+**D30. The share image is a JPEG, and one setting makes its address whole.**
+- Choice: `og-image.jpg` (83 KB) replaces `og-image.png` (287 KB). `<meta name="gatta-site">` in index.html holds the site's address; `tools/stamp.php` writes it in front of the image in `og:image` (and says so when it's empty). Open Graph and `twitter:card` tags, `og:locale` ar_SA with en_US as the alternate. No `og:url` or canonical link.
+- Alternatives: keep the PNG; a placeholder domain in the tags; write the absolute address by hand.
+- Why: WhatsApp, the app most Saudi friends would share it in, skips images over about 300 KB, and most apps need a whole address. The site's address isn't known yet (it's yours to choose), and a placeholder would be a "silly mistake" on launch day. A canonical or `og:url` pointing at a wrong address does more harm than none.
+
+**D31. The tab's title names the screen.**
+- Choice: «قروباتي | قطّة», «<the group's name> | قطّة», «فكّنا من الحيرة | قطّة», «القطّة فاضية… | قطّة»; the home page keeps the full title. In English: "My groups | Gatta" and so on. It follows a language switch.
+- Alternatives: one title for everything (round 1, Arabic even in English); also changing the meta description per screen.
+- Why: tabs, history and screen readers name the page by its title. Search engines only see the page as served, so per-screen descriptions would change nothing.
+
+**D32. A web manifest, standalone, in the paper colour.**
+- Choice: `manifest.webmanifest` with the app icons (including the maskable one), `display: standalone`, `theme_color` and `background_color` #fff7ec (the light theme's background, as in the theme-color meta), `start_url` and `scope` "./" so it also works in a folder. `apple-mobile-web-app-title` «قطّة» for iPhone home screens.
+- Alternatives: teal as the theme colour; `display: browser`.
+- Why: the page's bar is already the paper colour; teal there would clash with the light page. Standalone suits an app people open at the table, and every screen has its own back button.
+
+**D33. Security headers, and no HTTPS redirect in .htaccess.**
+- Choice: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` with `Content-Security-Policy: frame-ancestors 'none'`, and `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`, all with `always` so 404s get them too. Copying, sharing and the welcome sound aren't restricted. No HSTS and no HTTP→HTTPS redirect in the file: LAUNCH_CHECKLIST.md turns HTTPS on in the host's panel.
+- Alternatives: a full Content-Security-Policy; `browsing-topics=()`; a rewrite to HTTPS.
+- Why: a full CSP would need hashes for the inline scripts and the stylesheets' `onload`, a bigger change than this round should make. This Chrome logs a warning for `browsing-topics` (the feature is gone), and the brief asks for a clean console. Behind a proxy that ends HTTPS itself (the API's host has one), a redirect in .htaccess can loop forever.
+
+**D34. Files for the repository answer 404 if uploaded by mistake.**
+- Choice: `concept/`, `tests/`, `tools/`, dotfiles (except `/.well-known/`) and `.md`, `.php`, `.sh`, `.ps1`, `.mjs`, `.log` files get the 404 page, with `RedirectMatch` (mod_alias).
+- Alternatives: `Require all denied`.
+- Why: `Require` needs `AllowOverride AuthConfig`, and a host that only allows FileInfo would answer every page with error 500. `/.well-known/` must stay open for the certificate check when HTTPS is switched on.
+
 ## Self-review critiques
 
 The brief asked me to review my own work strictly, as an award jury would, instead of waiting for you. Each round below is what I saw in the screenshots and what I changed.

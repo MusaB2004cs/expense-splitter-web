@@ -18,7 +18,7 @@ Started from the tag `redesign-v1`. Choices made along the way are in [DECISIONS
 
 **Added**
 - **[BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) and the brand board** ([concept/brand/index.html](concept/brand/index.html)): logo rules, the «ق» app mark, colour roles checked AA in both themes, one type scale, one icon set, drawings, space, motion, voice and a glossary.
-- **App icons and a share image**, made from the mark: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `og-image.png` (1200 × 630).
+- **App icons and a share image**, made from the mark: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `og-image.jpg` (1200 × 630).
 
 **Changed**
 - **One icon set:** every icon is now Lucide (ISC, see [LICENSE-icons.txt](LICENSE-icons.txt)) or the drawn wheel, from one sprite, at 16, 20 or 24 px with the same weight. Round 1 had nine sizes and six line widths.

@@ -42,7 +42,7 @@ The «ق» of the wordmark on its own, cream on teal, with its two dots as gold 
 | Dots | Coin gold #F3C25A, flat: no rim, no shine, nothing that could read as a pair of eyes |
 | Letter height | 68% of the tile, dots included; 56% in the maskable icon (Android crops it to a circle, so it stays inside the middle 80%); 75% in the favicons, so it survives at 16 px |
 
-Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.png` (1200 × 630).
+Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.jpg` (1200 × 630, JPEG at quality 88: 83 KB, well under the 300 KB some chat apps accept), drawn from `concept/brand/og-image.html`.
 
 - **Never**: put the whole wordmark in the icon (it can't be read at 60 px); use another tile colour on another platform; animate the mark; add a border or a shadow to it.
 

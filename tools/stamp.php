@@ -10,6 +10,8 @@
  *   php tools/stamp.php           update the references; run it before every upload
  *   php tools/stamp.php --check   change nothing, list what is out of date, exit with 1 if anything is
  *
+ * It also writes the share image's whole address (og:image in index.html) from <meta name="gatta-site">.
+ *
  * Files are hashed from the inside out: a font first, then the stylesheet that loads it, then the pages.
  * gatta-intro.js is only read, never written.
  */
@@ -81,6 +83,37 @@ foreach (array_merge(PAGES, $assets) as $file) {
     $content = stamped($file);
     if (!$checkOnly && isset($outOfDate[$file])) {
         file_put_contents($file, $content);
+    }
+}
+
+/**
+ * Share previews (WhatsApp, X…) need the image's whole address: the site's own, from <meta name="gatta-site">,
+ * goes in front of og-image.jpg. Returns the page with og:image brought up to date, or null if it already is.
+ */
+function withShareAddress(string $page): ?string
+{
+    $html = file_get_contents($page);
+    if (!preg_match('~<meta name="gatta-site" content="([^"]*)">~', $html, $site)) {
+        return null;
+    }
+    $base = trim($site[1]);
+    if ($base !== '' && !preg_match('~^https?://[^\s"<>?#]+/$~', $base)) {
+        fwrite(STDERR, "$page: gatta-site must be the site's address with a slash at the end, like https://example.com/\n");
+        exit(2);
+    }
+    if ($base === '') {
+        echo "Note: gatta-site in $page is empty, so the share image's address stays relative (see LAUNCH_CHECKLIST.md).\n";
+    }
+    $new = preg_replace('~(<meta property="og:image" content=")[^"]*(">)~', '${1}' . $base . 'og-image.jpg$2', $html, 1);
+
+    return $new !== $html ? $new : null;
+}
+
+$shared = withShareAddress('index.html');
+if ($shared !== null) {
+    $outOfDate['index.html']['og:image'] = true;
+    if (!$checkOnly) {
+        file_put_contents('index.html', $shared);
     }
 }
 

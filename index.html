@@ -4,14 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، صوّتوا على الطلعة، وزّعوا الأغراض، وسجّل ذممك.">
+<meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك.">
 <meta name="theme-color" content="#fff7ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1614" media="(prefers-color-scheme: dark)">
 <!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
      Laravel server (http://127.0.0.1:8000/api/v1); leave content empty to use this site's own /api/v1. -->
 <meta name="gatta-api-base" content="https://expense-splitter.freehosting.dev/api/v1">
 <title>قطّة | Gatta — قسّم المصاريف مع شلّتك</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='10.5' r='8.5' fill='%23f3c25a' stroke='%23b9791f' stroke-width='1.4'/%3E%3Ccircle cx='24' cy='10.5' r='4.4' fill='%23eef2f3'/%3E%3Cpath d='M7 22 23 27.5V46L8.5 38.5Z' fill='%2308806f'/%3E%3Cpath d='M41 22 23 27.5V46L39.5 38.5Z' fill='%230ea99a'/%3E%3Cpath d='M7 22 1.5 28.5 17 35 23 27.5ZM41 22 46.5 28.5 30 35 23 27.5Z' fill='%232bc2b1'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=81f98b09b6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="قطّة">
+<meta name="apple-mobile-web-app-title" content="قطّة">
+<!-- Share previews (WhatsApp, X, iMessage…). Most apps need whole addresses here: write the site's own address
+     in gatta-site, like https://example.com/ (with the slash at the end), and tools/stamp.php puts it in front
+     of the image. Left empty, the address stays relative and many apps show the preview without the picture. -->
+<meta name="gatta-site" content="">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="قطّة | Gatta">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="قطّة | Gatta — قسّم المصاريف مع شلّتك">
+<meta property="og:description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="قطّة: نجمع، نحسب، ونسوّي. قسّم مصاريف الطلعة مع شلّتك بالعدل.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   /* ---- Design tokens --------------------------------------------------------------------------------
      The one place colours, type, spacing and motion are defined (see DESIGN_SYSTEM.md). They are inline
@@ -1001,9 +1022,9 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, asked = false, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=fc2b6ec281', 'hero.js?v=8f0363ccc6', // small, and the hand-off from the intro needs them
-      'app.js?v=397fb75d8d',
+      'app.js?v=0b6d643cd7',
       'quick-calc-core.js?v=6902639a15', 'table.js?v=11b587d50b', 'live-table.js?v=041e4daddd', 'quick-calc.js?v=4a76d182f1', // the calculator: its maths, the table, its form
-      'forgot-password.js?v=f7cf89f3fd', 'wheel.js?v=14ee8dee38', 'group-tools.js?v=7f91068ff3', 'hub.js?v=27a30735e6', // they use app.js (and the last two the wheel)
+      'forgot-password.js?v=f7cf89f3fd', 'wheel.js?v=14ee8dee38', 'group-tools.js?v=7f91068ff3', 'hub.js?v=11ad2cd977', // they use app.js (and the last two the wheel)
       'story.js?v=0732210cf6'
     ];
     start.app = function () { // called at the end of <body>

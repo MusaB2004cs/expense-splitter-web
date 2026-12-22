@@ -58,6 +58,7 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
     const files = faces.filter((f) => f.family === 'IBM Plex Sans Arabic' || f.family === 'Tajawal ' + own);
     assert.ok(files.length >= 5, files.length + ' files');
     for (const [key, text] of Object.entries(translations[lang])) {
+      if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
       for (const char of String(text).replace(/\{\w+\}/g, '')) {
         if (!otherScript.test(char)) assert.ok(files.some((f) => f.has(char.codePointAt(0))), `${key}: ${JSON.stringify(char)}`);
       }
@@ -74,4 +75,20 @@ test('every letter of the hero heading is in its own small font', () => {
     assert.ok(heading.length > 15, heading);
     for (const char of heading) assert.ok(own.has(char.codePointAt(0)), family + ': ' + JSON.stringify(char));
   }
+});
+
+test('the page\'s own title is the Arabic home title, so the tab reads the same before and after app.js', () => {
+  assert.equal(plain(html.match(/<title>([^<]*)<\/title>/)[1]), translations.ar.pageTitleHome);
+  assert.equal(plain(html.match(/<meta property="og:title" content="([^"]*)">/)[1]), translations.ar.pageTitleHome);
+});
+
+test('the share tags and the page describe it the same way', () => {
+  const meta = (attr, name) => plain(html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)">`))[1]);
+  assert.equal(meta('property', 'og:description'), meta('name', 'description'));
+  assert.match(meta('property', 'og:image'), /(?:^|\/)og-image\.jpg$/);
+  assert.ok(fs.existsSync(path.join(root, 'og-image.jpg')), 'og-image.jpg is in the site');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)), icon.src);
+  assert.equal(manifest.description, meta('name', 'description'));
+  assert.equal(manifest.theme_color, html.match(/<meta name="theme-color" content="(#[0-9a-f]{6})" media="\(prefers-color-scheme: light\)">/)[1]);
 });

@@ -25,6 +25,8 @@
 const translations = {
   ar: {
     authTagline: 'قسّم المصاريف مع شلّتك بدون إحراج',
+    pageTitleHome: 'قطّة | Gatta — قسّم المصاريف مع شلّتك',
+    pageTitle: '{page} | قطّة',
     authLoginTitle: 'مكانك محجوز',
     authLoginLead: 'ادخل وكمّل من وين ما وقفت.',
     authRegisterTitle: 'لك مكان على السفرة',
@@ -609,6 +611,8 @@ const translations = {
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
+    pageTitleHome: 'Gatta | قطّة — Split costs with your friends',
+    pageTitle: '{page} | Gatta',
     authLoginTitle: 'Your seat is saved',
     authLoginLead: 'Log in and pick up where you left off.',
     authRegisterTitle: 'Pull up a seat',
@@ -1949,7 +1953,24 @@ function applyStaticTranslations() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   translateWithin(document.body);
+  syncPageTitle();
 }
+
+/* The tab's title names the screen, then the brand («قروباتي | قطّة»); the home page has the full one.
+   `part` is a function, so the title follows a language switch. */
+let pageTitlePart = () => '';
+function setPageTitle(part) {
+  pageTitlePart = typeof part === 'function' ? part : () => part || '';
+  syncPageTitle();
+}
+function syncPageTitle() {
+  const page = pageTitlePart();
+  document.title = page ? t('pageTitle', { page }) : t('pageTitleHome');
+}
+const groupTitle = () => {
+  const g = state.currentGroupData || (state.groups || []).find((x) => sameId(x.id, state.currentGroupId));
+  return g ? localizedField(g.name) : t('myGroups');
+};
 
 /* ---- Form errors & invalid fields ---- */
 function setFormError(elId, key) {
@@ -2447,6 +2468,8 @@ function showView(view) {
   state.calm = false;
   if (view !== 'group') dropGroupTable();
   if (view === 'dashboard') focusTitle($('dash-groups-title'));
+  if (view === 'dashboard') setPageTitle(() => t('myGroups'));
+  if (view === 'group') setPageTitle(groupTitle);
 }
 
 /** In a new view the title takes the focus, unless something on screen still has it. */
@@ -2487,6 +2510,7 @@ function goToTool(id, historyMode) {
 function renderToolView() {
   const content = $('tool-content');
   if (!state.currentTool) {
+    setPageTitle(() => t('lostTitle'));
     content.innerHTML = renderLost();
     focusTitle(content.querySelector('h1'));
     return;
@@ -2783,6 +2807,7 @@ function renderGroupDetail() {
   const g = state.currentGroupData;
   const content = $('group-detail-content');
   if (!g || !content || !state.currentUser) return;
+  syncPageTitle(); // its name is known now
   // Everything is drawn again: whoever was on a button or a tab stays on it
   const active = document.activeElement;
   const back = content.contains(active) && (active.dataset.action ? `[data-action="${active.dataset.action}"]` : '.tab-btn.active');
