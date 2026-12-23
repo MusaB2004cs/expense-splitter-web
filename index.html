@@ -816,7 +816,9 @@
      intro-veil      a first visit: the intro's own background covers the page from its first paint until the
                      intro mounts over it, while the page gets ready underneath
      intro-wait      ...and the table under it isn't drawn until the intro stands still: drawing it takes the
-                     graphics chip long enough (a third of a second, the very first time) to make the intro stutter
+                     graphics chip long enough (a third of a second, the very first time) to make the intro stutter.
+                     Its box is the exception, drawn with the first paint: on a phone it is the page's largest
+                     picture, and drawn later it would count as appearing at the hand-off (LCP 4 s, not 1.5)
      styles-pending  the stylesheets are still loading: the first screen is styled right here, so only what
                      needs them waits (.needs-css, dialogs)
      intro-out       the intro is leaving: its overlay fades and the page shows through
@@ -834,7 +836,8 @@
   html.intro-lifting::after { opacity: 0; transition: opacity var(--t-ui) linear !important; }
   html.intro-out #gatta-intro { opacity: 0; pointer-events: none; transition: opacity var(--t-ui) linear !important; } /* a fade, so reduced motion keeps it */
   html.intro-held #gatta-intro { transition-duration: var(--t-micro) !important; }
-  html.intro-wait .hero-table { content-visibility: hidden; }
+  html.intro-wait .hero-table > :not(.pot) { visibility: hidden; }
+  html.intro-wait .hero-table > :is(.seats, .seat-add) { content-visibility: hidden; } /* their names, and the fonts for them, wait too */
   html.styles-pending :is(.needs-css, .modal-overlay) { display: none !important; }
   html.boot-app #view-auth, html.boot-tool #home-hub { display: none !important; }
   .boot { display: none; position: fixed; inset: 0; z-index: 1; place-content: center; justify-items: center; gap: 20px; pointer-events: none; }

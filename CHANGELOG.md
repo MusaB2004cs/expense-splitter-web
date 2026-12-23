@@ -79,6 +79,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **The wheel at 320 px** (a page zoomed to 400%): its list of suggestions fits the screen; «أضف» and «امسح الكل» were cut off at its edge.
 - **The calculator at 360 px:** a rounding option keeps its number with its currency («لأقرب» / «1 ر.س»).
 - **The account button says the name it shows:** on wide screens voice control can press it by the person's name; its name was only «حسابك».
+- **First visits on a phone score as they should:** the hero's box is drawn with the first paint, under the intro, instead of when the intro stands still. Chrome had been counting it as the page's largest element at the hand-off (4.1 s), and Lighthouse dropped to 85 in 3 runs of 5 (D43).
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
 
