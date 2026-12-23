@@ -80,7 +80,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **The calculator at 360 px:** a rounding option keeps its number with its currency («لأقرب» / «1 ر.س»).
 - **The account button says the name it shows:** on wide screens voice control can press it by the person's name; its name was only «حسابك».
 - **First visits on a phone score as they should:** the hero's box is drawn with the first paint, under the intro, instead of when the intro stands still. Chrome had been counting it as the page's largest element at the hand-off (4.1 s), and Lighthouse dropped to 85 in 3 runs of 5 (D43).
-- **A slow phone keeps scrolling smoothly when the story lightens:** if the lighter version switches on in the middle of the story, the acts already drawn are redrawn one at a time once the scrolling stops, instead of all together during it (D44).
+- **A slow phone keeps scrolling smoothly when the story lightens:** if the lighter version switches on in the middle of the story, the acts already drawn are redrawn one at a time, each in a pause of a second, instead of all together during the scroll (D44).
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
 

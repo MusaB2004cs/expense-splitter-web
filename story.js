@@ -349,8 +349,9 @@
   });
 
   /* Frames are counted while the story itself is being scrolled (motion.js). If it turns out to be too much, the acts
-     already drawn are drawn again, lighter: one at a time, when the page is idle and the scrolling has stopped for a
-     moment, and the one on screen only once it's out of sight. Drawing them during the scroll would hold it up. */
+     already drawn are drawn again, lighter: one at a time, each after a pause of a second in the scrolling (the gap
+     between two flicks is shorter), when the page is idle, and the one on screen only once it's out of sight. Drawing
+     one takes a slow phone a tenth of a second or more, which would hold up the scroll. */
   const moving = () => watch();
   new IntersectionObserver((entries) => {
     window[entries[entries.length - 1].isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', moving, { passive: true });
@@ -359,17 +360,18 @@
     const heavy = new Set(acts.filter((act) => act.built()).map((act) => act.root));
     if (!heavy.size) return; // none drawn yet: they'll be drawn lighter in their turn
     const shown = new Map(); // an act → is it on screen?
+    const QUIET = 1000;
     let moved = 0, timer = 0;
     const redraw = () => {
-      if (performance.now() - moved < 400) return; // scrolling again: soon() comes back once it stops
+      if (performance.now() - moved < QUIET) return; // scrolling again: soon() comes back once it stops
       const root = [...heavy].find((r) => !shown.get(r));
       if (!root) return; // what's left is on screen: its turn comes when it's out of sight
       heavy.delete(root);
       if (root.clientWidth) actOf(root).put(); // 0: a tool or the app is open
-      if (heavy.size) idle(redraw);
+      if (heavy.size) soon(); // the next one after another pause
       else { out.disconnect(); window.removeEventListener('scroll', scrolled); }
     };
-    const soon = () => { clearTimeout(timer); timer = setTimeout(idle, 400, redraw); };
+    const soon = () => { clearTimeout(timer); timer = setTimeout(idle, QUIET, redraw); };
     const scrolled = () => { moved = performance.now(); soon(); };
     const out = new IntersectionObserver((entries) => { entries.forEach((e) => shown.set(e.target, e.isIntersecting)); soon(); });
     heavy.forEach((root) => out.observe(root));

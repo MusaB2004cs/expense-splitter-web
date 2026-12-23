@@ -95,7 +95,7 @@ Rules:
 
 **The lighter version (`html.is-lite`).** For phones that can't keep up: one coin for each payer instead of one per 40 riyals, arcs that simply appear, no shadows on what moves, a third of the coins in the rain, and no bounce of the table under the stamp. Everything else is the same.
 - Used from the start with 2 GB of memory or less, 2 processor cores or fewer, 4 GB together with 4 cores, or Save-Data on.
-- On other devices, frames are counted while something really moves (the landing, scrolling through the story). Under 45 a second for a whole second, and the page switches. An act that is on screen at that moment changes once it is out of sight.
+- On other devices, frames are counted while something really moves (the landing, scrolling through the story). Under 45 a second for a whole second, and the page switches. The acts already drawn are drawn again one at a time, each after a pause of a second in the scrolling, and an act on screen at that moment only once it is out of sight (D44).
 - It lasts for the visit (`gatta_pace` in `sessionStorage`). In code: `Gatta.motion.lite()`, and the event `gatta:lite` when it switches.
 
 **With "reduce motion" on:**
@@ -114,7 +114,7 @@ Rules:
 
 ## From the intro to the page
 
-The hero is painted under the intro, finished: its words at once, its table 2.75 s in, when the intro's last piece has landed and it stands still. Drawing the table any sooner makes the intro stutter. The animations only start from the intro's last frame and play towards what is already there.
+The hero is painted under the intro, finished: its words and the box at once, the rest of its table 2.75 s in, when the intro's last piece has landed and it stands still. Drawing the table any sooner makes the intro stutter; the box is the exception because on a phone it is the page's largest picture, and Chrome would count it as appearing at the hand-off (D43). The animations only start from the intro's last frame and play towards what is already there.
 
 | Case | What happens |
 |---|---|
