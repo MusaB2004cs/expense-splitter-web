@@ -66,6 +66,8 @@ curl.exe -s -o NUL -D - https://your-domain.com/nothing-here
 
 Something else? See "If it doesn't" in [DEPLOY.md](DEPLOY.md).
 
+- [ ] **Speed (optional, 2 minutes):** open https://pagespeed.web.dev, paste your address, and read *Mobile*. It plays the intro every time, as a first visit. Expect a performance score of 90 or more; it varies from run to run, so run it twice before worrying. One layout shift of about 0.06 may be listed inside the intro: that's the intro's own font arriving from Google, and nothing on screen moves (DECISIONS.md, self-review). The measurements on this laptop are in [concept/qa/lighthouse.md](concept/qa/lighthouse.md).
+
 ## 6. Mail test
 
 - [ ] On the live site: «دخول» → «نسيت كلمة المرور؟» → your own email.
@@ -90,3 +92,7 @@ Open the live address in a private tab, with the sound on.
 - [ ] **Share:** send the link to yourself on WhatsApp. The preview shows the image and «قطّة | Gatta — قسّم المصاريف مع شلّتك».
 - [ ] **Home screen:** iPhone: Share → Add to Home Screen; Android: ⋮ → Install app. The «ق» icon and the name «قطّة»; it opens without the browser's bar.
 - [ ] **No signal:** turn on airplane mode and add an expense. A short Arabic message appears («ما قدرنا نوصل للسيرفر…»), never a raw error.
+
+## Good to know
+
+- **The demo account** («جرّب الحساب التجريبي», in the sign-in dialog) is one account shared by everyone who taps it: `guest@gatta.demo`, created by the first tap on the live site. Its password is written in `app.js` on purpose, as it was before the redesign, so anyone can see what others put in it: nothing private belongs there. Nobody can take it over through «نسيت كلمة المرور؟», because that address can't receive mail.

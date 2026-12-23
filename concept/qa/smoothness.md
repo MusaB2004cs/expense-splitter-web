@@ -1,5 +1,68 @@
 # Smoothness: before and after
 
+**Round 2 (23 December) keeps round 1's standards.** Scrolling runs at 59 to 60 frames a second at every speed, on a phone and a laptop, with one task of 54 ms in 36 stretches at 6× (round 1: none). Using the site shows the same frame rates as round 1, and a tap or key changes the screen within 0.11 s on a mid-range phone (4×). Going back to your groups is a little quicker when nothing changed (D29). Round 2's section comes first; round 1's record follows, unchanged.
+
+## Round 2, measured on 23 December
+
+Round 2 was measured with the same scripts and the same visits as round 1's final build on 22 December (the next section), so the two compare line by line: the scrolling on the final build, `bdb310a`; using the site on the build before it, `7c3788d`, which differs only in when the story's acts are drawn again after a switch to the lighter version (D44).
+- **Plugged in for every visit,** checked before each one; a visit during which the charger went in or out would have been done again.
+- **The processor's speed was checked before every visit** (the same fixed piece of work, about 150 ms at normal speed; visits wait while it takes over 200 ms): it took 137 to 173 ms. On 22 December it took 136 to 199 ms. Windows' power mode was "Best performance".
+- **Back to the groups** was measured for both builds on the same night, since that's the one moment round 2 set out to change (D29).
+
+**Scrolling and the landing** (Chrome's frame report, middle of 3 visits; first visit / later visit)
+
+| Frames per second | Phone, full speed | 4× | 6× | Laptop, full speed | 4× | 6× |
+|---|---|---|---|---|---|---|
+| The landing (hand-off) | 60 / 60 | 60 / 60 | 59 / 58 | 60 / 60 | 60 / 60 | 59 / 59 |
+| A tap on the box | 49 / 60 | 50 / 60 | 50 / 60 | 50 / 60 | 49 / 60 | 48 / 60 |
+| Scrolling to the first act | 60 / 60 | 60 / 60 | 59 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The three acts | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 59 / 60 |
+| The rest of the page | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast | 60 / 60 | 60 / 60 | 59 / 58 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling | none | none | one, 54 ms | none | none | none |
+
+- **Against round 1** (the next section, 22 December): the same within a frame or two, at every speed and on both sizes, and a little better at 6× on a phone: the landing 57 / 54 → 59 / 58, the three acts 59 / 58 → 60 / 60.
+- **Long tasks while scrolling:** one, of 54 ms, in 36 stretches of scrolling at 6× on a phone (a first visit, scrolling to the first act). None at full speed or 4×, none on the laptop. Round 1 had none in its run.
+- **A tap on the box,** 48 to 50 on a first visit at every speed: it plays for the first time, as in round 1 (46 to 49, and one 60 at 6×).
+- **The build before the last fix** (`7c3788d`) had eight tasks of 52 to 84 ms at 6× on a phone: see D44 below.
+
+**Using the site, as seen on screen** (frames per second · first change on screen after a tap or key, typical / slowest, in ms; 3 visits)
+
+| | Phone, full speed | 4× | 6× | Laptop, full speed | 4× |
+|---|---|---|---|---|---|
+| Calculator: typing the bill | 60 · 17 / 88 | 60 · 19 / 92 | 59 · 24 / 104 | 59 · 17 / 71 | 59 · 16 / 81 |
+| Calculator: three more people | 60 · 14 / 17 | 59 · 13 / 48 | 60 · 9 / 82 | 60 · 17 / 26 | 59 · 8 / 51 |
+| Calculator: who paid what | 59 · 14 / 17 | 58 · 11 / 55 | 59 · 15 / 96 | 59 · 16 / 27 | 57 · 11 / 50 |
+| The sign-in dialog opens and closes | 60 · 17 / 36 | 58 · 19 / 86 | 59 · 18 / 133 | 58 · 17 / 35 | 57 · 18 / 73 |
+| The reset code is woven | 55 · 19 / 36 | 55 · 18 / 37 | 54 · 18 / 49 | 55 · 22 / 35 | 55 · 17 / 39 |
+| A group opens | 54 · 50 / 51 | 55 · 64 / 83 | 53 · 83 / 85 | 60 · 20 / 25 | 60 · 60 / 61 |
+| Its balances | 45 · 47 / 50 | 60 · 43 / 55 | 60 · 59 / 66 | 60 · 11 / 16 | 60 · 39 / 40 |
+| Who pays whom | 57 · 47 / 52 | 57 · 47 / 53 | 58 · 49 / 62 | 60 · 18 / 21 | 60 · 27 / 40 |
+| Recording a transfer | 60 · 46 / 51 | 60 · 37 / 57 | 59 · 36 / 52 | 60 · 21 / 40 | 59 · 37 / 60 |
+| The last transfer, and «خالصين» | 60 · 47 / 52 | 60 · 38 / 63 | 59 · 50 / 112 | 60 · 25 / 37 | 60 · 47 / 62 |
+| Back to the groups | 60 · 51 / 52 | 60 · 89 / 102 | 60 · 127 / 129 | 60 · 27 / 28 | 58 · 70 / 72 |
+| The intro, first visit | 58 | 57 | 56 | 59 | 58 |
+| The landing | 60 | 59 | 57 | 60 | 58 |
+
+- **Against round 1 (the table in the next section, 22 December):** the same within a few frames. The slowest answers move by a few tens of milliseconds either way: recording a transfer at 6×, 131 → 52 ms; the sign-in dialog at 6×, 121 → 133 ms.
+- **Its balances, 45 at full speed:** the tab's entrance lasts a handful of pictures, and two late ones read as 45, as in round 1 (42). At 4× the same moment reads 60.
+- **The intro and the landing at 6×:** 56 and 57, against 58 and 59 in round 1: within what the same build varies by from one run to the next (round 1's intro read 56 and 58 at full speed in two runs on 22 December). The intro itself is untouched; at 4×, where the two builds were also compared in turns (D43), they are the same.
+- **These visits don't scroll through the story** (the calculator is reached with a jump), so the last fix (D44) doesn't touch them.
+
+**Back from a group to your groups** (first change on screen after the tap, typical / slowest, in ms; 3 visits each, the same night)
+
+| | Phone, full speed | 4× | 6× | Laptop, full speed | 4× |
+|---|---|---|---|---|---|
+| After settling up: round 1 | 46 / 51 | 84 / 84 | 136 / 148 | 38 / 48 | 65 / 76 |
+| After settling up: round 2 | 51 / 52 | 89 / 102 | 127 / 129 | 27 / 28 | 70 / 72 |
+
+- **After settling up,** the group's card on the list has changed, so both rounds draw the list again: the same, within the noise.
+- **Without a change** (open a group, then go back), round 2 shows the list it kept instead of drawing it again (D29). The first frame after the tap is ready in, middle of 3 runs each, in turns: at 4×, 67 → **51 ms**; at 6×, 98 → **86 ms**. Most of the rest is the browser laying the list out again as it reappears, since a hidden view keeps no layout (DECISIONS.md, self-review).
+
+**On the way: the story's lighter version (D44).** The first frame report of round 2 found a few tasks of 52 to 108 ms while scrolling at 6× on a phone, where round 1 had none. When frames drop for a second, the story switches to its lighter version (round 1's rule), and the acts already drawn are drawn again, lighter; each one takes a slowed phone 60 to 200 ms. Round 1 redrew them all at once, which was harmless while the switch came during the hand-off; in round 2 it sometimes came in the middle of the story, and the redraw then held up the scroll. A first fix redrew them one at a time, 0.4 s after the scrolling stopped. With the switch forced during act 1 at 6×, 6 visits, the redraw still landed as the next stretch of scrolling began, in every visit (54 to 67 ms; the trace names `story.js`'s redraw). The final build waits for a pause of a second, one act per pause: in the same 6 visits no task of the site's own held up a scroll, and the acts are lighter within a few seconds and look the same.
+
+## Round 1
+
 The stutter was real, not the laptop. On the first visit the scroll story froze for about 0.15 s as its first act came in, even on mains power and at full speed. With the processor slowed down, scrolling to it dropped frames on every visit.
 
 **Now scrolling runs at 57 to 60 frames a second, even with the processor slowed 6 times, and no task holds it up. Using the site (the calculator, signing in, a group, settling up) shows 54 to 60 frames a second on screen, and a tap or key changes the screen within 0.11 s on a mid-range phone.** One thing is left that I can't fix: the intro itself (see below).
@@ -12,7 +75,7 @@ The stutter was real, not the laptop. On the first visit the scroll story froze 
 
 Everything was measured with the laptop plugged in: before and after the smoothness pass on 19 December (the tables further down), and again on the final build, `4e8b5b3`, on 22 December (the next section).
 
-## The final build, measured again on 22 December
+## Round 1's final build, measured again on 22 December
 
 - **Plugged in for every visit.** Before each visit the script checked that the laptop was on mains power, and waited while it wasn't. Afterwards it read Windows' power log, and a visit during which the charger went in or out was thrown away and done again.
 - **The processor's speed was checked too:** a fixed piece of work that takes about 150 ms at normal speed. Visits waited while it took over 200 ms, and it stayed between 136 and 199 ms. Windows' power mode was "Best performance".

@@ -2,7 +2,7 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
-## Round 2: publish-ready (unreleased)
+## Round 2: publish-ready (tag `redesign-v2`)
 
 Started from the tag `redesign-v1`. Choices made along the way are in [DECISIONS.md](DECISIONS.md).
 
@@ -61,7 +61,7 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 
 ### Ready to publish
 
-- **Back to your groups is instant:** the dashboard stays drawn while a group or tool is open and is redrawn only when something on it changed.
+- **Back to your groups is quicker:** the dashboard stays drawn while a group or tool is open, and is drawn again only when something on it changed. With nothing changed, a mid-range phone has the first frame ready in 51 ms instead of 67, a slow one in 86 instead of 98; after a transfer the list is drawn again, as before (D29).
 - **Tab titles name the screen** («قروباتي | قطّة», the group's name, the tool's), in the page's language.
 - **Installable:** a web manifest (standalone, the paper colour), the icon set and an iPhone home-screen title.
 - **Share previews:** Open Graph and Twitter tags with `og-image.jpg`; `tools/stamp.php` makes its address whole once `gatta-site` is filled in.
@@ -83,6 +83,26 @@ Phone and desktop, both languages, both themes, checked against the guidelines a
 - **A slow phone keeps scrolling smoothly when the story lightens:** if the lighter version switches on in the middle of the story, the acts already drawn are redrawn one at a time, each in a pause of a second, instead of all together during the scroll (D44).
 - **Server mail:** the API's `.env.production` sends through SMTP, with the account's username and password left empty for the server.
 - Removed an unused date helper from `hub.js`.
+
+### Checks
+
+The whole record is in [concept/qa/checks.md](concept/qa/checks.md); speed in [lighthouse.md](concept/qa/lighthouse.md) and [smoothness.md](concept/qa/smoothness.md). Measured plugged in, on the final code.
+
+| | Round 1 (`redesign-v1`) | Round 2 |
+|---|---|---|
+| Lighthouse, phone, first visit (middle of 5 runs, in turns) | 98 | 98 |
+| Lighthouse, phone later visits, and desktop | 100 | 100 |
+| Layout shift (CLS), a phone's first visit | 0.001 | 0.001 |
+| Scrolling the home page at 6× CPU, phone: slowest act · long tasks in 6 visits | 59 · none | 60 · one, of 54 ms |
+| Using the site at 4× CPU, phone: frames on screen · slowest answer to a tap or key | 54–60 · 111 ms | 55–60 · 102 ms |
+| Back to your groups with nothing changed: first frame ready (phone 4× / 6×) | 67 / 98 ms | 51 / 86 ms |
+| Automated tests | 78, all passing | 93, all passing |
+| axe-core violations | 0 | 0, on 204 screens and states |
+
+- **Every screen** (820: 41 screens × 5 widths × 2 languages × 2 themes), and again with the longest texts, at 320 px, with 20 px text, wider spacing, forced colours and reduced motion: clean. The keyboard alone: 988 stops, clean.
+- **Firefox 158 and Edge 159:** clean. **WebKit 27.2** (Safari's engine, through Playwright) on an iPhone 13 and as desktop Safari: 30 of 30 checks each. A real iPhone isn't available here: it's on the phone test list in [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).
+- **The intro failing in 15 ways,** in Chrome and Firefox (87 visits): the right page every time, usable.
+- **Through Apache with the real `.htaccess`** (38 checks): the security headers, compression, caching, the manifest and icons, a title per screen, and the 404 page.
 
 ## Round 1: creative redesign (tag `redesign-v1`)
 
