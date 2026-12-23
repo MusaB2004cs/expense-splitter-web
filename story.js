@@ -348,19 +348,32 @@
     }));
   });
 
-  /* Frames are counted while the story itself is being scrolled (motion.js). If it turns out to be too much, the acts that
-     are off screen are drawn again at once, and the one on screen when it's out of sight */
+  /* Frames are counted while the story itself is being scrolled (motion.js). If it turns out to be too much, the acts
+     already drawn are drawn again, lighter: one at a time, when the page is idle and the scrolling has stopped for a
+     moment, and the one on screen only once it's out of sight. Drawing them during the scroll would hold it up. */
   const moving = () => watch();
   new IntersectionObserver((entries) => {
     window[entries[entries.length - 1].isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', moving, { passive: true });
   }).observe(story);
   window.addEventListener('gatta:lite', () => {
-    const out = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) return;
-      out.unobserve(e.target);
-      if (e.target.clientWidth) actOf(e.target).put();
-    }));
-    acts.forEach((act) => { if (act.built()) out.observe(act.root); });
+    const heavy = new Set(acts.filter((act) => act.built()).map((act) => act.root));
+    if (!heavy.size) return; // none drawn yet: they'll be drawn lighter in their turn
+    const shown = new Map(); // an act → is it on screen?
+    let moved = 0, timer = 0;
+    const redraw = () => {
+      if (performance.now() - moved < 400) return; // scrolling again: soon() comes back once it stops
+      const root = [...heavy].find((r) => !shown.get(r));
+      if (!root) return; // what's left is on screen: its turn comes when it's out of sight
+      heavy.delete(root);
+      if (root.clientWidth) actOf(root).put(); // 0: a tool or the app is open
+      if (heavy.size) idle(redraw);
+      else { out.disconnect(); window.removeEventListener('scroll', scrolled); }
+    };
+    const soon = () => { clearTimeout(timer); timer = setTimeout(idle, 400, redraw); };
+    const scrolled = () => { moved = performance.now(); soon(); };
+    const out = new IntersectionObserver((entries) => { entries.forEach((e) => shown.set(e.target, e.isIntersecting)); soon(); });
+    heavy.forEach((root) => out.observe(root));
+    window.addEventListener('scroll', scrolled, { passive: true });
   });
 
   /* The band after the last act is woven from the start side: a window slides in while its content slides back */
