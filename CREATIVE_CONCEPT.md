@@ -43,7 +43,6 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
 - Empty states that reuse the logo.
 - No 404: unknown links fall back silently.
 - Motion only plays on entrance, with nothing responding to scroll or touch.
-- No sound or haptics.
 - A dark mode that recolours rather than having its own mood.
 
 **What to keep:**
@@ -150,16 +149,7 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
   - No letter-spacing on Arabic. Instrument Serif is retired.
 - **Never:** cats, camels or palms, emoji, glassmorphism, or generic gradients. Gradients appear only where the intro has them: box shading, coin metal and the background glow.
 
-### 2.4 Sound and haptics
-
-> **Round 2:** replaced by a single welcome sound with the intro, and no switch. See "Sound" in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). What follows is the round 1 plan.
-
-- **The toggle:** one header button, «الصوت» (`aria-pressed`). It is off by default and the choice is remembered in localStorage (`gatta_sound`).
-- **Sounds** are synthesized with WebAudio, so there are no audio files and the code is about 2 KB. Nothing is created until the visitor turns sound on.
-- **Haptics** use `navigator.vibrate`, only with the toggle on and on devices that support it (Android; iOS has no vibrate API). Patterns are 8 to 15 ms.
-- **Every sound has a visual twin.** Nothing depends on hearing it.
-
-### 2.5 Accessibility and the calm version
+### 2.4 Accessibility and the calm version
 
 - **Decoration vs. content:** decorative scenes are `aria-hidden`. The content is real text, labels, buttons and `aria-live` numbers, and the page reads completely with animation off.
 - **Reduced motion is a designed version, not an absence:**
@@ -192,7 +182,7 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
 
 ```
 +----------------------------------------------------------+
-| [Log in] [sound: off] [night] [EN]                       |
+| [Log in] [night] [EN]                       |
 |                          (o)   <- one coin floats        |
 |  (Reem 240) .  .       o    o  <- coins hop in the box   |
 |                  .   ________     .  (Nawaf 80)          |
@@ -230,11 +220,6 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
 
 **Type and colour.** Baloo, big and round, for headings. Teal and gold dominate, and coral is kept for "you owe". At night it is the same box under one warm pendant light.
 
-**Sound and haptics.**
-- A coin "tink" (two sine partials, 80 ms decay) for each landing, rate-limited.
-- A low "thup" (120 Hz, 140 ms) when the lid closes.
-- Vibration: 8 ms per landing burst, 10/30/10 ms on the lid.
-
 **Risks and how they're handled.**
 
 | Risk | Mitigation |
@@ -268,7 +253,7 @@ Measured in Chrome 159 with Lighthouse's own throttling settings, median of 3 ru
 
 ```
 +----------------------------------------------------------+
-| [Log in] [sound: off] [night] [EN]       qatta GATTA  <--+-- wordmark flew here
+| [Log in] [night] [EN]       qatta GATTA  <--+-- wordmark flew here
 |            (S)                         (N)               |
 |      .-------------------------------------------.      |
 |  (F)    ~~ Sadu runner ~~ [ BOX ] ~~~~     stack (R)     |  <- the box landed (60%)
@@ -319,12 +304,6 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 - Colour roles: teal is the pot, the table and primary actions; gold is money moving; coral is "owes"; teal text is "owed".
 - At night, «ليل المجلس»: teal-black, one warm lamp over the table, and the Sadu in muted wool tones (see the dark previews on the board).
 
-**Sound and haptics.**
-- A wooden "tok" when a coin lands on the table (a short filtered noise plus 900 Hz).
-- A "tink" in the box.
-- A stamp "thud" (110 Hz, 160 ms) with a 12/40/12 ms vibration.
-- The odometer is silent.
-
 **Risks and how they're handled.**
 
 | Risk | Mitigation |
@@ -358,7 +337,7 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 ```
 +----------------------------------------------------------+
 |/\/\/\/\/\/\/\/\/\/\/\/ thin Sadu strip /\/\/\/\/\/\/\/\/\/|
-| [Log in] [sound: off] [night] [EN]                       |
+| [Log in] [night] [EN]                       |
 |                     ______________                       |
 |                    /  coins+notes \   <- the intro's box  |
 |                   |    THE  BOX    |                     |
@@ -390,11 +369,6 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 - Baloo for the wordmark only, and Tajawal at generous sizes for an editorial feel.
 - The palette is the note's own: cream, deep teal, teal and gold.
 - At night: woven wool on a dark ground.
-
-**Sound and haptics.**
-- A soft shuttle "swish" (filtered noise, 120 ms) when a band completes.
-- A two-note chime when the pattern closes.
-- At most a 6 ms tick per row.
 
 **Risks and how they're handled.**
 
@@ -480,7 +454,6 @@ The same four friends and the same 380 SAR dinner run through the whole site, fr
 |---|---|
 | Device-tilt parallax on the box | It needs a motion-sensor permission prompt on iOS, and parallax is on the brief's "calm version" list. |
 | A coin physics engine (around 80 KB) | Precomputed springs do the job. |
-| Recorded sound files | Synthesized sounds are smaller and easy to tune. |
 | A WebGL/3D box | The 2D SVG matches the intro and costs about 3 KB. |
 | A shareable «خالصين» card for settled groups | It's a new feature, not presentation. |
 | Falling dots on every heading | Fonts can't separate the dots, so only 3–5 display words drawn as SVG. |

@@ -6,12 +6,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 
 ## Check these first
 
-1. **Listen to the welcome sound** (D2, D3). It was made for this site: 1.4 s, two coins, then a plucked string. It plays as the intro's first coin lands, or at the first tap during the intro when the browser blocks sound.
-2. **The words** (D1, D14, D39): «القروب» for a group, «القطّة» for the money, imperatives on buttons, no gendered verb next to a name. They touch every screen.
-3. **The new mark and the share image** (D6, D7, D12): the «ق» with two gold coins for its dots, on the browser tab and the home-screen icons, and a 1200 × 630 share image in Arabic only.
-4. **The wheel** (D21 to D26): the first tab of «فكّنا من الحيرة» everywhere, the winner drawn before anything moves, how it spins, and its result.
-5. **Launch settings** (D33, D35): the security headers, with no HTTPS redirect in .htaccess (the host should do it), and the API's mail lines, with Gmail's username and password left empty for you.
-6. **Two speed fixes found at the very end** (D43, D44), and one layout shift left inside the intro (under Self-review critiques): only gatta-intro.js could remove it.
+1. **The words** (D1, D14, D39): «القروب» for a group, «القطّة» for the money, imperatives on buttons, no gendered verb next to a name. They touch every screen.
+2. **The new mark and the share image** (D6, D7, D12): the «ق» with two gold coins for its dots, on the browser tab and the home-screen icons, and a 1200 × 630 share image in Arabic only.
+3. **The wheel** (D21 to D26): the first tab of «فكّنا من الحيرة» everywhere, the winner drawn before anything moves, how it spins, and its result.
+4. **Launch settings** (D33, D35): the security headers, with no HTTPS redirect in .htaccess (the host should do it), and the API's mail lines, with Gmail's username and password left empty for you.
+5. **Two speed fixes found at the very end** (D43, D44), and one layout shift left inside the intro (under Self-review critiques): only gatta-intro.js could remove it.
 
 ## Ground rules I kept
 
@@ -24,29 +23,11 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 **D1. A group is «القروب», the money is «القطّة».**
 - Choice: «القروب» for a group of people in the app («قروباتي», «قروب جديد», «صاحب القروب»). «القطّة» for the money pooled and for the brand («في القطّة: 380 ر.س.»). «خالصين» / «خالص» for settled.
 - Alternatives: keep «قطّة» for a group, as in round 1; use «مجموعة».
-- Why: your brief lists «القروب» as a term. Round 1 used «قطّة» for both the brand and a group, so «قطّاتي» could mean "my groups" or "my pools". «القروب» is what people already call a WhatsApp group, and «مجموعة» sounds like a form. «شلّتك» stays only where a sentence means "your friends", the people, not the thing in the app.
+- Why: your brief lists «القروب» as a term. Round 1 used «قطّة» for both the brand and a group, so «قطّاتي» could mean "my groups" or "my pools". «القروب» is what people already call a WhatsApp group, and «مجموعة» reads like a form. «شلّتك» stays only where a sentence means "your friends", the people, not the thing in the app.
 
-## Sound
+## Withdrawn
 
-**D2. What the welcome sounds like.**
-- Choice: 1.4 s, soft (peaks at −7 dB, then fades). Two coins drop into the box, then an oud-like string plucks a rising D, A and the D above, in a small room. Computed from scratch for this site, so it carries no licence.
-- Alternatives: a stock sound with a commercial licence; a plain chime; a maqam phrase (for example Hijaz).
-- Why: coins say money, the plucked string says home without turning into a cliché, and the open fifth sounds warm without being a jingle. I can't play sound here, so I checked it by numbers (length, level, a smooth fade) and decoded both files in Chrome. **Please listen to it first thing.** It can be swapped by replacing the two files.
-
-**D3. When it plays.**
-- Choice: tried as the intro's first coin lands (0.61 s). If the browser refuses, as it does for most first visits, the first tap, click or key during the intro plays it. A tap in the intro's first second means "skip", so there is no sound then. Once the intro is over there are no more tries.
-- Alternatives: start it with the intro at 0 s; still play it after a skip at any moment; allow a tap after the intro.
-- Why: at 0.61 s the coins on screen and in the sound land together. One second separates someone in a hurry from someone watching. After the intro the sound would surprise people in the middle of the site, which you ruled out.
-
-**D4. Formats: Ogg Vorbis, with MP3 for Safari.**
-- Choice: `welcome.ogg` (10 KB) where the browser plays Vorbis, `welcome.mp3` (10 KB) otherwise. 20 KB in all, and only the one the browser needs is fetched.
-- Alternatives: Opus (a little smaller, but I'd have had to write the container by hand); MP3 only; WAV (124 KB).
-- Why: these are the two you named, and every current browser plays one of them. The MP3 starts 25 ms late (encoder padding), which can't be heard.
-
-**D5. Polite on phones and slow connections.**
-- Choice: on iPhones the sound is "ambient" (it obeys the mute switch and doesn't pause the visitor's music). With Save-Data on, it isn't fetched or played.
-- Alternatives: the default audio session, which pauses music and ignores the mute switch.
-- Why: a welcome shouldn't stop somebody's music or ring in a silent meeting.
+**D2 to D5** were withdrawn in round 3, on 25 December 2026: the site makes no sound at all.
 
 ## Brand
 
@@ -153,8 +134,8 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 
 **D25. How it spins.**
 - Choice: 3.8 s, one curve (`cubic-bezier(0.16, 0.84, 0.3, 1)`: a strong push, a long even slow-down), 4 to 6 turns, transform only. The labels turn to read upright where it will stop 160 ms in, at full speed, where nobody can see it. A tap on the wheel spins it too.
-- Alternatives: a bounce at the end; a tick sound.
-- Why: the brief asks for 3–4 s and natural easing. A bounce reads as a toy, and a sound would need a new file and the browser's audio rules; the welcome stays the site's one sound (D2).
+- Alternatives: a bounce at the end.
+- Why: the brief asks for 3–4 s and natural easing. A bounce reads as a toy.
 
 **D26. The result.**
 - Choice: a card in place of the spin button (where you were already looking): «العجلة اختارت», the full text, «لفّها مرة ثانية» (teal) and «استبعد هذا ولفّ» (only from three suggestions up: with two, one would be left). The other slices dim to half. A live region reads the winner; focus moves to «لفّها مرة ثانية». Reduced motion: no spin, and the card fades in over 0.2 s.
@@ -194,7 +175,7 @@ Branch `creative-redesign`, starting from the tag `redesign-v1` (`d70875f`).
 - Why: the page's bar is already the paper colour; teal there would clash with the light page. Standalone suits an app people open at the table, and every screen has its own back button.
 
 **D33. Security headers, and no HTTPS redirect in .htaccess.**
-- Choice: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` with `Content-Security-Policy: frame-ancestors 'none'`, and `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`, all with `always` so 404s get them too. Copying, sharing and the welcome sound aren't restricted. No HSTS and no HTTP→HTTPS redirect in the file: LAUNCH_CHECKLIST.md turns HTTPS on in the host's panel.
+- Choice: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` with `Content-Security-Policy: frame-ancestors 'none'`, and `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`, all with `always` so 404s get them too. Copying and sharing aren't restricted. No HSTS and no HTTP→HTTPS redirect in the file: LAUNCH_CHECKLIST.md turns HTTPS on in the host's panel.
 - Alternatives: a full Content-Security-Policy; `browsing-topics=()`; a rewrite to HTTPS.
 - Why: a full CSP would need hashes for the inline scripts and the stylesheets' `onload`, a bigger change than this round should make. This Chrome logs a warning for `browsing-topics` (the feature is gone), and the brief asks for a clean console. Behind a proxy that ends HTTPS itself (the API's host has one), a redirect in .htaccess can loop forever.
 
@@ -319,4 +300,4 @@ I went through every screen on a 390 px phone (Arabic, light), then on a desktop
 ## Blocked
 
 - **Two console lines the browser writes itself.** When the API answers 404 (a group that isn't there) or 401 (a session that ended), Chrome logs "Failed to load resource: the server responded with a status of 404/401". The site's own code logs nothing on those screens: it shows the right page or dialog. A page can't silence the browser's network log, and avoiding it would mean the API answering those cases with 200, which this round must not change. Every other screen has a clean console.
-- **Safari on a real iPhone or Mac.** None is available here. The best alternative, as the brief suggested: WebKit 27.2 (Safari's engine) through Playwright, on an emulated iPhone 13 and as desktop Safari, 30 checks, all passing (concept/qa/checks.md). What WebKit on Windows can't show: iOS's real audio rules for the welcome sound, the real notch and home bar (the safe-area insets were checked by forcing them in Chrome), the toolbar that changes `100vh`, and the tap highlight, which Windows' WebKit doesn't support. Those four are on the phone test list in [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).
+- **Safari on a real iPhone or Mac.** None is available here. The best alternative, as the brief suggested: WebKit 27.2 (Safari's engine) through Playwright, on an emulated iPhone 13 and as desktop Safari, 30 checks, all passing (concept/qa/checks.md). What WebKit on Windows can't show: the real notch and home bar (the safe-area insets were checked by forcing them in Chrome), the toolbar that changes `100vh`, and the tap highlight, which Windows' WebKit doesn't support. Those four are on the phone test list in [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).

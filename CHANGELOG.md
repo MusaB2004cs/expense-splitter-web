@@ -2,17 +2,16 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 3: a new look (in progress)
+
+Started from the tag `redesign-v2`.
+
+**Removed**
+- All sound: the welcome sound, its two files and the code that played it. The site is silent.
+
 ## Round 2: publish-ready (tag `redesign-v2`)
 
 Started from the tag `redesign-v1`. Choices made along the way are in [DECISIONS.md](DECISIONS.md).
-
-### One sound: the welcome
-
-**Removed**
-- Every sound inside the site (coins, transfers, the stamp), the vibration, the sound switch in the header and in the phone menu, and `sound.js`.
-
-**Added**
-- **A welcome sound with the intro:** 1.4 s, soft, two coins and a plucked string. It plays as the first coin lands, or at the first tap or key during the intro when the browser asks for one. Never later, never twice in a session, never with reduced motion or Save-Data, and not when the intro is skipped in its first second. Nothing is ever shown for it, and the console stays clean. 20 KB for both formats; a browser fetches one.
 
 ### Identity
 
@@ -228,7 +227,7 @@ The scroll story froze for a moment when its first act came in, and it dropped f
 ### Sign-up from anywhere
 
 **Added**
-- «إنشاء حساب» is in the header, which stays on screen while you scroll. On phones it's the first thing in a new menu, with links to the calculator, the tools and «كيف تشتغل قطّة؟». The sound switch moved into that menu on phones, with its name beside it.
+- «إنشاء حساب» is in the header, which stays on screen while you scroll. On phones it's the first thing in a new menu, with links to the calculator, the tools and «كيف تشتغل قطّة؟».
 
 ### The intro can no longer hold the page back
 
@@ -264,7 +263,6 @@ The intro no longer cuts to a different page. Its box lands on a table, and the 
 - **The hero**: four friends around a سفرة with a Sadu runner, the intro's box in the middle, their coins in front of them, and a free seat that leads to the calculator. The heading is «نجمع، نحسب، ونسوّي.»
 - **The hand-off** (`hero.js`): the intro's last picture becomes the page's while both stand still, so there is no cut to see. Then everything moves to its place, over 860 ms after the intro is gone. Any tap, key or scroll finishes it. Skipping the intro, reduced motion and once per session work as before; `DESIGN_SYSTEM.md` lists every case.
 - **The living box**: tap it to drop in a riyal. Five quick taps, and it rains.
-- **Sound switch** in the header, off by default and remembered.
 - The focus ring is a running stitch.
 - `tests/static-copy.test.js`: the Arabic and English already in the page are the same as the translations in `app.js`.
 
@@ -273,7 +271,7 @@ The intro no longer cuts to a different page. Its box lands on a table, and the 
 - After it has played, the intro isn't downloaded again in the same session.
 - The veil and the intro follow the theme chosen on the site, not only the system's.
 - English visitors no longer see Arabic for a moment before `app.js` runs.
-- The calculator comes right after the hero, before the tools. The guest header is simpler: language, theme, sound, «دخول».
+- The calculator comes right after the hero, before the tools. The guest header is simpler: language, theme, «دخول».
 
 **Removed**
 - The old hero (receipt, ticket and stamp) and its styles.
@@ -284,7 +282,6 @@ The intro no longer cuts to a different page. Its box lands on a table, and the 
 - **`DESIGN_SYSTEM.md`**: colours, type, motion, the table and the other shared pieces, with the rules behind them.
 - **The table** (`table.js` and `.table`): seats people around it and stacks their coins. Phones show 6 places, tablets 8, desktops 10; with more people the last place is «+N». Tests check 1 to 50 people at 14 widths for overlaps.
 - **`motion.js`**: one place for everything that moves, including the calm version for "reduce motion". Scenes follow the visitor's own scrolling, and nothing is pinned.
-- **`sound.js`**: synthesized sounds and vibration, off by default. The switch itself arrives with the new home page.
 - **Sadu weave** from the intro's banknote: the loading indicator is now a band being woven.
 
 **Changed**

@@ -18,7 +18,6 @@ The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box,
 | `motion.js` | The motion system (`Gatta.motion`) |
 | `table.js` | Who sits where at the table, and the way money takes between them (`Gatta.table`) |
 | `live-table.js` | A table that follows its numbers: the calculator's, and a group's (`Gatta.liveTable`) |
-| `sound/welcome.ogg`, `sound/welcome.mp3` | The one sound: the welcome, played with the intro by `index.html` (see [Sound](#sound)) |
 | `404.html` | The page for a wrong address. It stands on its own, so it holds copies of what it needs |
 | `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js`, `not-found.test.js` | The rules below, checked |
 
@@ -254,22 +253,6 @@ With more people, the last place becomes **«+N»** for everyone else, so N is a
 | Receipt, ticket | `.receipt`, `.ticket` | Paper grain is for these only |
 | Facts in a row | `factsHtml(…)`, `.facts` | «دفعها ريم · 11 ديسمبر»: the dot shows only between two facts on the same line. Don't type «·» between them |
 
-
-## Sound
-
-There is one sound, and only one: a welcome of 1.4 s that comes with the intro. Two coins drop into the box, then an oud-like string plucks a rising D, A, D. It was computed for this site (`sound/welcome.ogg` 10 KB, `sound/welcome.mp3` 10 KB), so no licence comes with it. Nothing else on the site makes a sound, and there is no switch.
-
-| When | What happens |
-|---|---|
-| The intro starts | The file is fetched. The sound is tried as the intro's first coin lands (610 ms) |
-| The browser refuses (most first visits: no tap yet) | Nothing is shown. The first tap, click or key during the intro plays it |
-| A tap or a skipping key in the intro's first second | No sound at all: the visitor wants to get in |
-| The intro is over | No more tries. A sound that was asked for but is still loading 600 ms later is dropped |
-| Reduced motion, Save-Data, a hidden tab, or the same session again | Never |
-
-- On iPhones the sound is "ambient" (`navigator.audioSession`): it obeys the mute switch and doesn't stop the visitor's music.
-- Firefox says beforehand whether it would allow it (`navigator.getAutoplayPolicy`), so it is only tried there when allowed; elsewhere a refused `play()` is caught. Either way the console stays clean.
-- To change it, replace both files (same length or shorter) and run `php tools/stamp.php`.
 
 ## Arabic first
 

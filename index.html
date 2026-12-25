@@ -941,41 +941,12 @@
       root.classList.add('intro-out');
       root.classList.remove('intro-veil');
     }
-    /* The welcome: one soft sound of 1.4 s with the intro, and never again that session. It starts as the intro's
-       first coin lands (610 ms). Browsers let a page make a sound only after a tap or a key, so when that try is
-       refused it waits for one during the intro, and gives up once the intro has gone. Nothing is ever shown for
-       it. Never with less motion asked for, or Save-Data on, and never when the intro is skipped in its first second. */
-    function welcome(intro, calm) {
-      if (calm || document.hidden || !window.Audio || saved('sessionStorage', 'gatta_welcomed') || (navigator.connection && navigator.connection.saveData)) return;
-      var sound = new Audio(), begun = Date.now(), over = false, cues = ['pointerup', 'touchend', 'click', 'keydown'];
-      sound.src = sound.canPlayType('audio/ogg; codecs="vorbis"') ? 'sound/welcome.ogg?v=38f6c485fa' : 'sound/welcome.mp3?v=707926bdd8';
-      sound.preload = 'auto';
-      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* iOS: mix with other audio, and obey the mute switch */ }
-      function quit() { over = true; cues.forEach(function (c) { window.removeEventListener(c, cue, true); }); }
-      function play() {
-        if (over || document.hidden || !sound.paused) return;
-        var trying; try { trying = sound.play(); } catch (e) { return; }
-        if (trying && trying.then) trying.then(function () { quit(); try { sessionStorage.setItem('gatta_welcomed', '1'); } catch (e) { /* storage off */ } }, function () { /* not allowed yet, or stopped: nothing to show */ });
-      }
-      function cue(e) { // runs before the intro's own handlers, so it is still there
-        var skips = e.type !== 'keydown' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape';
-        if (Date.now() - begun < 1000) { if (skips) quit(); return; }
-        play();
-      }
-      cues.forEach(function (c) { window.addEventListener(c, cue, true); });
-      window.addEventListener('gatta-intro:end', function () {
-        quit();
-        setTimeout(function () { if (!sound.currentTime) sound.pause(); }, 600); // asked for but still loading: too late now
-      }, { once: true });
-      if (!navigator.getAutoplayPolicy || navigator.getAutoplayPolicy(sound) === 'allowed') setTimeout(function () { if (!intro.classList.contains('gt-skip')) play(); }, 610);
-    }
     /* Its exit starts 3.5 s after it does (1.2 s in its reduced-motion version), or when the visitor skips it.
        Both are read from the intro itself: its clock starts with this event, and skipping marks it .gt-skip.
        It stands still before its exit, so the hero takes over HOLD ms sooner: two equal pictures, nothing to see. */
     window.addEventListener('gatta-intro:start', function () {
       var intro = document.getElementById('gatta-intro'), calm = intro.classList.contains('gt-mode-reduced'), landing = home && !calm;
       started = true;
-      welcome(intro, calm);
       setTimeout(function () { if (showing()) reveal(); }, 5500); // it ends after 3.9 s: still there means it's stuck
       setTimeout(draw, calm ? 0 : STILL); // in time for the hand-off, and while there's nothing to disturb
       setTimeout(leave, calm ? 1200 : 3500 - (landing ? HOLD : 0), landing);

@@ -12,8 +12,6 @@ ErrorDocument 403 /404.html
 <IfModule mod_mime.c>
   AddType image/svg+xml .svg
   AddType font/woff2 .woff2
-  AddType audio/ogg .ogg
-  AddType audio/mpeg .mp3
   AddType application/manifest+json .webmanifest
 </IfModule>
 
@@ -32,7 +30,7 @@ ErrorDocument 403 /404.html
 <IfModule mod_headers.c>
   # index.html, and anything asked for without a version: the browser may keep its copy but has to check it
   # every time. A new deploy shows up on the next load, and an unchanged file costs a tiny 304.
-  <FilesMatch "\.(?:html|css|js|json|webmanifest|svg|woff2|ogg|mp3)$">
+  <FilesMatch "\.(?:html|css|js|json|webmanifest|svg|woff2)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
@@ -45,7 +43,7 @@ ErrorDocument 403 /404.html
   <IfModule mod_authz_core.c>
     # ?v=… is a hash of the file's content, written by tools/stamp.php. The address changes whenever the
     # file does, so this one can be kept for a year without asking again.
-    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9A-Za-z]+/ && %{REQUEST_URI} =~ /\.(?:css|js|svg|woff2|ogg|mp3)$/">
+    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9A-Za-z]+/ && %{REQUEST_URI} =~ /\.(?:css|js|svg|woff2)$/">
       Header set Cache-Control "public, max-age=31536000, immutable"
     </If>
 
@@ -65,8 +63,8 @@ ErrorDocument 403 /404.html
   # No other site may show this one inside a frame (clickjacking): the old header and its CSP successor.
   Header always set X-Frame-Options "DENY"
   Header always set Content-Security-Policy "frame-ancestors 'none'"
-  # Powerful features the site never uses, off for it and for anything it might embed. Copying, sharing and the
-  # welcome sound are not on the list, so they keep working.
+  # Powerful features the site never uses, off for it and for anything it might embed. Copying and sharing are
+  # not on the list, so they keep working.
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 

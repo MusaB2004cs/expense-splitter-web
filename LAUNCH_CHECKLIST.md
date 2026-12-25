@@ -41,7 +41,7 @@ Everything needed to put قطّة online, in order. [DEPLOY.md](DEPLOY.md) has t
 
 Follow [DEPLOY.md](DEPLOY.md), "Every time you upload":
 
-- [ ] Upload `fonts/`, `gatta-intro/`, `sound/`, every `.css` and `.js` file, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg`, `manifest.webmanifest`, `LICENSE-icons.txt`, `404.html` and `.htaccess` (turn on "show hidden files" to see it).
+- [ ] Upload `fonts/`, `gatta-intro/`, every `.css` and `.js` file, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg`, `manifest.webmanifest`, `LICENSE-icons.txt`, `404.html` and `.htaccess` (turn on "show hidden files" to see it).
 - [ ] **Upload `index.html` last.**
 - [ ] Don't upload `concept/`, `tests/`, `tools/`, `.git/` or the `.md` files. (If they go up by mistake, they answer with the 404 page.)
 - [ ] If the host has a proxy cache ("static file caching", "nginx cache"), clear it, or turn it off for `index.html`.
@@ -77,9 +77,9 @@ Something else? See "If it doesn't" in [DEPLOY.md](DEPLOY.md).
 
 ## 7. On your own phone (10 minutes)
 
-Open the live address in a private tab, with the sound on.
+Open the live address in a private tab.
 
-- [ ] **First visit:** the intro plays, with the welcome sound when the first coin lands (or at your first tap). An iPhone on silent stays silent; that's on purpose. Then the home page, with nothing jumping.
+- [ ] **First visit:** the intro plays, then the home page, with nothing jumping.
 - [ ] **Turn the phone sideways:** nothing sits under the notch or the rounded corners.
 - [ ] **Scroll the home page down and back up:** as the browser's address bar hides and comes back, nothing jumps and no gap opens at the bottom. A tap on a button shows no grey box.
 - [ ] **Calculator:** tap the amount. The number keypad opens and the page doesn't zoom in. Split a bill, then try «حصص مختلفة» and the «مين دفع كم» tab.

@@ -14,7 +14,7 @@ Launching for the first time? Start with [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.
 
    Browsers keep CSS, JS and fonts for a year, under an address like `app.js?v=ba30ecde2f`. The version is taken from the file's content, so a changed file gets a new address and everyone downloads it. If you forget this step, returning visitors keep the old file. To check without changing anything, add `--check`.
 
-2. Upload `fonts/`, `gatta-intro/`, `sound/`, every `.css` and `.js` file, the icons and the share image (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg`), `manifest.webmanifest`, `LICENSE-icons.txt`, `404.html` and `.htaccess`. Names that start with a dot are hidden by default, so turn on "show hidden files" in your file manager or FTP program.
+2. Upload `fonts/`, `gatta-intro/`, every `.css` and `.js` file, the icons and the share image (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `og-image.jpg`), `manifest.webmanifest`, `LICENSE-icons.txt`, `404.html` and `.htaccess`. Names that start with a dot are hidden by default, so turn on "show hidden files" in your file manager or FTP program.
 
 3. **Upload `index.html` last.** If it goes up first, someone can open the new page while the old files are still on the server, and their browser then keeps those old files for a year.
 

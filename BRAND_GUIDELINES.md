@@ -1,6 +1,6 @@
 # قطّة / Gatta: brand guidelines
 
-How the brand looks, sounds and moves, wherever it appears: the site, the app icon on a phone, a link shared in a chat. The visual board is [concept/brand/index.html](concept/brand/index.html). How the site builds all of this (tokens, files, motion code) is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). If the two ever disagree, this file says what is intended and the code is fixed to match.
+How the brand looks, speaks and moves, wherever it appears: the site, the app icon on a phone, a link shared in a chat. The visual board is [concept/brand/index.html](concept/brand/index.html). How the site builds all of this (tokens, files, motion code) is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). If the two ever disagree, this file says what is intended and the code is fixed to match.
 
 ## 1. The idea
 
@@ -165,7 +165,7 @@ Motion shows money moving. It never decorates.
 - On signed-in screens nothing takes longer than 300 ms and nothing stands between a tap and its answer.
 - "Reduce motion" gets a calm version that is complete: every final state, reached with a short fade.
 - Loops stop when they're off screen, and decoration never loops for more than 5 seconds.
-- **Sound**: one welcome sound of 1.4 s with the intro, and nothing else. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#sound).
+- **Silent**: the site never plays a sound.
 
 ## 9. Voice
 
