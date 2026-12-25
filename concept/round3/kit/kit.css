@@ -1,0 +1,144 @@
+/* Round 3 prototypes: the base the three directions share (layout plumbing, the intro's safety net, the wheel's
+   structure and its palette). Each direction draws its own look on top. Not part of the site. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.nb { white-space: nowrap; }
+
+/* ---------- The wheel's twelve slices (checked: every label 4.5:1 or more, neighbours apart for 2 to 12) ---------- */
+:root {
+  --w0: #0D6B5E; --w0t: #FFFFFF;  /* deep teal */
+  --w1: #F1BE4E; --w1t: #1A1712;  /* gold */
+  --w2: #94401F; --w2t: #FFFFFF;  /* rust */
+  --w3: #9FD9C7; --w3t: #10231F;  /* mint */
+  --w4: #8A5A0F; --w4t: #FFFFFF;  /* bronze */
+  --w5: #F59E80; --w5t: #1F120D;  /* coral */
+  --w6: #5A3828; --w6t: #FFFFFF;  /* date */
+  --w7: #E9DABB; --w7t: #1A1712;  /* sand */
+  --w8: #2E3533; --w8t: #FFFFFF;  /* charcoal */
+  --w9: #C9E8DF; --w9t: #10231F;  /* seafoam */
+  --w10: #6E2F2A; --w10t: #FFFFFF; /* maroon, the red of Sadu */
+  --w11: #D2D7D3; --w11t: #161A19; /* stone */
+}
+[data-theme="dark"] {
+  --w0: #14806F; --w0t: #FFFFFF;
+  --w1: #D8A945; --w1t: #14110C;
+  --w2: #A24A28; --w2t: #FFFFFF;
+  --w3: #7FC3AF; --w3t: #0C1A17;
+  --w4: #8F5C1C; --w4t: #FFFFFF;
+  --w5: #E58D70; --w5t: #170D09;
+  --w6: #6B4532; --w6t: #FFFFFF;
+  --w7: #CDBE9E; --w7t: #14110C;
+  --w8: #3E4744; --w8t: #FFFFFF;
+  --w9: #A5CFC3; --w9t: #0C1A17;
+  --w10: #7A3630; --w10t: #FFFFFF;
+  --w11: #AEB5B1; --w11t: #121514;
+}
+
+/* ---------- The wheel: structure only ---------- */
+/* The tool is one column on phones; nothing in it may push it wider than the screen (an input is 20 characters wide by itself) */
+.wt { grid-template-columns: minmax(0, 1fr); }
+.wt > * { min-width: 0; }
+.wt-input { width: 0; }
+.wheel {
+  position: relative;
+  width: var(--wheel, 320px);
+  height: var(--wheel, 320px);
+  flex: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.is-spinning .wheel { cursor: progress; }
+.wheel-face { position: absolute; inset: var(--wheel-inset, 0); border-radius: 50%; overflow: hidden; overflow: clip; }
+.wheel-disc { position: absolute; inset: 0; }
+.wheel-disc > svg { width: 100%; height: 100%; overflow: visible; }
+.wheel-deco { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.w-slice { fill: var(--f); }
+/* After a spin the other slices sit under a light scrim and the winner gets an outline. Labels keep full strength:
+   with the scrim every label still reads at 5:1 or more, light and dark (alpha 0.2, checked). */
+.w-glow { fill: none; opacity: 0; }
+.w-scrim { fill: #000; opacity: 0; }
+.wheel.has-result .w-scrim:not(.is-picked) { opacity: 0.2; animation: w-fade 260ms ease-out both; }
+.wheel.has-result .w-glow.is-picked { opacity: 1; animation: w-fade 260ms ease-out 60ms both; }
+@keyframes w-fade { from { opacity: 0; } }
+/* A label lies along its slice, from near the hub to near the rim; on the left half it is turned round to read upright */
+.wheel-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 0;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--a) - 90deg));
+  color: var(--t);
+  pointer-events: none;
+}
+.wheel-label > span {
+  position: absolute;
+  top: 0;
+  left: var(--label-in, 24%);
+  right: var(--label-out, 11%);
+  overflow: hidden;
+  transform: translateY(-50%);
+  font-size: max(12px, calc(var(--wheel, 320px) * 0.047));
+  line-height: 1.4;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wheel-label.is-flipped > span { transform: translateY(-50%) rotate(180deg); text-align: left; }
+.wheel.is-crowded .wheel-label > span { font-size: max(12px, calc(var(--wheel, 320px) * 0.04)); }
+.wheel-label.is-picked > span { font-weight: 700; }
+.wheel-pointer { position: absolute; left: 50%; top: 0; pointer-events: none; overflow: visible; }
+@media (forced-colors: active) { .wheel { forced-color-adjust: none; } }
+
+/* ---------- The intro's safety net ---------- */
+/* Shown only when the page's first script asked for it. If the scripts never run, it fades by itself after 5.5 s:
+   the page under it was never hidden, so it is there, usable. */
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 100; animation: r3-failsafe 330ms linear 5.5s forwards; }
+/* Hidden from 90% on, not only at the very end: Chrome can finish an animation at progress 0.9999999999999994, where
+   visibility still reads visible and the faded overlay would keep catching every tap */
+@keyframes r3-failsafe { 90%, 100% { opacity: 0; visibility: hidden; pointer-events: none; } }
+/* Anything a page hides while its intro plays comes back by itself at the same moment */
+@keyframes r3-back { to { opacity: 1; } }
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+.intro-skip {
+  position: absolute; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  font-size: 14px; /* quiet by size and the secondary text colour, never by opacity: it must still read at 4.5:1 */
+}
+.intro-skip:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- Prototype chrome (not a design proposal) ---------- */
+body { padding-bottom: 84px; }
+.proto-nav {
+  position: fixed; z-index: 90; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; gap: 2px; max-width: calc(100% - 16px); padding: 4px; overflow-x: auto; scrollbar-width: none;
+  border-radius: 999px; background: rgba(18, 18, 18, 0.88); color: #fff;
+  font: 500 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.proto-nav a, .proto-nav button {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: none; color: inherit; text-decoration: none; white-space: nowrap; font: inherit;
+}
+.proto-nav [aria-current="page"] { background: #fff; color: #111; }
+.proto-nav a:focus-visible, .proto-nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.proto-nav .proto-tag { padding: 0 10px 0 6px; opacity: 0.6; white-space: nowrap; display: inline-flex; align-items: center; }
+html.intro-on .proto-nav { opacity: 0; animation: r3-back 300ms linear 5.5s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Gatta, round 3: three directions</title>
+<style>
+  :root { color-scheme: light; --ink: #16191a; --ink-2: #525a58; --line: #d9d9d4; --paper: #f4f4f1; --card: #ffffff; --link: #0a5a4e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 96px; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); line-height: 1.15; letter-spacing: -0.01em; }
+  h2 { margin: 72px 0 6px; font-size: 1.45rem; line-height: 1.3; }
+  h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  p { max-width: 74ch; margin: 0 0 10px; }
+  .lead { margin-top: 14px; font-size: 1.08rem; color: var(--ink-2); }
+  .note { color: var(--ink-2); font-size: 0.94rem; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  code { font-size: 0.92em; }
+  [lang="ar"] { font-family: "Segoe UI", Tahoma, sans-serif; }
+
+  .open { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .open a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .open a:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .open b { font-weight: 800; }
+
+  .controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin: 36px -20px 0; padding: 12px 20px; background: rgba(244, 244, 241, 0.94); box-shadow: 0 1px 0 var(--line); }
+  fieldset { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; }
+  legend { float: left; margin-inline-end: 10px; color: var(--ink-2); font-size: 0.92rem; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #e6e6e1; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 8px; font-size: 0.94rem; font-weight: 600; color: var(--ink-2); }
+  .seg input:checked + span { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+  .seg input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .controls nav { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-inline-start: auto; font-size: 0.94rem; }
+
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
+  .is-desk .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  @media (max-width: 900px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .is-desk .four { grid-template-columns: minmax(0, 1fr); } }
+  figure { margin: 0; }
+  figure a { display: block; }
+  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 14px; background: #e3e3de; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
+  .is-phone figure img, .is-phone figure video { aspect-ratio: 390 / 844; }
+  .is-desk figure img, .is-desk figure video { aspect-ratio: 1280 / 800; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; font-size: 0.95rem; }
+  figcaption b { font-weight: 800; }
+  figcaption .ar { font-weight: 700; }
+  figcaption .sub { width: 100%; color: var(--ink-2); font-size: 0.88rem; }
+  .before figcaption b { color: #6b5122; }
+
+  .films video { aspect-ratio: auto; }
+  .film-desk { display: none; }
+  .is-desk .film-desk { display: grid; }
+  .is-desk .film-phone { display: none; }
+
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+  @media (max-width: 980px) { .dirs { grid-template-columns: minmax(0, 1fr); } }
+  .dir { padding: 22px 22px 18px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .dir h3 { font-size: 1.2rem; }
+  .dir dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; font-size: 0.95rem; }
+  .dir dt { color: var(--ink-2); }
+  .dir dd { margin: 0; }
+  .pick { margin-top: 28px; padding: 22px 24px; border-radius: 16px; background: #0c5a4f; color: #f3eee3; }
+  .pick h3 { font-size: 1.2rem; }
+  .pick p { color: #e2ebe7; }
+  .pick a { color: #ffe3a3; }
+
+  table { border-collapse: collapse; margin: 14px 0 6px; font-size: 0.95rem; }
+  th, td { padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  td.n { font-variant-numeric: tabular-nums; text-align: end; }
+  .scroll { overflow-x: auto; }
+  ul.checks { margin: 8px 0 0; padding-inline-start: 20px; max-width: 80ch; }
+  ul.checks li { margin: 4px 0; }
+</style>
+</head>
+<body class="is-phone">
+<main>
+  <h1>Gatta, round 3: three directions</h1>
+  <p class="lead">Three working prototypes of a new look. Each has the same four screens: the intro and first screen, a group's balances, <span lang="ar" dir="rtl">«خالصين»</span> (everyone settled up) and the raffle wheel. The current site (the tag <code>redesign-v2</code>, now silent) is the before. All in Arabic, light and dark, on a 390 px phone and a 1280 px desktop. The people and amounts are made up.</p>
+  <p>Open each one and try it: tap the box in A, change the number of people in B, watch the bars in C level out, spin every wheel. The dark bar at the bottom of each prototype only switches between its screens; it is not part of the design. EN and <span lang="ar" dir="rtl">«دخول»</span> in the headers are placeholders here; English and signing in come with the full site. The intro plays once per browser session; add <code>?intro=1</code> to the address to see it again.</p>
+  <div class="open">
+    <a href="a.html"><b>A</b> <span lang="ar" dir="rtl">«المنصّة»</span> The platform</a>
+    <a href="b.html"><b>B</b> <span lang="ar" dir="rtl">«الحلقة»</span> The ring</a>
+    <a href="c.html"><b>C</b> <span lang="ar" dir="rtl">«الملصق»</span> The poster</a>
+  </div>
+  <p class="note">To choose, reply with A, B or C, or say "go with your pick". From there I apply it to every screen of the site without stopping again.</p>
+
+  <div class="controls" role="group" aria-label="Show the pictures as">
+    <fieldset>
+      <legend>Theme</legend>
+      <span class="seg">
+        <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>Size</legend>
+      <span class="seg">
+        <label><input type="radio" name="device" value="phone" checked><span>Phone</span></label>
+        <label><input type="radio" name="device" value="desk"><span>Desktop</span></label>
+      </span>
+    </fieldset>
+    <nav aria-label="On this page"><a href="#films">Recordings</a><a href="#hero">First screen</a><a href="#balances">Balances</a><a href="#settled">Settled</a><a href="#wheel">Wheel</a><a href="#directions">The three</a><a href="#checks">Checks</a></nav>
+  </div>
+
+  <h2 id="films">Recordings: intro, first screen, one spin</h2>
+  <p class="note">Filmed frame by frame on a virtual clock at 30 frames a second, so nothing is dropped. No sound anywhere: the site is silent now. Phone films are light, desktop films are dark (the Theme switch does not change them). The films stay on this computer: they are too big for git; the pictures below are in the repository.</p>
+  <div class="films">
+    <div class="four film-phone">
+      <figure class="before"><video src="films/before-phone-light.mp4" poster="films/before-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>Before</b> redesign-v2</figcaption></figure>
+      <figure><video src="films/a-phone-light.mp4" poster="films/a-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>A</b> <span class="ar" lang="ar" dir="rtl">«المنصّة»</span></figcaption></figure>
+      <figure><video src="films/b-phone-light.mp4" poster="films/b-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>B</b> <span class="ar" lang="ar" dir="rtl">«الحلقة»</span></figcaption></figure>
+      <figure><video src="films/c-phone-light.mp4" poster="films/c-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>C</b> <span class="ar" lang="ar" dir="rtl">«الملصق»</span></figcaption></figure>
+    </div>
+    <div class="four film-desk">
+      <figure class="before"><video src="films/before-desk-dark.mp4" poster="films/before-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>Before</b> redesign-v2</figcaption></figure>
+      <figure><video src="films/a-desk-dark.mp4" poster="films/a-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>A</b> <span class="ar" lang="ar" dir="rtl">«المنصّة»</span></figcaption></figure>
+      <figure><video src="films/b-desk-dark.mp4" poster="films/b-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>B</b> <span class="ar" lang="ar" dir="rtl">«الحلقة»</span></figcaption></figure>
+      <figure><video src="films/c-desk-dark.mp4" poster="films/c-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>C</b> <span class="ar" lang="ar" dir="rtl">«الملصق»</span></figcaption></figure>
+    </div>
+  </div>
+
+  <h2 id="hero">The first screen</h2>
+  <p class="note">After the intro. In B the ring is the calculator: change the number of people and it splits again. In C the bars show what each one paid, then settle on the line everyone ends on.</p>
+  <div class="four" data-screen="hero"></div>
+
+  <h2 id="balances">A group's balances</h2>
+  <p class="note">The same group in each: five people, 380 riyals, a share of 76. You owe 76 to Reem.</p>
+  <div class="four" data-screen="balances"></div>
+
+  <h2 id="settled">Everyone settled: <span lang="ar" dir="rtl">«خالصين»</span></h2>
+  <p class="note">The success moment, one of the three signature moments the brief allows. In the before it is the stamp on the box.</p>
+  <div class="four" data-screen="settled"></div>
+
+  <h2 id="wheel">The wheel, after a spin</h2>
+  <p class="note">The same tool as now: the winner is drawn with <code>crypto.getRandomValues</code> before the wheel turns, the list behaves the same, and <span lang="ar" dir="rtl">«لفّها مرة ثانية»</span> and <span lang="ar" dir="rtl">«استبعد هذا ولفّ»</span> are both there. New: one 12-colour palette built from the brand (teal family, gold, coral and soft neutrals; every label at least 4.8:1 on its slice, neighbours told apart with colour blindness too), a frame, hub and pointer drawn for each direction, a 3.6 s spin with a small settle and a flapper, and after the spin the other slices dim under a light veil while the winner gets an outline. With reduced motion the result shows at once.</p>
+  <div class="four" data-screen="wheel"></div>
+
+  <h2 id="directions">The three directions</h2>
+  <p class="note">All three are built on the same reduction: no Sadu bands, no stamp, no table and seats, no coin stacks, no second button in the hero, no arcs, badges or extra cards, one primary action per screen. Each uses one typeface (self-hosted, nothing from other hosts), the brand teal and one accent.</p>
+  <div class="dirs">
+    <section class="dir" aria-labelledby="d-a">
+      <h3 id="d-a">A <span lang="ar" dir="rtl">«المنصّة»</span> The platform</h3>
+      <p>The page is built around one object: the box, remade as a real 3D product with studio light (three.js), and one gold riyal that falls in.</p>
+      <dl>
+        <dt>Type</dt><dd>IBM Plex Sans Arabic, centred.</dd>
+        <dt>Colour</dt><dd>Warm white or deep grey, teal, gold for money.</dd>
+        <dt>Moments</dt><dd>Intro: a close-up of the coin, the camera pulls back as it drops into the slot. A tap on the box drops another. <span lang="ar" dir="rtl">«خالصين»</span> in a card.</dd>
+        <dt>Weight</dt><dd>371 KB on a first visit; three.js is 150 KB of it, loaded after the page is shown. Without WebGL a flat drawing stands in.</dd>
+        <dt>Watch</dt><dd>The heaviest, and the box is still the box. Weak phones would get a still picture.</dd>
+      </dl>
+    </section>
+    <section class="dir" aria-labelledby="d-b">
+      <h3 id="d-b">B <span lang="ar" dir="rtl">«الحلقة»</span> The ring</h3>
+      <p>One ring is the picture: the whole amount drawn as a circle that splits into equal shares, yours in coral. A group shows your place in the same ring, and it closes when everyone is settled.</p>
+      <dl>
+        <dt>Type</dt><dd>Noto Kufi Arabic on a strict grid, square buttons, hairlines.</dd>
+        <dt>Colour</dt><dd>Paper and near-black ink, teal for actions, coral only for your share and what you owe.</dd>
+        <dt>Moments</dt><dd>Intro: the ring draws and splits. The ring re-splits as people are added. It closes at <span lang="ar" dir="rtl">«خالصين»</span>.</dd>
+        <dt>Weight</dt><dd>176 KB on a first visit, mostly the Kufi font.</dd>
+        <dt>Watch</dt><dd>The calmest and most editorial; less warm than the others.</dd>
+      </dl>
+    </section>
+    <section class="dir" aria-labelledby="d-c">
+      <h3 id="d-c">C <span lang="ar" dir="rtl">«الملصق»</span> The poster</h3>
+      <p>The brand teal as a poster with very big words, and the level: bars of what each one paid settle onto one gold line, the share everyone ends on.</p>
+      <dl>
+        <dt>Type</dt><dd>Alexandria, very large and heavy.</dd>
+        <dt>Colour</dt><dd>Teal fields, bone paper, gold as the one accent.</dd>
+        <dt>Moments</dt><dd>Intro: the name wipes in and flies to its place in the header. The bars level out on the first screen. <span lang="ar" dir="rtl">«خالصين»</span> lands in gold.</dd>
+        <dt>Weight</dt><dd>85 KB on a first visit, the lightest.</dd>
+        <dt>Watch</dt><dd>The teal fields must stay on a few screens (home, a group's top); gold on teal only for big type.</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="pick">
+    <h3>My pick: C, the poster</h3>
+    <p>It is the one you notice at first glance and remember: the type leads, the screen has one idea, and the level says what Gatta does (everyone ends on the same line) without a box, coins or a cat in sight. It is also the lightest, which keeps Lighthouse and 60 fps safe once it covers every screen. B is a close second if you want something quieter. A is the right choice only if you want to keep the box and coins, now as a real 3D product.</p>
+  </div>
+
+  <h2 id="checks">Checks run on all three</h2>
+  <ul class="checks">
+    <li>axe: 0 violations on every screen, light and dark, phone and desktop, after a spin, and while each intro plays.</li>
+    <li>No sideways scrolling on a 390 px phone; no console errors or warnings.</li>
+    <li>Keyboard only: every stop shows a focus ring; the wheel spins with Space and Enter and announces the pick; the wheel and vote tabs move with the arrow keys; B's people stepper works with Enter and Space and says when it can go no further.</li>
+    <li>Reduced motion: each intro becomes a still frame and a short fade (about a second), the wheel shows its result at once, C's bars are level from the start.</li>
+    <li>The intro: plays once per session, skips on a tap anywhere, Escape or Enter, and the page opens by itself after 5.5 s even if a script never arrives. With JavaScript off there is no intro at all.</li>
+  </ul>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">First visit, phone</th><th scope="col">Before</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fonts</th><td class="n">78 KB, and one more from Google</td><td class="n">189 KB</td><td class="n">151 KB</td><td class="n">60 KB</td></tr>
+        <tr><th scope="row">The look's own scripts (intro, hero, 3D)</th><td class="n">43 KB</td><td class="n">153 KB</td><td class="n">4 KB</td><td class="n">3 KB</td></tr>
+        <tr><th scope="row">Everything loaded (gzip)</th><td class="n">296 KB, the whole app</td><td class="n">371 KB</td><td class="n">176 KB</td><td class="n">85 KB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The before loads every screen of the app; the prototypes only hold their four, so compare the first two rows. The wheel's own script (7 KB) is the same in all of them. Whatever you pick, every font will be on Gatta's own server: today one still comes from Google. Lighthouse, frame rates and the rest of the quality bar are measured on the final site after you choose, with the charger in.</p>
+</main>
+<script>
+  (function () {
+    var DIRS = [
+      { k: 'before', name: 'Before', sub: 'redesign-v2' },
+      { k: 'a', name: 'A', ar: '«المنصّة»' },
+      { k: 'b', name: 'B', ar: '«الحلقة»' },
+      { k: 'c', name: 'C', ar: '«الملصق»' }
+    ];
+    var ALT = { hero: 'first screen', balances: 'a group\u2019s balances', settled: 'everyone settled', wheel: 'the wheel after a spin' };
+    var state = { theme: 'light', device: 'phone' };
+    function src(d, s) { return 'shots/' + d + '-' + s + '-' + state.device + '-' + state.theme + '.webp'; }
+    function fill() {
+      document.querySelectorAll('[data-screen]').forEach(function (box) {
+        var s = box.getAttribute('data-screen');
+        if (!box.children.length) {
+          box.innerHTML = DIRS.map(function (d) {
+            return '<figure class="' + (d.k === 'before' ? 'before' : '') + '"><a data-d="' + d.k + '"><img loading="lazy" decoding="async" data-d="' + d.k + '"></a><figcaption><b>' + d.name + '</b>' + (d.ar ? ' <span class="ar" lang="ar" dir="rtl">' + d.ar + '</span>' : ' ' + d.sub) + '</figcaption></figure>';
+          }).join('');
+        }
+        box.querySelectorAll('img').forEach(function (img) {
+          var d = img.getAttribute('data-d'), u = src(d, s);
+          img.src = u; img.parentNode.href = u;
+          img.alt = (d === 'before' ? 'Before' : 'Direction ' + d.toUpperCase()) + ', ' + ALT[s] + ', ' + state.theme + ', ' + (state.device === 'desk' ? 'desktop' : 'phone');
+        });
+      });
+      document.body.className = state.device === 'desk' ? 'is-desk' : 'is-phone';
+    }
+    document.querySelectorAll('.controls input').forEach(function (input) {
+      input.addEventListener('change', function () { state[input.name] = input.value; fill(); });
+    });
+    fill();
+  })();
+</script>
+</body>
+</html>

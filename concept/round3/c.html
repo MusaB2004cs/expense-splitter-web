@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dir="c" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>قطّة · اتجاه ج: الملصق</title>
+<script>
+  /* Before anything is drawn: the theme (?theme=, then the prototypes' saved choice, then the system), and whether
+     the intro plays (once a session; ?intro=1 plays it again, ?intro=0 never). */
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search), t = q.get('theme'), seen = null;
+    try { t = t || localStorage.getItem('r3-theme'); seen = sessionStorage.getItem('r3-intro-' + r.dataset.dir); } catch (e) {}
+    r.dataset.theme = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    r.dataset.view = /^#(group|settled|wheel)$/.test(location.hash) ? location.hash.slice(1) : 'home';
+    if (q.get('intro') === '1' || (!seen && q.get('intro') !== '0')) r.classList.add('intro-on');
+  })();
+</script>
+<link rel="preload" href="fonts/alexandria-var-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="c/c.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="word" viewBox="0 0 240 96.7"><path d="M29.5 91.8Q23.8 91.8 18.5 90.3Q13.2 88.7 9 85.5Q4.8 82.4 2.4 77.7Q0 72.9 0 66.6Q0 59.4 3.3 53.9Q6.5 48.4 12.3 44.8Q18 41.1 25.8 39.3Q33.5 37.4 42.5 37.4L42.5 55.9Q36.6 55.9 32.3 56.6Q27.9 57.4 25 58.9Q22.1 60.3 20.7 62.3Q19.3 64.3 19.3 66.7Q19.3 68.7 20.3 70.2Q21.3 71.7 23.6 72.5Q25.8 73.3 29.3 73.3Q32.8 73.3 35.9 72.5Q38.9 71.6 41.8 70L51.3 86.1Q46.4 88.9 40.8 90.4Q35.1 91.8 29.5 91.8ZM69.5 96.7Q60.7 96.7 54.3 93Q47.9 89.2 44.4 82.3Q40.9 75.3 40.9 65.8L40.9 34.1L60.2 34.1L60.2 65.8Q60.2 69 61 70.8Q61.8 72.7 63.8 73.5Q65.8 74.2 69.5 74.2L72.8 74.2L72.8 96.7ZM72.8 96.7L72.8 74.2Q73.6 74.2 74.2 77.3Q74.8 80.3 74.8 85.3Q74.8 90.5 74.2 93.6Q73.6 96.7 72.8 96.7ZM37.4 26.1Q33.8 26.1 31.6 23.9Q29.3 21.7 29.3 18.2Q29.3 14.6 31.6 12.3Q33.8 10.1 37.4 10.1Q40.9 10.1 43.2 12.3Q45.4 14.6 45.4 18.2Q45.4 21.7 43.2 23.9Q40.9 26.1 37.4 26.1ZM19.2 26.1Q15.6 26.1 13.4 23.9Q11.1 21.7 11.1 18.2Q11.1 14.6 13.4 12.3Q15.6 10.1 19.2 10.1Q22.7 10.1 25 12.3Q27.2 14.6 27.2 18.2Q27.2 21.7 25 23.9Q22.7 26.1 19.2 26.1ZM137.7 23.4Q134.7 23.4 132.1 21.9Q129.5 20.4 127.9 18Q126.3 15.6 126.3 12.8L126.3 5.3L135.9 5.3L135.9 11.9Q135.9 13.2 136.6 14Q137.2 14.7 137.7 14.7Q138.3 14.7 139.2 13.6Q140 12.6 140 10.3Q140 8.7 139.6 6.9Q139.1 5.1 138.4 3.8L147 0Q148.1 2.1 148.8 5Q149.6 7.9 149.6 10.3Q149.6 13.9 148 16.9Q146.4 19.9 143.7 21.7Q141 23.4 137.7 23.4ZM124.5 23.4Q121.2 23.4 118.5 21.7Q115.8 19.9 114.2 16.9Q112.6 13.9 112.6 10.3Q112.6 7.9 113.4 5Q114.1 2.1 115.2 0L123.8 3.8Q123.1 5.1 122.7 6.9Q122.2 8.7 122.2 10.3Q122.2 12.6 123.1 13.6Q123.9 14.7 124.5 14.7Q125 14.7 125.7 14Q126.3 13.2 126.3 11.9L126.3 5.3L135.9 5.3L135.9 12.8Q135.9 15.6 134.3 18Q132.7 20.4 130.1 21.9Q127.5 23.4 124.5 23.4ZM160.1 96.7L160.1 74.2L177.3 74.2L177.3 96.7ZM177.3 96.7L177.3 74.2Q178.1 74.2 178.7 77.3Q179.3 80.3 179.3 85.3Q179.3 90.5 178.7 93.6Q178.1 96.7 177.3 96.7ZM146.5 96.7L146.5 70.2Q146.5 65.4 144.7 62.4Q142.8 59.3 139.7 57.9Q136.5 56.4 132.7 56.4Q128.9 56.4 124.7 57.8Q120.5 59.2 116.6 61.9Q112.7 64.5 109.6 68.3Q106.4 72.2 104.6 77.1Q102.7 82 102.7 87.8L92.1 87.8Q92.1 83.1 92.9 77.5Q93.7 71.8 95.5 65.8Q97.3 59.9 100.3 54.4Q103.3 48.8 107.7 44.4Q112 40 117.8 37.4Q123.6 34.8 131.2 34.8Q140.1 34.8 146.6 37.6Q153.1 40.5 157.4 45.5Q161.6 50.4 163.7 56.8Q165.8 63.1 165.8 70.2L165.8 96.7ZM78.1 96.7L78.1 74.2L165.8 74.2L165.8 96.7ZM87.9 82.6L87.9 6.6L107.2 6.6L107.2 69.2ZM72.8 96.7Q72 96.7 71.4 93.6Q70.8 90.5 70.8 85.3Q70.8 80.3 71.4 77.3Q72 74.2 72.8 74.2ZM72.8 96.7L72.8 74.2L78.1 74.2L78.1 96.7ZM177.3 96.7L177.3 74.2L220.7 74.2L220.7 46.6L240 46.6L240 96.7ZM200.5 95.5Q196.8 93.9 193.7 90.2Q190.6 86.4 188.8 81.2Q186.9 76 186.9 70.1Q186.9 61.2 191 54.7Q195.1 48.2 202.1 44.6Q209 41 217.3 41Q223.6 41 229.5 42.8Q235.4 44.6 240 46.6L232.3 66Q227.5 64 223.4 63Q219.3 62 215.7 62Q211.7 62 209 63.1Q206.3 64.2 204.9 66Q203.5 67.9 203.5 70.2Q203.5 72.4 204.8 75.1Q206 77.8 207.6 78.8ZM177.3 96.7Q176.5 96.7 175.9 93.6Q175.3 90.5 175.3 85.3Q175.3 80.3 175.9 77.3Q176.5 74.2 177.3 74.2ZM226.6 33Q223 33 220.8 30.8Q218.5 28.6 218.5 25.1Q218.5 21.5 220.8 19.3Q223 17 226.6 17Q230.1 17 232.4 19.3Q234.6 21.5 234.6 25.1Q234.6 28.6 232.4 30.8Q230.1 33 226.6 33ZM208.4 33Q204.8 33 202.6 30.8Q200.3 28.6 200.3 25.1Q200.3 21.5 202.6 19.3Q204.8 17 208.4 17Q211.9 17 214.2 19.3Q216.4 21.5 216.4 25.1Q216.4 28.6 214.2 30.8Q211.9 33 208.4 33Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark" id="intro-mark"><div class="intro-mark-in"><svg class="intro-word" viewBox="0 0 240 96.7" focusable="false"><use href="#word"/></svg></div></div>
+  <button class="intro-skip" type="button" tabindex="-1">تخطّي</button>
+</div>
+
+<div class="top-wrap">
+  <header class="top">
+    <a class="brand" href="#home" aria-label="قطّة، الرئيسية"><svg viewBox="0 0 240 96.7" focusable="false" aria-hidden="true"><use href="#word"/></svg></a>
+    <nav class="top-nav" aria-label="الحساب والإعدادات">
+      <button class="icon-btn" type="button" data-kit-theme aria-pressed="false" aria-label="الوضع الداكن"><svg class="i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <a class="top-link" href="#home" lang="en">EN</a>
+      <a class="top-link is-strong" href="#home">دخول</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <!-- Home -->
+  <div data-view="home">
+    <section class="hero" aria-labelledby="c-h1">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <h1 class="poster" id="c-h1"><span class="ln"><span>نجمع.</span></span><span class="ln"><span>نحسب.</span></span><span class="ln ln-gold"><span>ونسوّي.</span></span></h1>
+          <p class="lede">قطّة تقسم مصاريف الطلعة بينكم بالعدل.</p>
+          <div class="ctas">
+            <a class="btn btn-gold" href="#group">احسبوها الحين</a>
+            <a class="link-on" href="#how">كيف تشتغل؟</a>
+          </div>
+        </div>
+
+        <figure class="level" id="level">
+          <figcaption class="sr">ريم دفعت 240 ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95 ر.س لكل واحد.</figcaption>
+          <div class="lv" aria-hidden="true">
+            <div class="lv-bars">
+              <span class="lv-bar" style="--paid:240"></span><span class="lv-bar" style="--paid:80"></span><span class="lv-bar" style="--paid:60"></span><span class="lv-bar" style="--paid:0"></span>
+              <span class="lv-line"><span class="lv-tag"><span class="num">95</span>&nbsp;لكل واحد</span></span>
+            </div>
+            <div class="lv-names">
+              <span><b class="num" data-paid="240">240</b>ريم</span><span><b class="num" data-paid="80">80</b>نواف</span><span><b class="num" data-paid="60">60</b>سارة</span><span><b class="num" data-paid="0">0</b>فهد</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how-in">
+        <h2 class="h2" id="how-title">كيف تشتغل قطّة؟</h2>
+        <ol class="steps">
+          <li><p class="step-n num">01</p><p class="step-text">كل واحد يسجّل اللي دفعه: <span class="nb"><span class="num">380</span>&nbsp;ر.س</span> بينكم.</p></li>
+          <li><p class="step-n num">02</p><p class="step-text">قطّة تقسمها بالعدل: <span class="nb"><span class="num">95</span>&nbsp;ر.س</span> لكل واحد.</p></li>
+          <li><p class="step-n num">03</p><p class="step-text">ثلاث تحويلات، كلها لريم. وبعدها؟ خالصين.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- A group: balances (and the same group, settled) -->
+  <section class="group" data-view="group" hidden aria-labelledby="g-title">
+    <div class="g-band">
+      <div class="g-band-in">
+        <a class="back" href="#home"><svg aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span>قروباتي</span></a>
+        <h1 class="h1" id="g-title">كشتة الثمامة</h1>
+        <p class="g-meta"><span class="num">5</span> أعضاء · <span class="num">3</span> مصاريف · <span class="nb"><span class="num">380.00</span>&nbsp;ر.س</span></p>
+        <div class="you" id="you" aria-live="polite">
+          <div class="you-text">
+            <div class="you-owe">
+              <p class="you-label">عليك</p>
+              <p class="you-amount"><span class="num">76.00</span><span class="cur">ر.س</span></p>
+              <p class="you-to">تحوّلها لريم الحربي.</p>
+              <button class="btn btn-gold" type="button">سجّل التحويل</button>
+            </div>
+            <div class="you-done" hidden>
+              <p class="you-word">خالصين.</p>
+              <p class="you-to">كل واحد دفع اللي عليه.</p>
+            </div>
+          </div>
+          <div class="mini" aria-hidden="true">
+            <div class="mini-bars" id="mini-bars"><span class="mini-line"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-body">
+      <nav class="tabs" aria-label="أقسام القروب">
+        <a href="#group">الأعضاء</a><a href="#group">المصاريف</a><a href="#group" aria-current="page">الأرصدة</a><a href="#group">مين يحوّل لمين</a><a href="#wheel">فكّنا من الحيرة</a><a href="#group">مين بيجيب وش؟</a>
+      </nav>
+      <h2 class="sr">الأرصدة</h2>
+      <ul class="rows" id="balances"></ul>
+    </div>
+  </section>
+
+  <!-- The wheel -->
+  <section class="tool" data-view="wheel" hidden aria-labelledby="w-title">
+    <header class="tool-head">
+      <h1 class="h1" id="w-title">فكّنا من الحيرة</h1>
+      <p class="lede">اكتبوا الاقتراحات، والعجلة تختار.</p>
+    </header>
+    <div class="modes" role="tablist" aria-label="طريقة الاختيار">
+      <button type="button" role="tab" aria-selected="true" id="m-wheel" aria-controls="m-panel">العجلة</button>
+      <button type="button" role="tab" aria-selected="false" id="m-vote" aria-controls="m-panel" tabindex="-1">التصويت</button>
+    </div>
+    <div id="m-panel" role="tabpanel" aria-labelledby="m-wheel"><div id="wheel-tool"></div></div>
+  </section>
+</main>
+
+<nav class="proto-nav" aria-label="شاشات النموذج">
+  <span class="proto-tag">نموذج ج</span>
+  <a href="#home">الرئيسية</a><a href="#group">القروب</a><a href="#settled">خالصين</a><a href="#wheel">العجلة</a><a href="index.html">المقارنة</a>
+</nav>
+
+<script src="kit/kit.js"></script>
+<script src="kit/wheel.js"></script>
+<script src="c/c.js"></script>
+</body>
+</html>
