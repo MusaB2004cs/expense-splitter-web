@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dir="f" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>قطّة · اتجاه و: الخط الحي</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>
+  /* Before anything is drawn: the theme (?theme=, then the prototypes' saved choice, then the system), and whether
+     the intro plays (once a session; ?intro=1 plays it again, ?intro=0 never). */
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search), t = q.get('theme'), seen = null;
+    try { t = t || localStorage.getItem('r3-theme'); seen = sessionStorage.getItem('r3-intro-' + r.dataset.dir); } catch (e) {}
+    r.dataset.theme = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    r.dataset.view = /^#(group|settled|wheel)$/.test(location.hash) ? location.hash.slice(1) : 'home';
+    if (q.get('intro') === '1' || (!seen && q.get('intro') !== '0')) r.classList.add('intro-on');
+  })();
+</script>
+<link rel="preload" href="fonts/rubik-var-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="f/f.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="word" viewBox="30 -860 1706 872"><path d="M352-181l51 75q-20 24-58 43q-39 20-104 20q-100 0-152-50q-52-49-52-132q0-65 28-107q28-41 78-68q50-27 116-47l95-29v150l-85 24q-42 12-57 27q-16 16-16 39q0 22 17 32q17 11 46 11q28 0 53-12q24-12 24-30l-9 64v-315q0-63 85-63q23 0 44 3q21 3 31 6v309q0 34 13 47q13 13 30 13h17v171h-24q-70 0-117-44q-48-43-54-137zM547 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM223-619q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM397-620q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM891-532q-45 0-68-30q-24-30-24-78q0-39 14-60q14-21 44-21q11 0 18 2q6 2 13 7q-3 16-4 28q-2 13-2 32q0 23 7 33q6 10 16 10q9 0 14-6q5-6 4-18l-2-58q8-4 20-7q11-2 24-2q17 0 27 3l6 51q2 10 6 16q4 6 13 6q13 0 17-9q4-9 4-27q0-21-5-42q-5-20-10-34q5-4 16-8q10-3 22-3q32 0 46 26q14 27 14 71q0 50-24 77q-25 27-65 26q-31-1-49-16q-18-14-22-38l6 6q0 24-18 43q-19 20-58 20zM1263 0q-57 0-96-22q-39-22-58-62q-20-39-21-91l87-68q0 30 15 45q14 16 35 21q20 6 38 6h4v171zM1267 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM863-160q87 0 127-18q40-18 40-49q0-31-23-50q-23-19-61-19q-22 0-46 7q-25 8-48 26q-24 18-45 47q-21 29-37 73l-182 9l45-100l95-56q34-82 94-124q59-42 143-42q58 0 108 26q50 26 81 77q31 51 31 126q0 112-83 169q-83 58-275 58q-38 0-74 0q-37 0-73 0q-37 0-74 0q-37 0-75 0v-171h141l60 11q31 0 64 0q33 0 67 0zM619-89l-14-581q11-2 33-5q21-3 43-3q41 0 64 18q23 18 22 53l-6 490zM1308 0h-57v-171h79q57 0 108-7q51-7 85-16q34-9 40-14q3-17 5-40q1-23 1-47l25 51q-22 7-45 9q-24 2-47 2q-91 0-148-43q-57-42-57-135q0-64 30-112q29-47 76-73q47-26 100-26q79 0 128 43q49 44 72 117q23 74 23 165q0 100-23 155q-24 55-71 78q-64 33-150 48q-86 16-174 16zM1517-374q14 0 29-1q14-1 28-4q-7-49-27-75q-20-26-51-26q-25 0-42 18q-18 18-18 42q0 25 22 35q22 11 59 11zM1416-696q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM1590-697q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21z"/></symbol>
+  <!-- the same wordmark, letter by letter, for the intro -->
+  <symbol id="fq" viewBox="30 -860 1706 872"><path d="M1308 0L1251 0L1251 -171L1330 -171Q1387 -171 1438 -178Q1489 -185 1523 -194Q1557 -203 1563 -208Q1566 -225 1568 -248Q1569 -271 1569 -295L1594 -244Q1572 -237 1549 -235Q1525 -233 1502 -233Q1411 -233 1354 -276Q1297 -318 1297 -411Q1297 -475 1327 -523Q1356 -570 1403 -596Q1450 -622 1503 -622Q1582 -622 1631 -579Q1680 -535 1703 -462Q1726 -388 1726 -297Q1726 -197 1703 -142Q1679 -87 1632 -64Q1568 -31 1482 -16Q1396 0 1308 0ZM1517 -374Q1531 -374 1546 -375Q1560 -376 1574 -379Q1567 -428 1547 -454Q1527 -480 1496 -480Q1471 -480 1454 -462Q1436 -444 1436 -420Q1436 -395 1458 -385Q1480 -374 1517 -374Z"/></symbol>
+  <symbol id="fqd1" viewBox="30 -860 1706 872"><path d="M1416 -696Q1382 -696 1361 -717Q1340 -737 1340 -772Q1340 -807 1361 -828Q1382 -848 1416 -848Q1451 -848 1472 -828Q1492 -807 1492 -772Q1492 -737 1472 -717Q1451 -696 1416 -696Z"/></symbol>
+  <symbol id="fqd2" viewBox="30 -860 1706 872"><path d="M1590 -697Q1555 -697 1535 -718Q1514 -738 1514 -773Q1514 -808 1535 -829Q1555 -849 1590 -849Q1625 -849 1646 -829Q1666 -808 1666 -773Q1666 -738 1646 -718Q1625 -697 1590 -697Z"/></symbol>
+  <symbol id="ft" viewBox="30 -860 1706 872"><path d="M863 -160Q950 -160 990 -178Q1030 -196 1030 -227Q1030 -258 1007 -277Q984 -296 946 -296Q924 -296 900 -289Q875 -281 852 -263Q828 -245 807 -216Q786 -187 770 -143L588 -134L633 -234L728 -290Q762 -372 822 -414Q881 -456 965 -456Q1023 -456 1073 -430Q1123 -404 1154 -353Q1185 -302 1185 -227Q1185 -115 1102 -58Q1019 0 827 0Q789 0 753 0Q716 0 680 0Q643 0 606 0Q569 0 531 0L531 -171L672 -171L732 -160Q763 -160 796 -160Q829 -160 863 -160ZM619 -89L605 -670Q616 -672 638 -675Q659 -678 681 -678Q722 -678 745 -660Q768 -642 767 -607L761 -117ZM1263 0Q1206 0 1167 -22Q1128 -44 1109 -84Q1089 -123 1088 -175L1175 -243Q1175 -213 1190 -198Q1204 -182 1225 -177Q1245 -171 1263 -171L1267 -171L1267 0ZM1267 0L1267 -171Q1277 -155 1282 -134Q1287 -113 1287 -86Q1287 -59 1282 -37Q1277 -15 1267 0Z"/></symbol>
+  <symbol id="fsh" viewBox="30 -860 1706 872"><path d="M891 -532Q846 -532 823 -562Q799 -592 799 -640Q799 -679 813 -700Q827 -721 857 -721Q868 -721 875 -719Q881 -717 888 -712Q885 -696 884 -684Q882 -671 882 -652Q882 -629 889 -619Q895 -609 905 -609Q914 -609 919 -615Q924 -621 923 -633L921 -691Q929 -695 941 -698Q952 -700 965 -700Q982 -700 992 -697L998 -646Q1000 -636 1004 -630Q1008 -624 1017 -624Q1030 -624 1034 -633Q1038 -642 1038 -660Q1038 -681 1033 -702Q1028 -722 1023 -736Q1028 -740 1039 -744Q1049 -747 1061 -747Q1093 -747 1107 -721Q1121 -694 1121 -650Q1121 -600 1097 -573Q1072 -546 1032 -547Q1001 -548 983 -563Q965 -577 961 -601L967 -595Q967 -571 949 -552Q930 -532 891 -532Z"/></symbol>
+  <symbol id="fh" viewBox="30 -860 1706 872"><path d="M352 -181L403 -106Q383 -82 345 -63Q306 -43 241 -43Q141 -43 89 -93Q37 -142 37 -225Q37 -290 65 -332Q93 -373 143 -400Q193 -427 259 -447L354 -476L354 -326L269 -302Q227 -290 212 -275Q196 -259 196 -236Q196 -214 213 -204Q230 -193 259 -193Q287 -193 312 -205Q336 -217 336 -235L327 -171L327 -486Q327 -549 412 -549Q435 -549 456 -546Q477 -543 487 -540L487 -231Q487 -197 500 -184Q513 -171 530 -171L547 -171L547 0L523 0Q453 0 406 -44Q358 -87 352 -181ZM547 0L547 -171Q557 -155 562 -134Q567 -113 567 -86Q567 -59 562 -37Q557 -15 547 0Z"/></symbol>
+  <symbol id="fhd1" viewBox="30 -860 1706 872"><path d="M223 -619Q189 -619 168 -640Q147 -660 147 -695Q147 -730 168 -751Q189 -771 223 -771Q258 -771 279 -751Q299 -730 299 -695Q299 -660 279 -640Q258 -619 223 -619Z"/></symbol>
+  <symbol id="fhd2" viewBox="30 -860 1706 872"><path d="M397 -620Q362 -620 342 -641Q321 -661 321 -696Q321 -731 342 -752Q362 -772 397 -772Q432 -772 453 -752Q473 -731 473 -696Q473 -661 453 -641Q432 -620 397 -620Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- The intro: the name comes together from its letters, holds, and splits again -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="f-bg"></div>
+  <div class="f-word" id="f-word">
+    <svg class="f-part" data-l="q" viewBox="0 0 1706 872" focusable="false" style="--ox:85.5%;--oy:63%"><use href="#fq"/></svg>
+    <svg class="f-part f-mark" data-l="q" viewBox="0 0 1706 872" focusable="false" style="--ox:81.2%;--oy:10%"><use href="#fqd1"/></svg>
+    <svg class="f-part f-mark" data-l="q" viewBox="0 0 1706 872" focusable="false" style="--ox:91.4%;--oy:10%"><use href="#fqd2"/></svg>
+    <svg class="f-part" data-l="t" viewBox="0 0 1706 872" focusable="false" style="--ox:51.5%;--oy:59%"><use href="#ft"/></svg>
+    <svg class="f-part f-mark" data-l="t" viewBox="0 0 1706 872" focusable="false" style="--ox:54.5%;--oy:25%"><use href="#fsh"/></svg>
+    <svg class="f-part" data-l="h" viewBox="0 0 1706 872" focusable="false" style="--ox:15.9%;--oy:67%"><use href="#fh"/></svg>
+    <svg class="f-part f-mark" data-l="h" viewBox="0 0 1706 872" focusable="false" style="--ox:11.3%;--oy:19%"><use href="#fhd1"/></svg>
+    <svg class="f-part f-mark" data-l="h" viewBox="0 0 1706 872" focusable="false" style="--ox:21.5%;--oy:19%"><use href="#fhd2"/></svg>
+  </div>
+  <button class="intro-skip" type="button" tabindex="-1">تخطّي</button>
+</div>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="قطّة، الرئيسية"><svg viewBox="0 0 1706 872" focusable="false" aria-hidden="true"><use href="#word"/></svg></a>
+  <nav class="top-nav" aria-label="الحساب والإعدادات">
+    <button class="icon-btn" type="button" data-kit-theme aria-pressed="false" aria-label="الوضع الداكن"><svg class="i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    <a class="top-link" href="#home" lang="en">EN</a>
+    <a class="top-link is-strong" href="#home">دخول</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Home -->
+  <div data-view="home">
+    <section class="hero" aria-labelledby="f-h1">
+      <h1 class="display" id="f-h1"><span class="w">نجمعها،</span> <span class="w">ونقسمها</span> <span class="w">بالعدل.</span></h1>
+
+      <figure class="eq" id="eq">
+        <figcaption class="sr">ريم دفعت 240 ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95 ر.س على كل واحد.</figcaption>
+        <div class="eq-stage" aria-hidden="true">
+          <div class="eq-col"><span class="eq-name">ريم</span><span class="eq-n"><span class="eq-paid num">240</span><span class="eq-share num">95</span></span></div>
+          <div class="eq-col"><span class="eq-name">نواف</span><span class="eq-n"><span class="eq-paid num">80</span><span class="eq-share num">95</span></span></div>
+          <div class="eq-col"><span class="eq-name">سارة</span><span class="eq-n"><span class="eq-paid num">60</span><span class="eq-share num">95</span></span></div>
+          <div class="eq-col"><span class="eq-name">فهد</span><span class="eq-n"><span class="eq-paid num">0</span><span class="eq-share num">95</span></span></div>
+          <span class="eq-sum num">380</span>
+        </div>
+        <p class="eq-note" aria-hidden="true"><span class="eq-note-a">دفعوا <span class="num">380</span> ر.س بينهم</span><span class="eq-note-b"><span class="num">380</span> على <span class="num">4</span>: <span class="num">95</span> ر.س لكل واحد</span></p>
+      </figure>
+
+      <div class="hero-foot">
+        <p class="lede">قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#group">احسبوها الحين</a>
+          <a class="link" href="#how">كيف تشتغل؟</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 class="h2" id="how-title">كيف تشتغل؟</h2>
+      <ol class="how-words">
+        <li><p class="how-w">سجّلوا.</p><p class="how-t">كل واحد يكتب اللي دفعه: <span class="nb"><span class="num">380</span>&nbsp;ر.س</span> بينكم.</p></li>
+        <li><p class="how-w">نقسمها.</p><p class="how-t">على عددكم بالعدل: <span class="nb"><span class="num">95</span>&nbsp;ر.س</span> لكل واحد.</p></li>
+        <li><p class="how-w">حوّلوا.</p><p class="how-t">ثلاث تحويلات بس، كلها لريم. وبعدها؟ خالصين.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- A group: balances (and the same group, settled) -->
+  <section class="group" data-view="group" hidden aria-labelledby="g-title">
+    <a class="back" href="#home"><svg aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span>قروباتي</span></a>
+    <h1 class="h1" id="g-title">كشتة الثمامة</h1>
+    <p class="g-meta"><span class="num">5</span> أعضاء · <span class="num">3</span> مصاريف · <span class="nb"><span class="num">380.00</span>&nbsp;ر.س</span></p>
+
+    <div class="you" id="you" aria-live="polite">
+      <div class="you-owe">
+        <p class="you-label">عليك</p>
+        <p class="you-amount"><span class="num">76.00</span><span class="cur">ر.س</span></p>
+        <p class="you-to">تحوّلها لريم الحربي.</p>
+        <button class="btn btn-ink" type="button">سجّل التحويل</button>
+      </div>
+      <div class="you-done" hidden>
+        <p class="you-word"><span class="sr">خالصين.</span><span class="letters" aria-hidden="true"><span>خ&zwj;</span><span>&zwj;ا</span><span>ل&zwj;</span><span>&zwj;ص&zwj;</span><span>&zwj;ي&zwj;</span><span>&zwj;ن</span><span>.</span></span></p>
+        <p class="you-to">كل واحد دفع اللي عليه.</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="أقسام القروب">
+      <a href="#group">الأعضاء</a><a href="#group">المصاريف</a><a href="#group" aria-current="page">الأرصدة</a><a href="#group">مين يحوّل لمين</a><a href="#wheel">فكّنا من الحيرة</a><a href="#group">مين بيجيب وش؟</a>
+    </nav>
+    <h2 class="sr">الأرصدة</h2>
+    <ul class="rows" id="balances"></ul>
+  </section>
+
+  <!-- The wheel -->
+  <section class="tool" data-view="wheel" hidden aria-labelledby="w-title">
+    <header class="tool-head">
+      <h1 class="h1" id="w-title">فكّنا من الحيرة</h1>
+      <p class="lede">اكتبوا الاقتراحات، والعجلة تختار.</p>
+    </header>
+    <div class="modes" role="tablist" aria-label="طريقة الاختيار">
+      <button type="button" role="tab" aria-selected="true" id="m-wheel" aria-controls="m-panel">العجلة</button>
+      <button type="button" role="tab" aria-selected="false" id="m-vote" aria-controls="m-panel" tabindex="-1">التصويت</button>
+    </div>
+    <div id="m-panel" role="tabpanel" aria-labelledby="m-wheel"><div id="wheel-tool"></div></div>
+  </section>
+</main>
+
+<nav class="proto-nav" aria-label="شاشات النموذج">
+  <span class="proto-tag">نموذج و</span>
+  <a href="#home">الرئيسية</a><a href="#group">القروب</a><a href="#settled">خالصين</a><a href="#wheel">العجلة</a><a href="index.html">المقارنة</a>
+</nav>
+
+<script src="kit/kit.js"></script>
+<script src="kit/wheel.js"></script>
+<script src="f/f.js"></script>
+</body>
+</html>

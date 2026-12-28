@@ -36,9 +36,9 @@
   Kit.tabs = ['الأعضاء', 'المصاريف', 'الأرصدة', 'مين يحوّل لمين', 'فكّنا من الحيرة', 'مين بيجيب وش؟'];
 
   /* ---------- Theme ---------- */
-  function setTheme(theme) {
+  function setTheme(theme, keep = true) {
     root.dataset.theme = theme;
-    try { localStorage.setItem('r3-theme', theme); } catch (e) { /* storage off */ }
+    if (keep) { try { localStorage.setItem('r3-theme', theme); } catch (e) { /* storage off */ } } // kept only when someone chose it
     document.querySelectorAll('[data-kit-theme]').forEach((b) => {
       b.setAttribute('aria-label', theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن');
       b.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -184,7 +184,7 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+    setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false); // the page's own default (a dark-first page, the system) is not a choice to pass on
     route();
   });
 })();

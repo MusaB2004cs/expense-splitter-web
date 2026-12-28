@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Gatta, round 3: three directions</title>
+<title>Gatta, round 3: six directions</title>
 <style>
   :root { color-scheme: light; --ink: #16191a; --ink-2: #525a58; --line: #d9d9d4; --paper: #f4f4f1; --card: #ffffff; --link: #0a5a4e; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
-  main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 96px; }
+  main { max-width: 1680px; margin: 0 auto; padding: 40px 20px 96px; }
   h1 { margin: 0; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); line-height: 1.15; letter-spacing: -0.01em; }
   h2 { margin: 72px 0 6px; font-size: 1.45rem; line-height: 1.3; }
   h3 { margin: 0 0 4px; font-size: 1.05rem; }
-  p { max-width: 74ch; margin: 0 0 10px; }
+  p { max-width: 80ch; margin: 0 0 10px; }
   .lead { margin-top: 14px; font-size: 1.08rem; color: var(--ink-2); }
   .note { color: var(--ink-2); font-size: 0.94rem; }
   a { color: var(--link); text-underline-offset: 3px; }
@@ -25,6 +25,7 @@
   .open a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
   .open a:hover { box-shadow: inset 0 0 0 2px var(--ink); }
   .open b { font-weight: 800; }
+  .open .new { padding: 1px 7px; border-radius: 99px; background: #e4efe9; color: #0a5a4e; font-size: 0.78rem; font-weight: 700; }
 
   .controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin: 36px -20px 0; padding: 12px 20px; background: rgba(244, 244, 241, 0.94); box-shadow: 0 1px 0 var(--line); }
   fieldset { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; }
@@ -37,18 +38,21 @@
   .seg input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
   .controls nav { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-inline-start: auto; font-size: 0.94rem; }
 
-  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 18px; align-items: start; }
-  .is-desk .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
-  @media (max-width: 900px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .is-desk .four { grid-template-columns: minmax(0, 1fr); } }
+  /* Before and the six side by side: seven phones in a row on a wide screen, four desktops */
+  .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; margin-top: 18px; align-items: start; }
+  @media (min-width: 760px) { .cmp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .cmp { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+  .is-desk .cmp { grid-template-columns: minmax(0, 1fr); gap: 24px 18px; }
+  @media (min-width: 760px) { .is-desk .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1400px) { .is-desk .cmp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   figure { margin: 0; }
   figure a { display: block; }
-  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 14px; background: #e3e3de; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
+  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 12px; background: #e3e3de; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
   .is-phone figure img, .is-phone figure video { aspect-ratio: 390 / 844; }
   .is-desk figure img, .is-desk figure video { aspect-ratio: 1280 / 800; }
   figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; font-size: 0.95rem; }
   figcaption b { font-weight: 800; }
   figcaption .ar { font-weight: 700; }
-  figcaption .sub { width: 100%; color: var(--ink-2); font-size: 0.88rem; }
   .before figcaption b { color: #6b5122; }
 
   .films video { aspect-ratio: auto; }
@@ -56,37 +60,45 @@
   .is-desk .film-desk { display: grid; }
   .is-desk .film-phone { display: none; }
 
-  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
-  @media (max-width: 980px) { .dirs { grid-template-columns: minmax(0, 1fr); } }
+  .dirs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 20px; }
+  @media (min-width: 760px) { .dirs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .dirs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .dir { padding: 22px 22px 18px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
   .dir h3 { font-size: 1.2rem; }
   .dir dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; font-size: 0.95rem; }
   .dir dt { color: var(--ink-2); }
   .dir dd { margin: 0; }
-  .pick { margin-top: 28px; padding: 22px 24px; border-radius: 16px; background: #0c5a4f; color: #f3eee3; }
-  .pick h3 { font-size: 1.2rem; }
+  .pick { margin-top: 28px; padding: 24px 26px; border-radius: 16px; background: #0c5a4f; color: #f3eee3; }
+  .pick h2 { margin: 0 0 4px; font-size: 1.3rem; }
   .pick p { color: #e2ebe7; }
-  .pick a { color: #ffe3a3; }
+  .pick ol { margin: 14px 0 4px; padding-inline-start: 26px; max-width: 110ch; }
+  .pick li { margin: 0 0 10px; color: #e2ebe7; }
+  .pick li b { color: #ffffff; }
+  .pick li::marker { color: #ffe3a3; font-weight: 800; }
 
   table { border-collapse: collapse; margin: 14px 0 6px; font-size: 0.95rem; }
   th, td { padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
   td.n { font-variant-numeric: tabular-nums; text-align: end; }
-  .scroll { overflow-x: auto; }
-  ul.checks { margin: 8px 0 0; padding-inline-start: 20px; max-width: 80ch; }
+  .scroll { overflow-x: auto; border-radius: 6px; }
+  .scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  ul.checks { margin: 8px 0 0; padding-inline-start: 20px; max-width: 90ch; }
   ul.checks li { margin: 4px 0; }
 </style>
 </head>
 <body class="is-phone">
 <main>
-  <h1>Gatta, round 3: three directions</h1>
-  <p class="lead">Three working prototypes of a new look. Each has the same four screens: the intro and first screen, a group's balances, <span lang="ar" dir="rtl">«خالصين»</span> (everyone settled up) and the raffle wheel. The current site (the tag <code>redesign-v2</code>, now silent) is the before. All in Arabic, light and dark, on a 390 px phone and a 1280 px desktop. The people and amounts are made up.</p>
-  <p>Open each one and try it: tap the box in A, change the number of people in B, watch the bars in C level out, spin every wheel. The dark bar at the bottom of each prototype only switches between its screens; it is not part of the design. EN and <span lang="ar" dir="rtl">«دخول»</span> in the headers are placeholders here; English and signing in come with the full site. The intro plays once per browser session; add <code>?intro=1</code> to the address to see it again.</p>
+  <h1>Gatta, round 3: six directions</h1>
+  <p class="lead">Six working prototypes of a new look. A, B and C came first; D, E and F were added at your request, built and checked the same way. Each has the same four screens: the intro and first screen, a group's balances, <span lang="ar" dir="rtl">«خالصين»</span> (everyone settled up) and the raffle wheel. The current site (the tag <code>redesign-v2</code>, now silent) is the before. All in Arabic, light and dark, on a 390 px phone and a 1280 px desktop. The people and amounts are made up.</p>
+  <p>Open each one and try it: tap the box in A, change the number of people in B, watch the bars level out in C, scroll down to the four lights in D, watch the bill tear in E and the sum split in F, and spin every wheel. The dark bar at the bottom of each prototype only switches between its screens; it is not part of the design. EN and <span lang="ar" dir="rtl">«دخول»</span> in the headers are placeholders here; English and signing in come with the full site. The intro plays once per browser session; add <code>?intro=1</code> to the address to see it again.</p>
   <div class="open">
     <a href="a.html"><b>A</b> <span lang="ar" dir="rtl">«المنصّة»</span> The platform</a>
     <a href="b.html"><b>B</b> <span lang="ar" dir="rtl">«الحلقة»</span> The ring</a>
     <a href="c.html"><b>C</b> <span lang="ar" dir="rtl">«الملصق»</span> The poster</a>
+    <a href="d.html"><b>D</b> <span lang="ar" dir="rtl">«ليلة المجلس»</span> Majlis night <span class="new">new</span></a>
+    <a href="e.html"><b>E</b> <span lang="ar" dir="rtl">«الفاتورة»</span> The receipt <span class="new">new</span></a>
+    <a href="f.html"><b>F</b> <span lang="ar" dir="rtl">«الخط الحي»</span> Living type <span class="new">new</span></a>
   </div>
-  <p class="note">To choose, reply with A, B or C, or say "go with your pick". From there I apply it to every screen of the site without stopping again.</p>
+  <p class="note">To choose, reply with a letter from A to F, or say "go with your pick". From there I apply it to every screen of the site without stopping again. Whichever you choose, the site keeps its own <span lang="ar" dir="rtl">«قطّة»</span> wordmark and app icon: D, E and F use them as they are; A, B and C redrew the name in their own typeface only to show the type.</p>
 
   <div class="controls" role="group" aria-label="Show the pictures as">
     <fieldset>
@@ -103,44 +115,34 @@
         <label><input type="radio" name="device" value="desk"><span>Desktop</span></label>
       </span>
     </fieldset>
-    <nav aria-label="On this page"><a href="#films">Recordings</a><a href="#hero">First screen</a><a href="#balances">Balances</a><a href="#settled">Settled</a><a href="#wheel">Wheel</a><a href="#directions">The three</a><a href="#checks">Checks</a></nav>
+    <nav aria-label="On this page"><a href="#films">Recordings</a><a href="#hero">First screen</a><a href="#balances">Balances</a><a href="#settled">Settled</a><a href="#wheel">Wheel</a><a href="#directions">The six</a><a href="#ranking">Ranking</a><a href="#checks">Checks and sizes</a></nav>
   </div>
 
   <h2 id="films">Recordings: intro, first screen, one spin</h2>
-  <p class="note">Filmed frame by frame on a virtual clock at 30 frames a second, so nothing is dropped. No sound anywhere: the site is silent now. Phone films are light, desktop films are dark (the Theme switch does not change them). The films stay on this computer: they are too big for git; the pictures below are in the repository.</p>
+  <p class="note">Filmed frame by frame on a virtual clock at 30 frames a second, so nothing is dropped. No sound anywhere: the site is silent now. Phone films are light, desktop films are dark (the Theme switch does not change them). F's films stay a little longer on the first screen so the sum can split. The films stay on this computer: they are too big for git; the pictures below are in the repository.</p>
   <div class="films">
-    <div class="four film-phone">
-      <figure class="before"><video src="films/before-phone-light.mp4" poster="films/before-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>Before</b> redesign-v2</figcaption></figure>
-      <figure><video src="films/a-phone-light.mp4" poster="films/a-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>A</b> <span class="ar" lang="ar" dir="rtl">«المنصّة»</span></figcaption></figure>
-      <figure><video src="films/b-phone-light.mp4" poster="films/b-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>B</b> <span class="ar" lang="ar" dir="rtl">«الحلقة»</span></figcaption></figure>
-      <figure><video src="films/c-phone-light.mp4" poster="films/c-phone-light.webp" controls muted playsinline preload="none"></video><figcaption><b>C</b> <span class="ar" lang="ar" dir="rtl">«الملصق»</span></figcaption></figure>
-    </div>
-    <div class="four film-desk">
-      <figure class="before"><video src="films/before-desk-dark.mp4" poster="films/before-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>Before</b> redesign-v2</figcaption></figure>
-      <figure><video src="films/a-desk-dark.mp4" poster="films/a-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>A</b> <span class="ar" lang="ar" dir="rtl">«المنصّة»</span></figcaption></figure>
-      <figure><video src="films/b-desk-dark.mp4" poster="films/b-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>B</b> <span class="ar" lang="ar" dir="rtl">«الحلقة»</span></figcaption></figure>
-      <figure><video src="films/c-desk-dark.mp4" poster="films/c-desk-dark.webp" controls muted playsinline preload="none"></video><figcaption><b>C</b> <span class="ar" lang="ar" dir="rtl">«الملصق»</span></figcaption></figure>
-    </div>
+    <div class="cmp film-phone" data-film="phone-light"></div>
+    <div class="cmp film-desk" data-film="desk-dark"></div>
   </div>
 
   <h2 id="hero">The first screen</h2>
-  <p class="note">After the intro. In B the ring is the calculator: change the number of people and it splits again. In C the bars show what each one paid, then settle on the line everyone ends on.</p>
-  <div class="four" data-screen="hero"></div>
+  <p class="note">After the intro. B's ring is the calculator: change the number of people and it splits again. C's bars settle on the line everyone ends on. D keeps the one light its intro made; the four lights are further down. E's bill has torn into four equal shares. In F the four amounts have run together into 380 and split into four 95s.</p>
+  <div class="cmp" data-screen="hero"></div>
 
   <h2 id="balances">A group's balances</h2>
   <p class="note">The same group in each: five people, 380 riyals, a share of 76. You owe 76 to Reem.</p>
-  <div class="four" data-screen="balances"></div>
+  <div class="cmp" data-screen="balances"></div>
 
   <h2 id="settled">Everyone settled: <span lang="ar" dir="rtl">«خالصين»</span></h2>
-  <p class="note">The success moment, one of the three signature moments the brief allows. In the before it is the stamp on the box.</p>
-  <div class="four" data-screen="settled"></div>
+  <p class="note">The success moment, one of the three signature moments the brief allows. In the before it is the stamp on the box. D gives the word a warm glow, E prints it on the statement, F puts it together letter by letter.</p>
+  <div class="cmp" data-screen="settled"></div>
 
   <h2 id="wheel">The wheel, after a spin</h2>
-  <p class="note">The same tool as now: the winner is drawn with <code>crypto.getRandomValues</code> before the wheel turns, the list behaves the same, and <span lang="ar" dir="rtl">«لفّها مرة ثانية»</span> and <span lang="ar" dir="rtl">«استبعد هذا ولفّ»</span> are both there. New: one 12-colour palette built from the brand (teal family, gold, coral and soft neutrals; every label at least 4.8:1 on its slice, neighbours told apart with colour blindness too), a frame, hub and pointer drawn for each direction, a 3.6 s spin with a small settle and a flapper, and after the spin the other slices dim under a light veil while the winner gets an outline. With reduced motion the result shows at once.</p>
-  <div class="four" data-screen="wheel"></div>
+  <p class="note">The same tool as now: the winner is drawn with <code>crypto.getRandomValues</code> before the wheel turns, the list behaves the same, and <span lang="ar" dir="rtl">«لفّها مرة ثانية»</span> and <span lang="ar" dir="rtl">«استبعد هذا ولفّ»</span> are both there. New: one 12-colour palette built from the brand (teal family, gold, coral and soft neutrals; every label at least 4.8:1 on its slice, neighbours told apart with colour blindness too), a frame, hub and pointer drawn for each direction (D a gold rim and a needle, E a dial with ticks, F flat with a heavy pointer), a 3.6 s spin with a small settle and a flapper, and after the spin the other slices dim under a light veil while the winner gets an outline. With reduced motion the result shows at once.</p>
+  <div class="cmp" data-screen="wheel"></div>
 
-  <h2 id="directions">The three directions</h2>
-  <p class="note">All three are built on the same reduction: no Sadu bands, no stamp, no table and seats, no coin stacks, no second button in the hero, no arcs, badges or extra cards, one primary action per screen. Each uses one typeface (self-hosted, nothing from other hosts), the brand teal and one accent.</p>
+  <h2 id="directions">The six directions</h2>
+  <p class="note">All six are built on the same reduction: no Sadu bands, no stamp, no table and seats, no coin stacks, no second button in the hero, no arcs, badges or extra cards, one primary action per screen. Each uses one or two typefaces (self-hosted, nothing from other hosts), a neutral ground and one accent. The sizes are what a phone downloads on a first visit, intro included.</p>
   <div class="dirs">
     <section class="dir" aria-labelledby="d-a">
       <h3 id="d-a">A <span lang="ar" dir="rtl">«المنصّة»</span> The platform</h3>
@@ -149,7 +151,7 @@
         <dt>Type</dt><dd>IBM Plex Sans Arabic, centred.</dd>
         <dt>Colour</dt><dd>Warm white or deep grey, teal, gold for money.</dd>
         <dt>Moments</dt><dd>Intro: a close-up of the coin, the camera pulls back as it drops into the slot. A tap on the box drops another. <span lang="ar" dir="rtl">«خالصين»</span> in a card.</dd>
-        <dt>Weight</dt><dd>371 KB on a first visit; three.js is 150 KB of it, loaded after the page is shown. Without WebGL a flat drawing stands in.</dd>
+        <dt>Size</dt><dd>371 KB; three.js is 150 KB of it, loaded after the page is shown. Without WebGL a flat drawing stands in.</dd>
         <dt>Watch</dt><dd>The heaviest, and the box is still the box. Weak phones would get a still picture.</dd>
       </dl>
     </section>
@@ -160,7 +162,7 @@
         <dt>Type</dt><dd>Noto Kufi Arabic on a strict grid, square buttons, hairlines.</dd>
         <dt>Colour</dt><dd>Paper and near-black ink, teal for actions, coral only for your share and what you owe.</dd>
         <dt>Moments</dt><dd>Intro: the ring draws and splits. The ring re-splits as people are added. It closes at <span lang="ar" dir="rtl">«خالصين»</span>.</dd>
-        <dt>Weight</dt><dd>176 KB on a first visit, mostly the Kufi font.</dd>
+        <dt>Size</dt><dd>176 KB, mostly the Kufi font.</dd>
         <dt>Watch</dt><dd>The calmest and most editorial; less warm than the others.</dd>
       </dl>
     </section>
@@ -171,31 +173,73 @@
         <dt>Type</dt><dd>Alexandria, very large and heavy.</dd>
         <dt>Colour</dt><dd>Teal fields, bone paper, gold as the one accent.</dd>
         <dt>Moments</dt><dd>Intro: the name wipes in and flies to its place in the header. The bars level out on the first screen. <span lang="ar" dir="rtl">«خالصين»</span> lands in gold.</dd>
-        <dt>Weight</dt><dd>85 KB on a first visit, the lightest.</dd>
+        <dt>Size</dt><dd>85 KB, the lightest.</dd>
         <dt>Watch</dt><dd>The teal fields must stay on a few screens (home, a group's top); gold on teal only for big type.</dd>
       </dl>
     </section>
-  </div>
-  <div class="pick">
-    <h3>My pick: C, the poster</h3>
-    <p>It is the one you notice at first glance and remember: the type leads, the screen has one idea, and the level says what Gatta does (everyone ends on the same line) without a box, coins or a cat in sight. It is also the lightest, which keeps Lighthouse and 60 fps safe once it covers every screen. B is a close second if you want something quieter. A is the right choice only if you want to keep the box and coins, now as a real 3D product.</p>
+    <section class="dir" aria-labelledby="d-d">
+      <h3 id="d-d">D <span lang="ar" dir="rtl">«ليلة المجلس»</span> Majlis night</h3>
+      <p>Dark first and warm: a deep night and one soft gold light. What each one paid is a light; the lights drift together into one point, and the page keeps it. Further down, that one light becomes four equal lights.</p>
+      <dl>
+        <dt>Type</dt><dd>Amiri for the big lines, Markazi Text for the rest and the numbers.</dd>
+        <dt>Colour</dt><dd>Green-black night (or warm paper by day), soft gold light and gold buttons; teal only in the name.</dd>
+        <dt>Moments</dt><dd>Intro: four lights gather into one, the name appears, the point settles into the page. Four unequal lights become four equal ones when you reach them. <span lang="ar" dir="rtl">«خالصين»</span> in a warm glow.</dd>
+        <dt>Size</dt><dd>190 KB, 163 KB of it fonts (Amiri alone is 98 KB).</dd>
+        <dt>Watch</dt><dd>The most atmospheric. Dark first suits an evening more than a bill at noon, and the soft glows sit close to the brief's "no decorative gradients".</dd>
+      </dl>
+    </section>
+    <section class="dir" aria-labelledby="d-e">
+      <h3 id="d-e">E <span lang="ar" dir="rtl">«الفاتورة»</span> The receipt</h3>
+      <p>Paper and ink, almost no colour: the bill prints out of a slot, line by line, and its foot tears into four equal shares. Every number is monospaced, so amounts line up as on a till receipt.</p>
+      <dl>
+        <dt>Type</dt><dd>Vazirmatn for words, Geist Mono for every number.</dd>
+        <dt>Colour</dt><dd>White paper on a grey desk (or charcoal), black ink; teal only in the name.</dd>
+        <dt>Moments</dt><dd>Intro: the bill prints and tears, then moves aside for the words. A group is a statement on paper; <span lang="ar" dir="rtl">«خالصين»</span> prints on it.</dd>
+        <dt>Size</dt><dd>127 KB, 102 KB of it fonts.</dd>
+        <dt>Watch</dt><dd>The clearest bill-splitting story. The paper edges and perforations are its only ornament, and receipts are a common picture for apps like this.</dd>
+      </dl>
+    </section>
+    <section class="dir" aria-labelledby="d-f">
+      <h3 id="d-f">F <span lang="ar" dir="rtl">«الخط الحي»</span> Living type</h3>
+      <p>No pictures at all: the words and numbers are the picture. The intro sets the letters of <span lang="ar" dir="rtl">«قطّة»</span> apart and joins them, as Arabic letters join, then the name flies to the header. On the first screen 240, 80, 60 and 0 run together into 380, which splits into four 95s.</p>
+      <dl>
+        <dt>Type</dt><dd>Rubik only, very big and heavy, on a strict grid.</dd>
+        <dt>Colour</dt><dd>Off-white or near-black, teal for the numbers that settle, coral only for what you owe.</dd>
+        <dt>Moments</dt><dd>Intro: the letters join. The sum gathers and splits on the first screen. <span lang="ar" dir="rtl">«خالصين»</span> comes together letter by letter.</dd>
+        <dt>Size</dt><dd>93 KB, 66 KB of it fonts.</dd>
+        <dt>Watch</dt><dd>The most reduced. The big type and the strict grid have to hold on every screen, or it turns plain.</dd>
+      </dl>
+    </section>
   </div>
 
-  <h2 id="checks">Checks run on all three</h2>
+  <section class="pick" aria-labelledby="ranking">
+    <h2 id="ranking">My ranking</h2>
+    <ol>
+      <li><b>F <span lang="ar" dir="rtl">«الخط الحي»</span></b>: less but better, taken literally. No pictures, one typeface, and the first screen does the sum in front of you, so it says what Gatta does in three seconds, at 93 KB.</li>
+      <li><b>C <span lang="ar" dir="rtl">«الملصق»</span></b>: the boldest at first glance, with its teal fields and the level, and the lightest at 85 KB. Second only because F says the same thing with the real numbers and the real wordmark.</li>
+      <li><b>E <span lang="ar" dir="rtl">«الفاتورة»</span></b>: the clearest bill-splitting story, almost no colour. But a receipt is the expected picture for this kind of app, and its paper edges are ornament.</li>
+      <li><b>B <span lang="ar" dir="rtl">«الحلقة»</span></b>: calm and editorial, and the ring is a working calculator. Quieter and colder than the three above.</li>
+      <li><b>D <span lang="ar" dir="rtl">«ليلة المجلس»</span></b>: the most atmospheric and premium, but a dark night and soft glows suit an evening more than a money tool, and its fonts weigh 163 KB.</li>
+      <li><b>A <span lang="ar" dir="rtl">«المنصّة»</span></b>: it keeps the box and coins you said you don't like, and three.js makes it 371 KB.</li>
+    </ol>
+    <p>If you want something warmer than F, C is the safe second; if you want the quietest, B.</p>
+  </section>
+
+  <h2 id="checks">Checks and sizes, all six</h2>
   <ul class="checks">
-    <li>axe: 0 violations on every screen, light and dark, phone and desktop, after a spin, and while each intro plays.</li>
-    <li>No sideways scrolling on a 390 px phone; no console errors or warnings.</li>
+    <li>axe: 0 violations on every screen, light and dark, at 360, 390 and 1280 px wide, after a spin, and while each intro plays.</li>
+    <li>No sideways scrolling at 360 or 390 px; no console errors or warnings.</li>
     <li>Keyboard only: every stop shows a focus ring; the wheel spins with Space and Enter and announces the pick; the wheel and vote tabs move with the arrow keys; B's people stepper works with Enter and Space and says when it can go no further.</li>
-    <li>Reduced motion: each intro becomes a still frame and a short fade (about a second), the wheel shows its result at once, C's bars are level from the start.</li>
+    <li>Reduced motion: each intro becomes a still frame and a short fade (about a second), and the wheel shows its result at once. C's bars and D's lights are level from the start, E's bill is already torn, and F's amounts fade to the equal shares without moving.</li>
     <li>The intro: plays once per session, skips on a tap anywhere, Escape or Enter, and the page opens by itself after 5.5 s even if a script never arrives. With JavaScript off there is no intro at all.</li>
   </ul>
-  <div class="scroll">
+  <div class="scroll" tabindex="0" role="region" aria-label="Sizes on a first visit">
     <table>
-      <thead><tr><th scope="col">First visit, phone</th><th scope="col">Before</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+      <thead><tr><th scope="col">First visit, phone</th><th scope="col">Before</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Fonts</th><td class="n">78 KB, and one more from Google</td><td class="n">189 KB</td><td class="n">151 KB</td><td class="n">60 KB</td></tr>
-        <tr><th scope="row">The look's own scripts (intro, hero, 3D)</th><td class="n">43 KB</td><td class="n">153 KB</td><td class="n">4 KB</td><td class="n">3 KB</td></tr>
-        <tr><th scope="row">Everything loaded (gzip)</th><td class="n">296 KB, the whole app</td><td class="n">371 KB</td><td class="n">176 KB</td><td class="n">85 KB</td></tr>
+        <tr><th scope="row">Fonts</th><td class="n">78 KB, and one more from Google</td><td class="n">189 KB</td><td class="n">151 KB</td><td class="n">60 KB</td><td class="n">163 KB</td><td class="n">102 KB</td><td class="n">66 KB</td></tr>
+        <tr><th scope="row">The look's own scripts (intro, hero, 3D)</th><td class="n">43 KB</td><td class="n">153 KB</td><td class="n">4 KB</td><td class="n">3 KB</td><td class="n">4 KB</td><td class="n">3 KB</td><td class="n">3 KB</td></tr>
+        <tr><th scope="row">Everything loaded (gzip)</th><td class="n">296 KB, the whole app</td><td class="n">371 KB</td><td class="n">176 KB</td><td class="n">85 KB</td><td class="n">190 KB</td><td class="n">127 KB</td><td class="n">93 KB</td></tr>
       </tbody>
     </table>
   </div>
@@ -207,17 +251,28 @@
       { k: 'before', name: 'Before', sub: 'redesign-v2' },
       { k: 'a', name: 'A', ar: '«المنصّة»' },
       { k: 'b', name: 'B', ar: '«الحلقة»' },
-      { k: 'c', name: 'C', ar: '«الملصق»' }
+      { k: 'c', name: 'C', ar: '«الملصق»' },
+      { k: 'd', name: 'D', ar: '«ليلة المجلس»' },
+      { k: 'e', name: 'E', ar: '«الفاتورة»' },
+      { k: 'f', name: 'F', ar: '«الخط الحي»' }
     ];
     var ALT = { hero: 'first screen', balances: 'a group\u2019s balances', settled: 'everyone settled', wheel: 'the wheel after a spin' };
     var state = { theme: 'light', device: 'phone' };
+    function caption(d) { return '<figcaption><b>' + d.name + '</b>' + (d.ar ? ' <span class="ar" lang="ar" dir="rtl">' + d.ar + '</span>' : ' ' + d.sub) + '</figcaption>'; }
     function src(d, s) { return 'shots/' + d + '-' + s + '-' + state.device + '-' + state.theme + '.webp'; }
+    // the films: one row a size, the same order as the pictures
+    document.querySelectorAll('[data-film]').forEach(function (box) {
+      var f = box.getAttribute('data-film');
+      box.innerHTML = DIRS.map(function (d) {
+        return '<figure class="' + (d.k === 'before' ? 'before' : '') + '"><video src="films/' + d.k + '-' + f + '.mp4" poster="films/' + d.k + '-' + f + '.webp" controls muted playsinline preload="none" aria-label="' + (d.k === 'before' ? 'Before' : 'Direction ' + d.name) + ', recording, ' + (f === 'desk-dark' ? 'desktop, dark' : 'phone, light') + '"></video>' + caption(d) + '</figure>';
+      }).join('');
+    });
     function fill() {
       document.querySelectorAll('[data-screen]').forEach(function (box) {
         var s = box.getAttribute('data-screen');
         if (!box.children.length) {
           box.innerHTML = DIRS.map(function (d) {
-            return '<figure class="' + (d.k === 'before' ? 'before' : '') + '"><a data-d="' + d.k + '"><img loading="lazy" decoding="async" data-d="' + d.k + '"></a><figcaption><b>' + d.name + '</b>' + (d.ar ? ' <span class="ar" lang="ar" dir="rtl">' + d.ar + '</span>' : ' ' + d.sub) + '</figcaption></figure>';
+            return '<figure class="' + (d.k === 'before' ? 'before' : '') + '"><a data-d="' + d.k + '"><img loading="lazy" decoding="async" data-d="' + d.k + '"></a>' + caption(d) + '</figure>';
           }).join('');
         }
         box.querySelectorAll('img').forEach(function (img) {
