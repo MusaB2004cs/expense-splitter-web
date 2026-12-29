@@ -173,20 +173,22 @@
       const tf = ([x, y, r]) => `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) rotate(${r}deg)`;
       const frames = [{ offset: 0, transform: tf([0, 0, 0]), easing: IO }];
       const at = (t, p, easing = 'linear') => frames.push({ offset: Math.min(1, t / total), transform: tf(p), easing });
+      /* The stream is one animation over the whole pour, as the dallah is: two animations of one property on one
+         element can't run on the compositor, so a stream a cup made every pour wait for the main thread */
+      const L = STREAM * k, sx = (i) => ((g.x[i] - g.x[n - 1]) * k).toFixed(1);
+      const stream = [{ offset: 0, transform: `translate(${sx(0)}px, 0px) scaleY(0)`, opacity: 1 }];
+      const flow = (t, i, y, s) => stream.push({ offset: Math.min(1, t / total), transform: `translate(${sx(i)}px, ${y}px) scaleY(${s})`, opacity: 1 });
+      el.stream.style.left = `${((g.x[n - 1] / g.width) * 100).toFixed(3)}%`;
       motion.watch(total);
 
       let t = FIRST;
       for (let i = 0; i < n; i++) {
         at(t, pose(i));
         // the coffee falls, the cup fills to its level, the last of it drops in
-        const x = (g.x[i] - g.x[n - 1]) * k, L = STREAM * k;
-        el.stream.style.left = `${((g.x[n - 1] / g.width) * 100).toFixed(3)}%`;
-        anims.push(el.stream.animate([
-          { transform: `translateX(${x.toFixed(1)}px) scaleY(0)`, opacity: 1 },
-          { transform: `translateX(${x.toFixed(1)}px) scaleY(1)`, opacity: 1, offset: 0.3 },
-          { transform: `translateX(${x.toFixed(1)}px) scaleY(1)`, opacity: 1, offset: 0.72 },
-          { transform: `translate(${x.toFixed(1)}px, ${L.toFixed(1)}px) scaleY(0)`, opacity: 1 },
-        ], { duration: each, delay: t, easing: 'linear' }));
+        flow(t, i, 0, 0);
+        flow(t + each * 0.3, i, 0, 1);
+        flow(t + each * 0.72, i, 0, 1);
+        flow(t + each, i, L.toFixed(1), 0);
         rise(i, { duration: each * 0.72, delay: t + each * 0.2, easing: OUT, fill: 'backwards' });
         const amount = el.labels[i].querySelector('span');
         if (amount) anims.push(amount.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: t + each * 0.5, fill: 'backwards' }));
@@ -199,6 +201,8 @@
         }
       }
       at(total, [0, 0, 0]);
+      flow(total, n - 1, L.toFixed(1), 0);
+      anims.push(el.stream.animate(stream, { duration: total, easing: 'linear' }));
       anims.push(el.dallah.animate(frames, { duration: total, fill: 'none' }));
       timers.push(setTimeout(finish, total + 20));
     }
