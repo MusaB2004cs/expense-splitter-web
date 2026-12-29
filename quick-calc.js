@@ -913,9 +913,9 @@
 
   /* Load the font weights the results use, so typing never triggers a font download. --font starts with the page's
      own language, whose file holds the digits and the currency: that one now. The other language's (for a name typed
-     in it) comes when the calculator is first touched or focused, or 3 s after the intro has landed: a first visit
-     shouldn't fetch it before the page shows. One family at a time: asked for together, every file that has a digit
-     would come at once. */
+     in it) comes when the calculator is first touched or focused, or 4 s after the intro has landed: a first visit
+     shouldn't fetch it before the page shows, nor while the loom weaves (it ends about 3.7 s after the intro). One
+     family at a time: asked for together, every file that has a digit would come at once. */
   if (document.fonts && typeof document.fonts.load === 'function') {
     const load = (family) => ['400', '700'].forEach((weight) => document.fonts.load(`${weight} 16px ${family}`, money(0)).catch(() => {}));
     const [own, other] = getComputedStyle(root).fontFamily.split(',');
@@ -923,7 +923,7 @@
     if (other) {
       let done = false, timer = 0;
       const now = () => { if (done) return; done = true; clearTimeout(timer); load(other); };
-      const later = () => { timer = setTimeout(now, 3000); };
+      const later = () => { timer = setTimeout(now, 4000); };
       root.addEventListener('pointerdown', now, { once: true, passive: true });
       root.addEventListener('focusin', now, { once: true });
       if (document.documentElement.classList.contains('intro-settled')) later();
