@@ -662,8 +662,8 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
-      'motion.js?v=3e151f3a86', 'hero.js?v=48ab69c563', // small: the first screen's moment, the loom
-      'app.js?v=021af441c6',
+      'motion.js?v=8a70949ccb', 'hero.js?v=48ab69c563', // small: the first screen's moment, the loom
+      'app.js?v=c8a3603d48',
       'quick-calc-core.js?v=6902639a15', 'pour.js?v=7ec9c9e7be', 'quick-calc.js?v=80fae5bd88', // the calculator: its maths, its coffee, its form
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=2f00a31bfd', 'group-tools.js?v=7f91068ff3', 'hub.js?v=477998aee2' // they use app.js (and the last two the wheel)
     ];
@@ -693,7 +693,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=b5c9c2e5f8', 1], ['quick-calc.css?v=23f967efb9', 1], ['forgot-password.css?v=289617577e', 0], ['group-tools.css?v=756b9dabd6', 1], ['hub.css?v=bfc07f54a7', 1], ['scenes.css?v=36f5791e48', 1]].forEach(function (s) {
+    [['styles.css?v=b5c9c2e5f8', 1], ['quick-calc.css?v=23f967efb9', 1], ['forgot-password.css?v=6c51acafcc', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=7b77bd213f', 1], ['scenes.css?v=36f5791e48', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -708,7 +708,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=b5c9c2e5f8"><link rel="stylesheet" href="quick-calc.css?v=23f967efb9"><link rel="stylesheet" href="forgot-password.css?v=289617577e"><link rel="stylesheet" href="group-tools.css?v=756b9dabd6"><link rel="stylesheet" href="hub.css?v=bfc07f54a7"><link rel="stylesheet" href="scenes.css?v=36f5791e48"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=b5c9c2e5f8"><link rel="stylesheet" href="quick-calc.css?v=23f967efb9"><link rel="stylesheet" href="forgot-password.css?v=6c51acafcc"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=7b77bd213f"><link rel="stylesheet" href="scenes.css?v=36f5791e48"></noscript>
 </head>
 <body>
 

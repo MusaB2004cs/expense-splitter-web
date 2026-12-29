@@ -1838,7 +1838,7 @@ function renderYouTag(isYou) {
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---- A transfer: who to whom, and how much (the settlements tab, the lines under the score sheet, the dialog) ---- */
+/* ---- A transfer: who to whom, and how much (the settlements tab, the lines under the balances, the dialog) ---- */
 /** 'is-out' when you pay this transfer, 'is-in' when you receive it (colours the amount). */
 function transferTone(tr, me) {
   return sameId(tr.from, me) ? ' is-out' : sameId(tr.to, me) ? ' is-in' : '';
@@ -2548,7 +2548,7 @@ function balanceState(balance) {
   return cls === 'balance-positive' ? 'pos' : cls === 'balance-negative' ? 'owe' : 'zero';
 }
 
-/* Your balance across every group: the net on a gold rule, then what you're owed and what you owe. Groups whose
+/* Your balance across every group: the net, big, then what you're owed and what you owe. Groups whose
    balance didn't load (null) are left out; with none known there is no summary. */
 function renderBalanceSummary(groups, animate) {
   const known = groups.filter((g) => g.my_balance != null);
