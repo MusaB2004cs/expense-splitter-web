@@ -319,8 +319,9 @@
 .wheel-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; overflow: clip; }
 .wheel-disc { position: absolute; inset: 0; border-radius: 50%; }
 .wheel-disc > svg { display: block; width: 100%; height: 100%; }
-.wheel-back { fill: var(--surface); }
+.wheel-back { fill: var(--surface-2); } /* under the slices: what the others step back to */
 .wheel-slice { fill: var(--tone); stroke: var(--surface); stroke-width: var(--line); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wheel-edge { fill: none; stroke: var(--surface); stroke-width: var(--line); }
 .wheel-tick,
 .wheel-ring { fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linecap: round; }
 .wheel-hub { fill: var(--surface); stroke: var(--text); stroke-width: var(--line); }
@@ -353,9 +354,10 @@
 }
 .wheel-label.is-flipped > span { transform: translateY(-50%) rotate(180deg); text-align: left; }
 .wheel.is-crowded .wheel-label > span { left: 25%; font-size: max(var(--fs-xs), calc(var(--wheel) * 0.038)); }
-/* The result: the drawn slice keeps its colour, the others step back (the card under the wheel says the winner) */
-.wheel.has-result .wheel-slice:not(.is-picked),
-.wheel.has-result .wheel-label:not(.is-picked) { opacity: 0.32; animation: wheel-dim 360ms var(--ease-out) backwards; }
+/* The result: the drawn slice keeps its colour; the others step back into one quiet field, still divided by the
+   paper lines, their names still readable (the card under the wheel says the winner) */
+.wheel.has-result .wheel-slice:not(.is-picked) { opacity: 0; animation: wheel-dim 360ms var(--ease-out) backwards; }
+.wheel.has-result .wheel-label:not(.is-picked) { color: var(--text-muted); }
 @keyframes wheel-dim { from { opacity: 1; } }
 /* The pin: an ink drop pointing into the disc, cut out of it by a paper line */
 .wheel-pointer {

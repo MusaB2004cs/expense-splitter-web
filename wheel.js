@@ -188,6 +188,7 @@
     const step = 360 / Math.max(n, 1);
     let slices = '';
     let ticks = '';
+    let edges = '';
     if (n < 2) {
       slices = `<circle class="wheel-slice t${n ? 0 : 1}" r="${R}"/>`;
     } else {
@@ -197,6 +198,7 @@
         const [tx, ty] = xy(i * step, 98.5);
         slices += `<path class="wheel-slice t${toneOf(i, n)}${i === p.result ? ' is-picked' : ''}" d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z"/>`;
         ticks += `M${x0} ${y0}L${tx} ${ty}`; // a tick across the band at every border between two slices
+        edges += `M0 0L${x0} ${y0}`; // and the border itself, which stays when the slices step back
       }
     }
     const labels = items.map((label, i) => {
@@ -205,7 +207,7 @@
     }).join('');
     const line = 'vector-effect="non-scaling-stroke"'; // L's one line: 2px at any size
     return `<svg viewBox="-100 -100 200 200" width="200" height="200" focusable="false"><circle class="wheel-back" r="100"/>${slices}` +
-      `${ticks ? `<path class="wheel-tick" d="${ticks}" ${line}/>` : ''}<circle class="wheel-ring" r="98.5" ${line}/>` +
+      `${edges ? `<path class="wheel-edge" d="${edges}" ${line}/>` : ''}${ticks ? `<path class="wheel-tick" d="${ticks}" ${line}/>` : ''}<circle class="wheel-ring" r="98.5" ${line}/>` +
       `<circle class="wheel-hub" r="14" ${line}/><circle class="wheel-hub-dot" r="4"/></svg>${labels}`;
   }
 
