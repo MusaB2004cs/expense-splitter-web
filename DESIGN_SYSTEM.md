@@ -149,10 +149,11 @@ On the teal field, the letters of «قطّة» stand apart, ق on the right and 
 
 | Case | What happens |
 |---|---|
-| Skipped (tap anywhere, Esc, Enter, Space) | The layer fades in 200 ms. |
+| Skipped (tap or click anywhere, Esc, Enter, Space, Tab) | The layer fades in 200 ms. The click that follows a skipping tap is caught, so nothing under it is pressed; Tab goes on into the page. |
 | Reduced motion | The word, still, for 0.9 s, then a 320 ms fade. |
 | Same session again | No intro. |
-| No Web Animations, or the script fails | The page shows at once. |
+| No Web Animations, or the intro's animations fail | The page shows at once. |
+| The intro's script never runs | The first script in the page settles everything at 5.6 s (classes, layer, the `gatta:intro-settled` event), so the hero sum and the guest sign-in prompt still start. |
 | Anything hangs | The script ends it at 5.4 s, and the CSS hides the layer and takes it out of reach of every tap at 5.5 s whatever happens. The page under it has the same safety net, so it can never stay hidden or blocked. |
 
 The intro is in `index.html` itself (drawings, styles and a short script). It loads nothing.
@@ -186,7 +187,7 @@ The form is a paper card. The answer is typography: one big figure with the gold
 
 - **The pick is fair:** the winner is drawn first with `crypto.getRandomValues` (no modulo bias) and the spin only shows it. «لفّها مرة ثانية» and «استبعد هذا ولفّ» are both kept. Space or Enter spins; the result is announced (`aria-live`).
 - **Twelve colours** from the brand: deep teal, sand, coral, teal-black, mint, gold, rust, bone, sea, bronze, peach, khaki. Each slice has its own colour; a slice's neighbours are never of the same tier (deep, middle, light), the last and the first included. Words are paper on the deep tier and ink on the others: at least 5.4:1 in light, 5.0:1 in dark. Dark mode has its own twelve. `tests/wheel.test.js` checks the order.
-- **Frame:** a paper disc, slices separated by 2 px of paper, a 2 px ink ring with a tick at each slice border, a hub with a dot. **Pointer:** a pin at the top in ink. **Winner:** the other slices dim to 32 %; the card shows the name large with a rule in the winner's colour.
+- **Frame:** a paper disc, slices separated by 2 px of paper, a 2 px ink ring with a tick at each slice border, a hub with a dot. **Pointer:** a pin at the top in ink. **Winner:** the picked slice keeps its colour; the others step back to one neutral (`--surface-2`, under the disc), the borders stay as paper lines and their names turn to `--text-muted` (5.7:1 light, 7.2:1 dark); the card shows the name large with a rule in the winner's colour.
 - Labels are never upside down in either language. With reduced motion the result is shown at once.
 
 ## Signing in and the password reset

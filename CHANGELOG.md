@@ -31,6 +31,11 @@ Started from the tag `redesign-v2`. Eleven directions were prototyped (A to K, i
 **Fixed along the way**
 - The focus ring on the teal field was ink, about 2.2:1; it is gold there now.
 - If the page was scrolled during the hero sum, its shares flew in from the wrong place.
+- The tap that skipped the intro also pressed the button under it; now nothing under it is pressed, and Tab skips too.
+- If the intro's animations fail, the page shows at once; if its script never runs, the page settles at 5.6 s and the hero sum still starts.
+- The wheel's result: the slices that weren't picked turned muddy in dark mode and their names faded; now they step back to one neutral with readable names.
+- The small «ر.س» in the who-pays-whom lines was below 4.5:1 on coral and teal.
+- "How it works" on wide screens: the chart now stands beside the headline instead of alone under it.
 
 ## Round 2: publish-ready (tag `redesign-v2`)
 

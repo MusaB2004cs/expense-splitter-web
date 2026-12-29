@@ -1,5 +1,7 @@
 # Gatta · قطّة: creative concept
 
+> **Superseded.** This is round 1's proposal (B «سفرة القطّة», the table and the box). The site now follows direction L «الخلاصة» (round 3, tag `redesign-v3`): see [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [DECISIONS.md](DECISIONS.md). Kept as the record of how the redesign started.
+
 This is Phase 2 of the redesign: the proposal, written before any site code changed. Work is on branch `creative-redesign`.
 
 **Decision (18 Dec 2026): B «سفرة القطّة», with A's living box and C's Sadu details** (the recommendation in section 7).
