@@ -1,8 +1,55 @@
-# Reduction: what L took away
+# Reduction: what G + H took away
+
+## Round 4: from L to G + H «السدو والقهوة»
+
+The brief for round 4: replace L with G «السدو الحديث» and H's pour, and remove L's visuals that don't belong (K's moving letters on teal, C's bars, J's score sheet and cards, the parapets) unless an element genuinely fits G. This is everything that went, screen by screen, then across the site, and what stayed because it fits. L itself is kept whole at the tag and branch `backup-before-G`; to go back, see [RESTORE.md](RESTORE.md).
+
+### Screen by screen
+
+| Screen | Removed from L | What carries it now |
+|---|---|---|
+| Intro | K's eight letter pieces sliding together on the teal field, the dots and the shadda dropping in, the gold focus ring on the field | On the warp, a shuttle weaves «قطّة» in row by row, then the word flies to the header. Same safety net, same skip keys, same calm version |
+| Home, first screen | The teal field (`.home-top`, `--field`, `--on-field`, `--on-field-2`, `.on-field`), the hero sum (amounts running into one gold rule that breaks into pieces), the parapet along the field's lower edge | The loom on warm paper: four threads, one woven band (the pot, 380, in gold), four equal pieces (95 each, in teal). The faint warp behind it |
+| Home, how it works | C's bars settling on one gold line (`story.js`), the chart beside the headline | Typography: «كيف تشتغل قطّة؟» and three steps under 2 px rules, on the warp as it fades out |
+| Home, calculator | J's hand of cards above the form (`cards.js`, `Gatta.cards`, the «+N غيرهم» card), the gold rule under the headline, the score sheet in who-paid-what | H's pour under the answer: a dallah fills one finjan a person, all to the same level, «صبّ مرة ثانية» pours again. One row a person with a thread as long as the balance |
+| Sign in | The parapet along the edge of the card's head | One 2 px line between the head and the form; the title in the display face |
+| Dashboard | The gold rule under the net figure | The figure alone; the line under it says which way it goes, in teal or coral |
+| A group | The teal field at the top with the back link on it; the score sheet: two columns with a line down the middle, «لهم» and «عليهم» each totalled under a double gold rule | The warp at the top, fading under the name; two short lists with a thread a person, teal (gets back) or coral (owes), who pays whom under them |
+| Settle-up dialog | The gold rule | The transfer large on a quiet panel |
+| Settled group | L's «خالصين»: one thread a member coming in, woven into a band that divides into equal parts | The band's pieces close up into one whole Sadu band, then the empty finjans on them shake once together |
+| Personal tools | The budget card's gold rule | The total alone |
+| Wheel | L's paper disc with a tick at each slice border, the pin pointer, L's twelve colours (sand, mint, rust, bronze, khaki…) | A woven rim (madder red, cream weft), a clean hub with a teal dot, a wedge pointer, twelve Sadu colours |
+| Empty states, lost page, 404 | The gold rule under «404»; Alexandria at weight 100 | «0» and «404» in Reem Kufi 400, on their own |
+| Money totals | The double gold rule over a sum | One 2 px ink rule |
+
+### Across the site
+
+- **The teal field** is gone everywhere: the first screen, the top of a group, the focus ring that turned gold on it. Teal is now only what you press, shares and money coming back.
+- **Gold** is no longer a rule under figures (six were removed: dashboard, calculator headline, settle card, lost page, budget card, money totals). It is the dallah's line, the coffee and a pot's total.
+- **Motifs**: the parapet (both homes), the bars, the score sheet and the cards are gone. G's warp, loom and Sadu band and H's dallah and finjans replace them, one home each.
+- **Motion**: the letters' join, the sum's run, the bars settling and the cards' deal are gone. The three moments are now the weave (≈ 2.2 s), the loom (≈ 3.3 s) and the pour (≈ 3.5 s); everything else stays under 600 ms a part.
+- **Typefaces**: the one place round 4 added weight. Alexandria (one family, 2 files, 69 KB) became Zain for every word and Reem Kufi for big headings (6 files, 144 KB in all). An Arabic page loads the three Arabic files, 83 KB, and a Latin file only when there is Latin text on it. The brief allows two faces; Lighthouse is measured with them.
+- **Tokens**: 3 removed (`--field`, `--on-field`, `--on-field-2`), 11 added (`--warp`, `--cols`, `--coffee`, `--thread-1`, `--thread-2`, `--thread-3`, `--sadu-red`, `--sadu-ink`, `--sadu-cream`, `--tick`, `--font-display`). Nearly every colour value changed (warmer paper, charcoal text), corners went from 8 and 12 px to 4 and 8, the page from 1120 to 1200 px, the type scale one step up for Zain.
+- **Code**: `story.js` and `cards.js` deleted; `pour.js` added; `hero.js` rewritten from the sum to the loom; the dead `is-away` toggles in `hub.js` removed. The site's own code: 19 files, 604 KB before compression, to 18 files, 612 KB: the pour is the one new piece.
+- **Drawings** in `index.html`: the intro's eight letter pieces are gone. New: the dallah. The Sadu tile became a pattern (`#g-sadu`) the band is cut from; the finjan is unchanged.
+- **Words**: «غيرهم» (the cards' «+N») and the two score-sheet words nothing used any more («المجموع», «ولا أحد.») removed in both languages; «صبّ مرة ثانية» added; the hero's headline and the title of "how it works" rewritten.
+- **Tests**: none removed. Three changed because what they checked changed: the font tests (Zain per language, and "two typefaces at most"), the contrast pairs (the teal field's pairs gone; the dallah's gold and the two balance threads added as marks), and `tests/story.test.js`, which now reads the loom's dinner from `hero.js`. 82 tests before, 82 now, all passing.
+
+### What stayed from L, because it fits G
+
+- The roles of the colours (teal, coral, red for errors only, warm paper), the calm signed-in screens, one teal button a screen.
+- One 2 px line for everything drawn (now with round caps, so the dallah and the threads match), one motif a screen, three signature moments, 600 ms for the rest.
+- The finjan beside a member who is square (it was H's already), and the Sadu band as the picture of «خالصين» (G's).
+- Typography instead of pictures for nothing here, not found and not loaded; the running 2 px loader.
+- The intro's safety net and skip keys, `motion.js`, the flat version for weak phones, the calm version for reduced motion.
+- The wheel's fair pick, both buttons, the keyboard, the rule that neighbouring slices are never of the same tier.
+- The wordmark and the app mark, unchanged, as the brief asks.
+
+## Round 3: what L took away from v2
 
 Round 3's rule was "less, but better": one motif a screen besides the type, three signature moments, and when a screen feels busy, remove instead of adding. This is everything direction L removed from redesign-v2 (the tag `redesign-v2`, and the round-3 prototypes after it), screen by screen, then across the site. To get any of it back, see [RESTORE.md](RESTORE.md).
 
-## Screen by screen
+### Screen by screen
 
 | Screen | Removed | What carries it now |
 |---|---|---|
@@ -24,7 +71,7 @@ Round 3's rule was "less, but better": one motif a screen besides the type, thre
 | Error state | A Sadu band that snapped | Words and «جرّب مرة ثانية» |
 | Loading | The Sadu band being woven | A 2 px line that runs (still with reduced motion) |
 
-## Across the site
+### Across the site
 
 - **Sound**: the welcome sound, its files and all audio code (removed at the start of round 3, `2c5b1f4`). L checked again: no audio file, no `Audio`, no `AudioContext`, no `<audio>`.
 - **Typefaces**: from three families in 16 files (Baloo Bhaijaan 2 for titles plus a 4 KB subset for the hero, Tajawal in 4 weights × 2 scripts, IBM Plex Sans Arabic digits in 4 weights), 148 KB, to one, Alexandria, in 2 files, 69 KB.

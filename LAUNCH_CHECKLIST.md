@@ -62,11 +62,11 @@ curl.exe -s -o NUL -D - https://your-domain.com/nothing-here
 | Cache: the page | `Cache-Control: no-cache` |
 | Cache: files with `?v=` | `Cache-Control: public, max-age=31536000, immutable` |
 | Security headers (on all three) | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `Permissions-Policy: camera=(), …` |
-| A wrong address | `404 Not Found`, and in a browser the empty table with «القطّة فاضية…» |
+| A wrong address | `404 Not Found`, and in a browser a large «404» with «القطّة فاضية…» |
 
 Something else? See "If it doesn't" in [DEPLOY.md](DEPLOY.md).
 
-- [ ] **Speed (optional, 2 minutes):** open https://pagespeed.web.dev, paste your address, and read *Mobile*. It plays the intro every time, as a first visit. Expect a performance score of 90 or more; it varies from run to run, so run it twice before worrying. One layout shift of about 0.06 may be listed inside the intro: that's the intro's own font arriving from Google, and nothing on screen moves (DECISIONS.md, self-review). The measurements on this laptop are in [concept/qa/lighthouse.md](concept/qa/lighthouse.md).
+- [ ] **Speed (optional, 2 minutes):** open https://pagespeed.web.dev, paste your address, and read *Mobile*. It plays the intro every time, as a first visit. Expect a performance score of 90 or more; it varies from run to run, so run it twice before worrying. The measurements on this laptop, with the charger in, are in [DECISIONS.md](DECISIONS.md) (round 4, the numbers).
 
 ## 6. Mail test
 
@@ -82,13 +82,13 @@ Open the live address in a private tab.
 - [ ] **First visit:** the intro plays, then the home page, with nothing jumping.
 - [ ] **Turn the phone sideways:** nothing sits under the notch or the rounded corners.
 - [ ] **Scroll the home page down and back up:** as the browser's address bar hides and comes back, nothing jumps and no gap opens at the bottom. A tap on a button shows no grey box.
-- [ ] **Calculator:** tap the amount. The number keypad opens and the page doesn't zoom in. Split a bill, then try «حصص مختلفة» and the «مين دفع كم» tab.
+- [ ] **Calculator:** tap the amount. The number keypad opens and the page doesn't zoom in. Split a bill: the dallah pours a finjan for each person, all to the same level; tap «صبّ مرة ثانية» to pour again. Then try «حصص مختلفة» and the «مين دفع كم» tab.
 - [ ] **«فكّنا من الحيرة»:** add three suggestions with the keyboard's Enter key, spin, then «استبعد هذا ولفّ».
 - [ ] **Create an account** with a real email → «قروب جديد» → add an expense → «الأرصدة» → «مين يحوّل لمين» → record a transfer.
 - [ ] **Back:** from a group, the phone's back gesture returns to «قروباتي» at once.
 - [ ] **Log out, then log in** again.
 - [ ] **Dark and English:** the moon button, then «EN». Every word changes, and the page mirrors.
-- [ ] **Less motion:** iPhone: Settings → Accessibility → Motion → Reduce Motion; Android: Settings → Accessibility → Remove animations. Reload: no spinning wheel (the result just fades in), and a short, calm intro.
+- [ ] **Less motion:** iPhone: Settings → Accessibility → Motion → Reduce Motion; Android: Settings → Accessibility → Remove animations. Reload: a short, calm intro, the coffee cups already full, and no spinning wheel (the result just appears).
 - [ ] **Share:** send the link to yourself on WhatsApp. The preview shows the image and «قطّة | Gatta — قسّم المصاريف مع شلّتك».
 - [ ] **Home screen:** iPhone: Share → Add to Home Screen; Android: ⋮ → Install app. The «ق» icon and the name «قطّة»; it opens without the browser's bar.
 - [ ] **No signal:** turn on airplane mode and add an expense. A short Arabic message appears («ما قدرنا نوصل للسيرفر…»), never a raw error.
