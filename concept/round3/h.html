@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dir="h" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>قطّة · اتجاه ح: القهوة</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>
+  /* Before anything is drawn: the theme (?theme=, then the prototypes' saved choice, then the system), and whether
+     the intro plays (once a session; ?intro=1 plays it again, ?intro=0 never). */
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search), t = q.get('theme'), seen = null;
+    try { t = t || localStorage.getItem('r3-theme'); seen = sessionStorage.getItem('r3-intro-' + r.dataset.dir); } catch (e) {}
+    r.dataset.theme = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    r.dataset.view = /^#(group|settled|wheel)$/.test(location.hash) ? location.hash.slice(1) : 'home';
+    if (q.get('intro') === '1' || (!seen && q.get('intro') !== '0')) r.classList.add('intro-on');
+  })();
+</script>
+<link rel="preload" href="fonts/aref-ruqaa-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mada-var-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mada-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="h/h.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="word" viewBox="30 -860 1706 872"><path d="M352-181l51 75q-20 24-58 43q-39 20-104 20q-100 0-152-50q-52-49-52-132q0-65 28-107q28-41 78-68q50-27 116-47l95-29v150l-85 24q-42 12-57 27q-16 16-16 39q0 22 17 32q17 11 46 11q28 0 53-12q24-12 24-30l-9 64v-315q0-63 85-63q23 0 44 3q21 3 31 6v309q0 34 13 47q13 13 30 13h17v171h-24q-70 0-117-44q-48-43-54-137zM547 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM223-619q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM397-620q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM891-532q-45 0-68-30q-24-30-24-78q0-39 14-60q14-21 44-21q11 0 18 2q6 2 13 7q-3 16-4 28q-2 13-2 32q0 23 7 33q6 10 16 10q9 0 14-6q5-6 4-18l-2-58q8-4 20-7q11-2 24-2q17 0 27 3l6 51q2 10 6 16q4 6 13 6q13 0 17-9q4-9 4-27q0-21-5-42q-5-20-10-34q5-4 16-8q10-3 22-3q32 0 46 26q14 27 14 71q0 50-24 77q-25 27-65 26q-31-1-49-16q-18-14-22-38l6 6q0 24-18 43q-19 20-58 20zM1263 0q-57 0-96-22q-39-22-58-62q-20-39-21-91l87-68q0 30 15 45q14 16 35 21q20 6 38 6h4v171zM1267 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM863-160q87 0 127-18q40-18 40-49q0-31-23-50q-23-19-61-19q-22 0-46 7q-25 8-48 26q-24 18-45 47q-21 29-37 73l-182 9l45-100l95-56q34-82 94-124q59-42 143-42q58 0 108 26q50 26 81 77q31 51 31 126q0 112-83 169q-83 58-275 58q-38 0-74 0q-37 0-73 0q-37 0-74 0q-37 0-75 0v-171h141l60 11q31 0 64 0q33 0 67 0zM619-89l-14-581q11-2 33-5q21-3 43-3q41 0 64 18q23 18 22 53l-6 490zM1308 0h-57v-171h79q57 0 108-7q51-7 85-16q34-9 40-14q3-17 5-40q1-23 1-47l25 51q-22 7-45 9q-24 2-47 2q-91 0-148-43q-57-42-57-135q0-64 30-112q29-47 76-73q47-26 100-26q79 0 128 43q49 44 72 117q23 74 23 165q0 100-23 155q-24 55-71 78q-64 33-150 48q-86 16-174 16zM1517-374q14 0 29-1q14-1 28-4q-7-49-27-75q-20-26-51-26q-25 0-42 18q-18 18-18 42q0 25 22 35q22 11 59 11zM1416-696q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM1590-697q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="cup" viewBox="-30 -2 60 40"><path class="h-cup-line" d="M-28 0H28C27 20 19 34 10 36H-10C-19 34 -27 20 -28 0Z"/></symbol>
+</svg>
+
+<!-- The intro: the dallah draws itself in one gold line, then takes its place on the page -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="h-bg"></div>
+  <div class="h-stage">
+    <svg class="h-dallah-big" viewBox="-6 36 200 226" focusable="false">
+      <g class="h-line">
+        <path pathLength="1" d="M62 248C40 236 38 214 52 196C64 180 84 170 88 156C90 146 82 132 76 118C72 108 72 100 74 96H136C138 100 138 108 134 118C128 132 120 146 122 156C126 170 146 180 158 196C172 214 170 236 148 248Z"/>
+        <path pathLength="1" d="M56 200C32 184 18 150 4 102L13 104C26 140 42 166 70 176"/>
+        <path pathLength="1" d="M136 110C178 110 190 156 160 190"/>
+        <path pathLength="1" d="M80 96C84 78 126 78 130 96M105 81V60M105 44L111 52L105 60L99 52Z"/>
+        <path pathLength="1" d="M86 160H124M72 256H138"/>
+      </g>
+    </svg>
+    <svg class="h-word" viewBox="0 0 1706 872" focusable="false"><use href="#word"/></svg>
+  </div>
+  <button class="intro-skip" type="button" tabindex="-1">تخطّي</button>
+</div>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="قطّة، الرئيسية"><svg viewBox="0 0 1706 872" focusable="false" aria-hidden="true"><use href="#word"/></svg></a>
+  <nav class="top-nav" aria-label="الحساب والإعدادات">
+    <button class="icon-btn" type="button" data-kit-theme aria-pressed="false" aria-label="الوضع الداكن"><svg class="i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+    <a class="top-link" href="#home" lang="en">EN</a>
+    <a class="top-link is-strong" href="#home">دخول</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Home -->
+  <div data-view="home">
+    <section class="hero" aria-labelledby="h-h1">
+      <div class="hero-words">
+        <h1 class="display" id="h-h1">نصبّها لكم بالتساوي.</h1>
+        <p class="lede">قطّة تجمع اللي دفعتوه، وتقسمه بينكم بالعدل، فنجال فنجال.</p>
+        <div class="ctas">
+          <a class="btn btn-teal" href="#group">احسبوها الحين</a>
+          <a class="link" href="#how">كيف تشتغل؟</a>
+        </div>
+      </div>
+
+      <figure class="pour" id="pour">
+        <figcaption class="sr">ريم دفعت 240 ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380 في الدلّة، وتنصبّ على أربعة فناجيل بالتساوي: 95 ر.س لكل واحد.</figcaption>
+        <div class="pour-stage" aria-hidden="true">
+          <svg class="scene" viewBox="0 0 640 300" focusable="false">
+            <path class="ground" d="M0 270H640"/>
+            <g class="cups">
+              <g class="cup" transform="translate(420 234)"><path class="coffee" d="M-25 7H25C23 21 17 31 9 32.5H-9C-17 31 -23 21 -25 7Z"/><use href="#cup" x="-30" y="-2" width="60" height="40"/></g>
+              <g class="cup" transform="translate(320 234)"><path class="coffee" d="M-25 7H25C23 21 17 31 9 32.5H-9C-17 31 -23 21 -25 7Z"/><use href="#cup" x="-30" y="-2" width="60" height="40"/></g>
+              <g class="cup" transform="translate(220 234)"><path class="coffee" d="M-25 7H25C23 21 17 31 9 32.5H-9C-17 31 -23 21 -25 7Z"/><use href="#cup" x="-30" y="-2" width="60" height="40"/></g>
+              <g class="cup" transform="translate(120 234)"><path class="coffee" d="M-25 7H25C23 21 17 31 9 32.5H-9C-17 31 -23 21 -25 7Z"/><use href="#cup" x="-30" y="-2" width="60" height="40"/></g>
+            </g>
+            <path class="stream" d="M0 0V90"/>
+            <g class="dallah" id="dallah">
+              <g class="h-line">
+                <path d="M62 248C40 236 38 214 52 196C64 180 84 170 88 156C90 146 82 132 76 118C72 108 72 100 74 96H136C138 100 138 108 134 118C128 132 120 146 122 156C126 170 146 180 158 196C172 214 170 236 148 248Z"/>
+                <path d="M56 200C32 184 18 150 4 102L13 104C26 140 42 166 70 176"/>
+                <path d="M136 110C178 110 190 156 160 190"/>
+                <path d="M80 96C84 78 126 78 130 96M105 81V60M105 44L111 52L105 60L99 52Z"/>
+                <path d="M86 160H124M72 256H138"/>
+              </g>
+            </g>
+          </svg>
+          <span class="pot num" style="--x:88.3%"><span class="pot-n">380</span> ر.س</span>
+          <span class="who" style="--x:65.6%"><b>ريم</b><span class="nums"><span class="paid num">240</span><span class="share num">95</span></span></span>
+          <span class="who" style="--x:50%"><b>نواف</b><span class="nums"><span class="paid num">80</span><span class="share num">95</span></span></span>
+          <span class="who" style="--x:34.4%"><b>سارة</b><span class="nums"><span class="paid num">60</span><span class="share num">95</span></span></span>
+          <span class="who" style="--x:18.8%"><b>فهد</b><span class="nums"><span class="paid num">0</span><span class="share num">95</span></span></span>
+        </div>
+        <p class="pour-note" aria-hidden="true"><span class="note-a">دفعوا <span class="num">380</span> ر.س بينهم</span><span class="note-b"><span class="num">380</span> على <span class="num">4</span>: <span class="num">95</span> ر.س لكل واحد</span></p>
+      </figure>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 class="h2" id="how-title">كيف تشتغل؟</h2>
+      <ol class="steps">
+        <li><p class="step-w">سجّلوا</p><p class="step-t">كل واحد يكتب اللي دفعه: <span class="nb"><span class="num">380</span>&nbsp;ر.س</span> بينكم.</p></li>
+        <li><p class="step-w">نصبّها</p><p class="step-t">على عددكم بالتساوي: <span class="nb"><span class="num">95</span>&nbsp;ر.س</span> لكل واحد.</p></li>
+        <li><p class="step-w">حوّلوا</p><p class="step-t">ثلاث تحويلات بس، كلها لريم. وبعدها؟ خالصين.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- A group: balances (and the same group, settled) -->
+  <section class="group" data-view="group" hidden aria-labelledby="g-title">
+    <a class="back" href="#home"><svg aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span>قروباتي</span></a>
+    <h1 class="h1" id="g-title">كشتة الثمامة</h1>
+    <p class="g-meta"><span class="num">5</span> أعضاء · <span class="num">3</span> مصاريف · <span class="nb"><span class="num">380.00</span>&nbsp;ر.س</span></p>
+
+    <div class="you" id="you" aria-live="polite">
+      <div class="you-owe">
+        <p class="you-label">عليك</p>
+        <p class="you-amount"><span class="num">76.00</span><span class="cur">ر.س</span></p>
+        <p class="you-to">تحوّلها لريم الحربي.</p>
+        <button class="btn btn-teal" type="button">سجّل التحويل</button>
+      </div>
+      <div class="you-done" hidden>
+        <!-- the guest's shake of the empty cup: «بس، الله يعطيك العافية» -->
+        <svg class="done-cup" viewBox="-34 -6 68 48" aria-hidden="true" focusable="false"><g class="done-cup-g"><path class="h-cup-line" d="M-28 0H28C27 20 19 34 10 36H-10C-19 34 -27 20 -28 0Z"/></g></svg>
+        <p class="you-word">خالصين.</p>
+        <p class="you-to">كل واحد دفع اللي عليه.</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="أقسام القروب">
+      <a href="#group">الأعضاء</a><a href="#group">المصاريف</a><a href="#group" aria-current="page">الأرصدة</a><a href="#group">مين يحوّل لمين</a><a href="#wheel">فكّنا من الحيرة</a><a href="#group">مين بيجيب وش؟</a>
+    </nav>
+    <h2 class="sr">الأرصدة</h2>
+    <ul class="rows" id="balances"></ul>
+  </section>
+
+  <!-- The wheel -->
+  <section class="tool" data-view="wheel" hidden aria-labelledby="w-title">
+    <header class="tool-head">
+      <h1 class="h1" id="w-title">فكّنا من الحيرة</h1>
+      <p class="lede">اكتبوا الاقتراحات، والعجلة تختار.</p>
+    </header>
+    <div class="modes" role="tablist" aria-label="طريقة الاختيار">
+      <button type="button" role="tab" aria-selected="true" id="m-wheel" aria-controls="m-panel">العجلة</button>
+      <button type="button" role="tab" aria-selected="false" id="m-vote" aria-controls="m-panel" tabindex="-1">التصويت</button>
+    </div>
+    <div id="m-panel" role="tabpanel" aria-labelledby="m-wheel"><div id="wheel-tool"></div></div>
+  </section>
+</main>
+
+<nav class="proto-nav" aria-label="شاشات النموذج">
+  <span class="proto-tag">نموذج ح</span>
+  <a href="#home">الرئيسية</a><a href="#group">القروب</a><a href="#settled">خالصين</a><a href="#wheel">العجلة</a><a href="index.html">المقارنة</a>
+</nav>
+
+<script src="kit/kit.js"></script>
+<script src="kit/wheel.js"></script>
+<script src="h/h.js"></script>
+</body>
+</html>

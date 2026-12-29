@@ -1,0 +1,303 @@
+/* Direction J, «البطاقات» (cards): the clarity of a banking app, the warmth of a Baloot evening. Each one is a card:
+   what they paid goes face down into one pile, the pot, and the pile is dealt out again as a hand of equal cards.
+   The group's balances are kept like a Baloot score sheet, a line down the middle, «لهم» on one side and «عليهم» on
+   the other; your own card turns over when you are square. White cards, a black card back with a gold frame, teal
+   for the shares. Readex Pro for the words, Manrope for the numbers (tabular). */
+
+@font-face { font-family: "Readex Pro"; font-weight: 160 700; font-display: swap; src: url(../fonts/readex-pro-var-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Manrope"; font-weight: 400 800; font-display: swap; src: url(../fonts/manrope-var-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* The wheel's twelve slices: teal, gold and the colours of a deck of cards, inks and pastels in turn (checked: every
+   label 4.7:1 or more, also under the veil after a spin; neighbours apart for 2 to 12 slices, with colour blindness too) */
+:root { --w0: #0B6E5F; --w0t: #FFFFFF; --w1: #F0B84B; --w1t: #17140F; --w2: #6A2E5E; --w2t: #FFFFFF; --w3: #A3D2F0; --w3t: #17140F; --w4: #B2432A; --w4t: #FFFFFF; --w5: #AEE2CB; --w5t: #17140F; --w6: #22355E; --w6t: #FFFFFF; --w7: #F7B38E; --w7t: #17140F; --w8: #373B40; --w8t: #FFFFFF; --w9: #D8C5EF; --w9t: #17140F; --w10: #7A2440; --w10t: #FFFFFF; --w11: #E9DDC3; --w11t: #17140F; }
+[data-theme="dark"] { --w0: #14806F; --w0t: #FFFFFF; --w1: #E0AA42; --w1t: #121010; --w2: #7E3A70; --w2t: #FFFFFF; --w3: #8DBDDC; --w3t: #121010; --w4: #BF4E33; --w4t: #FFFFFF; --w5: #96CDB5; --w5t: #121010; --w6: #33497A; --w6t: #FFFFFF; --w7: #E5A17D; --w7t: #121010; --w8: #3D4146; --w8t: #FFFFFF; --w9: #BFADD8; --w9t: #121010; --w10: #8E3050; --w10t: #FFFFFF; --w11: #D3C7AD; --w11t: #121010; }
+
+:root {
+  --bg: #F6F3EC;            /* the table */
+  --bg-2: #ECE6DA;
+  --ink: #1B1814;           /* 16.0:1 */
+  --ink-2: #5E574C;         /* 6.4:1 */
+  --ink-3: #9A9182;         /* field borders only */
+  --line: #DDD5C6;
+  --card: #FFFFFF;
+  --card-line: rgba(27, 24, 20, 0.11);
+  --shadow: rgba(40, 30, 15, 0.22);
+  --back: #1D1A16;          /* the card back: black, a gold frame */
+  --frame: #C9A04E;
+  --on-back: #F6F0E4;
+  --gold-on-back: #F2CB76;  /* 10.9:1 on the back */
+  --share: #0B6E5F;         /* a share card */
+  --on-share: #FBF6EC;      /* 5.7:1 */
+  --gold-on-share: #F6D28A; /* large numbers only: 4.3:1 */
+  --teal: #0B6E5F;          /* 5.6:1 */
+  --owe: #A33A26;           /* 6.6:1 on a card */
+  --word: #0B6E5F;
+  --on-teal: #FBF6EC;
+  --focus: #1B1814;
+  --font: "Readex Pro", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: "Manrope", "Readex Pro", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --pad: clamp(20px, 5vw, 56px);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #121110;
+  --bg-2: #1D1B18;
+  --ink: #F3EFE7;           /* 17.2:1 */
+  --ink-2: #B8AF9F;         /* 8.7:1 */
+  --ink-3: #6E665B;
+  --line: #2E2A25;
+  --card: #1F1D1A;
+  --card-line: rgba(255, 255, 255, 0.09);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --back: #2A2622;
+  --frame: #D9B465;
+  --on-back: #F3EFE7;
+  --gold-on-back: #F2CB76;
+  --share: #13675A;
+  --on-share: #FBF6EC;
+  --gold-on-share: #F6D28A; /* 4.7:1 */
+  --teal: #3FC7B0;          /* 9.6:1 */
+  --owe: #F2937A;           /* 7.4:1 on a card */
+  --word: #44D1BA;
+  --on-teal: #0E1A17;
+  --focus: #F3EFE7;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.75 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+/* ---------- Type: Readex Pro, Manrope for every number ---------- */
+.display { font-weight: 600; font-size: clamp(2.5rem, 1.25rem + 4.6vw, 4.5rem); line-height: 1.35; text-wrap: balance; }
+.display .w { display: inline-block; }
+.h1 { font-weight: 600; font-size: clamp(2.2rem, 1.6rem + 2.8vw, 3.7rem); line-height: 1.3; }
+.h2 { font-weight: 600; font-size: clamp(1.9rem, 1.45rem + 1.9vw, 2.9rem); line-height: 1.3; }
+.lede { font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem); line-height: 1.8; color: var(--ink-2); text-wrap: pretty; }
+
+/* ---------- Buttons: rounded like a card ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 28px;
+  border: 0; border-radius: 14px; font: 600 17px/1 var(--font); text-decoration: none; white-space: nowrap;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-teal { background: var(--teal); color: var(--on-teal); }
+.btn-teal:hover { background: #095C4F; }
+[data-theme="dark"] .btn-teal:hover { background: #69D6C3; }
+.btn-line { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn-line:hover { background: var(--bg-2); }
+.btn[aria-disabled="true"], .btn:disabled { background: var(--bg-2); color: var(--ink-2); box-shadow: none; cursor: not-allowed; }
+.link { display: inline-flex; align-items: center; min-height: 54px; padding: 0 4px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+
+/* ---------- Header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; height: 66px; max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--word); }
+.brand svg { height: 30px; width: auto; fill: currentColor; }
+.top-nav { display: flex; align-items: center; gap: 2px; }
+.top-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-2); font-size: 15px; text-decoration: none; border-radius: 10px; }
+.top-link:hover { color: var(--ink); }
+.top-link.is-strong { color: var(--ink); font-weight: 600; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--ink-2); }
+.icon-btn:hover { color: var(--ink); background: var(--bg-2); }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn .i-sun, [data-theme="dark"] .icon-btn .i-moon { display: none; }
+[data-theme="dark"] .icon-btn .i-sun { display: block; }
+
+/* ---------- Home: the words, and the table with its cards ---------- */
+.hero { display: grid; align-content: center; gap: clamp(22px, 3.6vh, 40px); max-width: 1240px; min-height: calc(100svh - 66px); margin: 0 auto; padding: clamp(8px, 2vh, 28px) var(--pad) clamp(40px, 7vh, 80px); }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; column-gap: 48px; row-gap: 26px; }
+  .hero .display { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero-foot { grid-column: 1; grid-row: 2; align-self: start; }
+  .table { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+.hero-foot { display: grid; gap: 16px; justify-items: start; }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+
+/* The cards. One size for all; where each lies in the hand is worked out from its place, --k (1.5 on the right, -1.5
+   on the left): the hand is the resting state, so without scripts the cards are simply dealt. */
+.table { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.deck { --cw: clamp(86px, 23.5vw, 170px); --ch: calc(var(--cw) * 1.4); --sp: 0.76; position: relative; width: 100%; height: calc(var(--ch) * 1.22); perspective: 1400px; }
+@media (max-width: 599px) { .deck { --cw: clamp(86px, 26vw, 120px); --sp: 0.64; } }
+.card {
+  position: absolute; left: calc(50% - var(--cw) / 2); top: 2px; width: var(--cw); height: var(--ch);
+  transform-style: preserve-3d;
+  transform: translate(calc(var(--k) * var(--sp) * var(--cw)), calc(var(--k) * var(--k) * 0.05 * var(--ch))) rotate(calc(var(--k) * 7.5deg));
+}
+.side { position: absolute; inset: 0; border-radius: calc(var(--cw) * 0.1); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.front { background: var(--card); box-shadow: 0 0 0 1px var(--card-line), 0 12px 26px -16px var(--shadow); }
+.rev { background: var(--back); transform: rotateY(180deg); box-shadow: 0 12px 26px -16px var(--shadow); }
+.rev::before, .j-back::before, .you-back::before { content: ""; position: absolute; inset: 7%; border: 1.5px solid var(--frame); border-radius: calc(var(--cw, 200px) * 0.055); }
+.face { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr; justify-items: start; padding: 11% 12% 9%; }
+.f-share { background: var(--share); color: var(--on-share); opacity: 0; }
+.who { font-weight: 600; font-size: max(12px, calc(var(--cw) * 0.115)); line-height: 1.35; }
+.what { font-size: max(12px, calc(var(--cw) * 0.08)); line-height: 1.4; color: var(--ink-2); }
+.f-share .what { color: var(--on-share); }
+.amt { align-self: end; font-weight: 800; font-size: calc(var(--cw) * 0.34); line-height: 1; letter-spacing: -0.02em; }
+.f-share .amt { color: var(--gold-on-share); }
+.table.is-dealt .f-paid { opacity: 0; }
+.table.is-dealt .f-share { opacity: 1; }
+.table.is-waiting .deck { opacity: 0; }
+.table-note { display: grid; justify-items: center; font-weight: 600; font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.3rem); text-align: center; }
+.table-note > span { grid-area: 1 / 1; transition: opacity 260ms ease; }
+.note-a { opacity: 0; }
+.note-b { color: var(--teal); }
+.table.is-pooling .note-a { opacity: 1; }
+.table.is-pooling .note-b { opacity: 0; }
+
+/* How it works */
+.how { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 10vw, 128px) var(--pad) clamp(80px, 12vw, 150px); }
+.steps { list-style: none; display: grid; gap: 14px; margin: clamp(22px, 4vw, 40px) 0 0; padding: 0; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.steps li { position: relative; padding: 22px 24px 24px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--card-line); }
+.step-n { position: absolute; inset-inline-end: 22px; top: 18px; font-weight: 800; font-size: 15px; color: var(--ink-2); }
+.step-w { font-weight: 600; font-size: clamp(1.7rem, 1.35rem + 1.5vw, 2.4rem); line-height: 1.35; }
+.step-t { margin-top: 6px; color: var(--ink-2); }
+
+/* ---------- The intro: one card dealt, turned over: its face is the name ---------- */
+.j-bg { position: absolute; inset: 0; background: var(--bg); }
+.j-deal { --cw: min(50vw, 230px); position: absolute; left: 50%; top: 50%; width: var(--cw); aspect-ratio: 5 / 7; translate: -50% -50%; will-change: transform; }
+.j-cardwrap { position: absolute; inset: 0; perspective: 1200px; }
+.j-flip { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.j-side { position: absolute; inset: 0; border-radius: calc(var(--cw) * 0.1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.j-front { background: var(--card); box-shadow: 0 0 0 1px var(--card-line), 0 30px 60px -34px var(--shadow); }
+.j-back { background: var(--back); transform: rotateY(180deg); box-shadow: 0 30px 60px -34px var(--shadow); }
+.j-word { position: absolute; left: 14%; top: 50%; width: 72%; height: auto; translate: 0 -50%; fill: var(--word); will-change: transform, opacity; }
+@media (prefers-reduced-motion: no-preference) {
+  html.intro-on .j-deal { transform: translate(30vw, 70vh) rotate(-18deg); }
+  html.intro-on .j-flip { transform: rotateY(180deg); }
+  html.intro-on .j-word { opacity: 0; }
+}
+.intro-skip { color: var(--ink-2); }
+html.intro-skipping .intro { opacity: 0; transition: opacity 200ms ease; }
+html.intro-playing .top, html.intro-playing .display .w, html.intro-playing .hero-foot, html.intro-playing .table { opacity: 0; }
+.rise-in { animation: j-rise 760ms var(--ease) both; }
+.fade-in { animation: j-fade 500ms ease both; }
+@keyframes j-rise { from { opacity: 0; transform: translateY(0.4em); } }
+@keyframes j-fade { from { opacity: 0; } }
+
+/* ---------- A group: your card, then the score sheet ---------- */
+.group { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad) 88px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-2); font-size: 15px; text-decoration: none; border-radius: 10px; }
+.back svg { width: 18px; height: 18px; }
+.back:hover { color: var(--ink); }
+.g-meta { color: var(--ink-2); font-size: 15px; }
+.you { margin-top: clamp(22px, 4vw, 40px); display: grid; justify-items: start; gap: 18px; }
+.you-card { --cw: min(100%, 540px); width: min(100%, 540px); aspect-ratio: 1.62; perspective: 1600px; }
+.you-flip { position: relative; height: 100%; transform-style: preserve-3d; }
+.you-front, .you-back { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.you-front { background: var(--card); box-shadow: 0 0 0 1px var(--card-line), 0 22px 44px -30px var(--shadow); }
+.you-back { background: var(--back); color: var(--on-back); transform: rotateY(180deg); box-shadow: 0 22px 44px -30px var(--shadow); }
+.you-back::before { inset: 14px; border-radius: 12px; }
+.you-owe, .front-ghost, .you-done { position: absolute; inset: 0; display: grid; align-content: space-between; justify-items: start; padding: clamp(18px, 5.6%, 34px) clamp(20px, 6.4%, 38px); }
+.front-ghost { display: none; }
+.you-owe[hidden] + .front-ghost { display: grid; align-content: start; }
+.you-label { font-weight: 600; font-size: 1.1rem; color: var(--ink-2); }
+.you-amount { font-weight: 800; font-size: clamp(3.1rem, 1.6rem + 6.4vw, 5.6rem); line-height: 1; color: var(--owe); white-space: nowrap; letter-spacing: -0.02em; }
+.you-amount .cur { margin-inline-start: 0.3em; font-family: var(--font); font-size: 0.26em; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.you-to { font-size: 1.08rem; color: var(--ink-2); }
+.you-done { align-content: center; gap: 8px; }
+.you-word { font-weight: 700; font-size: clamp(3rem, 1.6rem + 6vw, 5.2rem); line-height: 1.2; color: var(--gold-on-back); }
+.you-done .you-to { color: var(--on-back); }
+.you.is-settled .you-flip { transform: rotateY(180deg); }
+.you.is-celebrating .you-flip { animation: j-turn 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both; }
+@keyframes j-turn { from { transform: rotateY(0deg) scale(1); } 50% { transform: rotateY(90deg) scale(1.06); } to { transform: rotateY(180deg) scale(1); } }
+
+.tabs { display: flex; gap: 4px; margin-top: clamp(28px, 4vw, 44px); overflow-x: auto; scrollbar-width: none; }
+.tabs a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; color: var(--ink-2); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); background: var(--bg-2); }
+.tabs a[aria-current="page"] { color: var(--on-teal); background: var(--teal); }
+
+/* The score sheet: a line down the middle, the totals under a double rule */
+.ledger { position: relative; max-width: 860px; margin-top: 20px; }
+.ledger-note { color: var(--ink-2); font-size: 15px; margin-bottom: 12px; }
+.sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--ink); }
+.col { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.col-h { padding: 4px 14px 10px; font-weight: 600; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.4; box-shadow: inset 0 -2px 0 var(--ink); }
+.col ul { list-style: none; margin: 0; padding: 0; }
+.col li { display: grid; gap: 2px; padding: 14px; box-shadow: inset 0 -1px 0 var(--line); }
+.l-name { font-weight: 600; font-size: 1.08rem; line-height: 1.45; overflow-wrap: anywhere; }
+.l-name .you-tag { font-weight: 400; font-size: 0.92rem; color: var(--ink-2); }
+.l-paid { font-size: 0.92rem; color: var(--ink-2); }
+.l-amount { font-weight: 800; font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.2rem); line-height: 1.2; white-space: nowrap; letter-spacing: -0.01em; }
+.l-amount .cur { margin-inline-start: 0.25em; font-family: var(--font); font-size: 0.42em; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.col-pos .l-amount { color: var(--teal); }
+.l-owe { justify-self: start; margin-top: 4px; padding: 0 10px; border-radius: 8px; background: var(--owe); color: var(--card); font-size: 0.85rem; font-weight: 600; line-height: 1.8; }
+.col li.is-you .l-amount { color: var(--owe); }
+.col-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 10px 14px 4px; border-top: 4px double var(--ink); font-weight: 600; font-size: 0.95rem; color: var(--ink-2); }
+.col-sum .num { font-weight: 800; font-size: 1.25rem; color: var(--ink); }
+.sheet.is-even { grid-template-columns: minmax(0, 1fr); }
+.sheet.is-even::before { display: none; }
+.sheet.is-even li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.sheet.is-even .l-amount { grid-row: 1 / span 2; grid-column: 2; text-align: end; color: var(--ink); }
+.sheet.is-even .l-label { grid-column: 2; text-align: end; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
+
+/* ---------- The wheel: a clean ring, a hub like a chip, a pointer cut like a card's tab ---------- */
+.tool { max-width: 1240px; margin: 0 auto; padding: 8px var(--pad) 88px; }
+.tool-head .lede { margin-top: 2px; }
+.modes { display: flex; width: max-content; gap: 2px; margin-top: 22px; padding: 4px; border-radius: 16px; background: var(--bg-2); }
+.modes button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: none; color: var(--ink-2); font-weight: 600; font-size: 15px; }
+.modes [aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--card-line), 0 6px 14px -10px var(--shadow); }
+
+.wt { display: grid; gap: clamp(32px, 4vw, 64px); margin-top: clamp(28px, 4vw, 44px); align-items: start; --wheel: min(84vw, 460px); }
+@media (min-width: 960px) {
+  .wt { grid-template-columns: auto minmax(0, 460px); grid-template-rows: auto 1fr; justify-content: center; row-gap: 24px; }
+  .wt > .wt-stage { display: contents; }
+  .wt-stage > .wheel { grid-column: 1; grid-row: 1 / span 2; }
+  .wt-stage > .wt-actions { grid-column: 2; grid-row: 1; width: 100%; }
+  .wt > .wt-editor { grid-column: 2; grid-row: 2; }
+}
+.wt-stage { display: grid; justify-items: center; gap: 26px; }
+.wheel { --wheel-inset: 3.2%; --label-in: 22%; --label-out: 9%; margin-top: 12px; }
+.wheel-label > span { font-weight: 600; }
+.w-sep { stroke: var(--bg); stroke-width: 2.4; }
+.w-glow { stroke: var(--ink); stroke-width: 3.5; }
+.j-rim { fill: none; stroke: var(--ink); stroke-width: 3.2; }
+.j-hub { fill: var(--card); stroke: var(--ink); stroke-width: 2.6; }
+.j-hub-in { fill: var(--frame); }
+.j-point { fill: var(--ink); }
+.j-point-in { fill: var(--frame); }
+.wheel-pointer { width: 30px; height: 36px; top: -6px; translate: -50% 0; transform-origin: 50% 8px; }
+.wt-actions { width: min(100%, var(--wheel)); display: grid; gap: 10px; }
+.wt-spin { width: 100%; }
+.wt-kicker { font-weight: 600; font-size: 15px; color: var(--ink-2); }
+.wt-winner { min-height: 1.3em; font-weight: 700; font-size: clamp(2.5rem, 1.9rem + 2.8vw, 3.8rem); line-height: 1.3; overflow-wrap: anywhere; }
+.wt-wait { display: inline-block; width: 50%; height: 0.14em; border-radius: 99px; background: var(--line); vertical-align: middle; }
+.wt-result.is-revealed .wt-winner { animation: j-rise 520ms var(--ease) both; }
+.wt-buttons { display: grid; gap: 8px; margin-top: 16px; }
+.wt-buttons .btn { width: 100%; }
+.wt-editor { padding: clamp(20px, 3vw, 28px); border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--card-line); }
+.wt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wt-title { font-weight: 600; font-size: 21px; }
+.wt-count { color: var(--ink-2); font-size: 14px; }
+.wt-form { display: flex; gap: 8px; margin-top: 14px; }
+.wt-input { flex: 1; min-height: 54px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink-3); font-size: 16px; }
+.wt-input::placeholder { color: var(--ink-2); opacity: 1; }
+.wt-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wt-input.is-invalid { box-shadow: inset 0 0 0 2px #B3261E; }
+.wt-error { min-height: 1.6em; margin-top: 6px; font-size: 14px; color: #A3251C; }
+[data-theme="dark"] .wt-error { color: #FF9A8F; }
+[data-theme="dark"] .wt-input.is-invalid { box-shadow: inset 0 0 0 2px #FF9A8F; }
+.wt-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; }
+.wt-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 14px 2px; border-radius: 12px; background: var(--bg); font-size: 15px; font-weight: 600; }
+.wt-dot { width: 10px; height: 14px; border-radius: 3px; background: var(--f); }
+.wt-chip-x { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); }
+.wt-chip-x::before { content: ""; position: absolute; inset: -2px; }
+.wt-chip-x:hover { color: var(--ink); background: var(--bg-2); }
+.wt-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.wt-note { font-size: 14px; color: var(--ink-2); }
+.wt-clear { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .fade-in, .wt-result.is-revealed .wt-winner { animation: j-fade 300ms ease both; }
+  /* the hand is already dealt: what each paid fades into the equal share */
+  .face { transition: opacity 400ms ease; }
+  /* your card does not turn over: its other side fades in on top */
+  .you.is-settled .you-flip, .you.is-celebrating .you-flip { transform: none; animation: none; }
+  .you-back { transform: none; opacity: 0; transition: opacity 400ms ease; }
+  .you.is-settled .you-back { opacity: 1; }
+}
