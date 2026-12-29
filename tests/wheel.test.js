@@ -80,12 +80,13 @@ test('a saved list is cleaned: no blanks, duplicates or non-text, 12 at most', (
   assert.deepEqual(cleanList('not a list'), []);
 });
 
-test('slice colours: three tones, never the same two side by side (the last and the first included)', () => {
+test('slice colours: twelve, every slice its own, never two of the same tier side by side (the last and the first included)', () => {
   for (let n = 2; n <= MAX; n += 1) {
     const tones = Array.from({ length: n }, (_, i) => toneOf(i, n));
+    assert.equal(new Set(tones).size, n, `n=${n}: ${tones}`);
     for (let i = 0; i < n; i += 1) {
-      assert.ok([0, 1, 2].includes(tones[i]));
-      assert.notEqual(tones[i], tones[(i + 1) % n], `n=${n}: slices ${i} and ${(i + 1) % n}`);
+      assert.ok(Number.isInteger(tones[i]) && tones[i] >= 0 && tones[i] < 12, `n=${n}: colour ${tones[i]}`);
+      assert.notEqual(tones[i] % 3, tones[(i + 1) % n] % 3, `n=${n}: slices ${i} and ${(i + 1) % n}`);
     }
   }
 });

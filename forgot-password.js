@@ -26,7 +26,6 @@
   const panes = { 1: $('fp-step-email'), 2: $('fp-step-code'), 3: $('fp-step-password'), 4: $('fp-step-done') };
   const steps = [...view.querySelectorAll('.fp-step')];
   const boxes = [...view.querySelectorAll('.fp-otp-box')];
-  const stitches = [...view.querySelectorAll('.fp-weave > span')]; // a piece of the band for each box
   const ruleItems = [...view.querySelectorAll('.fp-rule')];
   const reveals = [...card.querySelectorAll('.fp-reveal')]; // in every password field of the card
   const requestNewButtons = [...view.querySelectorAll('.fp-request-new')];
@@ -311,9 +310,8 @@
   }
 
   function syncBoxes() {
-    boxes.forEach((box, i) => {
+    boxes.forEach((box) => {
       box.classList.toggle('is-filled', Boolean(box.value));
-      stitches[i].classList.toggle('is-in', Boolean(box.value));
       box.dataset.prev = box.value;
     });
   }

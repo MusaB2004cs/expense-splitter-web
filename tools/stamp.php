@@ -13,13 +13,12 @@
  * It also writes the share image's whole address (og:image in index.html) from <meta name="gatta-site">.
  *
  * Files are hashed from the inside out: a font first, then the stylesheet that loads it, then the pages.
- * gatta-intro.js is only read, never written.
  */
 
 const PAGES = ['index.html', '404.html'];
-const ASSET_FOLDERS = ['', 'gatta-intro/', 'fonts/'];
+const ASSET_FOLDERS = ['', 'fonts/'];
 const ASSET_TYPES = ['css', 'js', 'svg', 'woff2'];
-const NEVER_WRITE = ['gatta-intro/gatta-intro.js'];
+const NEVER_WRITE = [];
 
 chdir(dirname(__DIR__));
 $checkOnly = in_array('--check', array_slice($argv, 1), true);

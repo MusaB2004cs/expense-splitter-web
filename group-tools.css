@@ -1,7 +1,7 @@
 /* ==========================================================================
    قطّة / Gatta — group tools: «فكّنا من الحيرة» (polls) + «مين بيجيب وش؟» (checklist)
-   Built on styles.css tokens and components (.panel-card, .list-row, .btn, .badge, .field).
-   Motion uses transform / opacity only.
+   Built on the L tokens (index.html) and styles.css components (.panel-card, .list-row, .btn, .badge, .field):
+   calm, teal for the accent. Motion uses transform / opacity only.
    ========================================================================== */
 
 .gt-sr {
@@ -28,10 +28,9 @@
   border-radius: var(--radius-md);
   background: none;
   color: var(--text-muted);
-  
   line-height: 1;
   cursor: pointer;
-  transition: transform var(--t-ui) var(--spring-soft);
+  transition: transform var(--t-micro) var(--ease-out);
 }
 .gt-icon-btn:not(:disabled):active { transform: scale(0.92); }
 .gt-icon-btn:disabled { opacity: 0.6; cursor: progress; }
@@ -52,7 +51,7 @@
 
 .gt-poll-head { display: flex; align-items: flex-start; gap: var(--space-2); }
 .gt-poll-heading { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.gt-poll-title { margin: 0 0 2px; font-size: var(--fs-lg); font-weight: 800; color: var(--text); }
+.gt-poll-title { margin: 0 0 2px; font-size: var(--fs-lg); font-weight: 700; color: var(--text); }
 .gt-poll-head .badge { flex-shrink: 0; margin-top: 2px; }
 .gt-poll-head .gt-icon-btn { margin-top: -6px; margin-inline-end: -8px; }
 
@@ -107,7 +106,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 2px var(--accent-2-solid);
+  box-shadow: inset 0 0 0 var(--line) var(--accent);
   opacity: 0;
   transition: opacity 90ms linear;
   pointer-events: none;
@@ -133,11 +132,11 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
 .gt-mine {
   display: inline-block;
   padding: 1px 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   background: var(--surface);
   color: var(--accent-text);
   font-size: var(--fs-xs);
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -149,7 +148,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -169,8 +168,8 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   font-size: var(--fs-md); /* 16 px: iOS zooms in on smaller fields */
 }
 .gt-input::placeholder { color: var(--text-faint); opacity: 1; }
-.gt-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
-.gt-input.invalid { border-color: var(--negative); box-shadow: 0 0 0 3px var(--negative-soft); }
+.gt-input:focus { outline: none; border-color: var(--accent); background: var(--field-bg-focus); box-shadow: 0 0 0 1px var(--accent); }
+.gt-input.invalid { border-color: var(--negative); box-shadow: 0 0 0 1px var(--negative); }
 
 /* ---------- Checklist ---------- */
 
@@ -191,7 +190,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border: 2px dashed var(--border-strong);
+  border: var(--line) dashed var(--border-strong);
   border-radius: 50%;
 }
 .gt-status { margin-top: 2px; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
@@ -219,7 +218,7 @@ html[dir="rtl"] .gt-option-bar { transform-origin: right center; }
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   overflow-wrap: anywhere;
 }

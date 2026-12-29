@@ -68,8 +68,12 @@
   /** A saved list, cleaned: no blanks, no duplicates, at most MAX. */
   const cleanList = (list) => addLabels([], (Array.isArray(list) ? list : []).filter((x) => typeof x === 'string').join('\n')).items;
 
-  /** Three tones in turn, never the same two side by side: when the last would match the first, it takes the middle one. */
-  const toneOf = (i, n) => (n > 1 && n % 3 === 1 && i === n - 1 ? 1 : i % 3);
+  /**
+   * Twelve colours, one a slice: slice i wears colour i. The colours come in three lightness tiers in turn (i % 3: deep,
+   * pale, mid), so two slices side by side are never from the same tier. When the last slice would be deep like the
+   * first (4, 7 or 10 slices), it takes the next colour instead, a pale one no other slice wears.
+   */
+  const toneOf = (i, n) => (n > 1 && n % 3 === 1 && i === n - 1 ? i + 1 : i);
 
   /** A whole number in [0, n), every value equally likely: draws that would favour the first slices are thrown away. */
   function fairIndex(n, random32) {
@@ -170,7 +174,7 @@
 
   /* ---------- Markup ---------- */
 
-  const R = 92; // the slices; the rim runs out to 100
+  const R = 90; // the slices; a band of paper runs out to the drawn ring at 98.5
 
   /** [x, y] of the point `r` from the centre, `deg` clockwise from the top */
   function xy(deg, r) {
@@ -183,23 +187,26 @@
     const n = items.length;
     const step = 360 / Math.max(n, 1);
     let slices = '';
-    let pegs = '';
+    let ticks = '';
     if (n < 2) {
       slices = `<circle class="wheel-slice t${n ? 0 : 1}" r="${R}"/>`;
     } else {
       for (let i = 0; i < n; i += 1) {
         const [x0, y0] = xy(i * step, R);
         const [x1, y1] = xy((i + 1) * step, R);
-        const [px, py] = xy(i * step, 96);
+        const [tx, ty] = xy(i * step, 98.5);
         slices += `<path class="wheel-slice t${toneOf(i, n)}${i === p.result ? ' is-picked' : ''}" d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z"/>`;
-        pegs += `<circle class="wheel-peg" cx="${px}" cy="${py}" r="2"/>`;
+        ticks += `M${x0} ${y0}L${tx} ${ty}`; // a tick across the band at every border between two slices
       }
     }
     const labels = items.map((label, i) => {
       const cls = `wheel-label t${n < 2 ? 0 : toneOf(i, n)}${isFlipped(i, n, p.rotation) ? ' is-flipped' : ''}${i === p.result ? ' is-picked' : ''}`;
       return `<span class="${cls}" style="--a:${((i + 0.5) * step).toFixed(3)}deg"><span dir="auto">${escapeHtml(label)}</span></span>`;
     }).join('');
-    return `<svg viewBox="-100 -100 200 200" width="200" height="200" focusable="false"><circle class="wheel-rim" r="100"/>${slices}${pegs}<circle class="wheel-hub" r="13"/></svg>${labels}`;
+    const line = 'vector-effect="non-scaling-stroke"'; // L's one line: 2px at any size
+    return `<svg viewBox="-100 -100 200 200" width="200" height="200" focusable="false"><circle class="wheel-back" r="100"/>${slices}` +
+      `${ticks ? `<path class="wheel-tick" d="${ticks}" ${line}/>` : ''}<circle class="wheel-ring" r="98.5" ${line}/>` +
+      `<circle class="wheel-hub" r="14" ${line}/><circle class="wheel-hub-dot" r="4"/></svg>${labels}`;
   }
 
   function wheelHtml(p) {
@@ -207,7 +214,7 @@
     return `
       <div class="wheel${p.result >= 0 ? ' has-result' : ''}${n > 8 ? ' is-crowded' : ''}" aria-hidden="true">
         <div class="wheel-face"><div class="wheel-disc" style="transform:rotate(${p.rotation.toFixed(3)}deg)">${discHtml(p)}</div></div>
-        <svg class="wheel-pointer" viewBox="-13 -3 26 27" width="26" height="27" focusable="false"><path d="M-10 0h20L0 20z"/></svg>
+        <svg class="wheel-pointer" viewBox="-12 -12 24 36" width="24" height="36" focusable="false"><path d="M0 22L-8.21 3.68A9 9 0 1 1 8.21 3.68Z" vector-effect="non-scaling-stroke"/></svg>
       </div>`;
   }
 
@@ -229,9 +236,10 @@
     const main = waiting
       ? `<button type="button" class="btn btn-primary wheel-spin" data-action="wheel-spin" aria-disabled="true">${Gatta.icon('wheel', 20)}<span>${t('wheelSpinningBtn')}</span></button>`
       : `<button type="button" class="btn btn-primary" data-action="wheel-again">${Gatta.icon('refresh', 20)}<span>${t('wheelAgainBtn')}</span></button>`;
+    const tone = waiting ? '' : ` t${toneOf(p.result, items.length)}`; // the card's rule wears the winning slice's colour
     const drop = items.length > MIN ? `<button type="button" class="btn btn-ghost" data-action="wheel-drop"${waiting ? ' disabled' : ''}>${t('wheelDropBtn')}</button>` : '';
     return `
-        <div class="wheel-result${waiting ? ' is-waiting' : p.revealed ? ' is-revealed' : ''}">
+        <div class="wheel-result${tone}${waiting ? ' is-waiting' : p.revealed ? ' is-revealed' : ''}">
           <p class="wheel-result-kicker">${t(waiting ? 'wheelWaitKicker' : 'wheelPickedKicker')}</p>
           <p class="wheel-result-label">${waiting ? '<span class="wheel-result-wait" aria-hidden="true"></span>' : bdi(winner)}</p>
           <div class="wheel-result-actions">${main}${drop}</div>

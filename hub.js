@@ -505,7 +505,7 @@
       ? `<p class="hub-ledger-summary ${owed ? 'balance-positive' : 'balance-negative'}">${escapeHtml(t(owed ? 'ledgerRemainingOwed' : 'ledgerRemainingOwe', { amount: fmtAmount(left) }))}</p>`
       : '';
     const list = mine.length
-      ? `<div class="panel-card ledger-book">${mine.map(ledgerRow).join('')}</div>`
+      ? `<div class="panel-card">${mine.map(ledgerRow).join('')}</div>`
       : renderEmptyState(owed ? 'noLedgerOwedTitle' : 'noLedgerOweTitle', owed ? 'noLedgerOwedDesc' : 'noLedgerOweDesc');
     return `
       <div class="auth-tabs hub-tabs" role="tablist">${tabs}</div>
@@ -572,11 +572,11 @@
 
     const guest = isGuest();
     const list = s.entries.length
-      ? `<div class="receipt receipt-list">${s.entries.map((q, i) => (guest ? guestQattaRow(q, i) : groupQattaRow(q, i))).join('')}</div>`
+      ? `<div class="panel-card receipt-list">${s.entries.map((q, i) => (guest ? guestQattaRow(q, i) : groupQattaRow(q, i))).join('')}</div>`
       : renderEmptyState('noQattatTitle', guest ? 'noQattatDescGuest' : 'noQattatDesc');
 
     return `
-      <div class="panel-card ink-surface hub-budget-card">
+      <div class="panel-card hub-budget-card">
         <p class="hub-budget-label">${factsHtml(t('budgetSpentLabel'), `<span class="nowrap">${escapeHtml(monthName(s.month))}</span>`)}</p>
         <p class="hub-budget-total">${amountHtml(total)}</p>
         <p class="hub-muted">${escapeHtml(GT ? GT.plural('budgetQattatCount', s.thisMonth.count) : '')}</p>
@@ -629,7 +629,7 @@
       ? `<div class="groups-grid">${groups.map((g, i) => `
           <button type="button" ${rows('group-card hub-pick-card', i)} data-action="hub-open-group" data-group-id="${escapeHtml(g.id)}">
             <span class="group-card-name">${bdi(localizedField(g.name))}</span>
-            <span class="group-card-members">${tableArt(g.member_count)}<span>${countLabel('memberCount', g.member_count)}</span></span>
+            <span class="group-card-members">${Gatta.icon('users', 16)}<span>${countLabel('memberCount', g.member_count)}</span></span>
           </button>`).join('')}</div>`
       : renderEmptyState('emptyGroupsTitle', 'emptyGroupsDesc',
         `<button type="button" class="btn btn-primary" data-action="hub-new-group">${ICONS.plus}<span>${t('emptyGroupsCta')}</span></button>`);
@@ -1067,6 +1067,7 @@
     const wasHub = !$('home-hub').classList.contains('hidden');
     $('home-hub').classList.toggle('hidden', !!id || lost);
     guestView.classList.toggle('hidden', !id && !lost);
+    $('view-auth').classList.toggle('is-away', !!id || lost); // the header leaves the teal field (index.html)
     document.documentElement.classList.remove('boot-tool'); // index.html held the home page back for a tool's address
     if (id) {
       window.scrollTo(0, 0);
@@ -1134,6 +1135,7 @@
     $('guest-tool-content').innerHTML = '';
     $('home-hub').classList.remove('hidden');
     guestView.classList.add('hidden');
+    $('view-auth').classList.remove('is-away');
     if (isDashboardVisible()) renderDashboardTools({ refresh: true });
     const user = e.detail && e.detail.user;
     const demo = user && String(user.email || '').toLowerCase() === GUEST_EMAIL;

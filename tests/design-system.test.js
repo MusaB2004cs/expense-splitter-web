@@ -44,31 +44,28 @@ const contrast = (theme, a, b) => {
 
 /* Every colour that carries words, with every ground it is used on (WCAG AA: 4.5:1) */
 const TEXT = {
-  '--text': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--field-bg', '--table', '--accent-soft', '--positive-soft'], // the soft two: under a poll's vote bars
-  '--text-muted': ['--bg', '--glow', '--surface', '--surface-2', '--surface-hover', '--paper', '--paper-2', '--table', '--accent-soft', '--positive-soft'],
-  '--text-faint': ['--bg', '--surface', '--surface-2', '--field-bg', '--paper-2'],
-  '--accent-text': ['--bg', '--glow', '--surface', '--surface-2', '--accent-soft', '--table', '--paper'],
+  '--text': ['--bg', '--surface', '--surface-2', '--surface-hover', '--field-bg', '--accent-soft', '--positive-soft'], // the soft two: under a poll's vote bars
+  '--text-muted': ['--bg', '--surface', '--surface-2', '--surface-hover', '--accent-soft', '--positive-soft'],
+  '--text-faint': ['--bg', '--surface', '--surface-2', '--field-bg'],
+  '--accent-text': ['--bg', '--surface', '--surface-2', '--accent-soft'],
   '--wordmark': ['--surface'],
   '--on-accent': ['--accent-solid'],
-  '--positive': ['--bg', '--surface', '--positive-soft', '--stub-pos', '--paper', '--table'],
-  '--owe': ['--bg', '--glow', '--surface', '--owe-soft', '--stub-owe', '--paper', '--table'],
+  '--positive': ['--bg', '--surface', '--surface-2', '--positive-soft'],
+  '--owe': ['--bg', '--surface', '--surface-2', '--owe-soft'],
   '--negative': ['--bg', '--surface', '--negative-soft'],
-  '--gold-text': ['--bg', '--glow', '--surface', '--table'],
-  '--ink-text': ['--ink', '--ink-2'],
-  '--ink-muted': ['--ink', '--ink-2'],
-  '--ink-accent': ['--ink'],
-  '--ink-pos': ['--ink'],
-  '--ink-owe': ['--ink'],
+  '--gold-text': ['--bg', '--surface'],
+  '--on-field': ['--field'], // the first screen and the top of a group
+  '--on-field-2': ['--field'],
+  '--field': ['--on-field'], // the light button on the field: teal words on bone
 };
 /* Marks, borders of controls and large lettering (3:1) */
 const MARKS = {
-  '--accent': ['--bg', '--glow', '--surface', '--surface-2'],
-  '--wordmark': ['--bg', '--glow'],
-  '--viz-pos': ['--bg', '--surface', '--surface-2'],
-  '--viz-owe': ['--bg', '--surface', '--surface-2'],
-  '--ink-viz-pos': ['--ink'],
-  '--ink-viz-owe': ['--ink'],
+  '--accent': ['--bg', '--surface', '--surface-2'],
+  '--wordmark': ['--bg'],
   '--field-border': ['--bg', '--surface', '--surface-2', '--field-bg'],
+  '--focus': ['--bg', '--surface', '--surface-2'],
+  '--gold': ['--field'], // money on the field: the big figures, the gold line, and the focus ring there
+  '--on-field-2': ['--field'], // the outline of a button on the field
 };
 
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
@@ -152,19 +149,6 @@ test('only transform and opacity are animated', () => {
 
 test('nothing blurs what scrolls beneath it', () => { // worked out again for every frame: see Motion in DESIGN_SYSTEM.md
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) assert.doesNotMatch(source, /backdrop-filter\s*:/, file);
-});
-
-test('the money in the box is a whole picture: well formed, and it needs nothing from the page', () => {
-  const uri = html.match(/<image [^>]*href="(data:image\/svg\+xml,[^"]+)"/)[1];
-  const svg = decodeURIComponent(uri.slice(uri.indexOf(',') + 1));
-  const open = [];
-  for (const [, end, name, self] of svg.matchAll(/<(\/?)([a-zA-Z]+)[^>]*?(\/?)>/g)) {
-    if (end) assert.equal(open.pop(), name, 'closed in the wrong order'); else if (!self) open.push(name);
-  }
-  assert.deepEqual(open, [], 'left open');
-  const ids = new Set([...svg.matchAll(/ id='([\w-]+)'/g)].map((m) => m[1]));
-  for (const [, id] of svg.matchAll(/(?:href='|url\()#([\w-]+)/g)) assert.ok(ids.has(id), `#${id} isn't in the picture`);
-  assert.doesNotMatch(svg, /var\(|https?:(?!\/\/www\.w3\.org\/2000\/svg')/); // the page's colours and files don't reach in there
 });
 
 test('every shared drawing that is used exists', () => {

@@ -64,8 +64,8 @@ const faces = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?unic
 }));
 for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'Latin', /[\u0600-\u06FF]/]]) {
   test(`every character of the ${lang} text is in its own font files`, () => {
-    const files = faces.filter((f) => f.family === 'IBM Plex Sans Arabic' || f.family === 'Tajawal ' + own);
-    assert.ok(files.length >= 5, files.length + ' files');
+    const files = faces.filter((f) => f.family === 'Alexandria ' + own);
+    assert.ok(files.length >= 1, files.length + ' files');
     for (const [key, text] of Object.entries(translations[lang])) {
       if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
       for (const char of String(text).replace(/\{\w+\}/g, '')) {
@@ -75,15 +75,15 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
   });
 }
 
-/* The heading has a small font of its own, so it is right from the first paint. A letter that isn't in it would be
-   drawn from another file, and Arabic letters from two files don't join. */
-test('every letter of the hero heading is in its own small font', () => {
-  for (const [lang, family] of [['ar', 'Gatta Hero Arabic'], ['en', 'Gatta Hero Latin']]) {
-    const own = faces.find((f) => f.family === family);
-    const heading = ['heroAct1', 'heroAct2', 'heroAct3'].map((key) => translations[lang][key]).join(' ');
-    assert.ok(heading.length > 15, heading);
-    for (const char of heading) assert.ok(own.has(char.codePointAt(0)), family + ': ' + JSON.stringify(char));
+/* One typeface (Alexandria), self-hosted: nothing is loaded from another host, not even a font. */
+test('one typeface, from this site only: every font file is Alexandria, under fonts/', () => {
+  const sources = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?src: ([^;]+);/g)];
+  assert.ok(sources.length >= 2, sources.length + ' faces');
+  for (const [, family, src] of sources) {
+    assert.match(family, /^Alexandria (?:Arabic|Latin)$/);
+    assert.match(src, /^url\(fonts\/[\w.-]+\.woff2\?v=[0-9a-f]+\) format\('woff2'\)$/, family);
   }
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic|rel="preconnect"/);
 });
 
 test('the page\'s own title is the Arabic home title, so the tab reads the same before and after app.js', () => {

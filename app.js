@@ -27,12 +27,11 @@ const translations = {
     authTagline: 'قسّم المصاريف مع شلّتك بدون إحراج',
     pageTitleHome: 'قطّة | Gatta — قسّم المصاريف مع شلّتك',
     pageTitle: '{page} | قطّة',
-    authLoginTitle: 'مكانك محجوز',
+    authLoginTitle: 'هلا والله',
     authLoginLead: 'ادخل وكمّل من وين ما وقفت.',
     authGroupLead: 'ادخل، ونفتح لك القروب على طول.',
-    authRegisterTitle: 'لك مكان على السفرة',
+    authRegisterTitle: 'ابدأ قطّتك',
     authRegisterLead: 'دقيقة وحدة، وتسوّي أول قروب.',
-    authYourSeat: 'مكانك',
     tryGuest: 'جرّب الحساب التجريبي',
     orDivider: 'أو',
     loginTab: 'تسجيل الدخول',
@@ -115,7 +114,6 @@ const translations = {
     emptyGroupsCta: 'سوّ أول قروب',
     noExpensesTitle: 'القطّة لسه فاضية',
     noExpensesDesc: 'سجّل أول مصروف، ونحسب لك مين له ومين عليه.',
-    allSettledTitle: 'الكل خالص!',
     allSettledDesc: 'ما فيه تحويلات مطلوبة، كل واحد دفع اللي عليه.',
     loadErrorTitle: 'ما قدرنا نحمّل البيانات',
     retry: 'جرّب مرة ثانية',
@@ -142,7 +140,6 @@ const translations = {
     errForbidden: 'ما عندك صلاحية لهذا.',
     errNotFound: 'اللي تدوّر عليه ما عاد موجود، يمكن انحذف.',
     createdByYouSuffix: '(أنت)',
-    seatYou: 'أنت',
     errNetwork: 'ما قدرنا نوصل للسيرفر. شيّك على النت وجرّب مرة ثانية.',
     errSession: 'انتهت جلستك، سجّل دخولك مرة ثانية.',
     errGeneric: 'ما زبطت هالمرة، جرّب مرة ثانية.',
@@ -158,8 +155,8 @@ const translations = {
     qcJumpCta: 'احسبوها الحين',
     qcTitle: 'حاسبة قطّة السريعة',
     qcLead: 'قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.',
-    qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات',
-    qcPrivacyMember: 'الحسبة هنا على جهازك بس، وما تنضاف لقروباتك',
+    qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات.',
+    qcPrivacyMember: 'الحسبة هنا على جهازك بس، وما تنضاف لقروباتك.',
     qcModesLabel: 'نوع الحسبة',
     qcTabEqual: 'قسمة بالتساوي',
     qcTabPaid: 'مين دفع كم',
@@ -235,7 +232,7 @@ const translations = {
     qcBalancesTitle: 'الأرصدة',
     qcTransferSentence: 'على {from} تحويل {amount} لـ {to}',
     qcCopied: 'نسخنا النتيجة',
-    qcCopyFailed: 'ما قدرنا ننسخها، حدّد النص وانسخه بنفسك',
+    qcCopyFailed: 'ما قدرنا ننسخها، حدّد النص وانسخه بنفسك.',
     qcResetDone: 'مسحنا الحسبة',
     qcErrTotalEmpty: 'اكتب مبلغ الفاتورة.',
     qcErrAmountInvalid: 'اكتب رقم صحيح، مثل 150 أو 87.50.',
@@ -407,7 +404,7 @@ const translations = {
     lostDesc: 'الصفحة اللي تدوّرها مو هنا.',
     groupGoneTitle: 'هذا القروب مو موجود',
     groupGoneDesc: 'يمكن انحذف، أو الرابط ناقص.',
-    groupClosedTitle: 'مالك مكان على هذي السفرة',
+    groupClosedTitle: 'هذا القروب لأعضائه بس',
     groupClosedDesc: 'اطلب من صاحب القروب يضيفك بإيميلك.',
     toolLedger: 'دفتر الذمّة',
     toolBudget: 'حصّتي هالشهر',
@@ -567,61 +564,57 @@ const translations = {
     syncBannerText: 'عندك بيانات من وقت ما كنت ضيف، ما انتقلت لحسابك.',
     syncBannerCta: 'انقلها',
 
-    ticketFrom: 'من',
-    ticketTo: 'إلى',
     stampSettled: 'خالص',
     receiptTotal: 'الإجمالي',
     guideTitle: 'ثلاث خطوات وتمشي القطّة',
     guideStep1: 'أضف شلّتك',
-    guideStep1Desc: 'بالإيميل اللي سجّلوا فيه',
-    guideStep1Wait: 'صاحب القروب يضيفهم بالإيميل',
+    guideStep1Desc: 'بالإيميل اللي سجّلوا فيه.',
+    guideStep1Wait: 'صاحب القروب يضيفهم بالإيميل.',
     guideStep2: 'سجّل أول مصروف',
-    guideStep2Desc: 'مين دفع وكم، والباقي علينا',
+    guideStep2Desc: 'مين دفع وكم، والباقي علينا.',
     guideStep3: 'نقسّمها بينكم',
-    guideStep3Desc: 'ونقول لكم مين يحوّل لمين',
+    guideStep3Desc: 'ونقول لكم مين يحوّل لمين.',
     guideDone: 'جاهز',
-    heroAct1: 'نجمع،',
-    heroAct2: 'نحسب،',
-    heroAct3: 'ونسوّي.',
-    heroLede: 'قطّة تقسم مصاريف الطلعة بينكم بالعدل… ومحد يدفع أكثر من حقّه.',
-    heroSignup: 'حساب جديد',
+    heroLede: 'قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل، وتقول لكم مين يحوّل لمين.',
     menuLabel: 'القائمة',
     menuSignup: 'حساب جديد',
     menuCalc: 'الحاسبة',
-    heroAdd: 'أضف',
-    heroAddLabel: 'أضف شلّتك واحسبوها',
-    heroPotLabel: 'حط ريال في القطّة',
     heroName1: 'ريم',
     heroName2: 'نواف',
     heroName3: 'سارة',
     heroName4: 'فهد',
-    heroInitial1: 'ر',
-    heroInitial2: 'ن',
-    heroInitial3: 'س',
-    heroInitial4: 'ف',
 
     switchLangShort: 'غيّر اللغة للإنجليزي، EN',
     heroCue: 'كيف تشتغل قطّة؟',
-    storyLabel: 'كيف تشتغل قطّة',
     act1Title: 'نجمع',
     act1Text: 'ريم دفعت المشاوي 240، ونواف الحلا 80، وسارة العصيرات 60، وفهد نسي محفظته. كله ينجمع في القطّة: 380 ر.س.',
     act2Title: 'نحسب',
     act2Text: 'نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95.',
     act3Title: 'نسوّي',
     act3Text: 'ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين.',
-    storyShare: '{amount} لكل واحد',
-    stampAllSettled: 'خالصين',
+    heroTitle: 'خلّوا القسمة علينا.',
+    heroSumText: 'ريم دفعت 240\u00a0ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95\u00a0ر.س على كل واحد.',
+    heroSumPaid: 'اللي دفعه كل واحد.',
+    heroSumShare: '380 على أربعة: 95\u00a0ر.س لكل واحد.',
+    howTitle: 'نجمع، نحسب، ونسوّي.',
+    introSkip: 'تخطّي',
+    sheetOwed: 'لهم',
+    sheetOwes: 'عليهم',
+    sheetTotal: 'المجموع',
+    sheetNone: 'ولا أحد.',
+    sheetSquare: 'خالصين',
+    moveTo: 'إلى',
+    settledWord: 'خالصين.',
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
     pageTitleHome: 'Gatta | قطّة — Split costs with your friends',
     pageTitle: '{page} | Gatta',
-    authLoginTitle: 'Your seat is saved',
+    authLoginTitle: 'Welcome back',
     authLoginLead: 'Log in and pick up where you left off.',
     authGroupLead: "Log in and we'll take you straight to the group.",
-    authRegisterTitle: 'Pull up a seat',
-    authRegisterLead: 'One minute, and your first group is on the table.',
-    authYourSeat: 'You',
+    authRegisterTitle: 'Start your Gatta',
+    authRegisterLead: 'One minute, and your first group is ready.',
     tryGuest: 'Try the demo account',
     orDivider: 'or',
     loginTab: 'Log in',
@@ -700,7 +693,6 @@ const translations = {
     emptyGroupsCta: 'Make your first group',
     noExpensesTitle: 'The pot is empty',
     noExpensesDesc: "Add the first expense and we'll work out who owes whom.",
-    allSettledTitle: 'All settled!',
     allSettledDesc: 'No transfers needed: everyone paid their share.',
     loadErrorTitle: "We couldn't load this",
     retry: 'Try again',
@@ -727,7 +719,6 @@ const translations = {
     errForbidden: "You don't have permission to do that.",
     errNotFound: "We couldn't find that. It may have been deleted.",
     createdByYouSuffix: '(you)',
-    seatYou: 'You',
     errNetwork: "We couldn't reach the server. Check your connection and try again.",
     errSession: 'Your session ended. Log in again.',
     errGeneric: "That didn't work. Try again.",
@@ -743,8 +734,8 @@ const translations = {
     qcJumpCta: 'Split it now',
     qcTitle: 'Quick Gatta calculator',
     qcLead: 'Split a bill or settle up with friends in seconds.',
-    qcPrivacy: 'No sign-up: everything is calculated in your browser and nothing is sent anywhere',
-    qcPrivacyMember: 'This stays on your device and isn’t added to your groups',
+    qcPrivacy: 'No sign-up: everything is calculated in your browser and nothing is sent anywhere.',
+    qcPrivacyMember: 'This stays on your device and isn’t added to your groups.',
     qcModesLabel: 'Calculator mode',
     qcTabEqual: 'Equal split',
     qcTabPaid: 'Who paid what',
@@ -814,7 +805,7 @@ const translations = {
     qcBalancesTitle: 'Balances',
     qcTransferSentence: '{from} pays {to} {amount}',
     qcCopied: 'Result copied',
-    qcCopyFailed: "Couldn't copy automatically. Select the text and copy it yourself",
+    qcCopyFailed: "Couldn't copy automatically. Select the text and copy it yourself.",
     qcResetDone: 'Calculator reset',
     qcErrTotalEmpty: 'Enter the total amount.',
     qcErrAmountInvalid: 'Enter a number, like 150 or 87.50.',
@@ -982,7 +973,7 @@ const translations = {
     lostDesc: "The page you're looking for isn't here.",
     groupGoneTitle: "This group isn't here",
     groupGoneDesc: 'It may have been deleted, or the link is incomplete.',
-    groupClosedTitle: "You don't have a seat at this table",
+    groupClosedTitle: 'This group is for its members only',
     groupClosedDesc: 'Ask the group owner to add you by email.',
     toolLedger: 'IOU ledger',
     toolBudget: 'My share this month',
@@ -1133,50 +1124,47 @@ const translations = {
     syncBannerText: "You have guest data that isn't in your account yet.",
     syncBannerCta: 'Move it',
 
-    ticketFrom: 'From',
-    ticketTo: 'To',
     stampSettled: 'Settled',
     receiptTotal: 'Total',
     guideTitle: 'Three steps to get the pot going',
     guideStep1: 'Add your friends',
-    guideStep1Desc: 'Using the email they signed up with',
-    guideStep1Wait: 'The group owner adds them by email',
+    guideStep1Desc: 'Using the email they signed up with.',
+    guideStep1Wait: 'The group owner adds them by email.',
     guideStep2: 'Add the first expense',
-    guideStep2Desc: 'Who paid and how much; we do the rest',
+    guideStep2Desc: 'Who paid and how much; we do the rest.',
     guideStep3: 'We split it for you',
-    guideStep3Desc: 'And show who pays whom',
+    guideStep3Desc: 'And show who pays whom.',
     guideDone: 'Done',
-    heroAct1: 'We pool,',
-    heroAct2: 'we count,',
-    heroAct3: 'we settle.',
-    heroLede: 'Gatta splits the cost of an outing fairly, so nobody pays more than their share.',
-    heroSignup: 'Create account',
+    heroLede: 'Gatta adds up what everyone paid, splits it fairly and tells you who pays whom.',
     menuLabel: 'Menu',
     menuSignup: 'Create account',
     menuCalc: 'Calculator',
-    heroAdd: 'Add',
-    heroAddLabel: 'Add your friends and split it',
-    heroPotLabel: 'Drop a riyal in the box',
     heroName1: 'Reem',
     heroName2: 'Nawaf',
     heroName3: 'Sara',
     heroName4: 'Fahad',
-    heroInitial1: 'R',
-    heroInitial2: 'N',
-    heroInitial3: 'S',
-    heroInitial4: 'F',
 
     switchLangShort: 'Switch to Arabic, عربي',
     heroCue: 'How does it work?',
-    storyLabel: 'How Gatta works',
     act1Title: 'We pool',
     act1Text: 'Reem paid 240 for the grills, Nawaf 80 for dessert, Sara 60 for juices, and Fahad forgot his wallet. It all goes in the pot: 380 SAR.',
     act2Title: 'We count',
     act2Text: 'Split four ways, that is 95 SAR each. So Reem is owed 145, Nawaf owes 15, Sara owes 35 and Fahad owes 95.',
     act3Title: 'We settle',
     act3Text: 'Just three transfers, all to Reem: 95 from Fahad, 35 from Sara and 15 from Nawaf. And then? All settled.',
-    storyShare: '{amount} each',
-    stampAllSettled: 'All settled',
+    heroTitle: 'Leave the splitting to us.',
+    heroSumText: 'Reem paid 240\u00a0SAR, Nawaf 80, Sara 60 and Fahad nothing. 380 in all, so 95\u00a0SAR each.',
+    heroSumPaid: 'What each one paid.',
+    heroSumShare: '380 split four ways: 95\u00a0SAR each.',
+    howTitle: 'We pool, we count, we settle.',
+    introSkip: 'Skip',
+    sheetOwed: 'Owed',
+    sheetOwes: 'Owe',
+    sheetTotal: 'Total',
+    sheetNone: 'Nobody.',
+    sheetSquare: 'Settled',
+    moveTo: 'to',
+    settledWord: 'All settled.',
   },
 };
 
@@ -1801,34 +1789,18 @@ function animatedAttrs(baseClass, index) {
   return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 4) * 15}ms"`;
 }
 
-/** A group from above: a seat for each member (eight at most), yours at the front in the colour of your balance. */
-function tableArt(count, tone = '') {
-  const n = Math.min(Math.max(count, 1), 8);
-  const seats = Array.from({ length: n }, (_, i) => {
-    const a = Math.PI * (0.5 + (2 * i) / n);
-    return `<circle${i ? '' : ' class="is-you"'} cx="${(32 + 27 * Math.cos(a)).toFixed(1)}" cy="${(17 + 12.5 * Math.sin(a)).toFixed(1)}" r="3.5"/>`;
-  }).join('');
-  return `<svg class="table-art${tone && ' is-' + tone}" viewBox="0 0 64 34" aria-hidden="true" focusable="false"><ellipse cx="32" cy="17" rx="20" ry="8.4"/><path d="M16 17h32"/>${seats}</svg>`;
-}
-
-/** The table with nobody at it and the box open and empty: "nothing here yet", and a page that isn't there. */
-const EMPTY_TABLE = '<div class="table table-empty" aria-hidden="true"><div class="table-top"></div><svg class="runner" focusable="false"><use href="#g-runner"/></svg>' +
-  '<div class="pot"><svg class="box-art" focusable="false"><use href="#g-box-empty"/></svg></div>' +
-  [[0.766, -0.643], [0.906, 0.423], [0, 1], [-0.906, 0.423], [-0.766, -0.643]].map(([c, s]) => `<span class="seat" style="--c:${c};--s:${s}"><span class="seat-av"></span></span>`).join('') + '</div>';
-
-/** A Sadu band that snapped, with its threads showing: "this didn't load". */
-const CUT_BAND = '<svg class="cut-band" viewBox="0 0 252 46" aria-hidden="true" focusable="false">' +
-  '<g transform="translate(3 13) rotate(-4 48 10)"><rect width="96" height="20" fill="url(#g-weave)"/><path d="M96 1.5q6 1 10-2M96 6h13M96 10q7 1 11 4M96 14h10M96 18.5q5 0 12 4"/></g>' +
-  '<g transform="translate(153 10) rotate(7 48 10)"><rect width="96" height="20" fill="url(#g-weave)"/><path d="M0 1.5q-7 1-11-1M0 6h-9M0 10q-8 1-13 5M0 14h-10M0 18.5q-6 1-10 5"/></g></svg>';
+/** Nothing here yet: the figure itself, in the thinnest weight ("0", or "404" for a page that isn't there). 404.html
+    shows the same figure, drawn the same way. */
+const emptyFigure = (figure) => `<p class="empty-figure" aria-hidden="true">${figure}</p>`;
 
 function renderSpinner() {
-  return `<div class="center-py"><span class="loader" role="status" aria-label="${escapeHtml(t('loading'))}"><span><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#g-weave)"/></svg></span></span></div>`;
+  return `<div class="center-py"><span class="loader" role="status" aria-label="${escapeHtml(t('loading'))}"></span></div>`;
 }
 
 function renderEmptyState(titleKey, descKey, actionHtml = '') {
   return `
     <div class="empty-state">
-      ${EMPTY_TABLE}
+      ${emptyFigure('0')}
       <p class="empty-title">${t(titleKey)}</p>
       <p>${t(descKey)}</p>
       ${actionHtml}
@@ -1839,7 +1811,6 @@ function renderErrorState(action, err) {
   const key = errorKey(err);
   return `
     <div class="empty-state error-state" role="alert">
-      ${CUT_BAND}
       <p class="empty-title">${t('loadErrorTitle')}</p>
       ${key !== 'errGeneric' ? `<p>${escapeHtml(t(key))}</p>` : ''}
       <button type="button" class="btn btn-primary btn-sm" data-action="${action}">${t('retry')}</button>
@@ -1851,7 +1822,7 @@ function renderErrorState(action, err) {
 function renderLost(kind = 'lost') {
   return `
     <div class="lost">
-      ${EMPTY_TABLE}
+      ${emptyFigure('404')}
       <h1 class="lost-title" tabindex="-1">${t(kind + 'Title')}</h1>
       <p>${t(kind + 'Desc')}</p>
       <a class="btn btn-primary" href="#/">${t(state.currentUser ? 'backToGroups' : 'backToHome')}</a>
@@ -1867,46 +1838,25 @@ function renderYouTag(isYou) {
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---- Signature pieces (styles.css): tickets, meters ---- */
-function ticketParty(labelKey, name, isYou, isTo) {
-  return `
-    <div class="ticket-party${isTo ? ' ticket-party-to' : ''}">
-      <span class="ticket-label">${t(labelKey)}</span>
-      <span class="ticket-person">${renderAvatar(name, isYou)}<span class="ticket-name" title="${escapeHtml(name)}">${bdi(name)}${renderYouTag(isYou)}</span></span>
-    </div>`;
-}
-
-/** 'is-out' when you pay this transfer, 'is-in' when you receive it (tints the stub). */
-function ticketTone(tr, me) {
+/* ---- A transfer: who to whom, and how much (the settlements tab, the lines under the score sheet, the dialog) ---- */
+/** 'is-out' when you pay this transfer, 'is-in' when you receive it (colours the amount). */
+function transferTone(tr, me) {
   return sameId(tr.from, me) ? ' is-out' : sameId(tr.to, me) ? ' is-in' : '';
 }
-
-/** A transfer as a ticket: from → to on the main part, the amount (and an optional action) on the stub. In a list it
-    carries its payer, so pointing at it picks them out at the group's table. */
-function renderTransferTicket(tr, { tag = 'div', index = -1, stubEnd = '' } = {}) {
+/** «فهد ← ريم»: the arrow points the way the money goes, in either language; a screen reader hears «فهد إلى ريم». */
+function transferRoute(tr, me) {
+  return `<span class="transfer-route"><bdi>${escapeHtml(tr.fromName)}</bdi>${renderYouTag(sameId(tr.from, me))}` +
+    `${Gatta.icon('forward', 16)}<span class="sr-only">${t('moveTo')}</span>` +
+    `<bdi>${escapeHtml(tr.toName)}</bdi>${renderYouTag(sameId(tr.to, me))}</span>`;
+}
+function renderTransfer(tr, { tag = 'li', index = -1, end = '' } = {}) {
   const me = state.currentUser ? state.currentUser.id : null;
   return `
-    <${tag} ${animatedAttrs('ticket' + ticketTone(tr, me), index)}${index < 0 ? '' : ` data-member-id="${escapeHtml(tr.from)}"`}>
-      <div class="ticket-main">
-        <div class="ticket-route">
-          ${ticketParty('ticketFrom', tr.fromName, sameId(tr.from, me), false)}
-          <span class="ticket-path" aria-hidden="true"><span class="ticket-coin"></span></span>
-          ${ticketParty('ticketTo', tr.toName, sameId(tr.to, me), true)}
-        </div>
-      </div>
-      <div class="ticket-stub">
-        <span class="ticket-amount">${amountHtml(tr.amount)}</span>
-        ${stubEnd}
-      </div>
+    <${tag} ${animatedAttrs('transfer' + transferTone(tr, me), index)}>
+      ${transferRoute(tr, me)}
+      <span class="transfer-amount">${amountHtml(tr.amount)}</span>
+      ${end}
     </${tag}>`;
-}
-
-/** Diverging meter for a balance, scaled to the largest balance in the list (decorative: the figure is beside it). */
-function meterHtml(balance, maxCents) {
-  const cls = balanceStatus(balance, true).cls;
-  if (cls === 'balance-zero') return '<div class="meter" aria-hidden="true"></div>';
-  const ratio = Math.min(1, Math.abs(toCents(balance)) / Math.max(1, maxCents));
-  return `<div class="meter ${cls === 'balance-positive' ? 'is-pos' : 'is-owe'}" aria-hidden="true"><span class="meter-fill" style="--r:${ratio.toFixed(3)}"></span></div>`;
 }
 
 /* ==========================================================================
@@ -1916,7 +1866,7 @@ function meterHtml(balance, maxCents) {
 /* ---- Toasts ---- */
 const MAX_TOASTS = 3;
 
-function showToast(message, type, celebrate) {
+function showToast(message, type) {
   const container = $('toast-container');
   const toast = document.createElement('div');
   toast.className = 'toast' + (type ? ' toast-' + type : '');
@@ -1924,23 +1874,10 @@ function showToast(message, type, celebrate) {
   toast.textContent = message;
   container.appendChild(toast);
   while (container.children.length > MAX_TOASTS) container.firstElementChild.remove();
-  if (celebrate) spawnCoinBurst(toast);
   setTimeout(() => {
     toast.classList.add('toast-leaving');
     setTimeout(() => toast.remove(), 220);
   }, type === 'error' ? 4200 : 2600);
-}
-
-/* A little coin-burst on the toast, echoing the "everyone chips into the pot" idea */
-function spawnCoinBurst(target) {
-  for (let i = 0; i < 6; i++) {
-    const coin = document.createElement('span');
-    coin.className = 'coin-particle';
-    coin.style.left = (8 + Math.random() * 84) + '%';
-    coin.style.animationDelay = Math.round(Math.random() * 140) + 'ms';
-    target.appendChild(coin);
-    coin.addEventListener('animationend', () => coin.remove());
-  }
 }
 
 /* ---- Translation of static markup ---- */
@@ -2222,21 +2159,6 @@ function openAuthModal(which = 'login') {
   const field = $(which === 'register' ? 'register-name' : 'login-email');
   if (field) field.focus();
 }
-/* The free seat at the dialog's table is the visitor's: it takes their initial as they type. A picture only */
-const yourSeat = document.querySelector('#auth-table .seat-you');
-function syncYourSeat() {
-  const field = $(document.querySelector('.auth-card.is-resetting') ? 'fp-email' : $('form-register').classList.contains('hidden') ? 'login-email' : 'register-name');
-  const typed = field.value.trim();
-  const face = yourSeat.firstElementChild;
-  const letter = typed ? initials(typed) : '+';
-  if (face.textContent === letter) return;
-  face.textContent = letter;
-  yourSeat.classList.toggle('is-taken', !!typed);
-  const { motion } = window.Gatta || {};
-  if (typed && motion) motion.play(face, [{ transform: 'scale(0.8)' }, { transform: 'none' }], { easing: motion.ease.soft });
-}
-if (yourSeat) ['input', 'focusin', 'click'].forEach((type) => $('modal-auth').addEventListener(type, syncYourSeat));
-
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-open-auth]');
   if (opener) openAuthModal(opener.dataset.openAuth);
@@ -2310,7 +2232,6 @@ function resetAppState() {
   });
   state.dashboardRequest++;
   state.groupVersion++;
-  dropGroupTable();
   $('dashboard-content').innerHTML = '';
   dashboardDrawn = '';
   $('group-detail-content').innerHTML = '';
@@ -2423,7 +2344,7 @@ function setTheme(theme) {
 }
 /* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
 function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0a1614' : '#fff7ec'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0d1211' : '#f4efe4'; });
 }
 syncThemeColor(document.documentElement.getAttribute('data-theme'));
 
@@ -2473,7 +2394,6 @@ function showView(view) {
   $('view-tool').classList.toggle('hidden', view !== 'tool');
   window.scrollTo(0, 0);
   state.calm = false;
-  if (view !== 'group') dropGroupTable();
   if (view === 'dashboard') focusTitle($('dash-groups-title'));
   if (view === 'dashboard') setPageTitle(() => t('myGroups'));
   if (view === 'group') setPageTitle(groupTitle);
@@ -2601,10 +2521,10 @@ function settleDashboard(content) {
 function renderSkeletons() {
   const last = storage.get(STORAGE_KEYS.groupCount);
   if (last === '0') return renderSpinner();
-  const tickets = '<div class="skeleton skeleton-ticket"></div>'.repeat(Math.min(Number(last) || 2, 8));
+  const cards = '<div class="skeleton skeleton-card"></div>'.repeat(Math.min(Number(last) || 2, 8));
   return `<div role="status" aria-label="${escapeHtml(t('loading'))}">
-      <div class="dash-summary"><div class="skeleton skeleton-main"></div><div class="dash-summary-split"><div class="skeleton"></div><div class="skeleton"></div></div></div>
-      <div class="groups-grid">${tickets}</div>
+      <div class="skeleton skeleton-main"></div>
+      <div class="groups-grid">${cards}</div>
     </div>`;
 }
 
@@ -2628,8 +2548,8 @@ function balanceState(balance) {
   return cls === 'balance-positive' ? 'pos' : cls === 'balance-negative' ? 'owe' : 'zero';
 }
 
-/* Your balance across every group (what you're owed, what you owe, the net), on the dashboard's
-   ink panel. Groups whose balance didn't load (null) are left out; with none known there is no panel. */
+/* Your balance across every group: the net on a gold rule, then what you're owed and what you owe. Groups whose
+   balance didn't load (null) are left out; with none known there is no summary. */
 function renderBalanceSummary(groups, animate) {
   const known = groups.filter((g) => g.my_balance != null);
   if (!known.length) return '';
@@ -2644,15 +2564,9 @@ function renderBalanceSummary(groups, animate) {
   });
   const tone = balanceState((owedCents - oweCents) / 100);
   const settled = !owedCents && !oweCents;
-  const pill = settled
-    ? known.some((g) => !g.fresh) && `<span class="ink-pill ink-stamp">${t('summaryStateZero')}</span>` // nothing to stamp before the first expense
-    : `<span class="ink-pill is-${tone}">${tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : ''}${t({ pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateEven' }[tone])}</span>`;
-  // The beam: what you're owed against what you owe (its labels and figures are the tiles beside it)
-  const beam = owedCents || oweCents
-    ? `<div class="dash-beam" aria-hidden="true">${owedCents ? `<span class="dash-beam-pos" style="flex-grow:${owedCents}"></span>` : ''}${oweCents ? `<span class="dash-beam-owe" style="flex-grow:${oweCents}"></span>` : ''}</div>`
-    : '';
-  // A bento: the net on the ink tile, then one paper tile per side, each with its edge stripe
-  // (mint for what you're owed, amber for what you owe) and how many groups it comes from.
+  const label = settled
+    ? (known.some((g) => !g.fresh) ? t('summaryStateZero') : '') // nothing to call settled before the first expense
+    : t({ pos: 'summaryStatePos', owe: 'summaryStateNeg', zero: 'summaryStateEven' }[tone]);
   const sideTile = (cents, count, cls, labelKey, metaKey, noneKey) => `
         <div class="bento-tile ${cents ? cls : 'is-zero'}">
           <dt>${t(labelKey)}</dt>
@@ -2661,22 +2575,21 @@ function renderBalanceSummary(groups, animate) {
         </div>`;
   return `
     <section class="dash-summary${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
-      <div class="dash-summary-main ink-surface">
+      <div class="dash-summary-main">
         <div class="dash-summary-head">
           <h2 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h2>
-          ${pill || ''}
+          ${label ? `<span class="dash-summary-state is-${settled ? 'zero' : tone}">${label}</span>` : ''}
         </div>
         <p class="dash-summary-amount">${amountHtml((owedCents - oweCents) / 100)}</p>
         <p class="dash-summary-note">${escapeHtml(t('summaryNote', { groups: countLabel('groupCount', known.length) }))}</p>
-        ${beam}
       </div>
       <dl class="dash-summary-split">${sideTile(owedCents, owedGroups, 'is-pos', 'summaryOwedToYou', 'bentoOwedFrom', 'bentoNoneOwed')}${sideTile(oweCents, oweGroups, 'is-owe', 'summaryYouOwe', 'bentoOweIn', 'bentoNoneOwe')}
       </dl>
     </section>`;
 }
 
-/* A group as a ticket: the group and its table on the main part, your balance on the stub (tinted by its state), a stamp once
-   you're settled. The link covers all of it, so a group opens in a new tab like any other page. */
+/* A group: its name and its people, your balance at the foot. The link covers all of it, so a group opens in a new
+   tab like any other page. */
 const groupHref = (id) => '#/group/' + encodeURIComponent(id);
 
 function renderGroupCard(g, index) {
@@ -2685,28 +2598,21 @@ function renderGroupCard(g, index) {
   const status = known ? balanceStatus(g.my_balance, true) : { cls: 'balance-zero', label: '' };
   const desc = localizedField(g.description);
   const id = escapeHtml(g.id);
-  let stub;
-  if (g.fresh) {
-    stub = `<span class="balance-label">${t('groupFresh')}</span>`;
-  } else if (tone === 'zero') {
-    stub = `<span class="stamp">${t('stampSettled')}</span>`;
-  } else {
-    const dot = tone === 'owe' ? '<span class="pulse-dot" aria-hidden="true"></span>' : '';
-    stub = `<span class="balance-label">${dot}${status.label}</span>
+  let foot;
+  if (g.fresh) foot = `<span class="balance-label">${t('groupFresh')}</span>`;
+  else if (tone === 'zero') foot = `<span class="balance-label">${t('stampSettled')}</span>`;
+  else foot = `<span class="balance-label">${status.label}</span>
         <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>`;
-  }
   return `
-    <article ${animatedAttrs('group-card group-ticket ticket' + (tone ? ' is-' + tone : ''), index)}>
-      <div class="ticket-main">
-        <div class="group-card-top">
-          <h2 class="group-card-name" id="group-name-${id}">${bdi(localizedField(g.name))}</h2>
-          ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
-        </div>
-        ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
-        <div class="group-card-members">${tableArt(g.member_count, tone)}<span>${countLabel('memberCount', g.member_count)}</span></div>
+    <article ${animatedAttrs('group-card' + (tone ? ' is-' + tone : ''), index)}>
+      <div class="group-card-top">
+        <h2 class="group-card-name" id="group-name-${id}">${bdi(localizedField(g.name))}</h2>
+        ${sameId(g.created_by, state.currentUser.id) ? `<span class="badge badge-creator">${t('creatorBadge')}</span>` : ''}
       </div>
-      <div class="ticket-stub group-card-balance" id="group-balance-${id}">
-        ${stub}
+      ${desc ? `<p class="group-card-desc">${bdi(desc)}</p>` : ''}
+      <div class="group-card-members">${ICONS.users}<span>${countLabel('memberCount', g.member_count)}</span></div>
+      <div class="group-card-balance" id="group-balance-${id}">
+        ${foot}
       </div>
       <a class="group-card-link" href="${escapeHtml(groupHref(g.id))}" data-group-id="${id}" aria-labelledby="group-name-${id}" aria-describedby="group-balance-${id}"></a>
     </article>`;
@@ -2788,7 +2694,8 @@ async function loadGroup(groupId, { silent = false } = {}) {
   }
 }
 
-/** The top of a group's page. Without `expenses` (the dashboard's copy, while the group loads) the sums are still to come. */
+/** The top of a group's page, on the teal field: its name, and what it has spent in gold. Without `expenses` (the
+    dashboard's copy, while the group loads) the sums are still to come. */
 function renderGroupHeader(g) {
   const isCreator = sameId(g.created_by, state.currentUser.id);
   const desc = localizedField(g.description);
@@ -2796,7 +2703,7 @@ function renderGroupHeader(g) {
   const total = g.expenses && g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0) / 100; // summed in halalas: no float drift
   const people = g.expenses ? g.members.length : g.member_count;
   return `
-    <div class="group-detail-header">
+    <div class="group-detail-header on-field">
       <div class="group-detail-info">
         <h1 class="group-detail-title" tabindex="-1">${bdi(localizedField(g.name))}</h1>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
@@ -2806,9 +2713,9 @@ function renderGroupHeader(g) {
         ${ICONS.refresh}<span class="btn-label">${t('refresh')}</span>
       </button>
       <dl class="group-stats">
-        <div class="group-stat group-stat-ink ink-surface"><dt>${t('totalSpent')}</dt><dd>${g.expenses ? amountHtml(total) : wait}</dd></div>
+        <div class="group-stat group-stat-total"><dt>${t('totalSpent')}</dt><dd>${g.expenses ? amountHtml(total) : wait}</dd></div>
         <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses ? g.expenses.length : wait}</dd></div>
-        <div class="group-stat group-stat-members"><dt>${t('tabMembers')}</dt><dd>${people}${tableArt(people)}</dd></div>
+        <div class="group-stat"><dt>${t('tabMembers')}</dt><dd>${people}</dd></div>
       </dl>
     </div>`;
 }
@@ -2974,47 +2881,14 @@ function renderExpensesTab(g) {
         <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
       </div>`;
   }).join('');
-  // The expenses as one receipt, totalled at the foot
+  // The expenses, totalled at the foot under a gold double rule
   return header + `
-    <div class="receipt expense-receipt">${rows}
-      <div class="receipt-total"><span>${t('receiptTotal')}</span><span class="receipt-total-amount">${fmtAmount(totalCents / 100)}</span></div>
+    <div class="panel-card expense-list">${rows}
+      <div class="money-total"><span>${t('receiptTotal')}</span><span class="money-total-amount">${fmtAmount(totalCents / 100)}</span></div>
     </div>`;
 }
 
-/* ---- The group's table (live-table.js): balances and transfers as a picture beside the list that says them. The two
-   tabs share one, so going from one to the other only adds or lifts the arcs, and after a transfer the figures roll
-   on the same table. It shows what the list has already fetched, nothing more. ---- */
-let groupTable = null; // { id, box, picture, order }
-
-function dropGroupTable() {
-  if (groupTable) groupTable.picture.stop();
-  groupTable = null;
-}
-
-/** This group's table in its box, or null where there is nothing to draw yet or the browser can't draw it. */
-function groupTableHost(g) {
-  const { liveTable, table } = window.Gatta || {};
-  if (!liveTable || !table || !g.expenses.length) return null;
-  if (!groupTable || !sameId(groupTable.id, g.id)) {
-    dropGroupTable();
-    const host = document.createElement('div');
-    host.className = 'table live-table group-table';
-    host.setAttribute('aria-hidden', 'true');
-    const box = document.createElement('div'); // as wide as the table, which takes its first size from this width (scenes.css)
-    box.className = 'group-table-box';
-    box.append(host);
-    groupTable = { id: g.id, box, picture: liveTable(host, { compact: true }), order: null };
-  }
-  return groupTable.box;
-}
-
-/** The part of a name that fits under a seat: the first word, or two for names like «عبد الله» and «أبو فهد». */
-function seatName(name) {
-  const words = String(name || '').trim().split(/\s+/);
-  return /^(عبد|أبو|ابو|أم|ام|ابن|بن|بنت|آل|abd|abdul|abdel|abu|um|umm|bin|al)$/i.test(words[0]) && words[1] ? words[0] + ' ' + words[1] : words[0];
-}
-
-/** «خالصين» is pressed once: the first time a group is seen settled. After that it's simply on the table, until something new is owed. */
+/** «خالصين» plays once a group: the first time it is seen settled. After that it's simply there, until something new is owed. */
 function wasStamped(id, even) {
   let ids = null;
   try { ids = JSON.parse(storage.get(STORAGE_KEYS.stamped)); } catch (_) { /* not ours: start over */ }
@@ -3024,58 +2898,25 @@ function wasStamped(id, even) {
   return had;
 }
 
-/** Seats the group and shows `balances` or `transfers`, whichever the open tab has (neither: they are still loading). */
-function drawGroupTable(g, { balances, transfers } = {}) {
-  const { table } = window.Gatta;
-  const me = state.currentUser.id;
-  const members = g.members.filter((m) => !sameId(m.id, me));
-  const you = g.members.find((m) => sameId(m.id, me));
-  if (you) members.splice(Math.min(2, Math.floor(g.members.length / 2)), 0, you); // you sit near the front, everyone else in the group's order
-  const at = (id) => members.findIndex((m) => sameId(m.id, id));
-
-  const paid = members.map(() => 0);
-  g.expenses.forEach((e) => { if (at(e.paid_by) >= 0) paid[at(e.paid_by)] += toCents(e.amount); });
-  const most = Math.max(...paid, 1);
-
-  const cents = members.map(() => 0); // above zero: still to get back
-  if (balances) balances.forEach((b) => { if (at(b.user_id) >= 0) cents[at(b.user_id)] = toCents(b.balance); });
-  const moves = (transfers || []).map((tr) => ({ from: at(tr.from), to: at(tr.to), cents: toCents(tr.amount) })).filter((tr) => tr.from >= 0 && tr.to >= 0);
-  moves.forEach((tr) => { cents[tr.from] -= tr.cents; cents[tr.to] += tr.cents; });
-
-  const known = !!(balances || transfers);
-  const even = known && cents.every((c) => c === 0);
-  const names = members.map((m) => seatName(localizedName(m)));
-  groupTable.order = members.map((m) => String(m.id));
-  groupTable.picture.show({
-    people: members.map((m, i) => {
-      const name = localizedName(m);
-      return {
-        name: m === you ? t('seatYou') : names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : name, // two with the same first name: the whole name
-        initial: initials(name),
-        you: m === you,
-        coins: paid[i] ? Math.max(1, Math.round((6 * paid[i]) / most)) : 0,
-        ...(known && { amount: (cents[i] > 0 ? '+' : cents[i] < 0 ? '−' : '') + table.short(cents[i] / 100), tone: balanceState(cents[i] / 100) }),
-      };
-    }),
-    others: t('qcOthers'),
-    full: true,
-    transfers: moves.map((tr) => ({ from: tr.from, to: tr.to, amount: table.short(tr.cents / 100) })),
-    even,
-    quiet: known && wasStamped(g.id, even) && even,
-  });
-}
-
-/* Pointing at someone in the list picks them out at the table */
-$('group-detail-content').addEventListener('pointerover', (e) => {
-  if (!groupTable || !groupTable.order || e.pointerType !== 'mouse') return;
-  const row = e.target.closest('[data-member-id]');
-  groupTable.picture.point(row ? groupTable.order.indexOf(row.dataset.memberId) : -1);
-});
-
-/* ---- Balances & settlements (fetched on demand, cached per group version) ---- */
+/* ---- Balances & settlements (fetched on demand, cached per group version). The balances tab asks for the transfers
+   too (the settlements tab's own request), for the who-pays-whom lines under its score sheet; the settlements tab
+   then has them already. ---- */
 const ASYNC_TABS = {
-  balances: { titleKey: 'tabBalances', load: (id) => api.getBalances(id), render: renderBalances, picture: (balances) => ({ balances }) },
-  settlements: { titleKey: 'tabSettlements', load: (id) => api.getSettlements(id), render: renderSettlements, picture: (transfers) => ({ transfers }) },
+  balances: {
+    titleKey: 'tabBalances',
+    load: async (id) => {
+      const [balances, transfers] = await Promise.all([api.getBalances(id), api.getSettlements(id).catch(() => null)]);
+      return { balances, transfers };
+    },
+    render: renderBalances,
+    even: (data) => data.balances.every((b) => balanceState(b.balance) === 'zero'),
+  },
+  settlements: {
+    titleKey: 'tabSettlements',
+    load: (id) => api.getSettlements(id),
+    render: renderSettlements,
+    even: (transfers) => !transfers.length,
+  },
 };
 
 async function loadAsyncTab(tab) {
@@ -3083,83 +2924,148 @@ async function loadAsyncTab(tab) {
   if (!config || !$('tab-panel')) return;
   const g = state.currentGroupData;
   const header = panelHeader(config.titleKey, config.action ? config.action() : '');
-  const tableBox = config.picture ? groupTableHost(g) : null;
-  const fill = (body) => {
-    const panel = $('tab-panel');
-    panel.innerHTML = header + (tableBox ? `<div class="tab-split"><div>${body}</div></div>` : body);
-    if (tableBox) panel.lastElementChild.prepend(tableBox);
-  };
   const draw = (data) => {
-    fill(config.render(data));
-    if (tableBox) drawGroupTable(g, config.picture(data));
+    const panel = $('tab-panel');
+    panel.innerHTML = header + config.render(data);
+    if (!config.even) return; // polls and the checklist: no money, so no «خالصين»
+    const even = !!g.expenses.length && config.even(data);
+    const had = wasStamped(g.id, even);
+    weave(panel.querySelector('.sadu'), even && !had);
   };
 
   const cached = state.tabCache[tab];
   if (cached) return draw(cached);
 
-  fill(renderSpinner());
-  if (tableBox && !groupTable.order) drawGroupTable(g); // everybody is seated while the figures load
+  $('tab-panel').innerHTML = header + renderSpinner();
   const groupId = state.currentGroupId;
   const version = state.groupVersion;
   const stillRelevant = () => state.groupVersion === version && state.currentTab === tab && $('tab-panel');
   try {
     const data = await config.load(groupId);
-    if (!stillRelevant()) return;
+    if (state.groupVersion !== version) return;
     state.tabCache[tab] = data;
-    draw(data);
+    if (tab === 'balances' && data.transfers) state.tabCache.settlements = data.transfers;
+    if (stillRelevant()) draw(data);
   } catch (err) {
     if (!stillRelevant() || err.message === 'errSession') return;
     $('tab-panel').innerHTML = header + renderErrorState('retry-tab', err);
   }
 }
 
-function renderBalances(balances) {
-  if (balances.every((b) => !b.paid && !b.owed)) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
-  const maxCents = Math.max(...balances.map((b) => Math.abs(toCents(b.balance))));
-  const rows = balances.map((b, i) => {
-    const isYou = sameId(b.user_id, state.currentUser.id);
-    const status = balanceStatus(b.balance, isYou); // "you owe" only on your own row
-    const name = localizedName(b);
-    return `
-      <div ${animatedAttrs('list-row list-row-meter', i)} data-member-id="${escapeHtml(b.user_id)}">
-        <div class="list-row-main">
-          ${renderAvatar(name, isYou)}
-          <div class="list-row-text">
-            <div class="list-row-name">${bdi(name)}${renderYouTag(isYou)}</div>
-            <div class="list-row-sub">${factsHtml(`<span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span>`, `<span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>`)}</div>
-          </div>
-        </div>
-        <div class="list-row-end">
-          <div class="balance-row-value ${status.cls}">${fmtAmount(b.balance)}</div>
-          <div class="list-row-sub">${status.label}</div>
-        </div>
-        ${meterHtml(b.balance, maxCents)}
-      </div>`;
-  }).join('');
-  return `<div class="panel-card">${rows}</div>`;
+/* The finjan beside a name gives its little shake once a visit (enough, thank you) */
+const shook = new Set();
+function finjanHtml(memberId) {
+  const key = state.currentGroupId + ':' + memberId;
+  const shake = !shook.has(key);
+  shook.add(key);
+  return `<svg class="finjan${shake ? ' is-shaking' : ''}" aria-hidden="true" focusable="false"><use href="#g-finjan"/></svg>`;
 }
 
-/* Each transfer is a ticket; the ones you pay or receive get a tinted stub */
+/** The balances as a score sheet: «لهم» and «عليهم» either side of a line, each totalled under a double rule; who is
+    square under it, each with a finjan; then who pays whom, in short lines. Everyone square: «خالصين». */
+function renderBalances({ balances, transfers }) {
+  if (balances.every((b) => !b.paid && !b.owed)) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
+  if (balances.every((b) => balanceState(b.balance) === 'zero')) return renderSettledState();
+  const me = state.currentUser.id;
+  const side = (tone) => balances.filter((b) => balanceState(b.balance) === tone);
+  const total = (list) => list.reduce((sum, b) => sum + Math.abs(toCents(b.balance)), 0) / 100;
+  const row = (b) => {
+    const isYou = sameId(b.user_id, me);
+    return `
+          <li${isYou ? ' class="is-you"' : ''}>
+            <span class="sheet-name">${bdi(localizedName(b))}${renderYouTag(isYou)}</span>
+            <span class="sheet-amount">${amountHtml(Math.abs(b.balance))}</span>
+            <span class="sheet-meta">${factsHtml(`<span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span>`, `<span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>`)}</span>
+          </li>`;
+  };
+  const column = (cls, headKey, list) => `
+      <div class="sheet-col ${cls}">
+        <h3 class="sheet-head">${t(headKey)}</h3>
+        ${list.length ? `<ul>${list.map(row).join('')}</ul>` : `<p class="sheet-none">${t('sheetNone')}</p>`}
+        <p class="sheet-sum"><span>${t('sheetTotal')}</span><strong>${amountHtml(total(list))}</strong></p>
+      </div>`;
+  const square = side('zero');
+  return `
+    <div class="sheet">${column('sheet-pos', 'sheetOwed', side('pos'))}${column('sheet-owe', 'sheetOwes', side('owe'))}
+    </div>
+    ${square.length ? `<div class="square"><h3 class="square-title">${t('sheetSquare')}</h3><ul class="square-list">${square.map((b) => `<li>${finjanHtml(b.user_id)}${bdi(localizedName(b))}${renderYouTag(sameId(b.user_id, me))}</li>`).join('')}</ul></div>` : ''}
+    ${transfers && transfers.length ? `
+    <section class="moves" aria-labelledby="moves-title">
+      <h3 class="moves-title" id="moves-title">${t('tabSettlements')}</h3>
+      <ul class="moves-list">${transfers.map((tr) => `<li class="move${transferTone(tr, me)}">${transferRoute(tr, me)}<span class="move-amount">${amountHtml(tr.amount)}</span></li>`).join('')}</ul>
+    </section>` : ''}`;
+}
+
+/* Each transfer is one row; only the one you make has the teal button, the others are there for whoever records them */
 function renderSettlements(transfers) {
   if (!transfers.length) return renderSettledState();
-  const me = state.currentUser.id; // only the transfer you make is the teal button; the others are there for whoever records them
-  const items = transfers.map((tr, i) => renderTransferTicket(tr, {
-    tag: 'li',
+  const me = state.currentUser.id;
+  const items = transfers.map((tr, i) => renderTransfer(tr, {
     index: i,
-    stubEnd: `<button type="button" class="btn ${sameId(tr.from, me) ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>`,
+    end: `<button type="button" class="btn ${sameId(tr.from, me) ? 'btn-primary' : 'btn-ghost'} btn-sm" data-action="open-settle" data-index="${i}">${t('settleBtn')}</button>`,
   })).join('');
-  return `<ol class="ticket-grid">${items}</ol>`;
+  return `<ol class="transfer-list">${items}</ol>`;
 }
 
-/** No transfers left. The stamp is on the group's table beside this, or here when there is no table to press it on. */
+/** Nobody owes anybody: «خالصين», over the Sadu band, which weave() draws once it is on the page. */
 function renderSettledState() {
-  if (!state.currentGroupData.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
+  const g = state.currentGroupData;
+  if (!g.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
   return `
-    <div class="empty-state settled-state">
-      ${groupTable ? '' : `<span class="stamp stamp-lg" aria-hidden="true">${t('stampAllSettled')}</span>`}
-      <p class="empty-title">${t('allSettledTitle')}</p>
-      <p>${t('allSettledDesc')}</p>
+    <div class="settled" data-parts="${Math.max(2, Math.min(g.members.length, 12))}">
+      <div class="sadu" aria-hidden="true"></div>
+      <h3 class="settled-word">${t('settledWord')}</h3>
+      <p class="settled-desc">${t('allSettledDesc')}</p>
     </div>`;
+}
+
+/* «خالصين», the third signature moment. One thread a member comes in, from either side in turn; they weave into one
+   Sadu band; the band divides into as many equal parts as there are members, each ending on whole teeth (a tooth is
+   one 22px tile of #g-sadu). About 1.7 s, once a group (wasStamped); after that, and with reduced motion, the band
+   is simply there, divided. */
+function weave(host, play) {
+  if (!host) return;
+  const n = Number(host.parentElement.dataset.parts) || 2;
+  const TOOTH = 22;
+  const gap = n > 6 ? 4 : 8;
+  const room = Math.min(host.clientWidth || 320, 560) - gap * (n - 1);
+  const teeth = Math.floor(room / (n * TOOTH));
+  const w = teeth >= 1 ? teeth * TOOTH : Math.max(8, Math.floor(room / n)); // too many members for whole tiles: one tooth each, narrower
+  const box = teeth >= 1 ? `0 0 ${w} 30` : `0 0 ${TOOTH} 30`;
+  const width = n * w + gap * (n - 1);
+  host.innerHTML =
+    `<span class="sadu-threads" style="width:${width}px">${Array.from({ length: n }, (_, i) => `<i class="sadu-thread-line" style="top:${(4 + (22 * i) / Math.max(1, n - 1)).toFixed(1)}px"></i>`).join('')}</span>` +
+    `<span class="sadu-band" style="gap:${gap}px">${Array.from({ length: n }, () => `<svg class="sadu-part" width="${w}" height="30" viewBox="${box}" preserveAspectRatio="none" focusable="false"><rect width="100%" height="30" fill="url(#g-sadu)"/></svg>`).join('')}</span>`;
+  if (!play || prefersReducedMotion() || !host.animate) return;
+
+  const EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const band = host.querySelector('.sadu-band');
+  const parts = [...host.querySelectorAll('.sadu-part')];
+  const settled = host.parentElement;
+  // 1. the threads: one a member, drawn in from either side in turn
+  host.querySelectorAll('.sadu-thread-line').forEach((line, i) => {
+    line.style.transformOrigin = i % 2 ? 'right center' : 'left center';
+    line.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'none', opacity: 1, offset: 0.62 }, { transform: 'none', opacity: 0 }],
+      { duration: 820, delay: i * 45, easing: EXPO, fill: 'both' });
+  });
+  // 2. they weave into one band
+  band.animate([{ transform: 'scaleY(0.12)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 440, easing: EXPO, fill: 'backwards' });
+  // 3. the band divides: each part slides out from where it lay in the whole band
+  const rects = parts.map((p) => p.getBoundingClientRect());
+  const whole = rects.reduce((sum, r) => sum + r.width, 0);
+  const middle = (Math.min(...rects.map((r) => r.left)) + Math.max(...rects.map((r) => r.right))) / 2;
+  let x = middle - whole / 2;
+  parts.map((p, i) => i).sort((a, b) => rects[a].left - rects[b].left).forEach((i) => {
+    const dx = x - rects[i].left;
+    x += rects[i].width;
+    parts[i].animate([{ transform: `translateX(${dx.toFixed(1)}px)` }, { transform: 'none' }], { duration: 520, delay: 980, easing: EXPO, fill: 'backwards' });
+  });
+  // 4. and the word
+  [settled.querySelector('.settled-word'), settled.querySelector('.settled-desc')].forEach((el, i) => {
+    if (el) el.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 1200 + i * 90, easing: EXPO, fill: 'backwards' });
+  });
+  const { motion } = window.Gatta || {};
+  if (motion) motion.watch(1800);
 }
 
 /* ---- Group detail interactions ---- */
@@ -3303,7 +3209,7 @@ handleSubmit('form-add-expense', 'add-expense-error', async () => {
   const groupId = state.currentGroupId;
   await api.addExpense(groupId, desc, amount, payer.id);
   closeModal('modal-add-expense');
-  showToast(t('toastExpenseAdded'), 'success', true);
+  showToast(t('toastExpenseAdded'), 'success');
   state.groups = null;
   if (sameId(state.currentGroupId, groupId)) loadGroup(groupId, { silent: true });
 }, 'errInvalidAmount');
@@ -3312,7 +3218,7 @@ handleSubmit('form-add-expense', 'add-expense-error', async () => {
 function renderSettleDescription() {
   const tr = state.pendingSettlement;
   if (!tr) return;
-  $('settle-ticket').innerHTML = renderTransferTicket(tr); // the ticket is decorative (aria-hidden): the sentence says it
+  $('settle-ticket').innerHTML = `<div class="settle-card">${transferRoute(tr, state.currentUser.id)}<span class="transfer-amount">${amountHtml(tr.amount)}</span></div>`; // a picture (aria-hidden): the sentence says it
   $('settle-description').textContent = t('settleSentence', {
     from: isolate(tr.fromName),
     to: isolate(tr.toName),
@@ -3328,18 +3234,6 @@ function openSettleModal(index) {
   renderSettleDescription();
 }
 
-/** Waits `ms`, or until the visitor taps or presses something. */
-const pause = (ms) => new Promise((resolve) => {
-  const inputs = ['pointerdown', 'keydown'];
-  const go = () => {
-    clearTimeout(timer);
-    inputs.forEach((type) => removeEventListener(type, go, true));
-    resolve();
-  };
-  const timer = setTimeout(go, ms);
-  inputs.forEach((type) => addEventListener(type, go, true));
-});
-
 $('btn-confirm-settle').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
   const tr = state.pendingSettlement;
@@ -3352,18 +3246,9 @@ $('btn-confirm-settle').addEventListener('click', async (e) => {
     if (err.message !== 'errSession') setFormError('settle-error', errorKey(err));
     return;
   }
-  // Recorded: the ticket gets stamped before the dialog closes (at once with reduced motion, or on the next tap or key).
-  // pendingSettlement is cleared and the button held, so the moment can't record it twice.
-  state.pendingSettlement = null;
-  const ticket = document.querySelector('#settle-ticket .ticket');
-  if (ticket && !prefersReducedMotion() && isModalOpen('modal-settle')) {
-    btn.disabled = true;
-    ticket.insertAdjacentHTML('beforeend', `<span class="stamp stamp-lg stamp-in ticket-stamp">${escapeHtml(t('stampSettled'))}</span>`);
-    await pause(520);
-    btn.disabled = false;
-  }
+  state.pendingSettlement = null; // recorded: the same transfer can't be recorded twice
   closeModal('modal-settle');
-  showToast(t('toastSettled'), 'success', true);
+  showToast(t('toastSettled'), 'success');
   state.groups = null;
   if (sameId(state.currentGroupId, groupId)) {
     state.currentTab = 'settlements';

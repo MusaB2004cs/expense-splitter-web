@@ -1,18 +1,10 @@
 /* ==========================================================================
-   قطّة / Gatta — scene pieces shared by the home page and the app
-   The Sadu weave (band, divider, loader), numbers that roll, coins and the
-   arcs they travel on. The table itself is in index.html, because the first
-   screen needs it. Motion: transform and opacity only; see motion.js and
-   DESIGN_SYSTEM.md.
+   قطّة / Gatta — the moments that move (direction L, see DESIGN_SYSTEM.md, Motion)
+   Three signature moments on the whole site: the intro and the hero sum (index.html, hero.js) and «خالصين» (here,
+   played by app.js). Everything else here is quick and quiet, --t-arc (600 ms) at most: the bars of "how it works"
+   (story.js), the calculator's cards (cards.js), the finjan. Transform and opacity only; every resting state is
+   the finished picture, so a skipped or unsupported animation leaves nothing half-drawn.
    ========================================================================== */
-
-/* ---- Sadu: the band from the intro's banknote ---- */
-.sadu { display: block; height: 16px; overflow: hidden; }
-.sadu svg { display: block; width: 100%; height: 100%; }
-
-/* Weaving in: a window slides across while its content slides back, so the pattern stays put and is
-   uncovered thread by thread. Two transforms, nothing repainted. */
-.sadu-window { display: block; height: 100%; overflow: hidden; }
 
 /* ---- Numbers that roll (motion.js: reel, dial, odometer) ---- */
 .reel { display: inline-block; height: 1.3em; overflow: hidden; vertical-align: bottom; }
@@ -23,120 +15,104 @@
 .reel-fixed { display: inline-block; height: 1.3em; line-height: 1.3; vertical-align: bottom; }
 .dial { display: inline-block; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 
-/* ---- Arcs and the coins that ride them. An arc is uncovered the way the band is woven: its window slides in (wipe) ---- */
-.arc { position: absolute; z-index: 3; overflow: hidden; pointer-events: none; }
-.arc > span, .arc svg { display: block; width: 100%; height: 100%; }
-.arc path { fill: none; stroke: var(--gold-deep); stroke-width: 2.2; stroke-linecap: round; }
-.arc.is-pay path { stroke: var(--viz-owe); }
-.coin { position: absolute; left: 0; top: 0; z-index: 5; width: 22px; height: 22px; pointer-events: none; }
-.coin svg { display: block; width: 100%; height: 100%; }
+/* ---- How it works: one dinner. The bars stand at what each one paid, the gold line across them is the fair
+   share; once in view the line is drawn and the bars settle onto it (story.js). ---- */
+.how { max-width: var(--page); margin: 0 auto; padding: clamp(72px, 11vw, 140px) var(--pad) clamp(56px, 8vw, 104px); }
+.how-title { max-width: 13ch; font-size: var(--fs-display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.how-chart {
+  --bar: clamp(46px, 8.6vw, 88px);  /* the share's height; a bar is --k of it */
+  --name: 34px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(12px, 3.4vw, 40px);
+  max-width: 680px;
+  height: calc(var(--bar) * 2.5263 + var(--name) + 48px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.how-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.how-col { display: block; height: var(--bar); border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--accent); transform-origin: 50% 100%; transform: scaleY(var(--k)); }
+.how-name { height: var(--name); line-height: var(--name); text-align: center; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 var(--line) 0 var(--text); }
+.how-fig { position: absolute; inset-inline: 0; bottom: calc(var(--name) + var(--bar) + 8px); display: grid; justify-items: center; font-size: var(--fs-xl); font-weight: 800; line-height: 1.2; transform: translateY(calc((1 - var(--k)) * var(--bar))); }
+.how-paid, .how-share { grid-area: 1 / 1; }
+.how-share { opacity: 0; color: var(--gold-text); }
+.how-line { position: absolute; inset-inline: -10px; bottom: calc(var(--name) + var(--bar) - 2px); height: 4px; border-radius: 2px; background: var(--gold); transform-origin: left center; }
+html[dir="rtl"] .how-line { transform-origin: right center; }
+.how-chart.is-armed .how-line { transform: scaleX(0); }
+.how-chart.is-even .how-line { transform: none; transition: transform 220ms var(--ease-out); }
+.how-chart.is-even :is(.how-col, .how-fig) { transform: none; transition: transform 380ms var(--ease-out) calc(160ms + var(--i) * 20ms); }
+.how-chart.is-even .how-paid { opacity: 0; transition: opacity var(--t-ui) ease 180ms; }
+.how-chart.is-even .how-share { opacity: 1; transition: opacity var(--t-ui) ease 260ms; }
+.how-steps { list-style: none; display: grid; gap: var(--space-5); margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; }
+@media (min-width: 760px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
+.how-steps li { padding-top: var(--space-4); box-shadow: inset 0 var(--line) 0 var(--text); }
+.how-step { display: block; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
+.how-steps h3 { margin: var(--space-1) 0 var(--space-2); font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; }
+.how-steps p { color: var(--text-muted); text-wrap: pretty; }
 
-/* ---- The story: one dinner in three acts, the table in the same place each time (story.js) ---- */
-.story { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-7); }
-.act { display: grid; gap: var(--space-4); padding-block: var(--space-6); }
-.act-text { text-align: center; }
-.act-text p { max-width: 34em; margin: var(--space-2) auto 0; font-size: clamp(1.04rem, 1rem + 0.25vw, 1.2rem); line-height: 1.85; color: var(--text-muted); text-wrap: pretty; }
-.act-title { font-family: var(--font-display); font-size: clamp(2.6rem, 2rem + 2.6vw, 4.2rem); line-height: 1.2; }
-.act-word { display: none; height: 1.2em; margin-inline: auto; fill: currentColor; overflow: visible; }
-#act-count .act-title { color: var(--accent-text); }
-#act-settle .act-title { color: var(--gold-text); }
-/* In Arabic the title is drawn, so its dots can drop into place; the text stays there for screen readers */
-html[lang="ar"] .act-word { display: block; }
-html[lang="ar"] .act-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* ---- The calculator's cards (cards.js): a hand, one card a person, fanned a little. Dealt from the deck when
+   the calculator first splits; then the figures just change. ---- */
+.qc-cards { display: grid; place-items: center; min-height: calc(clamp(60px, 15vw, 84px) * 1.4 + 40px); padding: var(--space-4) 0 var(--space-5); }
+.cards-hand { --cw: clamp(60px, 15vw, 84px); display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.card {
+  --fan: calc((var(--k) - (var(--n) - 1) / 2) * var(--dir, 1));
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4);
+  padding: 7px 8px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(calc(var(--fan) * 4deg)) translateY(calc(var(--fan) * var(--fan) * 1.5px));
+  transform-origin: 50% 130%;
+  transition: translate var(--t-ui) var(--ease-out);
+}
+.card + .card { margin-inline-start: calc(var(--cw) * -0.16); }
+html[dir="rtl"] .card { --dir: -1; }
+.card-who { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--text-muted); }
+.card-n { font-weight: 700; }
+.card-amt { align-self: end; font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.2rem); font-weight: 800; line-height: 1.1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.is-pos .card-amt { color: var(--positive); }
+.card.is-owe .card-amt { color: var(--owe); }
+.card.is-zero .card-amt { color: var(--text-muted); }
+.card.is-blank { background: var(--surface-2); box-shadow: none; border-style: dashed; }
+.card.is-more .card-amt { color: var(--text-muted); }
+.card.is-pointed { translate: 0 -10px; z-index: 1; border-color: var(--accent); }
+/* the flat version (weak phones) and reduced motion: no fan, the cards side by side */
+html.is-lite .card { transform: none; transition: none; }
+html.is-lite .card + .card { margin-inline-start: 6px; }
 
-.act-table { --rx: min(50% - 42px, 300px); --ry: 102px; --tilt: 0.46; --tag: 42px; --pot: clamp(140px, 41vw, 190px); }
-.act-table .stack { --in: 0.74; }
-.act-table .stack.is-back { --in: 0.86; }
-.act-table .pot > svg { position: absolute; }
-.act-table .seat-tag { line-height: 1.3; }
-.act-table .seat-amt { color: var(--text); }
-.seat-ring { position: absolute; inset: -2px; border: 2.5px solid var(--viz-pos); border-radius: 50%; }
-.seat-ring.is-owe { border-color: var(--viz-owe); }
-.act-table .coin { width: calc(var(--av) * 0.46); height: calc(var(--av) * 0.46); opacity: 0; }
-/* What's in the box, above it: an ink tag, so it reads over the arcs */
-.act-sum {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: calc(var(--cy) - var(--pot) * 0.366 - 12px);
-  translate: -50% -100%;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 14px;
-  border-radius: var(--radius-full);
-  background: var(--ink);
-  color: var(--ink-text);
-  font-size: 1rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.act-sum .is-sum { direction: ltr; }
-.arc-tag { position: absolute; z-index: 6; width: 0; height: 0; }
-.arc-tag > span { position: absolute; left: 0; top: 0; translate: -50% -50%; padding: 0 7px; white-space: nowrap; border-radius: var(--radius-full); background: var(--bg); color: var(--owe); font-size: 0.86rem; font-weight: 700; line-height: 22px; text-align: center; }
-/* The peak: pressed only when every balance is zero */
-.act-stamp {
-  position: absolute;
-  z-index: 7;
-  left: 50%;
-  top: calc(var(--cy) + var(--ry) * 0.66);
-  translate: -50% -50%;
-  background: color-mix(in srgb, var(--table) 78%, transparent);
-  opacity: 0;
-}
-.is-settled .act-stamp { opacity: 1; }
-.story-end { max-width: 420px; margin: var(--space-6) auto 0; }
+/* ---- «خالصين»: the payment threads weave into one Sadu band, and the band divides into equal parts, each ending
+   on whole teeth (app.js plays it once a group; later it is simply there). The only Sadu on the site. ---- */
+.sadu-ground { fill: var(--field); }
+.sadu-thread { fill: var(--on-field); }
+.sadu-tooth { fill: var(--gold); }
+.settled { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-7) var(--space-4) var(--space-6); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.sadu { position: relative; display: flex; justify-content: center; width: 100%; height: 30px; margin-bottom: var(--space-4); }
+.sadu-band { display: flex; gap: 8px; }
+.sadu-part { display: block; height: 30px; border-radius: 2px; }
+.sadu-threads { position: absolute; inset: 0; margin: 0 auto; pointer-events: none; }
+.sadu-thread-line { position: absolute; inset-inline: 0; height: 2px; border-radius: 1px; background: var(--gold); opacity: 0; }
+.sadu-thread-line:nth-child(even) { background: var(--accent); }
+.settled-word { font-size: var(--fs-figure); font-weight: 800; line-height: 1.1; color: var(--text); }
+.settled-desc { max-width: 40ch; color: var(--text-muted); }
 
-@media (max-width: 639px) { /* between the two front seats, whatever the width or the language */
-  .act-stamp { padding-inline: min(22px, 4.4vw); font-size: min(1.5rem, 6.4vw); }
-  html[lang="en"] .act-stamp { padding-inline: min(12px, 2.6vw); font-size: min(0.95rem, 3.8vw); letter-spacing: 0.05em; }
-}
-@media (max-width: 350px) { .act-sum { padding-inline: 8px; font-size: 0.82rem; } }
-@media (min-width: 640px) {
-  .act-table { --rx: min(50% - 62px, 320px); --ry: 128px; --tilt: 0.4; --av: 52px; --tag: 46px; --tag-w: 92px; --pot: clamp(190px, 34%, 230px); --disc: 30px; --rim: 11px; }
-  .act-table .stack.is-back { --in: 0.7; }
-  .act-table .seat-tag { font-size: 0.95rem; }
-  .act-sum { font-size: 1.15rem; padding: 4px 18px; }
-}
-@media (min-width: 900px) {
-  .act { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 36px; min-height: min(74vh, 580px); padding-block: var(--space-5); }
-  .act-table { --rx: min(50% - 52px, 330px); --ry: 138px; --pot: clamp(200px, 36%, 250px); --disc: 32px; }
-  .act-text { text-align: start; }
-  .act-text p, .act-word { margin-inline: 0; }
-  .act-stamp { font-size: 1.9rem; }
-  html[lang="en"] .act-stamp { font-size: 1.4rem; }
-}
-
-/* ---- A live table: the calculator, a group's balances (live-table.js) ----
-   The script sets the exact sizes for the table's width: table.measure(width, { compact: true }) in table.js. Until it has,
-   these work them out the same way, so nothing under the table moves when it does. They need the table in a box as wide
-   as itself with container-type: inline-size (.qc-grid or .qc-output, .group-table-box), where 100cqw is its width.
-   The first line is only close: it's for browsers that don't know container units */
-.live-table { --rx: min(50% - 38px, 400px); --ry: clamp(76px, 18vw, 130px); --tag: 18px; --pot: 148px; }
-@supports (width: 1cqw) {
-  .live-table { --ry-cq: clamp(104px, 27cqw, 150px); --pot-cq: min(150px, (50cqw - 38px) * 1.05); --ry: var(--ry-cq); --pot: var(--pot-cq); }
-  @container (min-width: 320px) { .live-table { --ry-cq: clamp(76px, 20cqw, 130px); } }
-  @container (min-width: 768px) { .live-table { --av: 52px; --rx: min(50% - 50px, 400px); --tag-w: 92px; --pot-cq: min(190px, (50cqw - 50px) * 0.72); } }
-  @supports (width: round(1.5px, 1px)) { /* to the pixel, as table.js rounds them */
-    .live-table { --ry: round(var(--ry-cq), 1px); --pot: round(var(--pot-cq), 1px); }
-  }
-}
-.live-table .seat-tag { line-height: 18px; }
-.live-table .seat-name:empty, .live-table .seat-amt:empty { display: none; }
-.live-table .seat-name:empty + .seat-amt { font-size: 0.95rem; color: var(--text); }
-.live-table .seat-av svg { opacity: 0.8; }
-.live-table .seat-av { transition: transform var(--t-ui) var(--spring-soft); }
-.live-table .seat.is-active .seat-av { transform: scale(1.14); }
-.live-table .stack { transition: opacity var(--t-ui) linear; }
-.live-table .pot-full { opacity: 0; transition: opacity var(--t-ui) linear; }
-.live-table .coin { width: calc(var(--av) * 0.46); height: calc(var(--av) * 0.46); opacity: 0; }
-/* Everyone is even: nothing is left in front of anybody, and the stamp has the front of the table to itself */
-.live-table.is-settled .stack { opacity: 0; }
-.live-table .act-stamp { top: calc(var(--cy) + var(--pot) * 0.08 + (var(--ry) - var(--av) / 2) / 2); }
-.live-table.is-busy .act-stamp { /* clear of whoever sits at the front, if need be over the foot of the box */
-  top: calc(var(--cy) + min(var(--pot) * 0.08 + (var(--ry) - var(--av) / 2) / 2, var(--ry) - var(--av) / 2 - 29px));
-  font-size: 1.1rem;
-  padding-inline: 14px;
+/* ---- The finjan: a member who is square gets a small cup beside their name; the first time, it gives the
+   guest's little shake (enough, thank you) ---- */
+.finjan { width: 19px; height: 14px; flex: none; fill: none; stroke: var(--positive); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
+.finjan.is-shaking { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 280ms both; }
+@keyframes finjan-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-16deg); }
+  42% { transform: rotate(12deg); }
+  64% { transform: rotate(-7deg); }
+  84% { transform: rotate(3deg); }
 }
 
-.is-resting, .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .card.is-pointed { translate: none; }
+  .finjan.is-shaking { animation: none; }
+}

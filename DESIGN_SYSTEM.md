@@ -1,25 +1,30 @@
 # قطّة / Gatta: design system
 
-The look and motion of direction B, «سفرة القطّة» (see [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md)). Every split is a table: people sit around it, money is stacked on it, and the box from the intro stands in the middle.
+Direction **L «الخلاصة»** (round 3). One brand, drawn by one hand: the letters of «قطّة» on the brand teal, gold only where there is money, warm paper everywhere else. The reasons for each choice are in [DECISIONS.md](DECISIONS.md) (round 3, L), and what was taken out to get here is in [REDUCTION.md](REDUCTION.md). How it should feel and sound is in [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md).
 
-The intro (`gatta-intro/gatta-intro.js`) is the source for the colours, the box, the coin, the wordmark and the Sadu weave. It is never edited. The page continues the picture it ends on.
+Three rules hold the whole system together:
+
+1. **One motif a screen, besides the type.** Each idea has one home (table below). If a screen feels busy, take something away.
+2. **Three signature moments.** The intro, the hero sum and «خالصين». Everything else that moves is quick and quiet: 600 ms at most.
+3. **Calm inside the app.** Signed in, surfaces are paper and bone, teal is the accent, gold is money. The teal field is only the first screen of the home page and the top of a group.
 
 ## Where things are
 
 | File | What it holds |
 |---|---|
-| `index.html`, first `<style>` | **All tokens**, plus the styles of the first screen: brand, table, hero, startup |
-| `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">` |
-| `index.html`, first `<script>` | What to show first, and the hand-off from the intro |
-| `hero.js` | The landing on the table, the living box |
-| `story.js` | The three acts under the hero |
-| `styles.css` | Shared components |
-| `scenes.css` | Sadu weave, loader, rolling numbers, arcs, coins |
+| `index.html`, first `<style>` | **All tokens**, the two font faces, the header, buttons, and the whole first screen: intro, hero, the parapet edge |
+| `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">`: the wordmark, the intro's letters, the finjan, the Sadu tile, the icons |
+| `index.html`, scripts | Before the first paint: theme, language, whether the intro plays. Just after `<body>`: the intro itself |
+| `hero.js` | The hero sum |
+| `story.js` | "How it works": the bars settling on the gold line |
+| `cards.js` | The calculator's hand of cards (`Gatta.cards`) |
+| `scenes.css` | Everything that moves below the first screen: rolling numbers, the bars, the cards, «خالصين», the finjan |
 | `motion.js` | The motion system (`Gatta.motion`) |
-| `table.js` | Who sits where at the table, and the way money takes between them (`Gatta.table`) |
-| `live-table.js` | A table that follows its numbers: the calculator's, and a group's (`Gatta.liveTable`) |
+| `styles.css` | Shared components and the signed-in screens |
+| `quick-calc.css`, `hub.css`, `group-tools.css`, `forgot-password.css` | The calculator; the home's tools, the personal tools and the wheel; polls and the checklist; the password reset |
+| `wheel.js` | «فكّنا من الحيرة»: the fair pick and the wheel |
 | `404.html` | The page for a wrong address. It stands on its own, so it holds copies of what it needs |
-| `tests/design-system.test.js`, `table.test.js`, `story.test.js`, `static-copy.test.js`, `not-found.test.js` | The rules below, checked |
+| `tests/design-system.test.js`, `static-copy.test.js`, `not-found.test.js`, `story.test.js`, `wheel.test.js` | The rules below, checked |
 
 There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
 
@@ -29,235 +34,182 @@ Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). U
 
 | Role | Token | Light | Dark |
 |---|---|---|---|
-| Page, and its glow | `--bg`, `--glow` | `#fff7ec`, `#ffe9cc` | `#0a1614`, `#123430` |
-| Card | `--surface` | `#ffffff` | `#11211e` |
-| Text, secondary text | `--text`, `--text-muted` | `#123b37`, `#5c6b68` | `#eafbf8`, `#9db8b3` |
-| Press it | `--accent-solid` with `--on-accent` | `#08806f` | `#34e4ce` |
-| Teal words | `--accent-text` | `#077566` | `#34e4ce` |
-| Owed to you | `--positive` (words), `--viz-pos` (marks) | `#077566`, `#0b9586` | `#4fe3cf`, `#2bb9a8` |
-| You owe | `--owe` (words), `--viz-owe` (marks) | `#b03a1b`, `#e85430` | `#ff9b78`, `#ff8a63` |
-| Error | `--negative` | `#ae1c42` | `#ff8fa3` |
-| Money | `--gold-hi`, `--gold`, `--gold-deep` | `#ffe3a3`, `#ffb347`, `#e07a2c` | same |
-| Gold words | `--gold-text` | `#8f4d11` | `#ffb347` |
-| Headline panel | `--ink` with `--ink-text` | `#0a3d37` | `#0d2e2a` |
-| Table and runner | `--table`, `--table-rim`, `--sadu-…` | warm wood, wool | teal-black, muted wool |
+| Page | `--bg` | `#f4efe4` warm paper | `#0d1211` |
+| Card, raised paper | `--surface` | `#fffdf8` | `#141a18` |
+| Bone (quiet panels, tabs) | `--surface-2`, `--surface-hover` | `#ede6d8`, `#e6decd` | `#1b2320`, `#222b28` |
+| Text | `--text`, `--text-muted`, `--text-faint` | `#15201d`, `#4f5b57`, `#5a6560` | `#f1ece1`, `#a7b0ac`, `#949e99` |
+| Lines | `--border`, `--border-strong`, `--field-border` | `#e0d8c8`, `#cbbfa8`, `#857c6b` | `#232c29`, `#36423e`, `#6e7a75` |
+| The teal field | `--field` with `--on-field`, `--on-field-2` | `#0b5e52` with `#f4efe4`, `#bcd5cd` | `#0a3d36` with `#f1ece1`, `#a9c9c0` |
+| Press it | `--accent-solid` with `--on-accent` | `#0b5e52` | `#4fcbb3` |
+| Teal words, teal marks | `--accent-text`, `--accent`, `--accent-soft` | `#0a5a4e`, `#0b6e5f`, `#dcebe5` | `#4fcbb3`, `#3fb9a3`, `#12332d` |
+| Money coming to you | `--positive`, `--positive-soft` | `#0a5a4e`, `#dcebe5` | `#4fcbb3`, `#12332d` |
+| Money you owe (the one coral) | `--owe`, `--owe-soft`, `--owe-solid` | `#b23f27`, `#f8e3da`, `#e06a4c` | `#ff8d73`, `#3a231c`, `#f07a5e` |
+| Errors only | `--negative`, `--negative-soft` | `#a3233b`, `#fbe3e6` | `#ff8fa3`, `#3a1c24` |
+| Money itself | `--gold`, `--gold-text` | `#e7b243`, `#7a4e0a` | `#e7b243`, `#e7b243` |
+| The wordmark | `--wordmark` | `#08806f` | `#4fcbb3` |
+| Focus ring | `--focus` | `#15201d` (gold on the teal field) | `#f1ece1` |
 
 Rules:
-- **Teal is what you can press, or money coming to you. Coral is money you owe. Red is only for errors. Gold is money itself.**
-- `--teal` and the golds are for drawings. Words use `--accent-text`, `--owe`, `--positive` or `--gold-text`.
-- Focus is a running stitch (`--focus-stitch`), like the edge of the table.
-- High-contrast themes (Windows) remove every background and shadow. Whatever only those show, such as the selected tab, needs the system's `Highlight` there. The rules are at the end of `styles.css`.
+- **Teal is what you can press, or money coming to you. Coral is money you owe, and only yours is coloured: in a list of other people, amounts stay ink. Red is only for errors. Gold is money itself:** totals, the rule under a total, the hero's shares, the double rule over a sum. Gold is never a button, a badge or a decoration.
+- On the teal field the focus ring is gold (`.on-field`, `.home-top`, the home header, the intro), because ink would be lost there.
 - Colour never carries a meaning alone: an amount also has a sign or a word («لك», «عليك», «خالص»).
-- Text keeps 4.5:1 on every background it is used on, and marks keep 3:1. The test lists every pair.
-- No gradients except where the intro has them: box shading, coin metal, the page glow and the headline panel.
+- Text keeps 4.5:1 on every background it is used on, and marks keep 3:1. `tests/design-system.test.js` lists every pair.
+- No gradients, no glass, no blur. Shadows are low and warm (`--shadow-sm`, `--shadow-md`, `--shadow-lg`).
+- High-contrast themes (Windows) remove every background and shadow. Whatever only those show, such as the selected tab, uses the system's `Highlight` there. The rules are at the end of `styles.css`.
 
 ## Type
 
-| Use | Family | Notes |
+One family, **Alexandria**, variable (100 to 900), self-hosted in two files cut from the same font:
+
+| File | Holds | Size |
 |---|---|---|
-| Wordmark, page titles, stamps | `--font-display` ('Gatta Display', Baloo Bhaijaan 2 800) | Not for text people typed, such as group names |
-| The home page's heading | `--font-hero` (the same font with only that heading's letters, 4 KB) | Only for those words. If they change, `fonts/README.txt` says how to get a new file |
-| Everything else | `--font` (Tajawal 400, 500, 700, 800) | |
-| Every number | IBM Plex Sans Arabic digits, tabular | Comes with `--font`, so amounts line up by themselves |
+| `fonts/alexandria-var-arabic.woff2` | Arabic, Arabic digits, the space and punctuation | 39 KB |
+| `fonts/alexandria-var-latin.woff2` | Latin, digits, punctuation | 30 KB |
 
-- Arabic is never letter-spaced. Uppercase and tracking are for Latin labels only.
-- Arabic and Latin are separate font files, and `--font` puts the page's own language first. Both have the space and the punctuation, so an Arabic page downloads no Latin file until there is Latin text on it. A test checks every string.
-- Until Baloo arrives, Arabic headings are drawn in a bold font the device already has ('Gatta Standby': Segoe UI on Windows, Arial on Apple devices, Noto Naskh on Android). Each is scaled to Baloo's width, height and baseline, so nothing moves when it takes over.
-- Signed amounts are `direction: ltr; unicode-bidi: isolate`, so the sign stays in front in Arabic.
-- The wordmark is drawn (`#g-word`, `#g-gatta`), so it's right before any font loads.
+`--font` puts the page's language first (`'Alexandria Arabic', 'Alexandria Latin', …` in Arabic, the other way round in English), so an Arabic page downloads no Latin file until there is Latin text on it. Nothing comes from Google or any other host; a test rejects it.
 
-## Space, corners, controls
+| Use | Weight | Size token |
+|---|---|---|
+| Display headlines (hero, "how it works") | 800 | `--fs-display` |
+| Page titles, big figures | 800 | `--fs-4xl`, `--fs-figure` |
+| Section titles | 700 to 800 | `--fs-2xl`, `--fs-3xl` |
+| Body | 400 | `--fs-md` |
+| Labels, buttons | 600 to 700 | `--fs-sm`, `--fs-md` |
+| The empty figure («0», «404») | 100 | `--fs-4xl`, larger on the lost page |
 
-- Space: `--space-1` to `--space-8` (4, 8, 12, 16, 24, 32, 48, 64 px).
-- Corners: `--radius-control` 14 (buttons, fields), `--radius-lg` 18 (cards), `--radius-xl` 24 (panels).
-- Anything you press is at least 44 px high.
+- Arabic is never letter-spaced. Uppercase and tracking are for short Latin labels only.
+- Figures are tabular (`font-variant-numeric: tabular-nums`), so amounts line up.
+- An amount never wraps away from its currency (a no-break space, `&nbsp;` or `\u00a0`).
+- The wordmark is drawn (`#g-word`, `#g-gatta`), never typed, so it is right before any font loads. It is unchanged from round 2.
+
+## Space, corners, line
+
+- Space: `--space-1` to `--space-8` (4, 8, 12, 16, 24, 32, 48, 64 px). Page width `--page` 1120 px, side padding `--pad`.
+- Corners: `--radius-control` 8 (buttons, fields), `--radius-md` 8 (chips, small panels), `--radius-lg` 12 (cards and dialogs), `--radius-xs` 4 and `--radius-sm` 6 for small marks. Nothing is rounder than 12, except pills (`--radius-full`).
+- **One line: `--line`, 2 px**, with round joins. The finjan, the parapet's steps, the Sadu threads, the sheet's middle line, the wheel's ring and ticks, the tabs' underline and the steps of the password reset all use it.
+- Anything you press is at least 44 px each way.
+
+## The motifs: one home each
+
+Every motif is drawn with the same 2 px line, flat fills, square ends and small round corners, so they look made by the same hand.
+
+| Motif | From | Its one home | Nowhere else |
+|---|---|---|---|
+| The letters of «قطّة» moving | K, F | The intro, then the wordmark in the header | |
+| The hero sum | F, K | The first screen of the home page | |
+| The parapet (شرفات), a row of small stepped merlons, 24 × 12 px | I | Where the home's teal field meets the page, and the edge of the sign-in card's head | Never a background, never on a card |
+| Bars on one gold line | C | "How it works" | |
+| The Sadu band | G | «خالصين», when a group is settled | It is the only Sadu on the site |
+| The score sheet («لهم» / «عليهم») and the hand of cards | J | A group's balances and the calculator's who-paid-what; the cards above the calculator | |
+| The finjan, line-drawn | H | Beside a member who is square | |
 
 ## Motion
 
 | Token | Time | For |
 |---|---|---|
 | `--t-micro` | 120 ms | press, hover |
-| `--t-ui` | 240 ms | everything on signed-in screens |
-| `--t-scene` | 480 ms | the stamp, a seat, a coin settling |
-| `--t-arc` | 720 ms | an arc, and the coin on it |
+| `--t-ui` | 200 ms | everything on signed-in screens, the theme change |
+| `--t-scene` | 400 ms | a part of a scene |
+| `--t-arc` | 600 ms | the longest anything may take outside the three signature moments |
 
-Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dropping), `--spring-soft` (coins, seats), `--spring-firm` (the stamp).
+Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dropping).
+
+**The three signature moments**
+
+| Moment | Where | Length | Plays |
+|---|---|---|---|
+| The intro | First visit of the session | ≈ 2.3 s | Once a session |
+| The hero sum | Home, first screen | ≈ 2.3 s | Once a visit, while on screen |
+| «خالصين» | A settled group's balances | ≈ 1.7 s | Once a group (`gatta_stamped`) |
+
+Everything else: the bars settling (under 600 ms), the deal of the cards (380 ms, 35 ms between cards), the finjan's shake (560 ms, once a visit for each member), lists coming in (200 ms), a dialog rising (200 ms over a 120 ms dimming). The wheel's spin (3.8 s) is the tool itself, started by a press, and is shown at once with reduced motion.
 
 Rules:
-1. Only `transform` and `opacity` animate, so nothing is laid out or painted again while it moves. An arc is drawn with them too: a window slides over the finished line (`wipe`).
+1. Only `transform` and `opacity` animate (plus `visibility` at the end of a keyframe). The theme change is a View Transition. The test rejects anything else.
 2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished.
-3. Signed-in screens: 300 ms at most, a whole list included, only loading indicators loop, and nothing blocks a tap. The exception is settling up: «خالصين» takes 560 ms to press, once for each group.
-4. Scroll scenes follow the visitor's own scrolling. Nothing is pinned, snapped or scrolled for them. Browsers without scroll timelines play a scene once, when it comes into view.
-5. Loops stop while they are off screen (`Gatta.motion.rest`), and decoration never loops for more than 5 seconds: the coins in the box jump when it lands, when it comes back into view and when a mouse passes over it. In a background tab everything pauses.
-6. Nothing is measured or built while the visitor scrolls, and there is no scroll listener that does work. What has to happen at a moment of a scene (the stamp) is a *mark*: a line on the screen that the browser watches.
-7. No `backdrop-filter`, anywhere. The header is a plain sheet and a dialog simply dims the page: a blur is worked out again for every frame that moves beneath it. The test rejects it.
+3. Nothing loops for more than 5 seconds except loading indicators. In a background tab everything pauses. Nothing is pinned, snapped or scrolled for the visitor.
+4. No `backdrop-filter` anywhere.
 
-**The lighter version (`html.is-lite`).** For phones that can't keep up: one coin for each payer instead of one per 40 riyals, arcs that simply appear, no shadows on what moves, a third of the coins in the rain, and no bounce of the table under the stamp. Everything else is the same.
-- Used from the start with 2 GB of memory or less, 2 processor cores or fewer, 4 GB together with 4 cores, or Save-Data on.
-- On other devices, frames are counted while something really moves (the landing, scrolling through the story). Under 45 a second for a whole second, and the page switches. The acts already drawn are drawn again one at a time, each after a pause of a second in the scrolling, and an act on screen at that moment only once it is out of sight (D44).
-- It lasts for the visit (`gatta_pace` in `sessionStorage`). In code: `Gatta.motion.lite()`, and the event `gatta:lite` when it switches.
+**With "reduce motion" on:** the intro is the still word, then a 320 ms fade; the hero sum and the calculator's cards fade; the bars stand at what each one paid, with the gold line across; «خالصين» shows its band already divided; the finjan doesn't shake; the wheel shows its result at once; the loader is a still line.
 
-**With "reduce motion" on:**
+**The flat version (`html.is-lite`)**, for phones that can't keep up: the cards fade in instead of being dealt and the sum crossfades. Used from the start with 2 GB of memory or less, 2 cores or fewer, 4 GB together with 4 cores, or Save-Data on. On other devices frames are counted while something really moves; under 45 a second for a whole second, and the page switches for the rest of the visit (`gatta_pace` in `sessionStorage`). In code: `Gatta.motion.lite()` and the event `gatta:lite`.
 
-| Normally | Calm version |
+`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `inView(el, fn)`, `rest(el)`, `reel(steps)`, `odometer(el, text)`, `lite()`, `watch(ms)`. Each is described in the file.
+
+## The intro
+
+On the teal field, the letters of «قطّة» stand apart, ق on the right and ة on the left, and slide together the way Arabic letters join, right to left in both languages. The dots and the shadda drop into place. Then the word flies to the wordmark in the header and the page rises in under it.
+
+| Time | What happens |
 |---|---|
-| Coins travel, arcs draw | The finished arcs and amounts, with a 200 ms fade |
-| Numbers roll | The number changes |
-| The stamp is pressed | The stamp fades in |
-| Scenes follow the scroll | Scenes show their final state |
-| Coin rain | One coin |
-| The loader weaves | The whole band, still |
-| The empty box wobbles once on a lost page | It stands still |
-
-`Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `scene(el, tracks, opts)`, `arc(from, to, lift, aside)`, `ride(arc)` and `wipe(side)`, `press(stamp)`, `reel(steps)`, `dial(steps)`, `odometer(el, text)`, `inView(el, fn)`, `rest(el)`, `lite()`, `watch(ms)`. Each is described in the file. Frame rates are in [concept/qa/smoothness.md](concept/qa/smoothness.md).
-
-## From the intro to the page
-
-The hero is painted under the intro, finished: its words and the box at once, the rest of its table 2.75 s in, when the intro's last piece has landed and it stands still. Drawing the table any sooner makes the intro stutter; the box is the exception because on a phone it is the page's largest picture, and Chrome would count it as appearing at the hand-off (D43). The animations only start from the intro's last frame and play towards what is already there.
+| 0.08 s | The letters fade in, apart |
+| 0.38 to 1.2 s | They join |
+| 0.76 to 1.4 s | The dots and the shadda drop in |
+| 1.55 to 2.25 s | The word flies to the header; the field fades from 1.8 s and taps reach the page from then |
 
 | Case | What happens |
 |---|---|
-| First visit | The intro stands still for its last 600 ms. During the last 200 of them the page fades its overlay over the same picture in the same place, with nothing moving, so there is no cut to see. At 3.5 s the box lands on the table, the wordmark flies to the header, people sit down and the words rise. Done 860 ms after the intro is gone. |
-| Skipped (tap, Esc, Enter, Space) | The overlay fades to the finished page. No landing. |
-| Any tap, key or scroll during the landing | It finishes at once. |
-| Reduced motion | The intro's own calm version, then a fade. Nothing travels. |
-| Same session again | No intro, and it isn't downloaded. The words are there with the first paint; the box settles in 720 ms. |
-| Signed in, or a tool's address | The overlay fades to that page. |
-| `hero.js` is late | A plain fade. |
-| The intro is blocked or broken | The page shows as soon as the download fails or the script throws, normally within 0.3 s. |
-| The intro is slow or hangs | It has 2.5 s to start, counted from the first lines of the page. Then the page shows and the intro is dropped; it never appears later, over the page. |
-| The intro starts but never ends | Its overlay is removed after 5.5 s, and scrolling is unlocked. |
-| A signed-in page or a tool isn't ready when the intro is over | The woven band on the page's own background (`.boot`), until it is. |
+| Skipped (tap anywhere, Esc, Enter, Space) | The layer fades in 200 ms. |
+| Reduced motion | The word, still, for 0.9 s, then a 320 ms fade. |
+| Same session again | No intro. |
+| No Web Animations, or the script fails | The page shows at once. |
+| Anything hangs | The script ends it at 5.4 s, and the CSS hides the layer and takes it out of reach of every tap at 5.5 s whatever happens. The page under it has the same safety net, so it can never stay hidden or blocked. |
 
-The intro loads with `async`, so nothing on the page waits for it: not the app, not the stylesheets of a signed-in page.
+The intro is in `index.html` itself (drawings, styles and a short script). It loads nothing.
 
-**What loads when.** The guest home page's first screen is finished by `index.html` alone: its styles are in the page, and it looks the same before any script has run. So the scripts and the other stylesheets start once that screen has been painted (`gattaStartup.painted`); on a first visit the stylesheets also wait for the intro to start. Signed-in pages and tools can't show anything without them, so there everything starts at once. Both lists are at the end of `<head>`, in the order the files need each other, and `tests/loading.test.js` checks that nothing is missing from them.
+## The home page
 
-A button pressed before `app.js` has run stays down (`.is-down`) and is pressed again as soon as it has, once. Links work without it.
-
-`LAST` in `hero.js` holds the intro's last frame in the intro's own units. If a new intro is ever exported, measure it again there.
-
-## The story
-
-One dinner in three acts, always at the same table: نجمع (everyone's money goes into the box), نحسب (a fair share comes out for each person), نسوّي (three transfers, then the stamp). `story.js` draws it.
-
-- The sentences in `index.html` say everything on their own. The tables beside them are decoration.
-- The scenes are drawn from `quick-calc-core.js`, never from typed numbers. To change the dinner, change `DINNER` and the sentences in both languages; `tests/story.test.js` fails until they agree.
-- A scene follows the scroll, and is finished when its table is a little above the middle of the screen. On a low screen (a laptop) it finishes sooner, while the whole table is still clear of the header.
-- «خالصين» is pressed only if every balance is zero, after the last transfer has landed. Scrolling back up lifts it.
-- The acts are built one at a time while the page is idle, from 1.3 s after the landing, so nothing is built during a scroll. Whoever scrolls there sooner gets them just ahead of time. They are built again when the screen or the language changes; if a tool is open then, as soon as the home page is back.
-
-- Tags, names, amounts and the stamp keep clear of each other from 320 to 1920 px in both languages.
+- **First screen, on the teal field.** The headline «خلّوا القسمة علينا.» in display weight, and the hero sum: four names, what each paid, one gold rule. What each paid runs together into the total, the rule breaks into four equal pieces and the shares land on them (`hero.js`). The finished poster is in `index.html`, so it reads the same without the script. The parapet is the field's lower edge.
+- **How it works.** «نجمع، نحسب، ونسوّي.» as big as the hero. The dinner as bars, what each paid, with one gold line across at the fair share; once in view the bars settle onto it (`story.js`). The three steps beside it say the same thing in words. `tests/story.test.js` keeps `DINNER` and the sentences in step.
+- **The calculator.** See below.
+- **The tools.** Four cards, paper, one icon each.
 
 ## The calculator
 
-The same table, with the visitor's own numbers on it. `quick-calc-core.js` works them out, `quick-calc.js` writes them in words, and `live-table.js` draws them. The picture is `aria-hidden`: the answer, the receipt and the transfers are all real text beside it.
+The form is a paper card. The answer is typography: one big figure with the gold rule under it.
 
-| | Equal split | Who paid what |
-|---|---|---|
-| In the box | The bill with its tip, or what rounding collects | The box is full |
-| At a seat | That person's share | Their name, and what they're owed (+) or owe (−) |
-| The stack | Their share: one coin up to 10 riyals, six from about 320 | What they paid, next to whoever paid most |
-| What runs | Gold arcs from the box to everyone | Coral arcs from whoever owes to whoever is owed |
-| The stamp | Never | «خالصين», only when nobody owes anything |
+- **Equal split:** «كل واحد يدفع 95.00 ر.س», the bill under it. With a tip, the bill, the tip and the total as rows, then what each share holds. Rounding says what it collects and the difference.
+- **Who paid what:** the score sheet («لهم» / «عليهم»), the names that are square under it, then who pays whom in short lines. The total and the fair share are one line under the headline.
+- **The cards** above it are the same answer as a hand: one card a person, their share or what they get back (+) or owe (−). They are dealt when the split first appears or the number of people changes, under 600 ms. A person without a name shows their number. More than six: five cards and «+N». The cards are a picture (`aria-hidden`); the words say everything.
+- On phones the cards come first, then the form. From 900 px the answer stands beside the form and stays in view.
 
-- Numbers change with every key. Coins set off once the visitor pauses for 280 ms, so nothing flies while they type.
-- The amount is written on an arc only when neither end already shows it, and only where it touches nothing. The tickets below have all of them.
-- The table is lower than the one in the hero (`measure(width, { compact: true })`), so the answer fits on a phone's screen. In the equal split nobody has a name, so one line goes under each seat and the table gets lower still.
-- Before `live-table.js` has measured a table, it already has the height it will be drawn at: `scenes.css` works out `measure()`'s sizes from the table's width (`100cqw`), so nothing under it moves. Every live table needs a box as wide as itself with `container-type: inline-size` (`.qc-grid` or `.qc-output`, `.group-table-box`). If `measure()` changes, change those rules too: `tests/table.test.js` checks that they agree. A calculator left on «مين دفع كم» comes back with a name under each seat: `index.html` reads what `quick-calc.js` saved and marks it (`html.qc-named`) before the first paint.
-- The number over the box has no currency sign: there's no room for one between two seats, and the answer above has it.
-- On phones the table comes first, then the form, so it's in sight while typing. From 900 px it stands beside the form and stays there while the page scrolls.
-- Whoever's row is being typed in stands out at the table.
-- On the dashboard nothing travels: changes take 240 ms.
+## Inside the app
 
-## Signing in
+- **Dashboard:** the net figure in display size with the gold rule, what is owed to you and what you owe under it, then the groups as plain cards, then the tools in two labelled groups and the calculator.
+- **A group:** the teal field at the top, with the name, the total in gold, and the counts. The back link sits on the field. Everything under the tabs is calm.
+- **Balances:** the score sheet. A line down the middle, «لهم» and «عليهم», each column totalled under a double gold rule. Amounts owed to someone are teal; amounts others owe stay ink; yours are coral when you owe. Whoever is square is listed under it with the finjan. Who pays whom follows in short lines, from → to, the amount.
+- **«مين يحوّل لمين»:** one row a transfer: from → to, the amount, «سجّل التحويل». Your own is the filled button. The confirm dialog shows the transfer large on bone, with the gold rule.
+- **«خالصين»:** when every balance is zero, one thread a member comes in, the threads weave into one Sadu band, and the band divides into as many equal parts as there are members (2 to 12), each ending on whole teeth. Once a group; after that, and with reduced motion, the band is simply there. A group without expenses is new, not settled: it gets the empty state instead.
+- A page that opens puts the focus on its title, the only `h1` in view. A refresh or a change of language draws the page again without replaying anything.
 
-The hero keeps a free seat. The sign-in dialog is that seat: four friends are at the table, and the fifth place is yours. It takes your initial while you type your name or email. The table is a picture only (`aria-hidden`), and `app.js` does the one thing it can do, in `syncYourSeat()`.
+## The wheel («فكّنا من الحيرة»)
 
-- From 860 px the table stands beside the form. On phones it's on top, and it gets lower on short screens. It leaves when a phone lies on its side, and during a password reset on a short phone, because the form needs the height.
-- The demo account is a ticket (`.guest-pass`): its name on the main part, the way in on the stub.
-- Every password can be shown, with the same eye button. All of them are masked again when the form is sent or a tab is chosen.
-- The three steps of a password reset are sewn together with a running stitch, in teal as far as you have got. Under the six boxes of the code a Sadu band is woven, one piece for each digit. Each piece is a window that slides one way while its band slides the other, so the pattern stands still and only `transform` moves.
-- A button that was busy gets the focus back if nothing else took it.
+- **The pick is fair:** the winner is drawn first with `crypto.getRandomValues` (no modulo bias) and the spin only shows it. «لفّها مرة ثانية» and «استبعد هذا ولفّ» are both kept. Space or Enter spins; the result is announced (`aria-live`).
+- **Twelve colours** from the brand: deep teal, sand, coral, teal-black, mint, gold, rust, bone, sea, bronze, peach, khaki. Each slice has its own colour; a slice's neighbours are never of the same tier (deep, middle, light), the last and the first included. Words are paper on the deep tier and ink on the others: at least 5.4:1 in light, 5.0:1 in dark. Dark mode has its own twelve. `tests/wheel.test.js` checks the order.
+- **Frame:** a paper disc, slices separated by 2 px of paper, a 2 px ink ring with a tick at each slice border, a hub with a dot. **Pointer:** a pin at the top in ink. **Winner:** the other slices dim to 32 %; the card shows the name large with a rule in the winner's colour.
+- Labels are never upside down in either language. With reduced motion the result is shown at once.
 
-## Signed in
+## Signing in and the password reset
 
-These screens are for daily use, so the table is there for a glance and never in the way.
-
-- **A group from above** (`tableArt`) is on its card, in its header and wherever a group is picked: a seat for each member, eight at most, yours filled in the colour of your balance.
-- **The group's table** (`live-table.js`) stands beside Balances and «مين يحوّل لمين», or above them on phones. It draws what the list has already fetched. The two tabs share one table, so going from one to the other only adds or lifts the arcs. You sit near the front. Pointing at a row or a ticket picks that person out.
-- **«خالصين» is pressed once for each group** and then simply stays on its table. It's lifted as soon as somebody owes something again (`gatta_stamped` in `localStorage`). A group without expenses is new, not settled, so it gets no stamp.
-- A group's card is one link over the whole ticket. Its name and its balance are what a screen reader says, and it opens in a new tab like any link.
-- A page that opens puts the focus on its title, the only `h1` in view. A group's title is there at once, from what the dashboard knew, while the sums load.
-- A refresh or a change of language draws the page again without replaying anything (`state.calm`), and the focus stays where it was.
-- After a transfer is recorded, its ticket is stamped and the dialog closes by itself after half a second, or at the next tap or key.
-
+- The dialog's head is the wordmark and its line on bone, with the parapet as its edge; on phones it is on top, from 860 px beside the form.
+- The demo account is a plain button. Login and register are one segmented control.
+- The reset's three steps are joined by one 2 px line, teal as far as you have got. The code is six boxes. Every password can be shown with the same eye button.
 
 ## Nothing here, not found, not loaded
 
-Four states, each with its own picture, so they are told apart before a word is read.
-
 | State | Picture | What it offers |
 |---|---|---|
-| Nothing yet: no groups, no expenses, no IOUs | The table without people and an open, empty box, in a dashed frame (`EMPTY_TABLE` in `renderEmptyState`) | The first step, as a button, when there is one |
-| No such page, or a group you can't open | The same table, large and without a frame. The box wobbles once, as if somebody checked it (`renderLost`) | One way back home. The address stays in the bar, so it can be corrected |
-| It didn't load | A Sadu band that snapped (`CUT_BAND` in `renderErrorState`) | What to check, and «جرّب مرة ثانية» |
-| Loading | The shape of what is coming (`.skeleton`), or the woven band when the shape isn't known | Nothing to press |
+| Nothing yet | The figure «0», in the thinnest weight | The first step, as a button, when there is one |
+| No such page, or a group you can't open | «404», large and thin, with the gold rule | One way back |
+| It didn't load | Words only | What to check, and «جرّب مرة ثانية» |
+| Loading | The shape of what is coming (`.skeleton`), or a 2 px line that runs | Nothing to press |
 
-- The dashboard remembers how many groups there were (`gatta_group_count`), so its skeleton is as tall as the page that replaces it. The count can still be wrong (a first visit on this device, groups added elsewhere, or no groups yet behind a loading band), so during the groups' first load the tools wait out of sight (`.dash-layout.is-loading`), and so does the calculator where it comes under them. Nothing under the groups moves when they arrive.
-- A group that was deleted and a group you aren't a member of get different words, because what you can do about it differs.
-- `404.html` is the lost page for addresses the server doesn't know. It may be shown at any depth, so its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies, and the test asks for the copy too.
-
-## The table
-
-```html
-<div class="table">
-  <div class="table-top"></div>
-  <svg class="runner"><use href="#g-runner"/></svg>
-  <span class="stack" style="--c:.906;--s:.423">…coins…</span>
-  <div class="pot"><svg class="box-art"><use href="#g-box"/></svg></div>
-  <ul class="seats">…seats from Gatta.table.seats(people, width)…</ul>
-</div>
-```
-
-- `--rx` and `--ry` are the ring people sit on, `--pot` the box, `--av` a seat. Everything else follows from them.
-- A seat's place is a cosine and a sine (`--c`, `--s`). 0° is the start side (right in Arabic, left in English) and 90° is the front, so the table mirrors by itself.
-- A name and an amount sit on the outside of their seat, away from the table.
-
-**How many people are shown.** It depends on the table's own width, not the screen's:
-
-| Table width | Places |
-|---|---|
-| under 480 px (phones) | 6 |
-| 480 to 767 px | 8 |
-| 768 px and up | 10 |
-
-With more people, the last place becomes **«+N»** for everyone else, so N is always 2 or more. On a 360 px phone, 6 people are all shown, and 7 people are five seats and «+2». The full list is always in the text beside the table.
-
-- Up to five people have set places. From six on, neighbours are equally far apart measured in seats, not in degrees.
-- Long names end in «…». Amounts drop their decimals from 10,000 and become «1.25M» from a million; the exact figure is in the text.
-- Money runs over the box, in front of it, or round the outside between neighbours (`table.transfer`), and never through another seat's face, name or amount.
-- `tests/table.test.js` checks 1 to 50 people at 14 widths: no seat overlaps another, leaves the table's box, or covers the pot. For 2 to 10 people it also checks every possible transfer, in both directions of reading.
-
-## Other shared pieces
-
-| Piece | How | Notes |
-|---|---|---|
-| Brand | `.brand` with `#g-word` and `#g-gatta` | `role="img"` with the label «قطّة» |
-| Box | `.box-art` with `#g-box`, `#g-box-empty` | The empty one always stands on the empty table: see the section above on empty states. The money in the full one is a single picture inside `#g-in`, so each box on the page is a few shapes instead of hundreds |
-| Coins in front of a person | `Gatta.table.stack(n, place)` | Height is a picture, never the only figure |
-| A group from above | `tableArt(count, tone)` | Beside the number of members, never instead of it |
-| Sadu band | `.sadu` with `fill="url(#g-weave)"` | Dividers and the loader. Never behind text |
-| Loader | `.loader` with `role="status"` | Buttons keep the small `.spinner` |
-| Stamp | `.stamp`, `.stamp-lg`, `.stamp-in` | **Only when the balance really is zero** |
-| Receipt, ticket | `.receipt`, `.ticket` | Paper grain is for these only |
-| Facts in a row | `factsHtml(…)`, `.facts` | «دفعها ريم · 11 ديسمبر»: the dot shows only between two facts on the same line. Don't type «·» between them |
-
+`404.html` is the lost page for addresses the server doesn't know. Its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies, and the test asks for the copy too.
 
 ## Arabic first
 
 - Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right, except in the password fields, which are always left to right.
-- Pictures drawn in pixels (arcs, coins in flight) measure the seats on screen, so they mirror too.
-- Changing the language lays out every word again. What's on screen goes first. The sections that are off screen keep their height for a moment and follow one at a time (`offScreenLater` in `app.js`), so the button answers at once on weak phones too, and nothing moves under the reader.
+- Arabic joins right to left in both languages, so the intro does too.
+- Changing the language lays out every word again; what is on screen goes first.
 - The page is served in Arabic. The first screen also carries its English (`data-en`), so it is right before `app.js` runs; a test keeps both the same as the translations.
-- Decorative scenes are `aria-hidden`. The same facts are always in real text next to them.
+- Decorative pictures are `aria-hidden`. The same facts are always in real text next to them.

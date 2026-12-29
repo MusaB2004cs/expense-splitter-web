@@ -28,7 +28,7 @@ test('the server shows it for a wrong address, and for a folder nobody may list'
 
 test('it works at any depth: every address starts at the site\'s root', () => {
   const addresses = [...page.matchAll(/(?:href|src)="([^"]*)"|url\(([^)]*)\)/g)].map((m) => m[1] ?? m[2]);
-  assert.ok(addresses.length > 20, addresses.length + ' found');
+  assert.ok(addresses.length > 5, addresses.length + ' found');
   for (const address of addresses) assert.match(address, /^(?:\/(?!\/)|#|data:)/, address);
   assert.doesNotMatch(page, /<link rel="stylesheet"|<script[^>]+src=/);
 });
@@ -48,7 +48,7 @@ test('its colours, sizes and curves are the site\'s', () => {
   for (const start of [':root {', ':root[lang="en"] {', ':root[data-theme="dark"] {']) {
     const tokens = (text) => new Map([...text.slice(text.indexOf(start), text.indexOf('\n  }', text.indexOf(start))).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, n, v]) => [n, v]));
     const theirs = tokens(index), ours = tokens(page);
-    assert.ok(ours.size >= 2, start);
+    assert.ok(ours.size >= 1, start); // English only changes the order of the fonts
     for (const [name, value] of ours) assert.equal(value, theirs.get(name), start + ' ' + name);
   }
   const defined = new Set([...page.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
@@ -57,7 +57,7 @@ test('its colours, sizes and curves are the site\'s', () => {
 
 test('its fonts are the site\'s', () => {
   const faces = page.match(/@font-face \{[^\n]*\}/g);
-  assert.ok(faces.length > 5);
+  assert.ok(faces.length >= 2); // Alexandria: the Arabic file and the Latin one
   for (const face of faces) assert.ok(index.includes(face.replace('url(/fonts/', 'url(fonts/')), face.slice(0, 80));
 });
 
@@ -69,19 +69,18 @@ test('the rules it shares with the site are the same there', () => {
     if (text[i] === '{') depth++;
     else if (text[i] === '}' && !--depth) { rules.push(text.slice(from, i + 1).trim()); from = i + 1; }
   }
-  assert.ok(rules.length > 35, rules.length + ' found');
+  assert.ok(rules.length > 20, rules.length + ' found');
   const own = ['.lang-toggle:active{transform: scale(0.94);}']; // written together with .icon-toggle there
   for (const rule of rules) if (!own.includes(rule)) assert.ok(originals.includes(rule), rule);
 });
 
-test('the empty table is the one the site shows', () => {
-  const tight = (s) => s.replace(/>\s+</g, '><');
-  const table = tight(page.slice(page.indexOf('<div class="table table-empty"'), page.indexOf('<h1'))).trim();
-  assert.equal(table, constant('EMPTY_TABLE'));
+test('the empty figure is the one the site shows, and its drawings are the site\'s', () => {
+  const figure = page.slice(page.indexOf('<p class="empty-figure"'), page.indexOf('<h1')).trim();
+  assert.equal(figure, constant('emptyFigure')('404'));
 
-  const drawings = [...page.matchAll(/<(linearGradient|g|symbol) id="([\w-]+)"[^]*?<\/\1>/g)];
-  const ids = new Set(drawings.map((d) => d[2]));
-  assert.ok(ids.size >= 10, [...ids].join());
-  for (const [drawing, , id] of drawings) assert.ok(index.includes(drawing), id + ' is drawn differently');
+  const drawings = [...page.matchAll(/<symbol id="([\w-]+)"[^]*?<\/symbol>/g)];
+  const ids = new Set(drawings.map((d) => d[1]));
+  assert.ok(ids.size >= 2, [...ids].join());
+  for (const [drawing, id] of drawings) assert.ok(index.includes(drawing), id + ' is drawn differently');
   for (const [, a, b] of page.matchAll(/href="#([\w-]+)"|url\(#([\w-]+)\)/g)) assert.ok(ids.has(a || b), (a || b) + ' is missing');
 });

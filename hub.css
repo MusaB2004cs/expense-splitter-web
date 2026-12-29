@@ -1,17 +1,20 @@
 /* ==========================================================================
    قطّة / Gatta — home hub & personal tools (hub.js)
    The guest home page below its hero (tool cards, calculator), the sign-in modal,
-   and the IOU ledger / monthly outings views. Built on styles.css tokens and
-   components; motion uses transform / opacity only.
+   the IOU ledger / monthly outings views, and «فكّنا من الحيرة». Built on the
+   L tokens (index.html) and styles.css components; motion uses transform /
+   opacity only. Inside the app: paper surfaces, teal as the accent, gold only
+   for money.
    ========================================================================== */
 
 /* ---------- Home page, below the hero (the hero itself is styled in index.html) ---------- */
 
 .home-wrap .qc { margin: 0 auto; }
 .guest-tool-view.home-wrap { padding-top: var(--space-6); }
-.home-tools-head { margin-bottom: var(--space-5); text-align: center; }
-.home-tools-head h2 { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 800; color: var(--text); }
-.home-tools-head .view-subtitle { margin-top: var(--space-2); font-size: var(--fs-md); }
+.home-tools { padding-top: var(--space-8); }
+.home-tools-head { max-width: 40rem; margin-bottom: var(--space-6); }
+.home-tools-head h2 { font-size: var(--fs-4xl); font-weight: 800; line-height: 1.15; color: var(--text); text-wrap: balance; }
+.home-tools-head .view-subtitle { margin-top: var(--space-3); font-size: var(--fs-lg); }
 
 /* ---------- The menu in the phone header (its button is styled in index.html) ---------- */
 
@@ -43,7 +46,7 @@
   background: none;
   color: var(--text);
   font-size: var(--fs-md);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   text-align: start;
   cursor: pointer;
@@ -52,7 +55,7 @@
 @media (hover: hover) { .menu-links a:hover, .menu-item:hover { background: var(--surface-hover); } }
 .user-menu .menu-panel { gap: var(--space-1); padding: var(--space-2); }
 
-/* ---------- Tool cards ---------- */
+/* ---------- Tool cards: paper, a teal icon, the title, one line of what it does, and a live figure under a hairline ---------- */
 
 .hub-grid {
   display: grid;
@@ -65,13 +68,12 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   min-width: 0;
   padding: var(--space-5);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
   color: var(--text);
   text-decoration: none;
   transition: transform var(--t-ui) var(--ease-out);
@@ -83,17 +85,16 @@
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: var(--shadow-raise);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--t-ui) var(--ease-out);
 }
 .hub-card:active { transform: scale(0.985); transition-duration: var(--t-micro); }
-.hub-card:focus-visible { outline: var(--focus-stitch); outline-offset: 3px; border-color: var(--accent); }
+.hub-card:focus-visible { outline: var(--line) solid var(--focus); outline-offset: 3px; }
 @media (hover: hover) {
-  .hub-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+  .hub-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
   .hub-card:hover::after { opacity: 1; }
-  .hub-card:hover .hub-card-icon { transform: translateY(-1px) rotate(-4deg); }
 }
 
 .hub-card-icon {
@@ -101,32 +102,30 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
-  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 var(--line) var(--accent-soft);
   color: var(--accent-text);
-  transition: transform var(--t-ui) var(--spring-soft);
 }
-/* All four tools wear teal: coral and gold mean money in this app, so they don't decorate (BRAND_GUIDELINES.md, section 5) */
+/* All four tools wear teal: coral and gold mean money in this app, so they don't decorate (BRAND_GUIDELINES.md) */
 
 .hub-card-text { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
-.hub-card-title { font-size: var(--fs-lg); font-weight: 800; }
+.hub-card-title { font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; }
 .hub-card-desc { font-size: var(--fs-sm); line-height: 1.7; color: var(--text-muted); }
-/* The live stat sits below a tear line, like the stub of a ticket */
 .hub-card-stat {
   margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 2px dashed var(--border);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
   font-size: var(--fs-sm);
-  font-weight: 800;
-  color: var(--accent-text);
+  font-weight: 700;
+  color: var(--text);
 }
 .hub-card-stat:empty { border-top: 0; }
 
 /* ---------- Signed-in dashboard ----------
-   Your groups (with the balance summary on ink), then the tools; the quick calculator (moved
-   here by app.js) sits in a column of its own on wide screens and comes last on narrower ones. */
+   Your groups (with the balance summary), then the tools; the quick calculator (moved here by app.js) sits in a
+   column of its own on wide screens and comes last on narrower ones. */
 .dash-layout {
   display: grid;
   gap: var(--space-7);
@@ -156,7 +155,7 @@
   gap: var(--space-3);
   margin-bottom: var(--space-4);
   font-size: var(--fs-xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
 }
 .dash-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
@@ -166,20 +165,19 @@
 .hub-group-label {
   margin-bottom: var(--space-2);
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
 }
-html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; }
 .hub-grid.hub-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .hub-grid-compact .hub-card {
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-2);
+  gap: var(--space-3);
   padding: var(--space-4);
 }
 /* The stat line keeps its room while the signed-in stats load (one line; two on phones),
    so the calculator below doesn't jump when they arrive */
-.hub-grid-compact .hub-card-stat { min-height: calc(var(--space-2) + 1.5em); }
+.hub-grid-compact .hub-card-stat { min-height: calc(var(--space-3) + 1.5em); }
 
 /* "Saved on this device only" + sign-in link */
 .hub-guest-note {
@@ -187,39 +185,26 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   flex-wrap: wrap;
   align-items: center;
   gap: 4px var(--space-2);
-  justify-content: center;
   margin-top: var(--space-4);
   color: var(--text-muted);
   font-size: var(--fs-sm);
-  text-align: center;
 }
 .hub-guest-note svg { flex-shrink: 0; }
 
-/* Until hub.js fills them, the home's four cards and the note keep their room, so the calculator below
-   doesn't jump when they arrive (the page can be on screen, or painted under the intro, before hub.js
-   has run, and then a late jump counts as a layout shift). Each value is the rendered
-   height (Arabic, fonts loaded) for that width band; only while empty, so nothing else changes. */
-#home-tools-grid:empty { min-height: 215px; }
+/* Until hub.js fills them, the home's four cards and the note keep their room, so nothing under them jumps when they
+   arrive (the page can be on screen, or painted under the intro, before hub.js has run, and then a late jump counts as
+   a layout shift). Each value is the rendered height (Arabic, fonts loaded) for that width band; only while empty. */
+#home-tools-grid:empty { min-height: 233px; }
 #home-guest-note:empty { min-height: 36px; }
-@media (max-width: 1075px) { #home-tools-grid:empty { min-height: 238px; } }
-@media (max-width: 1035px) { #home-tools-grid:empty { min-height: 264px; } }
-@media (max-width: 1000px) { #home-tools-grid:empty { min-height: 399px; } }
-@media (max-width: 875px) { #home-tools-grid:empty { min-height: 422px; } }
-@media (max-width: 825px) { #home-tools-grid:empty { min-height: 446px; } }
-@media (max-width: 560px) { #home-tools-grid:empty { min-height: 522px; } }
-@media (max-width: 475px) { #home-tools-grid:empty { min-height: 569px; } }
+@media (max-width: 1000px) { #home-tools-grid:empty { min-height: 452px; } }
+@media (max-width: 560px) { #home-tools-grid:empty { min-height: 560px; } }
 @media (max-width: 465px) { #home-guest-note:empty { min-height: 61px; } }
-@media (max-width: 445px) { #home-tools-grid:empty { min-height: 592px; } }
-@media (max-width: 380px) { #home-tools-grid:empty { min-height: 616px; } }
 
 .hub-tool-header + .hub-guest-note {
-  justify-content: flex-start;
   margin: calc(var(--space-3) * -1) 0 var(--space-5);
   padding: 4px var(--space-3);
   border-radius: var(--radius-md);
   background: var(--surface-2);
-  border: 1px solid var(--border);
-  text-align: start;
 }
 .hub-link {
   min-height: 36px;
@@ -228,10 +213,10 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   background: none;
   color: var(--accent-text);
   font: inherit;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 4px;
   cursor: pointer;
 }
 
@@ -263,8 +248,9 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 .hub-tabs { max-width: 440px; margin-bottom: var(--space-4); }
 
 /* ---------- «فكّنا من الحيرة»: the raffle wheel (wheel.js) ----------
-   The brand board's wheel: three tones in turn (teal, the table's cream, ink), a rim and pointer in the text
-   colour, gaps in the surface colour. No gold (money) and no coral (owing). Only the disc turns. */
+   L's wheel: twelve colours from the brand's teal, gold, coral and warm neutrals, in three lightness tiers so two
+   neighbours never look alike (also with colour blindness), every word AA on its slice. A band of paper, the one 2px
+   ink line for the ring and the ticks, a paper hub, an ink pin for the pointer. Only the disc turns. */
 
 .wheel-modes { max-width: 360px; }
 .wheel-modes .auth-tab { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
@@ -272,43 +258,57 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   background: var(--accent-soft);
   color: var(--accent-text);
   font-size: var(--fs-xs);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 20px;
-  font-variant-numeric: tabular-nums;
 }
 
 .wheel-tool {
-  --wheel: clamp(232px, calc(100vw - 80px), 340px);
-  --w0: var(--accent-solid);
-  --w0-text: var(--on-accent);
-  --w1: var(--table);
-  --w1-text: var(--text);
-  --w2: var(--ink);
-  --w2-text: var(--ink-text);
-  --w-rim: var(--text);
-  --w-gap: var(--surface);
+  --wheel: clamp(232px, calc(100vw - 80px), 352px);
   display: grid;
   align-items: start;
   gap: var(--space-5);
 }
-:root[data-theme="dark"] .wheel-tool { --w1: var(--surface-hover); --w2: var(--text-muted); --w2-text: var(--bg); }
-.wheel-tool .t0 { --tone: var(--w0); --tone-text: var(--w0-text); }
-.wheel-tool .t1 { --tone: var(--w1); --tone-text: var(--w1-text); }
-.wheel-tool .t2 { --tone: var(--w2); --tone-text: var(--w2-text); }
+/* The twelve: deep (bone words), pale and mid (ink words), in turn */
+.wheel-tool { --w-deep: #fffdf8; --w-ink: #15201d; }
+.wheel-tool .t0 { --tone: #0b5e52; --tone-text: var(--w-deep); }
+.wheel-tool .t1 { --tone: #f5e2b0; --tone-text: var(--w-ink); }
+.wheel-tool .t2 { --tone: #e2734f; --tone-text: var(--w-ink); }
+.wheel-tool .t3 { --tone: #1e3b35; --tone-text: var(--w-deep); }
+.wheel-tool .t4 { --tone: #cfe6dd; --tone-text: var(--w-ink); }
+.wheel-tool .t5 { --tone: #dfa23a; --tone-text: var(--w-ink); }
+.wheel-tool .t6 { --tone: #a3402a; --tone-text: var(--w-deep); }
+.wheel-tool .t7 { --tone: #eae1cf; --tone-text: var(--w-ink); }
+.wheel-tool .t8 { --tone: #45ae9a; --tone-text: var(--w-ink); }
+.wheel-tool .t9 { --tone: #7a4e0a; --tone-text: var(--w-deep); }
+.wheel-tool .t10 { --tone: #f7cdbb; --tone-text: var(--w-ink); }
+.wheel-tool .t11 { --tone: #b9a27c; --tone-text: var(--w-ink); }
+/* Night: the same twelve, the pale ones a step down so the disc doesn't glare (checked like the day's) */
+:root[data-theme="dark"] .wheel-tool .t0 { --tone: #0e6b5d; }
+:root[data-theme="dark"] .wheel-tool .t1 { --tone: #e6d3a2; }
+:root[data-theme="dark"] .wheel-tool .t2 { --tone: #db6e4b; }
+:root[data-theme="dark"] .wheel-tool .t3 { --tone: #2a4a43; }
+:root[data-theme="dark"] .wheel-tool .t4 { --tone: #bdd7cd; }
+:root[data-theme="dark"] .wheel-tool .t5 { --tone: #d39a36; }
+:root[data-theme="dark"] .wheel-tool .t6 { --tone: #a8462e; }
+:root[data-theme="dark"] .wheel-tool .t7 { --tone: #d9cfbc; }
+:root[data-theme="dark"] .wheel-tool .t8 { --tone: #3fa591; }
+:root[data-theme="dark"] .wheel-tool .t9 { --tone: #855810; }
+:root[data-theme="dark"] .wheel-tool .t10 { --tone: #eac4b2; }
+:root[data-theme="dark"] .wheel-tool .t11 { --tone: #a68e69; }
 @media (min-width: 800px) {
-  .wheel-tool { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); }
+  .wheel-tool { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); }
 }
 
-.wheel-stage { display: grid; justify-items: center; gap: var(--space-4); }
+.wheel-stage { display: grid; justify-items: center; gap: var(--space-5); }
 .wheel {
   position: relative;
   width: var(--wheel);
   height: var(--wheel);
-  margin-top: 8px; /* room for the pointer */
+  margin-top: 14px; /* room for the pin */
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -319,11 +319,13 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 .wheel-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; overflow: clip; }
 .wheel-disc { position: absolute; inset: 0; border-radius: 50%; }
 .wheel-disc > svg { display: block; width: 100%; height: 100%; }
-.wheel-rim { fill: var(--w-rim); }
-.wheel-slice { fill: var(--tone); stroke: var(--w-gap); stroke-width: 1.2; stroke-linejoin: round; }
-.wheel-peg { fill: var(--w-gap); }
-.wheel-hub { fill: var(--w-rim); stroke: var(--w-gap); stroke-width: 3; }
-/* A label lies along its slice, from near the hub to near the rim; on the left half it is turned round to read upright */
+.wheel-back { fill: var(--surface); }
+.wheel-slice { fill: var(--tone); stroke: var(--surface); stroke-width: var(--line); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wheel-tick,
+.wheel-ring { fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linecap: round; }
+.wheel-hub { fill: var(--surface); stroke: var(--text); stroke-width: var(--line); }
+.wheel-hub-dot { fill: var(--text); }
+/* A label lies along its slice, from near the hub to near the band; on the left half it is turned round to read upright */
 .wheel-label {
   position: absolute;
   top: 50%;
@@ -339,87 +341,100 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   position: absolute;
   top: 0;
   left: 21%;
-  right: 12%;
+  right: 15%;
   overflow: hidden;
   transform: translateY(-50%);
-  font-size: max(var(--fs-xs), calc(var(--wheel) * 0.046));
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: max(var(--fs-xs), calc(var(--wheel) * 0.044));
+  font-weight: 600;
+  line-height: 1.4;
   text-align: right;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .wheel-label.is-flipped > span { transform: translateY(-50%) rotate(180deg); text-align: left; }
-.wheel.is-crowded .wheel-label > span { left: 25%; font-size: max(var(--fs-xs), calc(var(--wheel) * 0.04)); }
+.wheel.is-crowded .wheel-label > span { left: 25%; font-size: max(var(--fs-xs), calc(var(--wheel) * 0.038)); }
+/* The result: the drawn slice keeps its colour, the others step back (the card under the wheel says the winner) */
 .wheel.has-result .wheel-slice:not(.is-picked),
-.wheel.has-result .wheel-label:not(.is-picked) { opacity: 0.5; animation: wheel-dim 360ms var(--ease-out) backwards; }
+.wheel.has-result .wheel-label:not(.is-picked) { opacity: 0.32; animation: wheel-dim 360ms var(--ease-out) backwards; }
 @keyframes wheel-dim { from { opacity: 1; } }
+/* The pin: an ink drop pointing into the disc, cut out of it by a paper line */
 .wheel-pointer {
   position: absolute;
-  top: -10px;
-  left: calc(50% - 13px); /* centred, whichever way the page reads */
-  width: 26px;
-  height: 27px;
+  top: -16px;
+  left: calc(50% - 12px); /* centred, whichever way the page reads */
+  width: 24px;
+  height: 36px;
   overflow: visible;
-  fill: var(--w-rim);
-  stroke: var(--w-gap);
-  stroke-width: 2.5;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: var(--line);
   stroke-linejoin: round;
 }
 .wheel-tool.is-spinning .wheel { cursor: progress; }
 
-.wheel-actions { display: grid; gap: var(--space-2); width: min(100%, var(--wheel)); text-align: center; }
+.wheel-actions { display: grid; gap: var(--space-2); width: min(100%, var(--wheel)); }
 .wheel-spin { width: 100%; }
 .wheel-spin[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none !important; }
 .wheel-spin[aria-disabled="true"]::before,
 .wheel-spin[aria-disabled="true"]::after { opacity: 0 !important; }
 .wheel-tool.is-spinning .wheel-spin { opacity: 0.8; cursor: progress; }
-.wheel-few { margin: 0; }
+.wheel-few { margin: 0; text-align: center; }
+/* The winner's card: paper, the name big, a rule under it in the winning slice's colour */
 .wheel-result {
-  padding: var(--space-4);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--accent-soft);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   animation: wheel-result-in 280ms var(--ease-out) both;
 }
-.wheel-result-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
+.wheel-result-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
 .wheel-result-label {
-  margin: 2px 0 var(--space-3);
+  margin: 4px 0 var(--space-4);
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-3xl);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   overflow-wrap: anywhere;
+}
+.wheel-result-label::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: var(--space-3);
+  border-radius: 2px;
+  background: var(--tone, var(--border-strong));
+  box-shadow: inset 0 0 0 1px rgba(21, 32, 29, 0.24); /* a pale slice's colour still shows on paper */
 }
 .wheel-result-actions { display: grid; gap: var(--space-2); } /* one under the other: the card keeps its size from the spin to the result */
 /* While the wheel turns: a bar where the winner will go */
 .wheel-result-wait {
   display: inline-block;
   width: min(9ch, 60%);
-  height: 0.7em;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  height: 0.6em;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
   vertical-align: middle;
   animation: wheel-wait 900ms ease-in-out infinite alternate;
 }
-@keyframes wheel-wait { from { opacity: 0.35; } }
+@keyframes wheel-wait { from { opacity: 0.4; } }
 .wheel-result.is-waiting .btn { cursor: progress; }
 .wheel-result.is-revealed { animation: none; }
 .wheel-result.is-revealed .wheel-result-label { animation: wheel-result-in 280ms var(--ease-out) both; }
-@keyframes wheel-result-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes wheel-result-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes wheel-fade { from { opacity: 0; } }
 
 /* minmax(0, 1fr): a field won't shrink below its own width in an auto column, so at 320 px the panel grew past the screen */
 .wheel-editor { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
 .wheel-tool.is-spinning .wheel-editor { opacity: 0.6; transition: opacity var(--t-ui) ease; }
 .wheel-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-.wheel-editor-title { margin: 0; color: var(--text); font-size: var(--fs-lg); font-weight: 800; }
-.wheel-count { flex-shrink: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wheel-editor-title { margin: 0; color: var(--text); font-size: var(--fs-lg); font-weight: 700; }
+.wheel-count { flex-shrink: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 600; }
 .wheel-add { display: flex; gap: var(--space-2); }
 .wheel-add .btn { flex-shrink: 0; }
 .wheel-input { flex: 1 1 auto; min-width: 0; min-height: var(--control-h); font-size: var(--fs-md); } /* 16 px: iPhones don't zoom in on it. It gives way, the button keeps its word */
-.wheel-error { margin: calc(var(--space-1) * -1) 0 0; color: var(--negative); font-size: var(--fs-sm); font-weight: 700; }
+.wheel-error { margin: calc(var(--space-1) * -1) 0 0; color: var(--negative); font-size: var(--fs-sm); font-weight: 600; }
 .wheel-error:empty { display: none; }
 .wheel-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .wheel-chip {
@@ -430,19 +445,19 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   min-height: 44px;
   padding-inline-start: 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: var(--surface-2);
   color: var(--text);
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
 }
 .wheel-chip-dot {
   flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
   background: var(--tone);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(21, 32, 29, 0.24);
 }
 .wheel-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wheel-chip-x {
@@ -454,11 +469,11 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   margin-block: -1px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--text-muted);
   cursor: pointer;
-  transition: transform var(--t-ui) var(--spring-soft);
+  transition: transform var(--t-micro) var(--ease-out);
 }
 .wheel-chip-x:active { transform: scale(0.92); }
 @media (hover: hover) { .wheel-chip-x:hover { background: var(--negative-soft); color: var(--negative); } }
@@ -468,13 +483,15 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 
 @media (prefers-reduced-motion: reduce) {
   .wheel-result { animation: wheel-fade 200ms ease-out both !important; } /* the result just fades in */
+  .wheel-result-wait { animation: none; }
 }
 @media (forced-colors: active) {
   .wheel { forced-color-adjust: none; } /* its own colours already contrast; the system's would make it one flat disc */
 }
 
-/* The text wraps in a column of its own and the amount keeps its place at the end;
-   only when that column would get too narrow does the end go to a second line */
+/* ---------- Ledger and month rows ----------
+   The text wraps in a column of its own and the amount keeps its place at the end; only when that column would get
+   too narrow does the end go to a second line */
 .hub-row { flex-wrap: wrap; }
 .hub-row > .list-row-main { flex-basis: 14rem; }
 .receipt-list > .hub-row > .list-row-main { flex-basis: 6rem; }
@@ -488,70 +505,39 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 .hub-row.is-settled .list-row-name { color: var(--text-muted); }
 .hub-row.is-settled .expense-row-amount { color: var(--text-muted); text-decoration: line-through; }
 
-/* Pending / settled toggle: amber while it's open, mint once it's paid */
+/* Pending / settled toggle: coral while it's open, teal with a check once it's paid; the same 44px target */
 .hub-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   min-height: var(--control-h-sm);
   min-width: 64px;
   padding: 0 var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--owe-soft);
   color: var(--owe);
   font: inherit;
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform var(--t-ui) var(--spring-soft);
+  transition: transform var(--t-micro) var(--ease-out);
 }
 .hub-status:active { transform: scale(0.94); }
-/* Paid: the toggle turns into a stamp (a double ring, tilted), with the same 44px target */
-.hub-status.is-settled {
-  border: 1.5px solid currentColor;
-  border-radius: var(--radius-sm);
-  background: var(--stub-pos);
-  color: var(--positive);
-  font-weight: 800;
-  transform: rotate(-4deg);
-}
-.hub-status.is-settled:active { transform: rotate(-4deg) scale(0.94); }
+.hub-status.is-settled { background: var(--positive-soft); color: var(--positive); box-shadow: inset 0 0 0 1px var(--positive); }
 .hub-status:disabled { opacity: 0.7; cursor: progress; }
-:root[data-theme="dark"] .hub-status { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); }
-/* The stamp's inner ring (after the dark hairline above, at the same weight, so it wins in both themes) */
-:root .hub-status.is-settled { box-shadow: inset 0 0 0 2px var(--stub-pos), inset 0 0 0 3px currentColor; }
 
-.hub-ledger-summary { margin-bottom: var(--space-3); font-size: var(--fs-md); font-weight: 800; }
+.hub-ledger-summary { margin-bottom: var(--space-3); font-size: var(--fs-lg); font-weight: 700; }
 
-/* «دفتر الذمة» as a notebook: ruled paper with a punched binding down the start edge */
-.ledger-book {
-  position: relative;
-  padding-inline-start: 26px;
-  background: var(--paper);
-}
-.ledger-book::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 26px;
-  pointer-events: none;
-  border-inline-end: 1px solid var(--border);
-  background:
-    radial-gradient(circle, var(--bg) 0 4px, var(--border-strong) 4.5px 5.5px, transparent 6px) 50% 10px / 26px 24px repeat-y,
-    var(--paper-2);
-}
-.ledger-book .list-row { border-bottom-color: color-mix(in srgb, var(--accent) 22%, var(--border)); }
-
-/* The month's Qattat on a receipt */
-.receipt-list .hub-qatta-row { border-bottom: 1px dashed var(--perf); }
-.receipt-list .hub-qatta-row:last-child { border-bottom: 0; }
-
-.hub-muted { color: var(--text-muted); font-weight: 500; }
+.hub-muted { color: var(--text-muted); font-weight: 400; }
 .hub-warn { color: var(--owe); }
 
-/* Monthly outings summary: the month's total on ink */
-.hub-budget-card { padding: var(--space-5) var(--space-6); border-radius: var(--radius-xl); }
-.hub-budget-label { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
-.hub-budget-total { margin: 2px 0 4px; font-size: var(--fs-3xl); font-weight: 700; line-height: 1.15; color: var(--text); }
+/* Monthly outings summary: the month's total, big, with the gold rule under it (money), then the budget and the month before */
+.hub-budget-card { padding: var(--space-5) var(--space-6); }
+.hub-budget-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
+.hub-budget-total { margin: 4px 0 var(--space-2); font-size: var(--fs-4xl); font-weight: 800; line-height: 1.1; color: var(--text); white-space: nowrap; }
+.hub-budget-total::after { content: ''; display: block; width: 56px; height: 4px; margin-top: var(--space-3); border-radius: 2px; background: var(--gold); }
 .hub-budget-target {
   display: flex;
   flex-direction: column;
@@ -561,11 +547,10 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
 }
 .hub-progress {
   width: 100%;
-  height: 10px;
+  height: 8px;
   overflow: hidden;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   background: var(--surface-2);
-  border: 1px solid var(--border);
 }
 .hub-progress-fill {
   display: block;
@@ -575,7 +560,7 @@ html[lang="en"] .hub-group-label { font-size: var(--fs-xs); text-transform: uppe
   transition: transform var(--t-ui) var(--ease-out);
 }
 html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
-.hub-progress-fill.is-near { background: var(--accent-2-solid); }
+.hub-progress-fill.is-near { background: var(--owe); }
 .hub-progress-fill.is-over { background: var(--negative); }
 .hub-budget-row {
   display: flex;
@@ -584,7 +569,7 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   gap: var(--space-1) var(--space-3);
   width: 100%;
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
 }
 .hub-budget-compare {
   display: flex;
@@ -594,31 +579,10 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   padding-top: var(--space-3);
   border-top: 1px solid var(--border);
   font-size: var(--fs-sm);
-  font-weight: 700;
-}
-
-/* On ink, every colour inside switches to its ink counterpart */
-.hub-budget-card.ink-surface .hub-budget-label,
-.hub-budget-card.ink-surface .hub-muted { color: var(--ink-muted); }
-.hub-budget-card.ink-surface .hub-budget-total { color: var(--ink-text); }
-.hub-budget-card.ink-surface .balance-positive { color: var(--ink-pos); }
-.hub-budget-card.ink-surface .balance-negative,
-.hub-budget-card.ink-surface .hub-warn { color: var(--ink-owe); }
-.hub-budget-card.ink-surface .hub-progress { background: var(--ink-chip); border-color: var(--ink-line); }
-.hub-budget-card.ink-surface .hub-progress-fill { background: var(--ink-accent); }
-.hub-budget-card.ink-surface .hub-progress-fill.is-near { background: var(--ink-owe); }
-.hub-budget-card.ink-surface .hub-progress-fill.is-over { background: var(--ink-owe); }
-.hub-budget-card.ink-surface .hub-budget-compare { border-top-color: var(--ink-line); }
-.hub-budget-card.ink-surface .btn-ghost {
-  --btn-glow: none;
-  background: var(--ink-2);
-  border-color: var(--ink-line);
-  color: var(--ink-text);
-  box-shadow: none;
+  font-weight: 600;
 }
 .hub-list-header { margin-top: var(--space-6); }
 
-/* Group picker (signed in: polls / checklist live in a group) */
 /* «مصاريف قطّاتي»: each Qatta row opens its group */
 .hub-qatta-row {
   width: 100%;
@@ -639,6 +603,7 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   .hub-qatta-row:hover { background: var(--surface-2); }
 }
 
+/* Group picker (signed in: polls / checklist live in a group) */
 .hub-pick-card {
   width: 100%;
   min-height: 0;
@@ -649,7 +614,7 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 
 /* Ledger modal: «لي عند الناس» / «عليّ للناس» */
 .hub-segmented-field { min-width: 0; margin: 0; padding: 0; border: 0; }
-.hub-segmented-field legend { margin-bottom: 6px; padding: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--text); }
+.hub-segmented-field legend { margin-bottom: 6px; padding: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
 .hub-segmented { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .hub-segment { position: relative; cursor: pointer; }
 .hub-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -663,20 +628,21 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   border-radius: var(--radius-control);
   background: var(--field-bg);
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 .hub-segment input:checked + span {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-text);
-  animation: seg-pop var(--t-ui) var(--spring-soft);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
-.hub-segment input:focus-visible + span { outline: var(--focus-stitch); outline-offset: 2px; }
+.hub-segment input:focus-visible + span { outline: var(--line) solid var(--focus); outline-offset: 2px; }
 
 /* Moving guest data into the account */
 .hub-sync-lead { color: var(--text); line-height: 1.8; }
-.hub-sync-list { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 4px; font-weight: 700; }
+.hub-sync-list { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 4px; font-weight: 600; }
 .hub-sync-footer { flex-wrap: wrap; }
 .hub-sync-discard { margin-inline-end: auto; color: var(--negative); }
 .hub-sync-banner {
@@ -686,12 +652,12 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: var(--radius-lg);
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
   color: var(--text);
   font-size: var(--fs-sm);
-  font-weight: 700;
+  font-weight: 600;
 }
 .hub-sync-banner span { flex: 1 1 200px; }
 
@@ -709,8 +675,9 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 
 @media (max-width: 640px) {
   .home-wrap { padding-inline: var(--space-4); }
+  .home-tools { padding-top: var(--space-7); }
   .hub-sync-discard { order: 3; flex-basis: 100%; margin-inline-end: 0; }
-  .hub-budget-card { padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); }
+  .hub-budget-card { padding: var(--space-5) var(--space-4); }
 }
 
 /* Phones: one card per row, icon beside the text */
@@ -718,11 +685,11 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   .hub-grid { grid-template-columns: 1fr; gap: var(--space-3); }
   .hub-card { flex-direction: row; align-items: flex-start; padding: var(--space-4); }
   /* Dashboard tiles stay two a row: icon, title and the one-line stat */
-  .hub-grid-compact .hub-card { padding: var(--space-3); border-radius: var(--radius-md); }
-  .hub-grid-compact .hub-card-icon { width: 38px; height: 38px; border-radius: var(--radius-md); }
+  .hub-grid-compact .hub-card { padding: var(--space-3); flex-direction: column; }
+  .hub-grid-compact .hub-card-icon { width: 36px; height: 36px; }
   .hub-grid-compact .hub-card-title { font-size: var(--fs-md); }
   .hub-grid-compact .hub-card-desc { display: none; }
-  .hub-grid-compact .hub-card-stat { min-height: calc(var(--space-2) + 3em); }
+  .hub-grid-compact .hub-card-stat { min-height: calc(var(--space-3) + 3em); }
   .dash-layout, .dash-main { gap: var(--space-6); }
   /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line
      (or of a third one, when the amount needs the second to itself) */
@@ -730,5 +697,5 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hub-card:hover, .hub-card:hover .hub-card-icon { transform: none !important; }
+  .hub-card:hover { transform: none !important; }
 }
