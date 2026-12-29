@@ -147,6 +147,13 @@ test('only transform and opacity are animated', () => {
   }
 });
 
+test('scripts move things with transform, never with the translate, rotate or scale properties', () => {
+  // Chrome can't hand those properties of an SVG to the compositor: the intro's letters stalled while the page loaded
+  const scripts = [...[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => ['index.html', m[1]]),
+    ...fs.readdirSync(root).filter((f) => f.endsWith('.js')).map((f) => [f, read(f)])];
+  for (const [file, source] of scripts) assert.doesNotMatch(source, /[{,]\s*['"]?(?:translate|rotate|scale)['"]?\s*:/, file);
+});
+
 test('nothing blurs what scrolls beneath it', () => { // worked out again for every frame: see Motion in DESIGN_SYSTEM.md
   for (const [file, source] of [...Object.entries(css), ['index.html', inline]]) assert.doesNotMatch(source, /backdrop-filter\s*:/, file);
 });

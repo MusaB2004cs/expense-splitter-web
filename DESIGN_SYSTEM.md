@@ -129,6 +129,7 @@ Rules:
 2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished.
 3. Nothing loops for more than 5 seconds except loading indicators. In a background tab everything pauses. Nothing is pinned, snapped or scrolled for the visitor.
 4. No `backdrop-filter` anywhere.
+5. Scripts move things with `transform`, never with the `translate`, `rotate` or `scale` properties: Chrome can't hand those properties of an SVG to the compositor, so they wait for the main thread. A test checks.
 
 **With "reduce motion" on:** the intro is the still word, then a 320 ms fade; the hero sum and the calculator's cards fade; the bars stand at what each one paid, with the gold line across; «خالصين» shows its band already divided; the finjan doesn't shake; the wheel shows its result at once; the loader is a still line.
 
@@ -156,7 +157,7 @@ On the teal field, the letters of «قطّة» stand apart, ق on the right and 
 | The intro's script never runs | The first script in the page settles everything at 5.6 s (classes, layer, the `gatta:intro-settled` event), so the hero sum and the guest sign-in prompt still start. |
 | Anything hangs | The script ends it at 5.4 s, and the CSS hides the layer and takes it out of reach of every tap at 5.5 s whatever happens. The page under it has the same safety net, so it can never stay hidden or blocked. |
 
-The intro is in `index.html` itself (drawings, styles and a short script). It loads nothing.
+The intro is in `index.html` itself (drawings, styles and a short script). It loads nothing. Each letter slides inside its own HTML box (`.intro-letter`), so the compositor runs the join even while the page loads underneath.
 
 ## The home page
 

@@ -504,6 +504,7 @@
   html.intro-lock, html.intro-lock body { overflow: hidden; }
   .intro-bg { position: absolute; inset: 0; background: var(--field); }
   .intro-word { position: absolute; left: 50%; top: 46%; width: min(62vw, 480px); aspect-ratio: 1706 / 872; translate: -50% -50%; }
+  .intro-letter { position: absolute; inset: 0; } /* carries its letter sideways: a plain HTML box, so the compositor runs it */
   .intro-part { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--on-field); overflow: visible; }
   html.intro-on .intro-part { opacity: 0; } /* until the script sets them apart */
   .intro-skip { position: absolute; inset-inline-end: var(--pad); bottom: max(24px, env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-md); background: none; color: var(--on-field-2); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
@@ -727,14 +728,20 @@
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-bg"></div>
   <div class="intro-word">
-    <svg class="intro-part" data-l="q" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-q"/></svg>
-    <svg class="intro-part is-mark" data-l="q" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-qd1"/></svg>
-    <svg class="intro-part is-mark" data-l="q" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-qd2"/></svg>
-    <svg class="intro-part" data-l="t" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-t"/></svg>
-    <svg class="intro-part is-mark" data-l="t" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-sh"/></svg>
-    <svg class="intro-part" data-l="h" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-h"/></svg>
-    <svg class="intro-part is-mark" data-l="h" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-hd1"/></svg>
-    <svg class="intro-part is-mark" data-l="h" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-hd2"/></svg>
+    <div class="intro-letter" data-l="q">
+      <svg class="intro-part" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-q"/></svg>
+      <svg class="intro-part is-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-qd1"/></svg>
+      <svg class="intro-part is-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-qd2"/></svg>
+    </div>
+    <div class="intro-letter" data-l="t">
+      <svg class="intro-part" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-t"/></svg>
+      <svg class="intro-part is-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-sh"/></svg>
+    </div>
+    <div class="intro-letter" data-l="h">
+      <svg class="intro-part" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-h"/></svg>
+      <svg class="intro-part is-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-hd1"/></svg>
+      <svg class="intro-part is-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-l-hd2"/></svg>
+    </div>
   </div>
   <button class="intro-skip" type="button" tabindex="-1" data-i18n="introSkip" data-en="Skip">تخطّي</button>
 </div>
@@ -804,10 +811,14 @@
     var word = intro.querySelector('.intro-word'), box = word.getBoundingClientRect(), W = box.width, H = box.height;
     var apart = { q: 0.15 * W, t: 0, h: -0.15 * W }, mark = 0; // ق waits on the right, ة on the left: Arabic joins right to left in both languages
     try { // anything that fails here: the page at once, not after the failsafe
+      /* The letter joins as one piece, its dots with it. Moved by its HTML box with transform: Chrome can't hand the
+         translate property of an SVG to the compositor, and on the main thread the join stalled while the page loaded */
+      [].forEach.call(intro.querySelectorAll('.intro-letter'), function (l) {
+        var dx = apart[l.getAttribute('data-l')];
+        if (dx) l.animate([{ transform: 'translateX(' + dx.toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 820, delay: 380, easing: EXPO, fill: 'backwards' });
+      });
       parts.forEach(function (p) {
-        var dx = apart[p.getAttribute('data-l')];
         p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 80, fill: 'both' });
-        if (dx) p.animate([{ translate: dx.toFixed(1) + 'px 0' }, { translate: '0 0' }], { duration: 820, delay: 380, easing: EXPO, fill: 'backwards' });
         if (p.classList.contains('is-mark')) p.animate([{ transform: 'translateY(' + (-0.3 * H).toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 520, delay: 760 + mark++ * 50, easing: DROP, fill: 'backwards' });
       });
     } catch (x) { settle('failed'); return; }
