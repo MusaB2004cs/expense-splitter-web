@@ -47,7 +47,7 @@ html[dir="rtl"] .how-line { transform-origin: right center; }
 @media (min-width: 760px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
 /* From 900px the chart stands beside the headline, their feet on one line, and the steps run under both */
 @media (min-width: 900px) {
-  .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .how { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); /* the headline gets the wider column: "we settle." fits on one line at the largest size */ column-gap: clamp(40px, 6vw, 96px); align-items: end; }
   .how-chart { max-width: none; margin-top: 0; }
   .how-steps { grid-column: 1 / -1; }
 }
@@ -104,7 +104,7 @@ html.is-lite .card + .card { margin-inline-start: 6px; }
 .sadu-thread-line { position: absolute; inset-inline: 0; height: 2px; border-radius: 1px; background: var(--gold); opacity: 0; }
 .sadu-thread-line:nth-child(even) { background: var(--accent); }
 .settled-word { font-size: var(--fs-figure); font-weight: 800; line-height: 1.1; color: var(--text); }
-.settled-desc { max-width: 40ch; color: var(--text-muted); }
+.settled-desc { max-width: 40ch; color: var(--text-muted); text-wrap: balance; } /* two centred lines, never one word alone on the second */
 
 /* ---- The finjan: a member who is square gets a small cup beside their name; the first time, it gives the
    guest's little shake (enough, thank you) ---- */

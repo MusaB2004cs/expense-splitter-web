@@ -112,6 +112,10 @@ Branch `creative-redesign`. Before anything changed: the tag and the branch `bac
 
 **L33. The intro's join ran on the main thread.** The frame report showed the intro at 52 to 56 frames a second with the processor slowed 6× (the middle of three visits), while scrolling held 58 to 60. Chrome can't hand the `translate` property of an SVG to the compositor, so the letters joined on the main thread and waited whenever the page's scripts were loading underneath. Each letter now slides inside its own HTML box with `transform`, which the compositor runs: 58 to 60 at 6×, same look, same timing. A new test keeps every script on `transform`.
 
+**L34. One word alone under «خالصين».** The note under the settled band ended with «عليه.» ("share.") alone on its second line, in one of the three signature moments. That note and the centred texts of the empty states now balance their lines (`text-wrap: balance`, which keeps the number of lines).
+
+**L35. "How it works" in English on a wide screen** broke into five short lines ("We / pool, we / count, / we / settle."): at 1280 px the headline is 97 px tall in half of the width. The headline now takes the wider column (1.3 to 1), so it stacks in three lines in both languages, «نجمع، / نحسب، / ونسوّي.» and "We pool, / we count, / we settle.", at every width from 900 px, and the whole section fits the screen. Checked again at 7 widths: no overflow, overlap or cut-off text.
+
 ## How I checked
 
 - **Tests:** all 82 pass (`node --test tests/*.test.js`).
@@ -123,7 +127,7 @@ Branch `creative-redesign`. Before anything changed: the tag and the branch `bac
 
 ## Numbers
 
-Measured on the final build (`4f7c5b6`) against redesign-v2 (`43b12c3`) on 29 December, in turns, with the laptop plugged in for every run (checked before each one; a run during which the charger went in or out would have been done again). The processor check took 139 to 173 ms before the frame visits (about 150 ms is normal speed).
+Measured on the final build (`4f7c5b6`; the two changes after it, L34 and L35, only move line breaks) against redesign-v2 (`43b12c3`) on 29 December, in turns, with the laptop plugged in for every run (checked before each one; a run during which the charger went in or out would have been done again). The processor check took 139 to 173 ms before the frame visits (about 150 ms is normal speed).
 
 **Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop. L's first-visit scores: 97, 97, 97, 97, 97 on the phone; 100, 100, 100 on desktop. A first visit plays the intro, as a new visitor sees it.
 

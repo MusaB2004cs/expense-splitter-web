@@ -423,7 +423,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
-.empty-state p:not(.empty-figure) { font-size: var(--fs-sm); max-width: 38ch; margin-inline: auto; }
+.empty-state p:not(.empty-figure) { font-size: var(--fs-sm); max-width: 38ch; margin-inline: auto; text-wrap: balance; }
 .empty-state .empty-title { margin-bottom: var(--space-2); font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; color: var(--text); }
 .empty-state .btn { margin-top: var(--space-5); }
 /* Nothing here yet: the figure itself, drawn in the thinnest weight (404.html has the same rule) */

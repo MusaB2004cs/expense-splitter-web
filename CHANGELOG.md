@@ -36,6 +36,8 @@ Started from the tag `redesign-v2`. Eleven directions were prototyped (A to K, i
 - The wheel's result: the slices that weren't picked turned muddy in dark mode and their names faded; now they step back to one neutral with readable names.
 - The small «ر.س» in the who-pays-whom lines was below 4.5:1 on coral and teal.
 - "How it works" on wide screens: the chart now stands beside the headline instead of alone under it.
+- The note under «خالصين» and the empty states no longer leave one word alone on their last line.
+- "How it works" in English on wide screens broke into five short lines; the headline now takes the wider column and stacks in three, as in Arabic.
 - The intro's letters joined on the main thread and stuttered on slow phones while the page loaded; they now slide on the compositor (at 6× slowdown: 52–56 → 58–60 frames a second).
 
 ## Round 2: publish-ready (tag `redesign-v2`)

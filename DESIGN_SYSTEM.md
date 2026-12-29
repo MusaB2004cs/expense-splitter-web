@@ -80,6 +80,7 @@ One family, **Alexandria**, variable (100 to 900), self-hosted in two files cut 
 - Arabic is never letter-spaced. Uppercase and tracking are for short Latin labels only.
 - Figures are tabular (`font-variant-numeric: tabular-nums`), so amounts line up.
 - An amount never wraps away from its currency (a no-break space, `&nbsp;` or `\u00a0`).
+- Big headlines and short centred texts balance their lines (`text-wrap: balance`): no word alone on the last line.
 - The wordmark is drawn (`#g-word`, `#g-gatta`), never typed, so it is right before any font loads. It is unchanged from round 2.
 
 ## Space, corners, line
@@ -162,7 +163,7 @@ The intro is in `index.html` itself (drawings, styles and a short script). It lo
 ## The home page
 
 - **First screen, on the teal field.** The headline «خلّوا القسمة علينا.» in display weight, and the hero sum: four names, what each paid, one gold rule. What each paid runs together into the total, the rule breaks into four equal pieces and the shares land on them (`hero.js`). The finished poster is in `index.html`, so it reads the same without the script. The parapet is the field's lower edge.
-- **How it works.** «نجمع، نحسب، ونسوّي.» as big as the hero. The dinner as bars, what each paid, with one gold line across at the fair share; once in view the bars settle onto it (`story.js`). The three steps beside it say the same thing in words. `tests/story.test.js` keeps `DINNER` and the sentences in step.
+- **How it works.** «نجمع، نحسب، ونسوّي.» as big as the hero. The dinner as bars, what each paid, with one gold line across at the fair share; once in view the bars settle onto it (`story.js`). The three steps under it say the same thing in words. From 900 px the chart stands beside the headline, feet on one line, and the headline takes the wider column (1.3 to 1), so it stacks in three lines in both languages. `tests/story.test.js` keeps `DINNER` and the sentences in step.
 - **The calculator.** See below.
 - **The tools.** Four cards, paper, one icon each.
 
