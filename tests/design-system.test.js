@@ -53,10 +53,7 @@ const TEXT = {
   '--positive': ['--bg', '--surface', '--surface-2', '--positive-soft'],
   '--owe': ['--bg', '--surface', '--surface-2', '--owe-soft'],
   '--negative': ['--bg', '--surface', '--negative-soft'],
-  '--gold-text': ['--bg', '--surface'],
-  '--on-field': ['--field'], // the first screen and the top of a group
-  '--on-field-2': ['--field'],
-  '--field': ['--on-field'], // the light button on the field: teal words on bone
+  '--gold-text': ['--bg', '--surface'], // the pot: the loom's total, a group's spending
 };
 /* Marks, borders of controls and large lettering (3:1) */
 const MARKS = {
@@ -64,8 +61,9 @@ const MARKS = {
   '--wordmark': ['--bg'],
   '--field-border': ['--bg', '--surface', '--surface-2', '--field-bg'],
   '--focus': ['--bg', '--surface', '--surface-2'],
-  '--gold': ['--field'], // money on the field: the big figures, the gold line, and the focus ring there
-  '--on-field-2': ['--field'], // the outline of a button on the field
+  '--gold': ['--bg', '--surface'], // the dallah's one line
+  '--positive-solid': ['--surface'], // a balance's thread: money coming back
+  '--owe-solid': ['--surface'], // and money owed
 };
 
 for (const [name, theme] of [['light', light], ['dark', dark]]) {

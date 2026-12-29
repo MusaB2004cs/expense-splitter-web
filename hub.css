@@ -248,9 +248,11 @@
 .hub-tabs { max-width: 440px; margin-bottom: var(--space-4); }
 
 /* ---------- «فكّنا من الحيرة»: the raffle wheel (wheel.js) ----------
-   L's wheel: twelve colours from the brand's teal, gold, coral and warm neutrals, in three lightness tiers so two
-   neighbours never look alike (also with colour blindness), every word AA on its slice. A band of paper, the one 2px
-   ink line for the ring and the ticks, a paper hub, an ink pin for the pointer. Only the disc turns. */
+   The wheel in Sadu colours: twelve dyes (teal, madder red, goat-hair black, indigo; cream, sky, rose, sage; gold,
+   coral, sea green, steel blue) in three lightness tiers, deep, pale, mid, so two neighbours never look alike (also
+   with colour blindness), every word AA on its slice, by day and by night. A woven rim (the Sadu's red, crossed by
+   cream threads in two rows half a step apart, as on the loom), a clean paper hub with a teal heart, an ink Sadu
+   tooth for the pointer. Only the disc turns. */
 
 .wheel-modes { max-width: 360px; }
 .wheel-modes .auth-tab { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
@@ -272,33 +274,33 @@
   align-items: start;
   gap: var(--space-5);
 }
-/* The twelve: deep (bone words), pale and mid (ink words), in turn */
-.wheel-tool { --w-deep: #fffdf8; --w-ink: #15201d; }
-.wheel-tool .t0 { --tone: #0b5e52; --tone-text: var(--w-deep); }
-.wheel-tool .t1 { --tone: #f5e2b0; --tone-text: var(--w-ink); }
-.wheel-tool .t2 { --tone: #e2734f; --tone-text: var(--w-ink); }
-.wheel-tool .t3 { --tone: #1e3b35; --tone-text: var(--w-deep); }
-.wheel-tool .t4 { --tone: #cfe6dd; --tone-text: var(--w-ink); }
-.wheel-tool .t5 { --tone: #dfa23a; --tone-text: var(--w-ink); }
-.wheel-tool .t6 { --tone: #a3402a; --tone-text: var(--w-deep); }
-.wheel-tool .t7 { --tone: #eae1cf; --tone-text: var(--w-ink); }
-.wheel-tool .t8 { --tone: #45ae9a; --tone-text: var(--w-ink); }
-.wheel-tool .t9 { --tone: #7a4e0a; --tone-text: var(--w-deep); }
-.wheel-tool .t10 { --tone: #f7cdbb; --tone-text: var(--w-ink); }
-.wheel-tool .t11 { --tone: #b9a27c; --tone-text: var(--w-ink); }
-/* Night: the same twelve, the pale ones a step down so the disc doesn't glare (checked like the day's) */
-:root[data-theme="dark"] .wheel-tool .t0 { --tone: #0e6b5d; }
-:root[data-theme="dark"] .wheel-tool .t1 { --tone: #e6d3a2; }
-:root[data-theme="dark"] .wheel-tool .t2 { --tone: #db6e4b; }
-:root[data-theme="dark"] .wheel-tool .t3 { --tone: #2a4a43; }
-:root[data-theme="dark"] .wheel-tool .t4 { --tone: #bdd7cd; }
-:root[data-theme="dark"] .wheel-tool .t5 { --tone: #d39a36; }
-:root[data-theme="dark"] .wheel-tool .t6 { --tone: #a8462e; }
-:root[data-theme="dark"] .wheel-tool .t7 { --tone: #d9cfbc; }
-:root[data-theme="dark"] .wheel-tool .t8 { --tone: #3fa591; }
-:root[data-theme="dark"] .wheel-tool .t9 { --tone: #855810; }
-:root[data-theme="dark"] .wheel-tool .t10 { --tone: #eac4b2; }
-:root[data-theme="dark"] .wheel-tool .t11 { --tone: #a68e69; }
+/* The twelve: deep (cream words), pale and mid (ink words), in turn */
+.wheel-tool { --w-deep: #fffdf8; --w-ink: #1c150c; }
+.wheel-tool .t0 { --tone: #0b6e5f; --tone-text: var(--w-deep); }
+.wheel-tool .t1 { --tone: #f1e4c6; --tone-text: var(--w-ink); }
+.wheel-tool .t2 { --tone: #d9a441; --tone-text: var(--w-ink); }
+.wheel-tool .t3 { --tone: #8e2f23; --tone-text: var(--w-deep); }
+.wheel-tool .t4 { --tone: #c9dce6; --tone-text: var(--w-ink); }
+.wheel-tool .t5 { --tone: #e2775a; --tone-text: var(--w-ink); }
+.wheel-tool .t6 { --tone: #2a2420; --tone-text: var(--w-deep); }
+.wheel-tool .t7 { --tone: #f2cfc2; --tone-text: var(--w-ink); }
+.wheel-tool .t8 { --tone: #5fae9b; --tone-text: var(--w-ink); }
+.wheel-tool .t9 { --tone: #2b3a67; --tone-text: var(--w-deep); }
+.wheel-tool .t10 { --tone: #d5e3c4; --tone-text: var(--w-ink); }
+.wheel-tool .t11 { --tone: #7c9cc2; --tone-text: var(--w-ink); }
+/* Night: the same twelve, the pale ones a step down so the disc doesn't glare (checked like the day's: 5.4:1 at least) */
+:root[data-theme="dark"] .wheel-tool .t0 { --tone: #0f7565; }
+:root[data-theme="dark"] .wheel-tool .t1 { --tone: #dccdae; }
+:root[data-theme="dark"] .wheel-tool .t2 { --tone: #cf9a3c; }
+:root[data-theme="dark"] .wheel-tool .t3 { --tone: #a13a2c; }
+:root[data-theme="dark"] .wheel-tool .t4 { --tone: #afc6d2; }
+:root[data-theme="dark"] .wheel-tool .t5 { --tone: #d96f53; }
+:root[data-theme="dark"] .wheel-tool .t6 { --tone: #4a403a; }
+:root[data-theme="dark"] .wheel-tool .t7 { --tone: #ddb7a9; }
+:root[data-theme="dark"] .wheel-tool .t8 { --tone: #56a390; }
+:root[data-theme="dark"] .wheel-tool .t9 { --tone: #3b4c80; }
+:root[data-theme="dark"] .wheel-tool .t10 { --tone: #bfd0ae; }
+:root[data-theme="dark"] .wheel-tool .t11 { --tone: #7393ba; }
 @media (min-width: 800px) {
   .wheel-tool { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); }
 }
@@ -322,10 +324,12 @@
 .wheel-back { fill: var(--surface-2); } /* under the slices: what the others step back to */
 .wheel-slice { fill: var(--tone); stroke: var(--surface); stroke-width: var(--line); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .wheel-edge { fill: none; stroke: var(--surface); stroke-width: var(--line); }
-.wheel-tick,
-.wheel-ring { fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linecap: round; }
+/* the woven rim: the Sadu's red, crossed by cream threads in two rows half a step apart, inside an ink ring */
+.wheel-rim { fill: none; stroke: var(--sadu-red); }
+.wheel-weft { fill: none; stroke: var(--sadu-cream); }
+.wheel-ring { fill: none; stroke: var(--text); stroke-width: var(--line); }
 .wheel-hub { fill: var(--surface); stroke: var(--text); stroke-width: var(--line); }
-.wheel-hub-dot { fill: var(--text); }
+.wheel-hub-dot { fill: var(--accent); }
 /* A label lies along its slice, from near the hub to near the band; on the left half it is turned round to read upright */
 .wheel-label {
   position: absolute;
@@ -359,7 +363,7 @@
 .wheel.has-result .wheel-slice:not(.is-picked) { opacity: 0; animation: wheel-dim 360ms var(--ease-out) backwards; }
 .wheel.has-result .wheel-label:not(.is-picked) { color: var(--text-muted); }
 @keyframes wheel-dim { from { opacity: 1; } }
-/* The pin: an ink drop pointing into the disc, cut out of it by a paper line */
+/* The pointer: an ink Sadu tooth pointing into the disc, cut out of it by a paper line */
 .wheel-pointer {
   position: absolute;
   top: -16px;
@@ -390,24 +394,30 @@
   box-shadow: var(--shadow-sm);
   animation: wheel-result-in 280ms var(--ease-out) both;
 }
-.wheel-result-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); }
+.wheel-result-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
 .wheel-result-label {
   margin: 4px 0 var(--space-4);
   color: var(--text);
+  font-family: var(--font-display);
   font-size: var(--fs-3xl);
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
+/* under the name, a thread in the winning slice's colour, woven like the loom's */
 .wheel-result-label::after {
   content: '';
   display: block;
-  width: 56px;
-  height: 4px;
+  width: 72px;
+  height: 8px;
   margin-top: var(--space-3);
-  border-radius: 2px;
-  background: var(--tone, var(--border-strong));
-  box-shadow: inset 0 0 0 1px rgba(21, 32, 29, 0.24); /* a pale slice's colour still shows on paper */
+  border-radius: var(--radius-xs);
+  background-color: var(--tone, var(--border-strong));
+  background-image: linear-gradient(to right, var(--tick) 2px, transparent 2px), linear-gradient(to right, transparent 6px, var(--tick) 6px, var(--tick) 8px, transparent 8px);
+  background-size: 12px 50%, 12px 50%;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 100%;
+  box-shadow: inset 0 0 0 1px rgba(28, 21, 12, 0.2); /* a pale slice's colour still shows on paper */
 }
 .wheel-result-actions { display: grid; gap: var(--space-2); } /* one under the other: the card keeps its size from the spin to the result */
 /* While the wheel turns: a bar where the winner will go */

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
 <title>القطّة فاضية… | قطّة</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=81f98b09b6" type="image/svg+xml">
@@ -27,22 +27,22 @@
   /* ---- Tokens: the ones this page uses ---- */
   :root {
     color-scheme: light;
-    --bg: #f4efe4;
-    --surface: #fffdf8;
-    --surface-hover: #e6decd;
-    --text: #15201d;
-    --text-muted: #4f5b57;
-    --border: #e0d8c8;
+    --bg: #f6f0e4;
+    --surface: #fffcf5;
+    --surface-hover: #e6dcc8;
+    --text: #1f1a14;
+    --text-muted: #5c5244;
+    --border: #e0d5c0;
     --wordmark: #08806f;
-    --accent-solid: #0b5e52;
-    --on-accent: #fffdf8;
-    --gold: #e7b243;
-    --focus: #15201d;
-    --font: 'Alexandria Arabic', 'Alexandria Latin', 'Segoe UI', system-ui, sans-serif;
-    --fs-sm: 0.875rem;
-    --fs-md: 1rem;
-    --fs-3xl: clamp(2rem, 1.5rem + 2vw, 3rem);
-    --fs-4xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+    --accent-solid: #0b6e5f;
+    --on-accent: #fbf7ee;
+    --focus: #1f1a14;
+    --font: 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Reem Kufi Arabic', 'Reem Kufi Latin', 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
+    --fs-sm: 1rem;
+    --fs-md: 1.125rem;
+    --fs-3xl: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
+    --fs-4xl: clamp(2.6rem, 1.7rem + 3.6vw, 4.6rem);
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -50,36 +50,40 @@
     --space-5: 24px;
     --space-6: 32px;
     --space-7: 48px;
-    --radius-md: 8px;
-    --radius-control: 8px;
+    --radius-sm: 4px;
+    --radius-control: 4px;
     --line: 2px;
     --control-h: 48px;
     --control-h-sm: 44px;
-    --page: 1120px;
-    --pad: clamp(20px, 4.4vw, 48px);
+    --page: 1200px;
+    --pad: clamp(20px, 5vw, 56px);
     --t-micro: 120ms;
     --t-ui: 200ms;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
   :root[lang="en"] {
-    --font: 'Alexandria Latin', 'Alexandria Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font: 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Reem Kufi Latin', 'Reem Kufi Arabic', 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0d1211;
-    --surface: #141a18;
-    --surface-hover: #222b28;
-    --text: #f1ece1;
-    --text-muted: #a7b0ac;
-    --border: #232c29;
+    --bg: #15120e;
+    --surface: #1d1914;
+    --surface-hover: #2e271f;
+    --text: #f3ebdd;
+    --text-muted: #b9ad99;
+    --border: #322b23;
     --wordmark: #4fcbb3;
-    --accent-solid: #4fcbb3;
-    --on-accent: #0d1211;
-    --focus: #f1ece1;
+    --accent-solid: #46cdb7;
+    --on-accent: #0e1a17;
+    --focus: #f3ebdd;
   }
-
-  @font-face { font-family: 'Alexandria Arabic'; font-weight: 100 900; font-display: swap; src: url(/fonts/alexandria-var-arabic.woff2?v=6669a42bbe) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+600-6FF, U+750-77F, U+200C-200E, U+2010-2011, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+204F, U+2212, U+2E41; }
-  @font-face { font-family: 'Alexandria Latin'; font-weight: 100 900; font-display: swap; src: url(/fonts/alexandria-var-latin.woff2?v=98ccec0bc3) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Zain Arabic'; font-weight: 400; font-display: swap; src: url(/fonts/zain-400-arabic.woff2?v=d52dc84b6a) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Zain Arabic'; font-weight: 700; font-display: swap; src: url(/fonts/zain-700-arabic.woff2?v=e9c5ccb1a3) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Zain Latin'; font-weight: 400; font-display: swap; src: url(/fonts/zain-400-latin.woff2?v=639db30726) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: 'Zain Latin'; font-weight: 700; font-display: swap; src: url(/fonts/zain-700-latin.woff2?v=ffb9144e4a) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: 'Reem Kufi Arabic'; font-weight: 400 700; font-display: swap; src: url(/fonts/reem-kufi-var-arabic.woff2?v=ac3f62c85e) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+65A, U+660-669, U+66E-671, U+674, U+679-67A, U+67E, U+686, U+688, U+68E, U+691, U+695, U+698, U+6A0-6A1, U+6A4, U+6A9, U+6AC, U+6AE-6AF, U+6B5, U+6BA-6BE, U+6C0-6C3, U+6C6, U+6CA-6CC, U+6CE-6D0, U+6D2-6D5, U+6E1, U+6E4, U+6F0-6F9, U+762, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Reem Kufi Latin'; font-weight: 400 700; font-display: swap; src: url(/fonts/reem-kufi-var-latin.woff2?v=99554d5210) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
 
   /* ---- This page ---- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -91,6 +95,7 @@
     min-height: 100svh;
     margin: 0;
     font-family: var(--font);
+    font-size: var(--fs-md);
     font-variant-numeric: tabular-nums;
     line-height: 1.7;
     color: var(--text);
@@ -171,7 +176,7 @@
     padding: 0 10px;
     background: none;
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     color: inherit;
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -187,11 +192,10 @@
   .lang-toggle:active { transform: scale(0.94); }
 
   /* ---- The empty figure: what the site shows when something isn't there ---- */
-  .empty-figure { font-size: var(--fs-4xl); font-weight: 100; line-height: 1; color: var(--text-muted); margin-bottom: var(--space-3); }
+  .empty-figure { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: 400; line-height: 1.1; color: var(--text-muted); margin-bottom: var(--space-3); }
   .lost { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-6) 0 var(--space-7); text-align: center; }
   .lost .empty-figure { font-size: clamp(5rem, 3rem + 10vw, 9rem); color: var(--text); margin-bottom: var(--space-2); }
-  .lost .empty-figure::after { content: ''; display: block; width: 0.6em; height: 6px; margin: var(--space-3) auto 0; border-radius: 3px; background: var(--gold); }
-  .lost-title { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.3; }
+  .lost-title { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.35; }
   .lost p { max-width: 36ch; color: var(--text-muted); }
   .lost .btn { margin-top: var(--space-4); }
 

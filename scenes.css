@@ -1,9 +1,11 @@
 /* ==========================================================================
-   قطّة / Gatta — the moments that move (direction L, see DESIGN_SYSTEM.md, Motion)
-   Three signature moments on the whole site: the intro and the hero sum (index.html, hero.js) and «خالصين» (here,
-   played by app.js). Everything else here is quick and quiet, --t-arc (600 ms) at most: the bars of "how it works"
-   (story.js), the calculator's cards (cards.js), the finjan. Transform and opacity only; every resting state is
-   the finished picture, so a skipped or unsupported animation leaves nothing half-drawn.
+   قطّة / Gatta — the moments that move (direction G + H «السدو والقهوة», see DESIGN_SYSTEM.md, Motion)
+   Three signature moments: the intro and the loom (index.html, hero.js), and the pour (here and pour.js). Inside
+   the app, «خالصين» is the one earned moment. Everything else is quick and quiet, --t-arc (600 ms) at most: the
+   finjan's shake. Transform and opacity only; every resting state is the finished picture, so a skipped or
+   unsupported animation leaves nothing half-drawn.
+   One hand drew all of it: every line is --line (2 px) with round ends and joins, every solid thread has
+   --radius-xs corners. The dallah and the coffee are the only gold; the finjans are ink.
    ========================================================================== */
 
 /* ---- Numbers that roll (motion.js: reel, dial, odometer) ---- */
@@ -15,100 +17,74 @@
 .reel-fixed { display: inline-block; height: 1.3em; line-height: 1.3; vertical-align: bottom; }
 .dial { display: inline-block; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 
-/* ---- How it works: one dinner. The bars stand at what each one paid, the gold line across them is the fair
-   share; once in view the line is drawn and the bars settle onto it (story.js). ---- */
-.how { max-width: var(--page); margin: 0 auto; padding: clamp(72px, 11vw, 140px) var(--pad) clamp(56px, 8vw, 104px); }
-.how-title { max-width: 13ch; font-size: var(--fs-display); font-weight: 800; line-height: 1.12; text-wrap: balance; }
-.how-chart {
-  --bar: clamp(46px, 8.6vw, 88px);  /* the share's height; a bar is --k of it */
-  --name: 34px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(12px, 3.4vw, 40px);
-  max-width: 680px;
-  height: calc(var(--bar) * 2.5263 + var(--name) + 48px);
-  margin-top: clamp(16px, 4vw, 72px); /* the chart already has the air its tallest bar needs */
-}
-.how-bar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-.how-col { display: block; height: var(--bar); border-radius: var(--radius-xs) var(--radius-xs) 0 0; background: var(--accent); transform-origin: 50% 100%; transform: scaleY(var(--k)); }
-.how-name { height: var(--name); line-height: var(--name); text-align: center; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 var(--line) 0 var(--text); }
-.how-fig { position: absolute; inset-inline: 0; bottom: calc(var(--name) + var(--bar) + 8px); display: grid; justify-items: center; font-size: var(--fs-xl); font-weight: 800; line-height: 1.2; transform: translateY(calc((1 - var(--k)) * var(--bar))); }
-.how-paid, .how-share { grid-area: 1 / 1; }
-.how-share { opacity: 0; color: var(--gold-text); }
-.how-line { position: absolute; inset-inline: -10px; bottom: calc(var(--name) + var(--bar) - 2px); height: 4px; border-radius: 2px; background: var(--gold); transform-origin: left center; }
-html[dir="rtl"] .how-line { transform-origin: right center; }
-.how-chart.is-armed .how-line { transform: scaleX(0); }
-.how-chart.is-even .how-line { transform: none; transition: transform 220ms var(--ease-out); }
-.how-chart.is-even :is(.how-col, .how-fig) { transform: none; transition: transform 380ms var(--ease-out) calc(160ms + var(--i) * 20ms); }
-.how-chart.is-even .how-paid { opacity: 0; transition: opacity var(--t-ui) ease 180ms; }
-.how-chart.is-even .how-share { opacity: 1; transition: opacity var(--t-ui) ease 260ms; }
-.how-steps { list-style: none; display: grid; gap: var(--space-5); margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; }
-@media (min-width: 760px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
-/* From 900px the chart stands beside the headline, their feet on one line, and the steps run under both */
-@media (min-width: 900px) {
-  .how { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); /* the headline gets the wider column: "we settle." fits on one line at the largest size */ column-gap: clamp(40px, 6vw, 96px); align-items: end; }
-  .how-chart { max-width: none; margin-top: 0; }
-  .how-steps { grid-column: 1 / -1; }
-}
+/* ---- How it works: on the same warp, three steps, each under a line of the one weight. Words only ---- */
+.how { position: relative; isolation: isolate; max-width: var(--page); margin: 0 auto; padding: clamp(72px, 11vw, 140px) var(--pad) clamp(56px, 8vw, 104px); }
+.how > .warp { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); } /* the warp runs on from the hero and fades out before the calculator */
+.how-title { max-width: 16ch; font-size: var(--fs-4xl); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.how-steps { list-style: none; display: grid; gap: var(--space-6); margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
+@media (min-width: 760px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .how-steps li { padding-top: var(--space-4); box-shadow: inset 0 var(--line) 0 var(--text); }
-.how-step { display: block; font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
-.how-steps h3 { margin: var(--space-1) 0 var(--space-2); font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; }
+.how-steps h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; line-height: 1.35; }
 .how-steps p { color: var(--text-muted); text-wrap: pretty; }
 
-/* ---- The calculator's cards (cards.js): a hand, one card a person, fanned a little. Dealt from the deck when
-   the calculator first splits; then the figures just change. ---- */
-.qc-cards { display: grid; place-items: center; min-height: calc(clamp(60px, 15vw, 84px) * 1.4 + 40px); padding: var(--space-4) 0 var(--space-5); }
-.cards-hand { --cw: clamp(60px, 15vw, 84px); display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
-.card {
-  --fan: calc((var(--k) - (var(--n) - 1) / 2) * var(--dir, 1));
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  width: var(--cw);
-  height: calc(var(--cw) * 1.4);
-  padding: 7px 8px 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transform: rotate(calc(var(--fan) * 4deg)) translateY(calc(var(--fan) * var(--fan) * 1.5px));
-  transform-origin: 50% 130%;
-  transition: translate var(--t-ui) var(--ease-out);
-}
-.card + .card { margin-inline-start: calc(var(--cw) * -0.16); }
-html[dir="rtl"] .card { --dir: -1; }
-.card-who { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--text-muted); }
-.card-n { font-weight: 700; }
-.card-amt { align-self: end; font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.2rem); font-weight: 800; line-height: 1.1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card.is-pos .card-amt { color: var(--positive); }
-.card.is-owe .card-amt { color: var(--owe); }
-.card.is-zero .card-amt { color: var(--text-muted); }
-.card.is-blank { background: var(--surface-2); box-shadow: none; border-style: dashed; }
-.card.is-more .card-amt { color: var(--text-muted); }
-.card.is-pointed { translate: 0 -10px; z-index: 1; border-color: var(--accent); }
-/* the flat version (weak phones) and reduced motion: no fan, the cards side by side */
-html.is-lite .card { transform: none; transition: none; }
-html.is-lite .card + .card { margin-inline-start: 6px; }
+/* ---- The pour (pour.js): the dallah, in one gold line, pours a finjan for each person, every one to its share.
+   The scene is drawn in the dallah's units (--w × --h) and keeps its cups one size, whatever the number of guests,
+   until the column is full. Its children are placed by pour.js in % of the scene; it reads left to right as drawn,
+   the first guest on the right. ---- */
+.qc-pour { display: grid; justify-items: start; gap: var(--space-1); } /* at the start edge, with the words under it */
+.pour { --u: 0.82; display: grid; justify-items: start; width: 100%; }
+@media (min-width: 900px) { .pour { --u: 0.96; } }
+.pour-scene, .pour-labels { width: min(100%, calc(var(--w) * var(--u) * 1px)); direction: ltr; }
+.pour-scene { position: relative; aspect-ratio: var(--w) / var(--h); touch-action: manipulation; }
+.pour-scene > * { position: absolute; display: block; }
+.pour-ground { inset-inline: 0; top: 93.458%; height: var(--line); border-radius: 1px; background: var(--border-strong); } /* the ground line: 200 of the 214 units */
+.pour-cup > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+/* the coffee rises in a window that slides down as far as the coffee in it slides up (pour.js): empty, both at the cup's floor */
+.pour-fill { overflow: hidden; transform: translateY(83.696%); transition: transform var(--t-scene) var(--ease-out); }
+.pour-fill svg { display: block; width: 100%; height: 100%; fill: var(--coffee); transform: translateY(-83.696%); transition: transform var(--t-scene) var(--ease-out); }
+.pour-finjan, .pour-dallah svg { fill: none; stroke-width: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.pour-finjan { stroke: var(--text); }
+.pour-cup.is-pointed .pour-finjan { stroke: var(--accent); }
+.pour-dallah { transform-origin: 55.5% 97.35%; } /* the middle of its base: it stands and turns on it */
+.pour-dallah svg { display: block; width: 100%; height: 100%; overflow: visible; stroke: var(--gold); }
+.pour-stream { width: var(--line); translate: -50% 0; transform-origin: 50% 0; border-radius: 1px; background: var(--coffee); opacity: 0; }
+.pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
+/* under each cup: its name (who paid what) and its share. A transition here would outrank the pour's own fades */
+.pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); font-variant-numeric: tabular-nums; }
+.pour-labels.has-names { height: 3.1em; }
+.pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; line-height: 1.5; white-space: nowrap; }
+.pour-label > * { unicode-bidi: plaintext; }
+.pour-label b { max-width: 7em; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
+.pour-label span { font-weight: 700; color: var(--accent-text); opacity: 0; }
+.pour.is-pouring .pour-label span, .pour.is-poured .pour-label span { opacity: 1; }
+.pour-label.is-pointed b { color: var(--text); font-weight: 700; }
+.pour.is-pouring :is(.pour-fill, .pour-fill svg) { transition: none; } /* the pour's own animations run the cups; a transition would outrank them */
+.pour.is-tight .pour-labels { display: none; } /* too many to label: the words under the cups say it */
+.pour-again { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+@media (hover: hover) { .pour-again:hover { text-decoration: underline; text-underline-offset: 6px; } }
 
-/* ---- «خالصين»: the payment threads weave into one Sadu band, and the band divides into equal parts, each ending
-   on whole teeth (app.js plays it once a group; later it is simply there). The only Sadu on the site. ---- */
-.sadu-ground { fill: var(--field); }
-.sadu-thread { fill: var(--on-field); }
-.sadu-tooth { fill: var(--gold); }
+/* ---- «خالصين» (app.js, once a group): the members' pieces of the Sadu band join into one whole band, and the
+   empty finjans standing on it give the guest's shake together: enough, thank you. Later, and with reduced
+   motion, it is simply there, whole and still. The band is the Sadu's own red, black and cream. ---- */
+.sadu-ground { fill: var(--sadu-red); }
+.sadu-thread { fill: var(--sadu-ink); }
+.sadu-tooth { fill: var(--sadu-cream); }
 .settled { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-7) var(--space-4) var(--space-6); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.sadu { position: relative; display: flex; justify-content: center; width: 100%; height: 30px; margin-bottom: var(--space-4); }
-.sadu-band { display: flex; gap: 8px; }
-.sadu-part { display: block; height: 30px; border-radius: 2px; }
-.sadu-threads { position: absolute; inset: 0; margin: 0 auto; pointer-events: none; }
-.sadu-thread-line { position: absolute; inset-inline: 0; height: 2px; border-radius: 1px; background: var(--gold); opacity: 0; }
-.sadu-thread-line:nth-child(even) { background: var(--accent); }
-.settled-word { font-size: var(--fs-figure); font-weight: 800; line-height: 1.1; color: var(--text); }
+.sadu { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, calc(var(--teeth, 2) * 22px))); justify-content: center; width: 100%; margin-bottom: var(--space-4); direction: ltr; }
+.sadu-piece { --dx: calc((var(--i) - (var(--n) - 1) / 2) * 10px); display: grid; justify-items: center; gap: 6px; } /* a member's cup on their piece; --dx: how far apart they start */
+.sadu-cup { width: min(30px, 64%); aspect-ratio: 64 / 46; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
+.sadu-part { display: block; width: 100%; height: auto; }
+.sadu.is-joining .sadu-piece { animation: sadu-join 560ms var(--ease-out) 160ms both; }
+.sadu.is-joining .sadu-cup { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 780ms both; }
+.settled.is-joining :is(.settled-word, .settled-desc) { animation: riseIn var(--t-arc) var(--ease-out) 360ms both; }
+.settled.is-joining .settled-desc { animation-delay: 440ms; }
+@keyframes sadu-join { from { transform: translateX(var(--dx)); } }
+.settled-word { font-family: var(--font-display); font-size: var(--fs-figure); font-weight: 700; line-height: 1.2; color: var(--text); }
 .settled-desc { max-width: 40ch; color: var(--text-muted); text-wrap: balance; } /* two centred lines, never one word alone on the second */
 
-/* ---- The finjan: a member who is square gets a small cup beside their name; the first time, it gives the
-   guest's little shake (enough, thank you) ---- */
-.finjan { width: 19px; height: 14px; flex: none; fill: none; stroke: var(--positive); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
+/* ---- The finjan beside a settled member's name: the first time they are square it gives the guest's little
+   shake (app.js remembers), then it just stands there ---- */
+.finjan { width: 19px; height: 14px; flex: none; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
 .finjan.is-shaking { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 280ms both; }
 @keyframes finjan-shake {
   0%, 100% { transform: rotate(0deg); }
@@ -119,6 +95,6 @@ html.is-lite .card + .card { margin-inline-start: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card.is-pointed { translate: none; }
-  .finjan.is-shaking { animation: none; }
+  .pour-fill, .pour-fill svg { transition: none; }
+  .finjan.is-shaking, .sadu.is-joining :is(.sadu-piece, .sadu-cup), .settled.is-joining :is(.settled-word, .settled-desc) { animation: none; }
 }

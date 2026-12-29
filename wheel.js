@@ -174,7 +174,7 @@
 
   /* ---------- Markup ---------- */
 
-  const R = 90; // the slices; a band of paper runs out to the drawn ring at 98.5
+  const R = 91; // the slices; the woven rim runs from them out to the ring at 99
 
   /** [x, y] of the point `r` from the centre, `deg` clockwise from the top */
   function xy(deg, r) {
@@ -187,7 +187,6 @@
     const n = items.length;
     const step = 360 / Math.max(n, 1);
     let slices = '';
-    let ticks = '';
     let edges = '';
     if (n < 2) {
       slices = `<circle class="wheel-slice t${n ? 0 : 1}" r="${R}"/>`;
@@ -195,9 +194,7 @@
       for (let i = 0; i < n; i += 1) {
         const [x0, y0] = xy(i * step, R);
         const [x1, y1] = xy((i + 1) * step, R);
-        const [tx, ty] = xy(i * step, 98.5);
         slices += `<path class="wheel-slice t${toneOf(i, n)}${i === p.result ? ' is-picked' : ''}" d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z"/>`;
-        ticks += `M${x0} ${y0}L${tx} ${ty}`; // a tick across the band at every border between two slices
         edges += `M0 0L${x0} ${y0}`; // and the border itself, which stays when the slices step back
       }
     }
@@ -205,10 +202,14 @@
       const cls = `wheel-label t${n < 2 ? 0 : toneOf(i, n)}${isFlipped(i, n, p.rotation) ? ' is-flipped' : ''}${i === p.result ? ' is-picked' : ''}`;
       return `<span class="${cls}" style="--a:${((i + 0.5) * step).toFixed(3)}deg"><span dir="auto">${escapeHtml(label)}</span></span>`;
     }).join('');
-    const line = 'vector-effect="non-scaling-stroke"'; // L's one line: 2px at any size
+    const line = 'vector-effect="non-scaling-stroke"'; // the one line: 2px at any size
+    // the woven rim: a red band, crossed by cream threads in two rows half a step apart (60 crossings a row)
+    const rim = '<circle class="wheel-rim" r="95.5" stroke-width="9"/>'
+      + '<circle class="wheel-weft" r="97.4" stroke-width="3" pathLength="120" stroke-dasharray="1 1"/>'
+      + '<circle class="wheel-weft" r="93.6" stroke-width="3" pathLength="120" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
     return `<svg viewBox="-100 -100 200 200" width="200" height="200" focusable="false"><circle class="wheel-back" r="100"/>${slices}` +
-      `${edges ? `<path class="wheel-edge" d="${edges}" ${line}/>` : ''}${ticks ? `<path class="wheel-tick" d="${ticks}" ${line}/>` : ''}<circle class="wheel-ring" r="98.5" ${line}/>` +
-      `<circle class="wheel-hub" r="14" ${line}/><circle class="wheel-hub-dot" r="4"/></svg>${labels}`;
+      `${edges ? `<path class="wheel-edge" d="${edges}" ${line}/>` : ''}${rim}<circle class="wheel-ring" r="99" ${line}/><circle class="wheel-ring" r="91" ${line}/>` +
+      `<circle class="wheel-hub" r="14" ${line}/><circle class="wheel-hub-dot" r="4.5"/></svg>${labels}`;
   }
 
   function wheelHtml(p) {
@@ -216,7 +217,7 @@
     return `
       <div class="wheel${p.result >= 0 ? ' has-result' : ''}${n > 8 ? ' is-crowded' : ''}" aria-hidden="true">
         <div class="wheel-face"><div class="wheel-disc" style="transform:rotate(${p.rotation.toFixed(3)}deg)">${discHtml(p)}</div></div>
-        <svg class="wheel-pointer" viewBox="-12 -12 24 36" width="24" height="36" focusable="false"><path d="M0 22L-8.21 3.68A9 9 0 1 1 8.21 3.68Z" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="wheel-pointer" viewBox="-12 -12 24 36" width="24" height="36" focusable="false"><path d="M0 23L-10 -2H10Z" vector-effect="non-scaling-stroke"/></svg>
       </div>`;
   }
 

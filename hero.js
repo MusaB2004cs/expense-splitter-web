@@ -1,86 +1,91 @@
 /*
- * قطّة / Gatta — the hero sum, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
+ * قطّة / Gatta — the loom, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
  *
- * What each one paid runs together into one gold sum on one gold rule; the rule breaks into four equal pieces and
- * four equal shares land on them. About 2.3 s, once a visit, when the intro has landed (or at once when it has
- * already played this session), and only while the poster is on screen. Reduced motion, or a phone on the flat
- * version: the amounts simply fade into the shares.
+ * What each one paid is a thread: Reem's 240, Nawaf's 80, Sara's 60, and nothing from Fahad. The threads are woven
+ * into one band, the pot of 380, and the band is cut into four equal pieces that go back to the four: 95 each, a piece
+ * of Reem's thread for everyone, with Nawaf's and Sara's in the last two. About 3.3 s, once a visit, when the intro
+ * has landed (or at once when it has already played this session), and only while the loom is on screen. Reduced
+ * motion, or a phone on the flat version: the threads simply fade into the pieces.
  *
- * The finished poster is drawn by index.html, so without this file it simply reads that way. The inline script after
- * the poster sets .is-before (the amounts paid) as it is parsed, and takes it off again if this file never arrives.
+ * The finished loom is drawn by index.html, so without this file it simply reads that way. The inline script after
+ * it sets data-stage="paid" (what each one paid) as it is parsed, and takes it off again if this file never arrives.
+ * DINNER is the dinner the words on the page tell (tests/story.test.js keeps them in step).
  */
 (function () {
   'use strict';
-  const root = document.documentElement;
-  const sum = document.getElementById('hero-sum');
-  const Gatta = (window.Gatta = window.Gatta || {});
-  if (!sum) return;
-  const motion = Gatta.motion || { reduced: () => false, lite: () => false, inView: (el, fn) => fn(), watch() {}, ease: {} };
-  sum.setAttribute('data-sum', ''); // taken over: the inline fallback leaves it alone
+  const DINNER = [240, 80, 60, 0]; // what each paid, in the order of heroName1–4
+  if (typeof module === 'object' && module.exports) module.exports = { DINNER };
+  if (typeof document === 'undefined') return;
 
-  const stage = sum.querySelector('.sum-stage');
-  const total = sum.querySelector('.sum-total');
-  const paid = [...sum.querySelectorAll('.sum-paid')];
-  const shares = [...sum.querySelectorAll('.sum-share')];
-  const segs = [...sum.querySelectorAll('.sum-seg')];
-  const EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)', IO = 'cubic-bezier(0.65, 0, 0.35, 1)', GATHER = 'cubic-bezier(0.55, 0, 0.75, 0.2)';
-  const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const toward = (el, [cx, cy], s) => { const [x, y] = centre(el); return `translate(${(cx - x).toFixed(1)}px, ${(cy - y).toFixed(1)}px) scale(${s})`; };
+  const root = document.documentElement;
+  const loom = document.getElementById('hero-loom');
+  const Gatta = (window.Gatta = window.Gatta || {});
+  if (!loom) return;
+  const motion = Gatta.motion || { reduced: () => false, lite: () => false, inView: (el, fn) => fn(), watch() {} };
+  loom.setAttribute('data-woven', ''); // taken over: the inline fallback leaves it alone
+
+  const tracks = loom.querySelector('.loom-tracks');
+  const threads = [...loom.querySelectorAll('.loom-thread')];
+  const pieces = [...loom.querySelectorAll('.loom-piece')];
+  const guides = [...loom.querySelectorAll('.loom-guide')];
+  const POT = DINNER.reduce((a, b) => a + b, 0);
+  const IO = 'cubic-bezier(0.65, 0, 0.35, 1)', EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const num = (el, name) => Number(el.style.getPropertyValue(name)) || 0;
 
   let done = false;
-  function finish() { // the poster as index.html draws it
+  function finish() { // the loom as index.html draws it
     done = true;
-    sum.classList.remove('is-before');
-  }
-
-  /* Reduced motion and the flat version: nothing travels, the figures cross-fade (index.html, .sum-paid/.sum-share) */
-  function calm() {
-    if (done) return;
-    finish();
+    loom.removeAttribute('data-stage');
   }
 
   function run() {
     if (done) return;
-    if (!stage.animate || motion.reduced() || motion.lite()) { calm(); return; }
+    if (!tracks.animate || motion.reduced() || motion.lite()) { finish(); return; } // the CSS cross-fades
     done = true;
-    motion.watch(2400);
-    // the middle is measured again at each step, in the same frame as the figures: a scroll in between can't skew it
-    let mid = centre(stage);
-    const gap = parseFloat(getComputedStyle(stage).columnGap) || 24;
-    // joined, each piece also covers half the gap on either side of it, and the four read as one rule
-    const joined = (s) => `scaleX(${(1 + (gap + 2) / Math.max(1, s.offsetWidth)).toFixed(4)})`;
+    motion.watch(3300);
+    const W = tracks.clientWidth, row = guides[1].offsetTop - guides[0].offsetTop;
+    const sign = getComputedStyle(tracks).direction === 'rtl' ? -1 : 1;
+    // the weave lines up across the joins: each length of thread starts its ticks where it sits in the band
+    const phase = (from, len) => `${(-(sign < 0 ? W - from - len : from)).toFixed(1)}px`;
+    threads.forEach((t) => t.style.setProperty('--bx', phase(num(t, '--at') / POT * W, num(t, '--p') / POT * W)));
+    pieces.forEach((p, j) => {
+      let at = j * W / 4;
+      p.querySelectorAll('b').forEach((b) => { const len = b.getBoundingClientRect().width; b.style.setProperty('--bx', phase(at, len)); at += len; });
+    });
 
-    // 1. what each one paid runs to the middle…
-    const gathers = paid.map((el, i) => el.animate([{ transform: 'none', opacity: 1 }, { transform: toward(el, mid, 0.35), opacity: 0 }], { duration: 520, delay: i * 50, easing: GATHER, fill: 'forwards' }));
-    // 2. …and is one gold number there, on one gold rule
-    const sumIn = total.animate([{ transform: 'scale(0.55)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, delay: 380, easing: EXPO, fill: 'forwards' });
-    const grow = segs.map((s) => s.animate([{ transform: 'scaleX(0)' }, { transform: joined(s) }], { duration: 600, delay: 420, easing: IO, fill: 'forwards' }));
+    // 1. each thread goes to the middle of the loom and lines up after the one before: one band, the pot
+    const joins = threads.map((t, i) => {
+      const dx = sign * (num(t, '--at') / POT) * W, dy = (1.5 - i) * row;
+      return t.animate([{ transform: 'none' }, { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }], { duration: 900, delay: 120 + i * 110, easing: IO, fill: 'forwards' });
+    });
+    setTimeout(() => loom.setAttribute('data-stage', 'pot'), 420);
 
-    // 3. the rule breaks into four equal pieces, and four equal shares land on them
+    // 2. the band is cut into four equal pieces, and each goes back to its row; the shares come when they land
     setTimeout(() => {
-      mid = centre(stage);
-      sum.classList.remove('is-before');
-      gathers.forEach((a) => a.cancel()); // hidden by the class from here
-      const sumOut = total.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(0.86)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-      sumOut.onfinish = () => { sumIn.cancel(); sumOut.cancel(); };
-      segs.forEach((s, i) => {
-        const part = s.animate([{ transform: joined(s) }, { transform: 'scaleX(1)' }], { duration: 560, delay: 100, easing: EXPO, fill: 'backwards' });
-        part.onfinish = () => grow[i].cancel();
-        grow[i].cancel();
+      loom.classList.add('is-cut');
+      finish();
+      joins.forEach((a) => a.cancel()); // hidden by the CSS from here
+      pieces.forEach((p, j) => {
+        const dx = sign * j * W / 4, dy = (1.5 - j) * row, cut = sign * (j - 1.5) * 7;
+        p.animate([
+          { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` },
+          { transform: `translate(${(dx + cut).toFixed(1)}px, ${dy.toFixed(1)}px)`, offset: 0.22 },
+          { transform: 'none' },
+        ], { duration: 1050, delay: 60 + j * 90, easing: EXPO, fill: 'backwards' });
       });
-      shares.forEach((el, i) => el.animate([{ transform: toward(el, mid, 0.35), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, delay: 40 + i * 50, easing: EXPO, fill: 'backwards' }));
-    }, 1350);
+      setTimeout(() => loom.classList.remove('is-cut'), 1500);
+    }, 1900);
   }
 
-  /* When: after the intro, with the poster on screen, a moment after it settles */
+  /* When: after the intro, with the loom on screen, a moment after it settles */
   function arm() {
-    motion.inView(sum, () => setTimeout(motion.reduced() || motion.lite() ? calm : run, motion.reduced() ? 700 : 260), 0.4);
+    motion.inView(loom, () => setTimeout(motion.reduced() || motion.lite() ? finish : run, motion.reduced() ? 700 : 260), 0.5);
   }
-  if (!sum.classList.contains('is-before')) done = true; // reduced motion from the start: index.html left the poster finished
+  if (!loom.hasAttribute('data-stage')) done = true; // the inline fallback already finished it
   else if (root.classList.contains('intro-settled')) arm();
   else window.addEventListener('gatta:intro-settled', arm, { once: true });
 
-  /* A tab that wasn't looked at while it loaded: nothing to watch, so the poster is simply finished */
+  /* A tab that wasn't looked at while it loaded: nothing to watch, so the loom is simply finished */
   document.addEventListener('visibilitychange', () => { if (document.hidden && !done && !root.classList.contains('intro-on')) finish(); });
 
   Gatta.hero = { run, finish };

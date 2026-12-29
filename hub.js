@@ -1067,7 +1067,6 @@
     const wasHub = !$('home-hub').classList.contains('hidden');
     $('home-hub').classList.toggle('hidden', !!id || lost);
     guestView.classList.toggle('hidden', !id && !lost);
-    $('view-auth').classList.toggle('is-away', !!id || lost); // the header leaves the teal field (index.html)
     document.documentElement.classList.remove('boot-tool'); // index.html held the home page back for a tool's address
     if (id) {
       window.scrollTo(0, 0);
@@ -1135,7 +1134,6 @@
     $('guest-tool-content').innerHTML = '';
     $('home-hub').classList.remove('hidden');
     guestView.classList.add('hidden');
-    $('view-auth').classList.remove('is-away');
     if (isDashboardVisible()) renderDashboardTools({ refresh: true });
     const user = e.detail && e.detail.user;
     const demo = user && String(user.email || '').toLowerCase() === GUEST_EMAIL;

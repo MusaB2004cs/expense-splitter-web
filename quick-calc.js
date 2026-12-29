@@ -155,8 +155,8 @@
     saveMonth: q('#qc-save-month'), // «أضفها لحصّتي» (hub.js saves it for guests)
   };
   const jumpLinks = document.querySelectorAll('a[href="#quick-calc"]');
-  const { motion, cards } = window.Gatta || {};
-  const picture = cards && q('#qc-cards') ? cards(q('#qc-cards')) : null; // the hand of cards beside the form (cards.js)
+  const { motion, pour } = window.Gatta || {};
+  const picture = pour && q('#qc-pour') ? pour(q('#qc-pour'), { again: q('#qc-pour-again') }) : null; // the answer poured out as coffee (pour.js)
 
   /* ------------------------------------------------------------------ */
   /* Tabs                                                                */
@@ -340,8 +340,8 @@
      still while amounts are being typed. */
   let paidShape = '';
   const amountHtml = (halalas) => `<span class="qc-amount">${esc(money(halalas))}</span>`;
-  /* On the score sheet the figure leads and the currency steps back, as on a group's balances (app.js) */
-  const sheetAmountHtml = (halalas) => `<span class="qc-amount">${esc(core.formatAmount(halalas))}&nbsp;<span class="amt-cur">${esc(tr('currency'))}</span></span>`;
+  /* In the rows the figure leads and the currency steps back, as on a group's balances (app.js) */
+  const rowAmountHtml = (halalas) => `<span class="qc-amount">${esc(core.formatAmount(halalas))}&nbsp;<span class="amt-cur">${esc(tr('currency'))}</span></span>`;
   const icon = (name) => (window.Gatta && window.Gatta.icon ? window.Gatta.icon(name, 16) : '');
   const statHtml = (label, value) => `<div class="group-stat"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
 
@@ -527,7 +527,7 @@
     lastModel = { mode: 'paid', r };
 
     const headline = r.allEven ? esc(tr('qcAllEven')) : esc(plural('qcTransfers', r.transfers.length));
-    // the total, and the fair share when everyone counts the same: one line, no table of figures under the sheet
+    // the total, and the fair share when everyone counts the same: one line, no table of figures under the rows
     const subline = [`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`].concat(r.weighted ? [] : [`${tr('qcFairShare')}: ${fairShareText(r)}`])
       .map((part) => `<span class="nowrap">${esc(part)}</span>`).join(' · '); // a line breaks between the two, never inside one
     setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>`, false);
@@ -536,25 +536,25 @@
     const shape = `${r.people.length}|${r.transfers.map((t) => `${t.from}>${t.to}`).join(',')}`;
     el.details.classList.toggle('is-still', shape === paidShape);
     paidShape = shape;
+    // «لهم», then «عليهم»: a row each, the balance under it as a thread as long as its share of the biggest one
+    const most = Math.max(...r.people.map((p) => Math.abs(p.balanceHalalas)));
     const row = (p) => `
-          <li>
-            <span class="sheet-name"><bdi>${esc(p.name)}</bdi></span>
-            <span class="sheet-amount">${sheetAmountHtml(Math.abs(p.balanceHalalas))}</span>
-            <span class="sheet-meta"><span class="facts"><span>${esc(`${tr('paidWord')} ${money(p.paidHalalas)}`)}</span> <span>${esc(`${tr('shareWord')} ${money(p.shareHalalas)}`)}</span></span></span>
+          <li class="tally-row" style="--k:${(Math.abs(p.balanceHalalas) / most).toFixed(4)}">
+            <span class="tally-name"><bdi>${esc(p.name)}</bdi></span>
+            <span class="tally-amount">${rowAmountHtml(Math.abs(p.balanceHalalas))}</span>
+            <span class="tally-thread" aria-hidden="true"></span>
+            <span class="tally-meta"><span class="facts"><span>${esc(`${tr('paidWord')} ${money(p.paidHalalas)}`)}</span> <span>${esc(`${tr('shareWord')} ${money(p.shareHalalas)}`)}</span></span></span>
           </li>`;
-    const column = (cls, headKey, list) => `
-        <div class="sheet-col ${cls}">
-          <h3 class="sheet-head">${esc(tr(headKey))}</h3>
-          ${list.length ? `<ul>${list.map(row).join('')}</ul>` : `<p class="sheet-none">${esc(tr('sheetNone'))}</p>`}
-          <p class="sheet-sum"><span>${esc(tr('sheetTotal'))}</span><strong>${sheetAmountHtml(list.reduce((sum, p) => sum + Math.abs(p.balanceHalalas), 0))}</strong></p>
-        </div>`;
-    const owed = r.people.filter((p) => p.balanceHalalas > 0);
-    const owes = r.people.filter((p) => p.balanceHalalas < 0);
+    const group = (tone, headKey, list) => list.length ? `
+        <section class="tally-group is-${tone}" aria-label="${esc(tr(headKey))}">
+          <h3 class="tally-head" aria-hidden="true">${esc(tr(headKey))}</h3>
+          <ul class="tally-list">${list.map(row).join('')}</ul>
+        </section>` : '';
     const square = r.people.filter((p) => !p.balanceHalalas);
-    const sheetHtml = r.allEven ? '' : `<div class="sheet qc-sheet">${column('sheet-pos', 'sheetOwed', owed)}${column('sheet-owe', 'sheetOwes', owes)}</div>`;
     const squareHtml = square.length
-      ? `<div class="square"><h3 class="square-title">${esc(tr('sheetSquare'))}</h3><ul class="square-list">${square.map((p) => `<li><bdi>${esc(p.name)}</bdi></li>`).join('')}</ul></div>`
+      ? `<section class="tally-group is-zero"><h3 class="tally-head">${esc(tr('sheetSquare'))}</h3><ul class="tally-list">${square.map((p) => `<li><svg class="finjan" aria-hidden="true" focusable="false"><use href="#g-finjan"/></svg><bdi>${esc(p.name)}</bdi></li>`).join('')}</ul></section>`
       : '';
+    const tallyHtml = `<div class="tally qc-tally">${group('pos', 'sheetOwed', r.people.filter((p) => p.balanceHalalas > 0))}${group('owe', 'sheetOwes', r.people.filter((p) => p.balanceHalalas < 0))}${squareHtml}</div>`;
 
     let movesHtml = '';
     if (r.transfers.length) {
@@ -568,7 +568,7 @@
       movesHtml = `<section class="moves qc-moves"><h3 class="moves-title">${esc(tr('qcTransfersTitle'))}</h3><ol class="moves-list">${items}</ol></section>`;
     }
 
-    setDetails(`${sheetHtml}${squareHtml}${movesHtml}`);
+    setDetails(`${tallyHtml}${movesHtml}`);
   }
 
   function render() {
@@ -582,38 +582,32 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* The cards: the same answer as a picture (cards.js)                  */
+  /* The pour: the same answer as coffee, a finjan for each (pour.js)     */
   /* ------------------------------------------------------------------ */
 
-  const short = (halalas) => cards.short(halalas / 100);
-  const toneOf = (halalas) => (halalas > 0 ? 'pos' : halalas < 0 ? 'owe' : 'zero');
-  let seats = core.MIN_PEOPLE; // the hand keeps its size while the number of people is being retyped
+  let seats = core.MIN_PEOPLE; // the cups stay while the number of people is being retyped
+  /* Each finjan holds its share: all to the same level when everyone pays the same */
+  const levelsOf = (shares) => { const top = Math.max(...shares, 1); return shares.map((s) => s / top); };
 
   function drawTable() {
     if (!picture) return;
-    const r = lastModel && lastModel.r;
-    const others = tr('qcOthers');
+    const r = lastModel && lastModel.mode === calc.mode ? lastModel.r : null;
+    const short = (halalas) => pour.short(halalas);
     if (calc.mode === 'equal') {
       const people = core.parseCount(calc.equal.people);
       if (people.ok) seats = people.count;
-      const share = (i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i]);
-      picture.show({
-        people: Array.from({ length: seats }, (_, i) => (r ? { amount: short(share(i)) } : {})),
-        others,
-        shares: !!r,
-      });
+      const shares = r ? Array.from({ length: Math.min(seats, 8) }, (_, i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i])) : null;
+      picture.show({ key: 'equal', cups: seats, names: null, labels: shares && shares.map(short), levels: shares && levelsOf(shares) });
       return;
     }
-    const names = displayNames();
+    const names = displayNames().slice(0, 8);
+    const shares = r ? r.people.slice(0, 8).map((p) => p.shareHalalas) : null;
     picture.show({
-      people: names.map((name, i) => {
-        const person = { name: calc.paid.rows[i].name.trim() ? name : '' }; // no name yet: the card shows the row's number
-        if (!r) return person;
-        const { balanceHalalas: balance } = r.people[i];
-        return { ...person, amount: (balance > 0 ? '+' : balance < 0 ? '−' : '') + short(balance), tone: toneOf(balance) };
-      }),
-      others,
-      full: !!r,
+      key: 'paid',
+      cups: calc.paid.rows.length,
+      names: names.map((name, i) => (calc.paid.rows[i].name.trim() ? name : '')), // no name yet: just the cup
+      labels: shares && shares.map(short),
+      levels: shares && levelsOf(shares),
     });
   }
 
@@ -849,7 +843,7 @@
     }
   });
 
-  /* Typing in someone's row: their card stands out */
+  /* Typing in someone's row: their finjan stands out */
   if (picture) ['focusin', 'focusout'].forEach((type) => el.list.addEventListener(type, (event) => {
     const li = type === 'focusin' && event.target.closest('[data-row-id]');
     picture.point(li ? calc.paid.rows.findIndex((r) => String(r.id) === li.dataset.rowId) : -1);

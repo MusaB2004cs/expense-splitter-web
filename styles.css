@@ -1,8 +1,8 @@
 /* ==========================================================================
-   قطّة / Gatta — base and shared components (direction L «الخلاصة», see DESIGN_SYSTEM.md)
-   Inside the app everything is calm: bone and paper surfaces, teal for what you can press and for money coming
-   to you, coral for what you owe, gold only where money is totalled. The teal field is the top of a group's page
-   and nothing else in here. Tokens, the font and the first screen are in index.html's first <style>.
+   قطّة / Gatta — base and shared components (direction G + H «السدو والقهوة», see DESIGN_SYSTEM.md)
+   Inside the app everything is calm: plain paper surfaces, teal for what you can press, for shares and for money
+   coming to you, coral for what you owe, gold only for a pot of money. The warp shows faintly at the top of a
+   group and fades out before its tabs. Tokens, the fonts and the first screen are in index.html's first <style>.
    ========================================================================== */
 
 /* ==========================================================================
@@ -43,9 +43,8 @@
 }
 
 /* ==========================================================================
-   Sign-in dialog: the wordmark and its line over the form, beside it from 860px. Its edge is the parapet (شرفات):
-   one thin row of stepped Najdi merlons, the same 24 × 12 tile as under the home page's teal field (index.html);
-   one a screen at most.
+   Sign-in dialog: the wordmark and its line over the form, beside it from 860px, the two parted by a line of the
+   one weight. Nothing else: the form is the point
    ========================================================================== */
 
 .auth-card {
@@ -67,27 +66,17 @@
   gap: var(--space-1);
   padding: var(--space-6) var(--space-5) var(--space-5);
   background: var(--bg);
+  border-bottom: var(--line) solid var(--text);
   text-align: center;
-}
-.auth-scene::after { /* the page's edge: the parapet, in the card's own colour */
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 12px;
-  background: var(--surface);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12V11H2V8H6V4H10V0H14V4H18V8H22V11H24V12Z'/%3E%3C/svg%3E") 50% 100% / 24px 12px repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 12V11H2V8H6V4H10V0H14V4H18V8H22V11H24V12Z'/%3E%3C/svg%3E") 50% 100% / 24px 12px repeat-x;
 }
 .auth-scene .brand { color: var(--wordmark); }
 .auth-body { padding: var(--space-5) var(--space-5) var(--space-5); }
 .auth-head { margin-bottom: var(--space-4); text-align: center; }
-.auth-title { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; }
+.auth-title { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; line-height: 1.35; }
 .auth-lead { margin-top: 2px; font-size: var(--fs-md); color: var(--text-muted); }
 @media (min-width: 860px) {
   .auth-card { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); max-width: 880px; }
-  .auth-scene { order: 1; align-content: center; gap: var(--space-3); padding: var(--space-7) var(--space-6); }
-  .auth-scene::after { display: none; }
+  .auth-scene { order: 1; align-content: center; gap: var(--space-3); padding: var(--space-7) var(--space-6); border-bottom: 0; border-inline-start: var(--line) solid var(--text); }
   .auth-scene .brand-stacked .brand-word { height: 76px; }
   .auth-scene .brand-tagline { max-width: 22ch; font-size: var(--fs-lg); }
   .auth-body { align-self: center; padding: var(--space-6) var(--space-6) var(--space-5); }
@@ -230,13 +219,13 @@
 
 .split-hint { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
 .field-hint { font-size: var(--fs-sm); color: var(--text-muted); }
-.share-preview { font-size: var(--fs-sm); font-weight: 700; color: var(--gold-text); }
-/* Who it's split between: every member's initial, the payer first, underlined in gold */
+.share-preview { font-size: var(--fs-sm); font-weight: 700; color: var(--accent-text); }
+/* Who it's split between: every member's initial, the payer first, ringed in teal */
 .split-visual { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 4px; }
 .split-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; animation: fadeInUp var(--t-ui) var(--ease-out) backwards; }
 .split-chip .avatar-circle { width: 32px; height: 32px; font-size: var(--fs-xs); }
 .split-chip.is-payer { margin-inline-end: 6px; }
-.split-chip.is-payer .avatar-circle { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
+.split-chip.is-payer .avatar-circle { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 .split-chip-tag { font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; color: var(--text-muted); }
 .split-chip-more { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-xs); font-weight: 700; }
 
@@ -310,7 +299,7 @@
 }
 /* The title takes the focus when a page opens, so a screen reader starts there. It needs no ring */
 h1[tabindex="-1"]:focus { outline: none; }
-.view-header h1 { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+.view-header h1 { font-size: var(--fs-3xl); font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
 .view-subtitle { color: var(--text-muted); font-size: var(--fs-md); }
 
 /* ==========================================================================
@@ -335,10 +324,8 @@ h1[tabindex="-1"]:focus { outline: none; }
 .dash-summary-state { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
 .dash-summary-state.is-pos { color: var(--positive); }
 .dash-summary-state.is-owe { color: var(--owe); }
-.dash-summary-amount { margin-top: var(--space-2); font-size: var(--fs-4xl); font-size: min(var(--fs-4xl), 15cqi); font-weight: 800; line-height: 1.05; color: var(--text); white-space: nowrap; } /* as big as its column lets it be: «12,345.67 ر.س» still fits */
-.dash-summary-amount .amt-cur { font-weight: 500; }
-/* gold is for money: the net stands on a gold rule */
-.dash-summary-amount::after { content: ''; display: block; width: 56px; height: 4px; margin-top: var(--space-3); border-radius: 2px; background: var(--gold); }
+.dash-summary-amount { margin-top: var(--space-2); font-size: var(--fs-4xl); font-size: min(var(--fs-4xl), 15cqi); font-weight: 700; line-height: 1.1; color: var(--text); white-space: nowrap; } /* as big as its column lets it be: «12,345.67 ر.س» still fits */
+.dash-summary-amount .amt-cur { font-weight: 400; }
 .dash-summary-note { margin-top: var(--space-3); color: var(--text-muted); font-size: var(--fs-sm); }
 .dash-summary-split { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); min-width: 0; margin: 0; border-inline-start: 1px solid var(--border); }
 .bento-tile { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--space-4) var(--space-5); }
@@ -402,9 +389,9 @@ h1[tabindex="-1"]:focus { outline: none; }
   flex-shrink: 0;
   white-space: nowrap;
   padding: 2px 10px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 }
 .badge-positive { background: var(--positive-soft); color: var(--positive); }
@@ -426,14 +413,13 @@ h1[tabindex="-1"]:focus { outline: none; }
 .empty-state p:not(.empty-figure) { font-size: var(--fs-sm); max-width: 38ch; margin-inline: auto; text-wrap: balance; }
 .empty-state .empty-title { margin-bottom: var(--space-2); font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; color: var(--text); }
 .empty-state .btn { margin-top: var(--space-5); }
-/* Nothing here yet: the figure itself, drawn in the thinnest weight (404.html has the same rule) */
-.empty-figure { font-size: var(--fs-4xl); font-weight: 100; line-height: 1; color: var(--text-muted); margin-bottom: var(--space-3); }
+/* Nothing here yet: the figure itself, in the display face (404.html has the same rule) */
+.empty-figure { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: 400; line-height: 1.1; color: var(--text-muted); margin-bottom: var(--space-3); }
 
 /* There is no page at this address, or no group behind it. 404.html has the same rules */
 .lost { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-6) 0 var(--space-7); text-align: center; }
 .lost .empty-figure { font-size: clamp(5rem, 3rem + 10vw, 9rem); color: var(--text); margin-bottom: var(--space-2); }
-.lost .empty-figure::after { content: ''; display: block; width: 0.6em; height: 6px; margin: var(--space-3) auto 0; border-radius: 3px; background: var(--gold); }
-.lost-title { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.3; }
+.lost-title { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.35; }
 .lost p { max-width: 36ch; color: var(--text-muted); }
 .lost .btn { margin-top: var(--space-4); }
 :is(#view-tool, #view-group, .guest-tool-view):has(.lost) > .btn-back { display: none; } /* the page has its own way back */
@@ -468,41 +454,35 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 .center-py { display: flex; justify-content: center; padding: var(--space-7) 0; }
 
 /* ==========================================================================
-   A group: its top is the teal field (the back link, its name, what it has spent), then its tabs on bone
+   A group: its top is on the warp (its name, then what it has spent on a line of the one weight); the warp fades
+   out before the tabs, and everything under them is plain paper
    ========================================================================== */
 
-/* The field runs the width of the window: the band behind the back link and the header are one */
-/* The field reaches the window's edges with a shadow that only paints (it adds no width to scroll), cut to the band */
-#view-group > .btn-back { display: flex; width: fit-content; color: var(--on-field-2); margin-bottom: 0; background: var(--field); box-shadow: 0 0 0 100vmax var(--field); clip-path: inset(calc(var(--main-top) * -1) -100vmax -6px); }
-@media (hover: hover) { #view-group > .btn-back:hover { color: var(--on-field); } }
-
-.group-detail-header { /* .on-field: the focus ring is gold here */
+.group-detail-header {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
-  padding: var(--space-3) 0 var(--space-6);
-  background: var(--field);
-  color: var(--on-field);
-  box-shadow: 0 0 0 100vmax var(--field);
-  clip-path: inset(0 -100vmax);
+  padding: var(--space-2) 0 var(--space-5);
 }
+/* the warp, from the top of the page down to the figures, almost gone by then. Texture only */
+.group-detail-header > .warp { inset: calc((var(--main-top) + var(--control-h-sm) + var(--space-2)) * -1) 0 0; padding: 0; -webkit-mask-image: linear-gradient(#000 30%, transparent 92%); mask-image: linear-gradient(#000 30%, transparent 92%); }
 .group-detail-info { min-width: 0; }
-.group-detail-title { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.2; margin-bottom: 6px; overflow-wrap: anywhere; }
-.group-detail-desc { color: var(--on-field-2); font-size: var(--fs-md); overflow-wrap: anywhere; }
+.group-detail-title { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.35; margin-bottom: 4px; overflow-wrap: anywhere; }
+.group-detail-desc { color: var(--text-muted); font-size: var(--fs-md); overflow-wrap: anywhere; }
 .group-detail-meta { display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
 .group-detail-meta:empty { display: none; }
-.group-detail-header .badge-creator { background: none; color: var(--on-field); box-shadow: inset 0 0 0 1px var(--on-field-2); }
-.group-detail-header .btn-refresh { background: transparent; color: var(--on-field); border-color: var(--on-field-2); }
 
-/* What it has spent, in gold on the field; how many expenses and people beside it */
-.group-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-7); margin: var(--space-2) 0 0; }
+/* What it has spent, the pot, in gold; how many expenses and people beside it */
+.group-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-7); margin: var(--space-2) 0 0; padding-top: var(--space-4); box-shadow: inset 0 var(--line) 0 var(--text); }
 .group-stats .group-stat { min-width: 0; }
-.group-stats .group-stat dt { font-size: var(--fs-sm); font-weight: 600; color: var(--on-field-2); }
-.group-stats .group-stat dd { margin-top: 2px; font-size: var(--fs-2xl); font-weight: 700; line-height: 1.15; color: var(--on-field); white-space: nowrap; }
-.group-stats .group-stat-total dd { font-size: var(--fs-figure); font-weight: 800; line-height: 1; color: var(--gold); }
-.group-stats .group-stat-total .amt-cur { font-size: 0.3em; font-weight: 600; color: var(--on-field-2); opacity: 1; }
+.group-stats .group-stat dt { font-size: var(--fs-sm); color: var(--text-muted); }
+.group-stats .group-stat dd { margin-top: 2px; font-size: var(--fs-2xl); font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
+.group-stats .group-stat-total dd { font-size: var(--fs-figure); line-height: 1.1; color: var(--gold-text); }
+.group-stats .group-stat-total .amt-cur { font-size: 0.4em; font-weight: 400; color: var(--text-muted); opacity: 1; }
 /* A sum that is on its way */
 .stat-wait { display: inline-block; width: 3.2em; height: 0.62em; border-radius: var(--radius-full); background: currentColor; opacity: 0.22; }
 
@@ -607,7 +587,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
 .balance-row-value { font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
 
-/* The expenses, totalled at the foot under a double rule of gold: money, added up */
+/* The expenses, totalled at the foot under a line of the one weight */
 .expense-list .list-row { padding-block: var(--space-3); }
 .expense-list .avatar-circle { width: 36px; height: 36px; }
 .money-total {
@@ -617,41 +597,39 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
   gap: var(--space-3);
   margin: 0 var(--space-5);
   padding: var(--space-3) 0 var(--space-4);
-  border-top: 4px double var(--gold);
+  border-top: var(--line) solid var(--text);
   font-weight: 700;
   color: var(--text);
 }
-.money-total-amount { font-size: var(--fs-xl); font-weight: 800; white-space: nowrap; }
+.money-total-amount { font-size: var(--fs-xl); font-weight: 700; white-space: nowrap; }
 
 /* ==========================================================================
-   Balances: a score sheet, the way a Baloot game is kept. A line down the middle, «لهم» on one side and
-   «عليهم» on the other, each column totalled under a double rule. Whoever is square is listed under it with a
-   finjan; who pays whom follows in short lines.
+   Balances: a calm row each, «لهم» first, then «عليهم». The name and the figure, and under them the balance as a
+   short thread, teal for money coming back and coral for money owed, as long as its share of the biggest balance.
+   Whoever is square stands under them with a finjan; who pays whom follows in short lines. The calculator's
+   who-paid-what is the same rows.
    ========================================================================== */
 
-.sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-.sheet::before { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: calc(50% - 1px); width: var(--line); background: var(--text); }
-.sheet-col { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
-.sheet-head { padding: var(--space-3) var(--space-4) var(--space-2); font-size: var(--fs-xl); font-weight: 800; line-height: 1.4; box-shadow: inset 0 calc(var(--line) * -1) 0 var(--text); }
-.sheet-col ul { list-style: none; margin: 0; padding: 0; }
-.sheet-col li { display: grid; gap: 1px; padding: var(--space-3) var(--space-4); box-shadow: inset 0 -1px 0 var(--border); }
-.sheet-name { font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.sheet-amount { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.2; white-space: nowrap; }
-.sheet-amount .amt-cur { opacity: 1; color: var(--text-muted); }
-.sheet-meta { font-size: var(--fs-sm); color: var(--text-muted); }
-.sheet-pos .sheet-amount { color: var(--positive); }
-.sheet-owe .sheet-amount { color: var(--text); }
-.sheet-col li.is-you .sheet-amount { color: var(--owe); }
-.sheet-pos li.is-you .sheet-amount { color: var(--positive); }
-.sheet-none { padding: var(--space-3) var(--space-4); color: var(--text-muted); font-size: var(--fs-sm); }
-.sheet-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px var(--space-3); padding: var(--space-2) var(--space-4) var(--space-3); border-top: 4px double var(--gold); font-weight: 600; font-size: var(--fs-sm); color: var(--text-muted); }
-.sheet-sum strong { font-size: var(--fs-lg); font-weight: 800; color: var(--text); white-space: nowrap; }
-
-/* Square: the names under the sheet, each with its finjan */
-.square { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); padding: 0 var(--space-1); }
-.square-title { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); }
-.square-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; } /* still a list for screen readers */
-.square-list li { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.tally { display: grid; gap: var(--space-5); }
+.tally-group { min-width: 0; }
+.tally-head { margin-bottom: var(--space-2); font-size: var(--fs-sm); font-weight: 700; line-height: 1.5; color: var(--text-muted); }
+.tally-list { list-style: none; margin: 0; padding: 0 var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.tally-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 var(--space-3); padding: var(--space-3) 0; box-shadow: inset 0 -1px 0 var(--border); }
+.tally-row:last-child { box-shadow: none; }
+.tally-name { min-width: 0; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.tally-amount { font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.tally-amount .amt-cur { opacity: 1; color: var(--text-muted); } /* the faded label fails AA on coral and teal */
+.is-pos .tally-amount { color: var(--positive); }
+.is-owe .tally-amount { color: var(--owe); }
+.tally-thread { grid-column: 1 / -1; display: block; width: max(8px, calc(var(--k) * min(100%, 320px))); height: 6px; margin-block: var(--space-1) 6px; border-radius: var(--radius-xs); }
+.is-pos .tally-thread { background: var(--positive-solid); }
+.is-owe .tally-thread { background: var(--owe-solid); }
+.tally-meta { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--text-muted); }
+/* Square: the names in one line, each with its finjan (still a list for screen readers) */
+.tally-group.is-zero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); padding: 0 var(--space-1); }
+.tally-group.is-zero .tally-head { margin: 0; }
+.tally-group.is-zero .tally-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; background: none; border: 0; border-radius: 0; }
+.tally-group.is-zero li { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 
 /* Who pays whom: one short line each */
 .moves { margin-top: var(--space-5); }
@@ -664,7 +642,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .move-amount { margin-inline-start: auto; font-weight: 700; white-space: nowrap; }
 .move.is-out .move-amount { color: var(--owe); }
 .move.is-in .move-amount { color: var(--positive); }
-.move-amount .amt-cur { opacity: 1; color: var(--text-muted); } /* the faded label fails AA on coral and teal; ink as in the sheet */
+.move-amount .amt-cur { opacity: 1; color: var(--text-muted); } /* the faded label fails AA on coral and teal; ink, as in the rows */
 
 /* ==========================================================================
    Transfers: one row each, from → to, the amount, and «سجّل التحويل»
@@ -676,7 +654,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .transfer-route { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); min-width: 0; font-weight: 600; }
 .transfer-route bdi { min-width: 0; overflow-wrap: anywhere; }
 .transfer-route .icon { color: var(--text-muted); }
-.transfer-amount { font-size: var(--fs-xl); font-weight: 800; white-space: nowrap; }
+.transfer-amount { font-size: var(--fs-xl); font-weight: 700; white-space: nowrap; }
 .transfer-amount .amt-cur { opacity: 1; color: var(--text-muted); }
 .transfer.is-out .transfer-amount { color: var(--owe); }
 .transfer.is-in .transfer-amount { color: var(--positive); }
@@ -684,8 +662,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 /* The one being confirmed, in the dialog: bigger, on bone */
 .settle-card { display: grid; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); }
 .settle-card .transfer-route { font-size: var(--fs-lg); }
-.settle-card .transfer-amount { font-size: var(--fs-3xl); line-height: 1.1; }
-.settle-card .transfer-amount::after { content: ''; display: block; width: 48px; height: 4px; margin-top: var(--space-2); border-radius: 2px; background: var(--gold); }
+.settle-card .transfer-amount { font-size: var(--fs-3xl); line-height: 1.2; }
 
 /* ==========================================================================
    Modals
@@ -720,7 +697,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   overflow-y: auto;
 }
 .modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
-.modal-header h2 { font-size: var(--fs-xl); font-weight: 800; }
+.modal-header h2 { font-size: var(--fs-xl); font-weight: 700; }
 .modal-close { /* a quiet icon button, like the header's */
   flex-shrink: 0;
   border: 0;
@@ -834,7 +811,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .group-card { padding: var(--space-4); min-height: 0; }
 
   .group-guide { padding: var(--space-4); margin-bottom: var(--space-5); }
-  .group-detail-header { padding-bottom: var(--space-5); }
+  .group-detail-header { padding-bottom: var(--space-4); }
   .btn-refresh { width: var(--control-h-sm); padding: 0; }
   .btn-refresh .btn-label { display: none; }
   .group-stats { column-gap: var(--space-5); }
@@ -848,9 +825,8 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .avatar-circle { width: 36px; height: 36px; }
   .empty-state { padding: var(--space-6) var(--space-4); }
   .money-total { margin-inline: var(--space-4); }
-  .sheet-head { padding-inline: var(--space-3); }
-  .sheet-col li, .sheet-sum, .sheet-none { padding-inline: var(--space-3); }
-  .sheet-amount { font-size: var(--fs-xl); }
+  .tally-list { padding-inline: var(--space-4); }
+  .tally-amount { font-size: var(--fs-lg); }
   .transfer { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--space-4); }
   .transfer .btn { grid-column: 1 / -1; justify-self: start; }
 
@@ -860,7 +836,6 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 }
 @media (max-width: 380px) {
   .user-caret { display: none; }
-  .sheet-amount { font-size: var(--fs-lg); }
 }
 
 /* ==========================================================================
@@ -872,8 +847,6 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 :root[data-theme="dark"] .toast-error { background: var(--negative-solid); color: #fff; box-shadow: var(--shadow-lg); }
 :root[data-theme="dark"] .auth-tab.active,
 :root[data-theme="dark"] .qc-seg input:checked + span { background: var(--surface-hover); }
-:root[data-theme="dark"] .sheet::before { background: var(--text-muted); }
-:root[data-theme="dark"] .sheet-head { box-shadow: inset 0 calc(var(--line) * -1) 0 var(--text-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .group-card:hover, .btn-back:hover svg, .guest-pass:hover .guest-pass-go { transform: none !important; }
@@ -892,5 +865,5 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
     color: HighlightText !important;
   }
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid Highlight !important; outline-offset: 1px; }
-  .sheet::before { background: CanvasText; }
+  .tally-thread { background: CanvasText !important; }
 }

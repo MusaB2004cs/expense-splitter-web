@@ -2,13 +2,13 @@
    Quick Gatta calculator (#quick-calc): on the home page for guests and on the
    dashboard once signed in (see "Signed in" below). Loaded after styles.css.
 
-   L, calm: the form is a paper card; the answer is typography (one big figure
-   with the gold rule under it, as on the dashboard); who paid what is the same
-   score sheet as a group's balances, with who pays whom as short lines under it.
-   Its one motif is the hand of cards (cards.js, scenes.css), dealt when the
-   split changes shape.
-   Built from the shared pieces: .field, .btn, .auth-tabs, .sheet, .square,
-   .moves, .move, .transfer-route (styles.css).
+   G + H, calm: the form is a paper card; the answer is poured first (pour.js,
+   scenes.css: the dallah fills a finjan for each person, every one to its
+   share), then said in words: one big figure, then a quiet line. Who paid what
+   is the same thread rows as a group's balances, with who pays whom as short
+   lines under them. The pour is this screen's one motif.
+   Built from the shared pieces: .field, .btn, .auth-tabs, .tally, .moves,
+   .move, .transfer-route (styles.css).
    Logical properties only, so the layout mirrors between RTL (ar) and LTR (en).
    ========================================================================== */
 
@@ -26,8 +26,8 @@
 }
 .qc-title {
   font-size: var(--fs-4xl);
-  font-weight: 800;
-  line-height: 1.15;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--text);
   text-wrap: balance;
 }
@@ -65,8 +65,8 @@
   font-size: var(--fs-md);
 }
 
-/* Phones: the cards, the form, the answer, so the cards stay in sight while typing. From 900px the form is at the
-   start side, and the cards with the answer under them at the end side */
+/* Phones: the form, then the answer, the cups first: the pour starts when they come into sight. From 900px the
+   form is at the start side, and the answer at the end side, staying in sight while the form is typed */
 .qc-grid { display: grid; gap: var(--space-4); }
 .qc-inputs {
   container: qc-inputs / inline-size;
@@ -77,12 +77,11 @@
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
-.qc-output { display: contents; }
-#qc-cards { order: -1; min-width: 0; }
+.qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.qc-pour { padding-top: var(--space-2); }
 @media (min-width: 900px) {
   .qc-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-  .qc-output { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ }
-  #qc-cards { order: 0; }
+  .qc-output { position: sticky; top: calc(70px + var(--space-3)); /* below the sticky page header */ }
 }
 
 /* The bill is the first thing anyone types here */
@@ -274,8 +273,7 @@
 }
 .qc-details:empty { display: none; }
 
-/* Typography only: the figure, the gold rule under it (money), then a quiet line. Until there is an answer, a prompt
-   on the quiet surface */
+/* Typography only: the figure, then a quiet line. Until there is an answer, a prompt on the quiet surface */
 .qc-summary { padding-block: var(--space-2) 0; }
 .qc-summary.is-empty {
   padding: var(--space-4) var(--space-5);
@@ -288,15 +286,6 @@
   line-height: 1.6;
   color: var(--text);
   text-wrap: balance;
-}
-.qc-summary:not(.is-empty) .qc-headline::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin-top: var(--space-3);
-  border-radius: 2px;
-  background: var(--gold);
 }
 .qc-summary.is-empty .qc-headline {
   font-size: var(--fs-md);
@@ -315,9 +304,9 @@
 .qc-headline .qc-amount {
   display: block;
   font-size: var(--fs-4xl);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-text); /* a share: teal */
 }
 .qc-amount .qc-sr-only { user-select: none; } /* copying takes the number once */
 /* Uneven split (quick-calc.js wraps each group in .qc-part): a line per group, figures small enough for a phone */
@@ -360,24 +349,19 @@
 /* Per person: a small heading, each part of a share, then what they add up to */
 .qc-stat-rule { margin: var(--space-4) 0 var(--space-1); font-size: var(--fs-xs); font-weight: 700; line-height: 1.4; color: var(--text-muted); }
 .qc-stats .qc-stat-each dt { font-weight: 700; color: var(--text); }
-.qc-stats .qc-stat-each dd { font-weight: 800; }
+.qc-stats .qc-stat-each dd { color: var(--accent-text); }
 .qc-note {
   font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--text-muted);
 }
 
-/* Who paid what: the group's score sheet, sized for this column (styles.css has the sheet itself) */
-.qc-sheet .sheet-head { font-size: var(--fs-lg); padding: var(--space-3) var(--space-4) var(--space-2); }
-.qc-sheet .sheet-amount { font-size: var(--fs-xl); }
-.qc-details .square { margin-top: calc(var(--space-2) * -1); }
+/* Who paid what: a group's thread rows (styles.css), sized for this column */
+.qc-tally { gap: var(--space-4); }
 .qc-moves { margin-top: 0; }
 @media (max-width: 420px) {
-  .qc-sheet .sheet-col li,
-  .qc-sheet .sheet-none,
-  .qc-sheet .sheet-sum { padding-inline: var(--space-3); }
-  .qc-sheet .sheet-head { padding-inline: var(--space-3); }
-  .qc-sheet .sheet-amount { font-size: var(--fs-lg); }
+  .qc-tally .tally-list { padding-inline: var(--space-3); }
+  .qc-tally .tally-amount { font-size: var(--fs-lg); }
 }
 
 /* While amounts are being typed the answer's shape stays the same: no re-entrance */
@@ -414,7 +398,7 @@
   text-underline-offset: 5px;
 }
 @media (hover: hover) {
-  .qc-cta-link:hover { text-decoration-color: var(--gold); }
+  .qc-cta-link:hover { text-decoration-thickness: 3px; }
 }
 button.qc-cta-link {
   padding: 0;
@@ -450,8 +434,7 @@ button.qc-cta-link {
 /* A column of its own: as on phones */
 @media (min-width: 1080px) {
   .dash-calc .qc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .dash-calc .qc-output { display: contents; }
-  .dash-calc #qc-cards { order: -1; }
+  .dash-calc .qc-output { position: static; }
   .dash-calc .qc-tabs { max-width: none; }
 }
 

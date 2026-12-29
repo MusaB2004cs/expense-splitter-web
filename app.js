@@ -188,7 +188,7 @@ const translations = {
     qcCtaMemberText: 'تبي تسجّلها مع الشلّة وتتابع مين دفع؟',
     qcCtaMemberLink: 'سوّ قروب جديد',
     qcPersonDefault: 'شخص {n}',
-    qcOthers: 'غيرهم',
+    qcPourAgain: 'صبّ مرة ثانية',
     qcNameAria: 'اسم الشخص {n}',
     qcPaidAria: 'المبلغ من جيب {name}',
     qcWeightAria: 'حصّة {name}',
@@ -592,11 +592,11 @@ const translations = {
     act2Text: 'نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95.',
     act3Title: 'نسوّي',
     act3Text: 'ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين.',
-    heroTitle: 'خلّوا القسمة علينا.',
+    heroTitle: 'ننسجها سوا، ونقسمها بالعدل.',
     heroSumText: 'ريم دفعت 240\u00a0ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95\u00a0ر.س على كل واحد.',
     heroSumPaid: 'اللي دفعه كل واحد.',
     heroSumShare: '380 على أربعة: 95\u00a0ر.س لكل واحد.',
-    howTitle: 'نجمع، نحسب، ونسوّي.',
+    howTitle: 'كيف تشتغل قطّة؟',
     introSkip: 'تخطّي',
     sheetOwed: 'لهم',
     sheetOwes: 'عليهم',
@@ -767,7 +767,7 @@ const translations = {
     qcCtaMemberText: 'Want to log it with your group and track who paid?',
     qcCtaMemberLink: 'Make a new group',
     qcPersonDefault: 'Person {n}',
-    qcOthers: 'others',
+    qcPourAgain: 'Pour again',
     qcNameAria: 'Name of person {n}',
     qcPaidAria: 'Amount {name} paid',
     qcWeightAria: "{name}'s share",
@@ -1152,11 +1152,11 @@ const translations = {
     act2Text: 'Split four ways, that is 95 SAR each. So Reem is owed 145, Nawaf owes 15, Sara owes 35 and Fahad owes 95.',
     act3Title: 'We settle',
     act3Text: 'Just three transfers, all to Reem: 95 from Fahad, 35 from Sara and 15 from Nawaf. And then? All settled.',
-    heroTitle: 'Leave the splitting to us.',
+    heroTitle: 'We weave it together, and split it fairly.',
     heroSumText: 'Reem paid 240\u00a0SAR, Nawaf 80, Sara 60 and Fahad nothing. 380 in all, so 95\u00a0SAR each.',
     heroSumPaid: 'What each one paid.',
     heroSumShare: '380 split four ways: 95\u00a0SAR each.',
-    howTitle: 'We pool, we count, we settle.',
+    howTitle: 'How does it work?',
     introSkip: 'Skip',
     sheetOwed: 'Owed',
     sheetOwes: 'Owe',
@@ -1191,7 +1191,7 @@ const GUEST_EMAIL = 'guest@gatta.demo';
 const GUEST_PASSWORD = 'guest12345';
 const GUEST_NAME = 'ضيف';
 
-const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped', groupCount: 'gatta_group_count' };
+const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped', shook: 'gatta_shook', groupCount: 'gatta_group_count' };
 const LEGACY_STORAGE_KEYS = ['gatta_user_id']; // left over from the mock-data build
 
 /* localStorage can throw (private mode, disabled storage) — never let that crash the app */
@@ -2344,7 +2344,7 @@ function setTheme(theme) {
 }
 /* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
 function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#0d1211' : '#f4efe4'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#15120e' : '#f6f0e4'; });
 }
 syncThemeColor(document.documentElement.getAttribute('data-theme'));
 
@@ -2694,8 +2694,8 @@ async function loadGroup(groupId, { silent = false } = {}) {
   }
 }
 
-/** The top of a group's page, on the teal field: its name, and what it has spent in gold. Without `expenses` (the
-    dashboard's copy, while the group loads) the sums are still to come. */
+/** The top of a group's page, on the faint warp: its name, and what it has spent, the pot, in gold. Without
+    `expenses` (the dashboard's copy, while the group loads) the sums are still to come. */
 function renderGroupHeader(g) {
   const isCreator = sameId(g.created_by, state.currentUser.id);
   const desc = localizedField(g.description);
@@ -2703,7 +2703,8 @@ function renderGroupHeader(g) {
   const total = g.expenses && g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0) / 100; // summed in halalas: no float drift
   const people = g.expenses ? g.members.length : g.member_count;
   return `
-    <div class="group-detail-header on-field">
+    <div class="group-detail-header">
+      <div class="warp" aria-hidden="true"></div>
       <div class="group-detail-info">
         <h1 class="group-detail-title" tabindex="-1">${bdi(localizedField(g.name))}</h1>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
@@ -2881,7 +2882,7 @@ function renderExpensesTab(g) {
         <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
       </div>`;
   }).join('');
-  // The expenses, totalled at the foot under a gold double rule
+  // The expenses, totalled at the foot under a line of the one weight
   return header + `
     <div class="panel-card expense-list">${rows}
       <div class="money-total"><span>${t('receiptTotal')}</span><span class="money-total-amount">${fmtAmount(totalCents / 100)}</span></div>
@@ -2899,8 +2900,8 @@ function wasStamped(id, even) {
 }
 
 /* ---- Balances & settlements (fetched on demand, cached per group version). The balances tab asks for the transfers
-   too (the settlements tab's own request), for the who-pays-whom lines under its score sheet; the settlements tab
-   then has them already. ---- */
+   too (the settlements tab's own request), for the who-pays-whom lines under its rows; the settlements tab then has
+   them already. ---- */
 const ASYNC_TABS = {
   balances: {
     titleKey: 'tabBalances',
@@ -2952,43 +2953,58 @@ async function loadAsyncTab(tab) {
   }
 }
 
-/* The finjan beside a name gives its little shake once a visit (enough, thank you) */
-const shook = new Set();
-function finjanHtml(memberId) {
-  const key = state.currentGroupId + ':' + memberId;
-  const shake = !shook.has(key);
-  shook.add(key);
+/* The finjan beside a settled member's name gives its little shake once (enough, thank you): the first time they are
+   seen square in this group. Remembered here; owing again forgets it, so being square again shakes it again. */
+function finjanHtml(memberId, shake) {
   return `<svg class="finjan${shake ? ' is-shaking' : ''}" aria-hidden="true" focusable="false"><use href="#g-finjan"/></svg>`;
 }
+function shookOnce(balances) {
+  let seen = null;
+  try { seen = JSON.parse(storage.get(STORAGE_KEYS.shook)); } catch (_) { /* not ours: start over */ }
+  if (!Array.isArray(seen)) seen = [];
+  const keyOf = (b) => `${state.currentGroupId}:${b.user_id}`;
+  const fresh = new Set();
+  const kept = new Set(seen);
+  balances.forEach((b) => {
+    const key = keyOf(b);
+    if (balanceState(b.balance) !== 'zero') kept.delete(key);
+    else if (!kept.has(key)) { fresh.add(key); kept.add(key); }
+  });
+  if (fresh.size || kept.size !== seen.length) storage.set(STORAGE_KEYS.shook, JSON.stringify([...kept].slice(-400)));
+  return (b) => fresh.has(keyOf(b));
+}
 
-/** The balances as a score sheet: «لهم» and «عليهم» either side of a line, each totalled under a double rule; who is
-    square under it, each with a finjan; then who pays whom, in short lines. Everyone square: «خالصين». */
+/** The balances as calm rows: «لهم» first, then «عليهم», each a name and a figure with the balance under them as a
+    short thread, as long as its share of the biggest one. Whoever is square follows, each with a finjan; then who
+    pays whom, in short lines. Everyone square: «خالصين». */
 function renderBalances({ balances, transfers }) {
   if (balances.every((b) => !b.paid && !b.owed)) return renderEmptyState('noExpensesTitle', 'noExpensesDesc');
   if (balances.every((b) => balanceState(b.balance) === 'zero')) return renderSettledState();
   const me = state.currentUser.id;
   const side = (tone) => balances.filter((b) => balanceState(b.balance) === tone);
-  const total = (list) => list.reduce((sum, b) => sum + Math.abs(toCents(b.balance)), 0) / 100;
+  const most = Math.max(...balances.map((b) => Math.abs(toCents(b.balance))));
   const row = (b) => {
     const isYou = sameId(b.user_id, me);
+    const k = Math.abs(toCents(b.balance)) / most;
     return `
-          <li${isYou ? ' class="is-you"' : ''}>
-            <span class="sheet-name">${bdi(localizedName(b))}${renderYouTag(isYou)}</span>
-            <span class="sheet-amount">${amountHtml(Math.abs(b.balance))}</span>
-            <span class="sheet-meta">${factsHtml(`<span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span>`, `<span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>`)}</span>
+          <li class="tally-row${isYou ? ' is-you' : ''}" style="--k:${k.toFixed(4)}">
+            <span class="tally-name">${bdi(localizedName(b))}${renderYouTag(isYou)}</span>
+            <span class="tally-amount">${amountHtml(Math.abs(b.balance))}</span>
+            <span class="tally-thread" aria-hidden="true"></span>
+            <span class="tally-meta">${factsHtml(`<span class="nowrap">${t('paidWord')} ${fmtAmount(b.paid)}</span>`, `<span class="nowrap">${t('shareWord')} ${fmtAmount(b.owed)}</span>`)}</span>
           </li>`;
   };
-  const column = (cls, headKey, list) => `
-      <div class="sheet-col ${cls}">
-        <h3 class="sheet-head">${t(headKey)}</h3>
-        ${list.length ? `<ul>${list.map(row).join('')}</ul>` : `<p class="sheet-none">${t('sheetNone')}</p>`}
-        <p class="sheet-sum"><span>${t('sheetTotal')}</span><strong>${amountHtml(total(list))}</strong></p>
-      </div>`;
+  const group = (tone, headKey, list) => list.length ? `
+      <section class="tally-group is-${tone}" aria-label="${escapeHtml(t(headKey))}">
+        <h3 class="tally-head" aria-hidden="true">${t(headKey)}</h3>
+        <ul class="tally-list">${list.map(row).join('')}</ul>
+      </section>` : '';
   const square = side('zero');
+  const shakes = shookOnce(balances);
   return `
-    <div class="sheet">${column('sheet-pos', 'sheetOwed', side('pos'))}${column('sheet-owe', 'sheetOwes', side('owe'))}
+    <div class="tally">${group('pos', 'sheetOwed', side('pos'))}${group('owe', 'sheetOwes', side('owe'))}
+      ${square.length ? `<section class="tally-group is-zero"><h3 class="tally-head">${t('sheetSquare')}</h3><ul class="tally-list">${square.map((b) => `<li>${finjanHtml(b.user_id, shakes(b))}${bdi(localizedName(b))}${renderYouTag(sameId(b.user_id, me))}</li>`).join('')}</ul></section>` : ''}
     </div>
-    ${square.length ? `<div class="square"><h3 class="square-title">${t('sheetSquare')}</h3><ul class="square-list">${square.map((b) => `<li>${finjanHtml(b.user_id)}${bdi(localizedName(b))}${renderYouTag(sameId(b.user_id, me))}</li>`).join('')}</ul></div>` : ''}
     ${transfers && transfers.length ? `
     <section class="moves" aria-labelledby="moves-title">
       <h3 class="moves-title" id="moves-title">${t('tabSettlements')}</h3>
@@ -3007,65 +3023,38 @@ function renderSettlements(transfers) {
   return `<ol class="transfer-list">${items}</ol>`;
 }
 
-/** Nobody owes anybody: «خالصين», over the Sadu band, which weave() draws once it is on the page. */
+/** Nobody owes anybody: «خالصين», over the Sadu band and its empty finjans, which weave() draws once it is on the page. */
 function renderSettledState() {
   const g = state.currentGroupData;
   if (!g.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
   return `
-    <div class="settled" data-parts="${Math.max(2, Math.min(g.members.length, 12))}">
+    <div class="settled" data-parts="${Math.max(2, Math.min(g.members.length, 8))}">
       <div class="sadu" aria-hidden="true"></div>
       <h3 class="settled-word">${t('settledWord')}</h3>
       <p class="settled-desc">${t('allSettledDesc')}</p>
     </div>`;
 }
 
-/* «خالصين», the third signature moment. One thread a member comes in, from either side in turn; they weave into one
-   Sadu band; the band divides into as many equal parts as there are members, each ending on whole teeth (a tooth is
-   one 22px tile of #g-sadu). About 1.7 s, once a group (wasStamped); after that, and with reduced motion, the band
-   is simply there, divided. */
+/* «خالصين», earned. A piece of the Sadu band for each member (eight at most), each on whole teeth (a tooth is one
+   22-unit tile of #g-sadu), so that joined they run on without a seam; an empty finjan stands on each. The first
+   time a group is seen settled (wasStamped) the pieces close up into one whole band and the cups give the guest's
+   shake together, about 1.3 s (scenes.css); after that, and with reduced motion, it is simply there, whole. */
 function weave(host, play) {
   if (!host) return;
-  const n = Number(host.parentElement.dataset.parts) || 2;
-  const TOOTH = 22;
-  const gap = n > 6 ? 4 : 8;
-  const room = Math.min(host.clientWidth || 320, 560) - gap * (n - 1);
-  const teeth = Math.floor(room / (n * TOOTH));
-  const w = teeth >= 1 ? teeth * TOOTH : Math.max(8, Math.floor(room / n)); // too many members for whole tiles: one tooth each, narrower
-  const box = teeth >= 1 ? `0 0 ${w} 30` : `0 0 ${TOOTH} 30`;
-  const width = n * w + gap * (n - 1);
-  host.innerHTML =
-    `<span class="sadu-threads" style="width:${width}px">${Array.from({ length: n }, (_, i) => `<i class="sadu-thread-line" style="top:${(4 + (22 * i) / Math.max(1, n - 1)).toFixed(1)}px"></i>`).join('')}</span>` +
-    `<span class="sadu-band" style="gap:${gap}px">${Array.from({ length: n }, () => `<svg class="sadu-part" width="${w}" height="30" viewBox="${box}" preserveAspectRatio="none" focusable="false"><rect width="100%" height="30" fill="url(#g-sadu)"/></svg>`).join('')}</span>`;
-  if (!play || prefersReducedMotion() || !host.animate) return;
-
-  const EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
-  const band = host.querySelector('.sadu-band');
-  const parts = [...host.querySelectorAll('.sadu-part')];
   const settled = host.parentElement;
-  // 1. the threads: one a member, drawn in from either side in turn
-  host.querySelectorAll('.sadu-thread-line').forEach((line, i) => {
-    line.style.transformOrigin = i % 2 ? 'right center' : 'left center';
-    line.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'none', opacity: 1, offset: 0.62 }, { transform: 'none', opacity: 0 }],
-      { duration: 820, delay: i * 45, easing: EXPO, fill: 'both' });
-  });
-  // 2. they weave into one band
-  band.animate([{ transform: 'scaleY(0.12)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 440, easing: EXPO, fill: 'backwards' });
-  // 3. the band divides: each part slides out from where it lay in the whole band
-  const rects = parts.map((p) => p.getBoundingClientRect());
-  const whole = rects.reduce((sum, r) => sum + r.width, 0);
-  const middle = (Math.min(...rects.map((r) => r.left)) + Math.max(...rects.map((r) => r.right))) / 2;
-  let x = middle - whole / 2;
-  parts.map((p, i) => i).sort((a, b) => rects[a].left - rects[b].left).forEach((i) => {
-    const dx = x - rects[i].left;
-    x += rects[i].width;
-    parts[i].animate([{ transform: `translateX(${dx.toFixed(1)}px)` }, { transform: 'none' }], { duration: 520, delay: 980, easing: EXPO, fill: 'backwards' });
-  });
-  // 4. and the word
-  [settled.querySelector('.settled-word'), settled.querySelector('.settled-desc')].forEach((el, i) => {
-    if (el) el.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 1200 + i * 90, easing: EXPO, fill: 'backwards' });
-  });
+  const n = Number(settled.dataset.parts) || 2;
+  const teeth = n <= 3 ? 3 : 2;
+  const w = teeth * 22;
+  host.style.setProperty('--n', n);
+  host.style.setProperty('--teeth', teeth);
+  host.innerHTML = Array.from({ length: n }, (_, i) => `<span class="sadu-piece" style="--i:${i}">`
+    + '<svg class="sadu-cup" focusable="false"><use href="#g-finjan"/></svg>'
+    + `<svg class="sadu-part" viewBox="0 0 ${w} 30" style="aspect-ratio:${w} / 30" focusable="false"><rect width="${w}" height="30" fill="url(#g-sadu)"/></svg></span>`).join('');
+  if (!play || prefersReducedMotion()) return;
+  host.classList.add('is-joining');
+  settled.classList.add('is-joining');
   const { motion } = window.Gatta || {};
-  if (motion) motion.watch(1800);
+  if (motion) motion.watch(1400);
 }
 
 /* ---- Group detail interactions ---- */

@@ -57,7 +57,7 @@ test('its colours, sizes and curves are the site\'s', () => {
 
 test('its fonts are the site\'s', () => {
   const faces = page.match(/@font-face \{[^\n]*\}/g);
-  assert.ok(faces.length >= 2); // Alexandria: the Arabic file and the Latin one
+  assert.ok(faces.length >= 2); // Zain and Reem Kufi: an Arabic file and a Latin one each
   for (const face of faces) assert.ok(index.includes(face.replace('url(/fonts/', 'url(fonts/')), face.slice(0, 80));
 });
 

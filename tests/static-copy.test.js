@@ -54,7 +54,8 @@ test('every English copy on the first screen is the English translation', () => 
 });
 
 /* Each language has its own font files, with the space and punctuation in both. One character outside its own files
-   would make every visitor download the other language's as well. */
+   would make every visitor download the other language's as well. Checked against the text face, Zain, which sets
+   every word; the display face, Reem Kufi, sets only big headings and falls back to Zain for anything it lacks. */
 const faces = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?unicode-range: ([^;]+);/g)].map(([, family, ranges]) => ({
   family,
   has: (code) => ranges.split(',').some((range) => {
@@ -64,7 +65,7 @@ const faces = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?unic
 }));
 for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'Latin', /[\u0600-\u06FF]/]]) {
   test(`every character of the ${lang} text is in its own font files`, () => {
-    const files = faces.filter((f) => f.family === 'Alexandria ' + own);
+    const files = faces.filter((f) => f.family === 'Zain ' + own);
     assert.ok(files.length >= 1, files.length + ' files');
     for (const [key, text] of Object.entries(translations[lang])) {
       if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
@@ -75,12 +76,12 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
   });
 }
 
-/* One typeface (Alexandria), self-hosted: nothing is loaded from another host, not even a font. */
-test('one typeface, from this site only: every font file is Alexandria, under fonts/', () => {
+/* Two typefaces (Zain for text, Reem Kufi for big headings), self-hosted: nothing is loaded from another host, not even a font. */
+test('two typefaces, from this site only: every font file is Zain or Reem Kufi, under fonts/', () => {
   const sources = [...html.matchAll(/@font-face \{ font-family: '([^']+)';[^}]*?src: ([^;]+);/g)];
   assert.ok(sources.length >= 2, sources.length + ' faces');
   for (const [, family, src] of sources) {
-    assert.match(family, /^Alexandria (?:Arabic|Latin)$/);
+    assert.match(family, /^(?:Zain|Reem Kufi) (?:Arabic|Latin)$/);
     assert.match(src, /^url\(fonts\/[\w.-]+\.woff2\?v=[0-9a-f]+\) format\('woff2'\)$/, family);
   }
   assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic|rel="preconnect"/);
