@@ -2,12 +2,35 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
-## Round 3: a new look (in progress)
+## Round 3: direction L «الخلاصة» (tag `redesign-v3`)
 
-Started from the tag `redesign-v2`.
+Started from the tag `redesign-v2`. Eleven directions were prototyped (A to K, in [concept/round3/](concept/round3/index.html)); L takes the ideas kept from C, F, G, H, I, J and K and gives each one home, on every screen. Choices are in [DECISIONS.md](DECISIONS.md), what was taken away in [REDUCTION.md](REDUCTION.md), how to go back in [RESTORE.md](RESTORE.md), and every screen before and after in [concept/final-v3/](concept/final-v3/index.html).
+
+**Added**
+- **A new intro** (F): the letters of «قطّة» join the way Arabic letters connect and the word flies to the header, about 2.3 s, once a session, skippable, with a failsafe and a calm version. It lives in `index.html` and loads nothing.
+- **The hero sum** (F, K): what four friends paid runs into one gold total that splits into four equal shares, on the brand teal.
+- **How it works** (C): one chart, the bars settling on one gold line, beside a very big headline.
+- **«خالصين»** (G): the payment threads weave into one Sadu band that divides into equal parts. The only Sadu on the site.
+- **The parapet** (I): a thin row of Najdi merlons where the teal field ends and on the sign-in card.
+- **The score sheet and the cards** (J): balances as «لهم» / «عليهم» with who pays whom under it, in a group and in the calculator; a hand of cards dealt when the calculator splits, flat on weak phones.
+- **The finjan** (H): a line-drawn cup beside whoever is square, with one small shake.
+- **A new wheel**: frame, hub, pin and winner card in L's line, and 12 colours, each slice readable.
+
+**Changed**
+- **One typeface**, Alexandria (2 self-hosted files, 69 KB), instead of three families in 16 files (148 KB).
+- **One palette**: warm paper, ink, the brand teal as a field only on the home's first screen and the top of a group, gold only for money, one coral for what you owe. Calm surfaces inside the app.
+- **Empty, lost, error and loading states** are typography: a thin «0», a thin «404», words, a 2 px line.
+- **404.html** is rebuilt from the site's own pieces.
+- **Words**: new sign-in titles («هلا والله», «ابدأ قطّتك»), the hero's line, «خالصين.», full stops where sentences lacked them.
+- **DESIGN_SYSTEM.md and BRAND_GUIDELINES.md** describe L.
 
 **Removed**
 - All sound: the welcome sound, its two files and the code that played it. The site is silent.
+- The table, the box, coins, tickets, receipts, stamps, the old intro (`gatta-intro.js`), `table.js`, `live-table.js`, 66 tokens and 18 unused translation keys.
+
+**Fixed along the way**
+- The focus ring on the teal field was ink, about 2.2:1; it is gold there now.
+- If the page was scrolled during the hero sum, its shares flew in from the wrong place.
 
 ## Round 2: publish-ready (tag `redesign-v2`)
 

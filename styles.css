@@ -664,6 +664,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .move-amount { margin-inline-start: auto; font-weight: 700; white-space: nowrap; }
 .move.is-out .move-amount { color: var(--owe); }
 .move.is-in .move-amount { color: var(--positive); }
+.move-amount .amt-cur { opacity: 1; color: var(--text-muted); } /* the faded label fails AA on coral and teal; ink as in the sheet */
 
 /* ==========================================================================
    Transfers: one row each, from → to, the amount, and «سجّل التحويل»
