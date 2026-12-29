@@ -363,6 +363,10 @@
 .wheel.has-result .wheel-slice:not(.is-picked) { opacity: 0; animation: wheel-dim 360ms var(--ease-out) backwards; }
 .wheel.has-result .wheel-label:not(.is-picked) { color: var(--text-muted); }
 @keyframes wheel-dim { from { opacity: 1; } }
+/* and the drawn slice is outlined in the one ink line, so a pale one (sky, cream, blush) still stands out from the
+   field; hidden while the wheel turns, when the old outline would still be on the disc */
+.wheel-win { fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; opacity: 0; }
+.wheel.has-result .wheel-win { opacity: 1; animation: wheel-fade 360ms var(--ease-out) backwards; }
 /* The pointer: an ink Sadu tooth pointing into the disc, cut out of it by a paper line */
 .wheel-pointer {
   position: absolute;

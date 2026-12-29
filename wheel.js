@@ -188,14 +188,17 @@
     const step = 360 / Math.max(n, 1);
     let slices = '';
     let edges = '';
+    let win = '';
     if (n < 2) {
       slices = `<circle class="wheel-slice t${n ? 0 : 1}" r="${R}"/>`;
     } else {
       for (let i = 0; i < n; i += 1) {
         const [x0, y0] = xy(i * step, R);
         const [x1, y1] = xy((i + 1) * step, R);
-        slices += `<path class="wheel-slice t${toneOf(i, n)}${i === p.result ? ' is-picked' : ''}" d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z"/>`;
+        const d = `M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z`;
+        slices += `<path class="wheel-slice t${toneOf(i, n)}${i === p.result ? ' is-picked' : ''}" d="${d}"/>`;
         edges += `M0 0L${x0} ${y0}`; // and the border itself, which stays when the slices step back
+        if (i === p.result) win = d; // drawn over the borders: the picked slice in the one ink line
       }
     }
     const labels = items.map((label, i) => {
@@ -208,7 +211,7 @@
       + '<circle class="wheel-weft" r="97.4" stroke-width="3" pathLength="120" stroke-dasharray="1 1"/>'
       + '<circle class="wheel-weft" r="93.6" stroke-width="3" pathLength="120" stroke-dasharray="1 1" stroke-dashoffset="1"/>';
     return `<svg viewBox="-100 -100 200 200" width="200" height="200" focusable="false"><circle class="wheel-back" r="100"/>${slices}` +
-      `${edges ? `<path class="wheel-edge" d="${edges}" ${line}/>` : ''}${rim}<circle class="wheel-ring" r="99" ${line}/><circle class="wheel-ring" r="91" ${line}/>` +
+      `${edges ? `<path class="wheel-edge" d="${edges}" ${line}/>` : ''}${win ? `<path class="wheel-win" d="${win}" ${line}/>` : ''}${rim}<circle class="wheel-ring" r="99" ${line}/><circle class="wheel-ring" r="91" ${line}/>` +
       `<circle class="wheel-hub" r="14" ${line}/><circle class="wheel-hub-dot" r="4.5"/></svg>${labels}`;
   }
 
