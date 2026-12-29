@@ -1,7 +1,7 @@
 Self-hosted web fonts for قطّة / Gatta (declared in the first <style> of index.html, and copied into 404.html).
 
-Two families, Google Fonts' own woff2 files, downloaded unmodified from fonts.googleapis.com. Nothing is loaded
-from Google or any other host at run time.
+Two families, Google Fonts' own woff2 files, downloaded unmodified from fonts.googleapis.com, and two small cuts of
+Zain's bold made from them (below). Nothing is loaded from Google or any other host at run time.
 
 - Zain, for every word: weights 400 and 700, an Arabic file and a Latin file for each. Its digits are tabular, so
   amounts line up in columns.
@@ -14,6 +14,16 @@ from Google or any other host at run time.
   - reem-kufi-var-arabic.woff2 (16 KB): a text= subset, as above.
   - reem-kufi-var-latin.woff2 (20 KB): Google's latin subset.
   Should a heading need a character Reem Kufi lacks, the browser takes it from Zain, already loaded.
+- The language switch's one word, cut from Zain's bold and declared at weight 701, which only .lang-toggle asks for:
+  - zain-toggle-arabic.woff2 (4.4 KB): «عربي» (U+628, U+631, U+639, U+64A), from zain-700-arabic.woff2.
+  - zain-toggle-latin.woff2 (2.5 KB): «EN» (U+45, U+4E), from zain-700-latin.woff2.
+  Without them the switch alone made every first visit download the other language's whole bold file (21 or 34 KB) for
+  one word. They keep the bold file's hinting and OpenType layout, so the word is drawn pixel for pixel as before.
+  To make them again, with HarfBuzz's hb-subset and Google's woff2 tools, default options:
+    woff2_decompress zain-700-latin.woff2
+    hb-subset zain-700-latin.ttf --unicodes=45,4E --output-file=zain-toggle-latin.ttf
+    woff2_compress zain-toggle-latin.ttf
+  and the same for zain-700-arabic with --unicodes=628,631,639,64A. Should the switch's words change, cut them again.
 
 Each unicode-range in index.html declares only what its file really has (the zero-width joiners and marks
 U+200C-200E excepted: they draw nothing). A character outside the range makes the browser look in the other

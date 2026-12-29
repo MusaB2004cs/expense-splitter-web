@@ -212,11 +212,15 @@
      self-hosted: nothing from another host. Each comes in two files. The Arabic ones are Google's text= subsets of
      the Arabic letters plus the space, the digits and the punctuation, so an Arabic page needs only its Arabic files;
      the Latin ones are Google's latin subset. Each unicode-range lists only what its file really has. --font puts the
-     page's own language first. See fonts/README.txt. */
+     page's own language first. The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
+     «EN» and «عربي» (.lang-toggle asks for 701), so that word never fetches the other language's whole bold file.
+     See fonts/README.txt. */
   @font-face { font-family: 'Zain Arabic'; font-weight: 400; font-display: swap; src: url(fonts/zain-400-arabic.woff2?v=d52dc84b6a) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Arabic'; font-weight: 700; font-display: swap; src: url(fonts/zain-700-arabic.woff2?v=e9c5ccb1a3) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 400; font-display: swap; src: url(fonts/zain-400-latin.woff2?v=639db30726) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 700; font-display: swap; src: url(fonts/zain-700-latin.woff2?v=ffb9144e4a) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: 'Zain Arabic'; font-weight: 701; font-display: swap; src: url(fonts/zain-toggle-arabic.woff2?v=86fa48e559) format('woff2'); unicode-range: U+628, U+631, U+639, U+64A; }
+  @font-face { font-family: 'Zain Latin'; font-weight: 701; font-display: swap; src: url(fonts/zain-toggle-latin.woff2?v=2f81af27f5) format('woff2'); unicode-range: U+45, U+4E; }
   @font-face { font-family: 'Reem Kufi Arabic'; font-weight: 400 700; font-display: swap; src: url(fonts/reem-kufi-var-arabic.woff2?v=ac3f62c85e) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+65A, U+660-669, U+66E-671, U+674, U+679-67A, U+67E, U+686, U+688, U+68E, U+691, U+695, U+698, U+6A0-6A1, U+6A4, U+6A9, U+6AC, U+6AE-6AF, U+6B5, U+6BA-6BE, U+6C0-6C3, U+6C6, U+6CA-6CC, U+6CE-6D0, U+6D2-6D5, U+6E1, U+6E4, U+6F0-6F9, U+762, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Reem Kufi Latin'; font-weight: 400 700; font-display: swap; src: url(fonts/reem-kufi-var-latin.woff2?v=99554d5210) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
 
@@ -371,7 +375,8 @@
   .app-header-brand { display: flex; align-items: center; min-width: 0; }
   .app-header-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
 
-  /* The language switch is one button that names the other language */
+  /* The language switch is one button that names the other language. Weight 701 is Zain's bold, from the two small
+     faces cut for this word (see the fonts above) */
   .lang-toggle {
     display: inline-flex;
     align-items: center;
@@ -384,7 +389,7 @@
     border-radius: var(--radius-sm);
     color: inherit;
     font-size: var(--fs-sm);
-    font-weight: 700;
+    font-weight: 701;
     cursor: pointer;
     transition: transform var(--t-ui) var(--ease-out);
   }

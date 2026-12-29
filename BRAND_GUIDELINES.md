@@ -85,7 +85,7 @@ One palette: the brand teal, gold for the coffee and money, warm paper and charc
 
 ## 4. Type
 
-Two typefaces, both self-hosted: six files, 144 KB together, of which an Arabic page loads the three Arabic ones, 83 KB, and a Latin file only once there is Latin text on it. Nothing is loaded from Google or any other host.
+Two typefaces, both self-hosted: eight files, 154 KB together. A first visit to an Arabic page loads the three Arabic ones, 85 KB, and the language switch's «EN», a 2.5 KB cut of Zain's bold; the Latin files come later, for a name typed in English in the calculator. Nothing is loaded from Google or any other host.
 
 - **Zain**, for every word: a clean, open Arabic text face with a matching Latin, in two weights. Its digits are tabular.
 - **Reem Kufi**, for big headings only: a modern Kufi, square like the weave, so the headings and the Sadu speak the same geometry. Never for body text, labels or amounts.

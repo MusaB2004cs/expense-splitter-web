@@ -2,6 +2,38 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 4: direction G + H «السدو والقهوة» (tag `redesign-v4`)
+
+Started from the tag `redesign-v3` (L). G «السدو الحديث» is the identity and H's coffee shares the money out: weaving is gathering it, pouring is sharing it fairly. Applied straight to the real site, on every screen. Choices are in [DECISIONS.md](DECISIONS.md), what left with L in [REDUCTION.md](REDUCTION.md), how to go back to L or to v2 in [RESTORE.md](RESTORE.md), and every screen before and after in [concept/final-v4/](concept/final-v4/index.html).
+
+**Added**
+- **A new intro** (G): seven rows of wool weave over «قطّة» on the warp, a shuttle leaving a teal thread in each row, and the word flies to the header. About 2.2 s, once a session, skippable, with failsafes and a calm version. It lives in `index.html` and loads nothing.
+- **The loom** (G), the home's first screen: what four friends paid are four threads, woven into one band (the pot, 380) that is cut into four equal pieces of 95.
+- **The warp** (G): one faint hairline at every column edge, under the landing page and the top of a group. Inside the app it is gone.
+- **The pour** (H): under the calculator's answer, a dallah drawn in one gold line pours a finjan for each person, every cup to the same level with its share under it. «صبّ مرة ثانية» pours again and a tap finishes it. Up to 8 cups, then «+N». Full cups at once with reduced motion; the cups fill together on weak phones.
+- **«خالصين»** (G + H): the band's pieces close into one whole Sadu band and the empty finjans shake once together.
+- **The settled member's finjan** gives the «بس، كفاية» shake once each time they become square.
+- **Balances as threads**: «لهم» and «عليهم», each balance a short thread in teal or coral, with who pays whom under it.
+- **A woven wheel**: a Sadu rim, a clean hub and pointer, 12 colours with every slice readable in light and dark, and a winner card on a woven thread.
+- **A new share image**: the loom and the wordmark, made from the site's own page.
+
+**Changed**
+- **Two typefaces**: Zain for every word, Reem Kufi for big headings (eight self-hosted files, 154 KB, two of them the language switch's one word cut from Zain's bold), instead of Alexandria (69 KB).
+- **The palette**: wool-cream paper and charcoal; teal for shares, numbers and actions; gold only for the dallah, the coffee and a pot's total; coral for what you owe; the Sadu dyes only in the band, the warp and the wheel. No teal field anywhere.
+- **One hand** for every drawing: a 2 px line with round caps, and small square corners (2 to 8 px).
+- **Words**: the hero's line «ننسجها سوا، ونقسمها بالعدل.», "how it works" now titled «كيف تشتغل قطّة؟», and a new button, «صبّ مرة ثانية».
+- **404.html**, BRAND_GUIDELINES.md and DESIGN_SYSTEM.md describe G + H.
+
+**Removed**
+- L's teal field and parapets, the joining letters of its intro, the bars of "how it works", the score sheet, the dealt cards and the six gold rules under figures; `story.js`, `cards.js` and Alexandria; three unused words.
+
+**Fixed along the way**
+- The finjan's outline animated its colour when a cup turned teal (only transform and opacity may move); the colour now changes at once.
+- The dallah and the finjans sat off their marks: an outer `viewBox` around a symbol that has its own.
+- The pour on wide screens sat in the middle of its column, away from the words it illustrates.
+- The warp ran on into the calculator; it now fades out under "how it works".
+- The pour's stream was four animations on one element, which Chrome can't run on the compositor; it is one animation over the whole pour now.
+
 ## Round 3: direction L «الخلاصة» (tag `redesign-v3`)
 
 Started from the tag `redesign-v2`. Eleven directions were prototyped (A to K, in [concept/round3/](concept/round3/index.html)); L takes the ideas kept from C, F, G, H, I, J and K and gives each one home, on every screen. Choices are in [DECISIONS.md](DECISIONS.md), what was taken away in [REDUCTION.md](REDUCTION.md), how to go back in [RESTORE.md](RESTORE.md), and every screen before and after in [concept/final-v3/](concept/final-v3/index.html).

@@ -12,7 +12,7 @@ Three rules hold the whole system together:
 
 | File | What it holds |
 |---|---|
-| `index.html`, first `<style>` | **All tokens**, the six font faces, the header, buttons, the warp, and the whole first screen: the intro and the loom |
+| `index.html`, first `<style>` | **All tokens**, the eight font faces, the header, buttons, the warp, and the whole first screen: the intro and the loom |
 | `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">`: the wordmark, the dallah, the finjan, the Sadu pattern, the icons |
 | `index.html`, scripts | Before the first paint: theme, language, whether the intro plays. Just after `<body>`: the intro itself |
 | `hero.js` | The loom (the home page's first screen) |
@@ -69,10 +69,11 @@ Two families, both self-hosted, nothing from Google or any other host (a test re
 |---|---|---|---|
 | **Zain**, 400 and 700 | Every word: body, labels, buttons, figures | `fonts/zain-400-arabic.woff2`, `zain-700-arabic.woff2`, `zain-400-latin.woff2`, `zain-700-latin.woff2` | 34, 34, 21, 21 KB |
 | **Reem Kufi**, variable 400 to 700 | Big headings only: the hero, page titles, section titles, «خالصين», the empty figure, the wheel's winner | `fonts/reem-kufi-var-arabic.woff2`, `reem-kufi-var-latin.woff2` | 16, 20 KB |
+| **Zain** bold, declared at 701 | The language switch's one word: «عربي» and «EN» only | `fonts/zain-toggle-arabic.woff2`, `zain-toggle-latin.woff2` | 4.4, 2.5 KB |
 
 `--font` puts the page's language first (`'Zain Arabic', 'Zain Latin', …` in Arabic, the other way round in English), so an Arabic page downloads no Latin file until there is Latin text on it. Each `unicode-range` declares only what its file holds (`fonts/README.txt`).
 
-Zain has two weights, so 500 shows as 400 and 600 or 800 as 700: write 400 or 700.
+Zain has two weights, so 500 shows as 400 and 600 or 800 as 700: write 400 or 700. The one exception is the language switch, at 701: that weight picks two small cuts of Zain's bold, the same letters with their hinting, that hold only «عربي» and «EN», so the switch never makes a page fetch the other language's whole bold file for one word. Nothing else may use 701.
 
 | Use | Face, weight | Size token |
 |---|---|---|
