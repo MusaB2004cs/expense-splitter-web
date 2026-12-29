@@ -911,13 +911,19 @@
   /* Start                                                               */
   /* ------------------------------------------------------------------ */
 
-  /* Load the font weights the results use now, so typing never triggers a font download */
+  /* Load the font weights the results use, so typing never triggers a font download. --font starts with the page's
+     own language, whose file holds the digits and the currency: that one now. The other language's (a name typed in
+     it) waits until the intro has landed and the page is idle, so a first visit doesn't fetch it before the page shows.
+     One family at a time: asked for together, every file that has a digit would come at once. */
   if (document.fonts && typeof document.fonts.load === 'function') {
-    // One family at a time (--font starts with the digits, then the page's own language): asked for together, every
-    // file that has a digit would come, the other language's too
-    getComputedStyle(root).fontFamily.split(',').slice(0, 2).forEach((family) => {
-      ['400', '700', '800'].forEach((weight) => document.fonts.load(`${weight} 16px ${family}`, money(0)).catch(() => {}));
-    });
+    const load = (family) => ['400', '700'].forEach((weight) => document.fonts.load(`${weight} 16px ${family}`, money(0)).catch(() => {}));
+    const [own, other] = getComputedStyle(root).fontFamily.split(',');
+    load(own);
+    if (other) {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(() => load(other), { timeout: 4000 }) : setTimeout(() => load(other), 1500));
+      if (document.documentElement.classList.contains('intro-settled')) idle();
+      else window.addEventListener('gatta:intro-settled', idle, { once: true });
+    }
   }
 
   /* The results box starts with the static prompt from index.html. This script owns it
