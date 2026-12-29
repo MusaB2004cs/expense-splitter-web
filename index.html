@@ -575,6 +575,16 @@
     if (tool) root.classList.add('boot-tool');
     if (first) { root.classList.add('intro-on'); try { sessionStorage.setItem('gattaIntroSeen', '1'); } catch (e) { /* private mode: it may play again */ } }
     else root.classList.add('intro-settled');
+    /* If the intro's own script never ran (it settles by 5.4 s in every other case): the page, as if it had settled */
+    if (first) setTimeout(function () {
+      if (root.classList.contains('intro-settled')) return;
+      var intro = document.getElementById('intro'), e;
+      root.classList.remove('intro-on', 'intro-landing', 'intro-out', 'intro-lock');
+      root.classList.add('intro-settled');
+      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      try { e = new CustomEvent('gatta:intro-settled', { detail: 'failed' }); } catch (x) { e = document.createEvent('Event'); e.initEvent('gatta:intro-settled', false, false); }
+      window.dispatchEvent(e);
+    }, 5600);
     if (!styled) root.classList.add('styles-pending');
     if (!home) root.classList.add('boot-css');
 
@@ -759,7 +769,7 @@
       root.classList.add('intro-out', 'intro-landing');
       removeEventListener('keydown', onKey, true);
       removeEventListener('pointerdown', onTap, true);
-      intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'linear', fill: 'forwards' });
+      try { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'linear', fill: 'forwards' }); } catch (x) { settle(how); return; }
       later(function () { settle(how); }, ms + 20);
     }
     function skip() {
@@ -768,8 +778,18 @@
       later(function () { settle('failed'); }, 1000);
       leave(200, 'skipped');
     }
-    function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); } }
-    function onTap(e) { e.preventDefault(); skip(); }
+    function onKey(e) {
+      if (e.key === 'Tab') { skip(); return; } // the focus goes on into the page, which rises in as the layer fades
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); }
+    }
+    /* The tap that skips doesn't also press what is under it: the click it makes is caught on its way down */
+    function onTap(e) {
+      e.preventDefault();
+      var eat = function (c) { c.preventDefault(); c.stopPropagation(); removeEventListener('click', eat, true); };
+      addEventListener('click', eat, true);
+      setTimeout(function () { removeEventListener('click', eat, true); }, 800);
+      skip();
+    }
     addEventListener('keydown', onKey, true);
     addEventListener('pointerdown', onTap, true); // anywhere: the layer covers the page
 
@@ -783,15 +803,18 @@
     var EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)', IO = 'cubic-bezier(0.65, 0, 0.35, 1)', DROP = 'cubic-bezier(0.34, 1.45, 0.64, 1)';
     var word = intro.querySelector('.intro-word'), box = word.getBoundingClientRect(), W = box.width, H = box.height;
     var apart = { q: 0.15 * W, t: 0, h: -0.15 * W }, mark = 0; // ق waits on the right, ة on the left: Arabic joins right to left in both languages
-    parts.forEach(function (p) {
-      var dx = apart[p.getAttribute('data-l')];
-      p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 80, fill: 'both' });
-      if (dx) p.animate([{ translate: dx.toFixed(1) + 'px 0' }, { translate: '0 0' }], { duration: 820, delay: 380, easing: EXPO, fill: 'backwards' });
-      if (p.classList.contains('is-mark')) p.animate([{ transform: 'translateY(' + (-0.3 * H).toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 520, delay: 760 + mark++ * 50, easing: DROP, fill: 'backwards' });
-    });
+    try { // anything that fails here: the page at once, not after the failsafe
+      parts.forEach(function (p) {
+        var dx = apart[p.getAttribute('data-l')];
+        p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 80, fill: 'both' });
+        if (dx) p.animate([{ translate: dx.toFixed(1) + 'px 0' }, { translate: '0 0' }], { duration: 820, delay: 380, easing: EXPO, fill: 'backwards' });
+        if (p.classList.contains('is-mark')) p.animate([{ transform: 'translateY(' + (-0.3 * H).toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 520, delay: 760 + mark++ * 50, easing: DROP, fill: 'backwards' });
+      });
+    } catch (x) { settle('failed'); return; }
 
     /* The word flies to the wordmark in the header, and the page rises in under it */
-    later(function () {
+    later(function () { try { fly(); } catch (x) { settle('failed'); } }, 1550);
+    function fly() {
       var list = document.querySelectorAll('.app-header .brand-word'), target = null, i, b;
       for (i = 0; i < list.length && !target; i++) { b = list[i].getBoundingClientRect(); if (b.width > 0 && b.bottom > 0) target = b; }
       if (!target) { leave(360, 'played'); return; }
@@ -805,7 +828,7 @@
       intro.querySelector('.intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: 'linear', fill: 'forwards' });
       later(function () { root.classList.add('intro-out'); }, 260); // the field is fading: taps go to the page
       later(function () { settle('played'); }, 740);
-    }, 1550);
+    }
   })();
 </script>
 
