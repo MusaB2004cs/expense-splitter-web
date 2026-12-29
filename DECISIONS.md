@@ -1,3 +1,190 @@
+# Decisions, round 3: direction L
+
+Every choice I made on my own while building direction **L «الخلاصة»** straight into the real site (29 December 2026), with the reason and what I didn't do, so you can check them in one place. L takes the ideas you liked from C, F, G, H, I, J and K and gives each one a single home. What it took away is in [REDUCTION.md](REDUCTION.md); how to go back is in [RESTORE.md](RESTORE.md). Round 2's decisions follow below, unchanged.
+
+Branch `creative-redesign`. Before anything changed: the tag and the branch `backup-before-L` at `efbf30c` (redesign-v2 plus the round-3 prototypes), pushed to GitHub and checked with `git ls-remote`.
+
+## Check these first
+
+1. **One typeface, Alexandria** (L3). It replaces Baloo Bhaijaan 2, Tajawal and the Plex digits on every screen. The wordmark and the app mark stay exactly as they were.
+2. **The intro** (L6): «قطّة»'s letters join and the word flies to the header, about 2.3 s, once a session. It replaces `gatta-intro.js` and the box with its coins.
+3. **Balances as a Baloot score sheet** (L11). To draw who pays whom under it, the balances tab now also asks the API for the group's suggested transfers, with the same request «مين يحوّل لمين» already made. No change to the API.
+4. **Words that changed** (L20): the sign-in titles, the hero's line, «خالصين.» and the sheet's «لهم» / «عليهم».
+5. **The wheel** (L15): a new look and 12 colours. Its spin still lasts 3.8 s, longer than the 600 ms everything else gets, because the spin is the tool.
+6. **Tests**: 93 before, 82 now (L21). The 13 that went tested the table, the box and the hero's font subset, which no longer exist; two were added.
+
+## The base
+
+**L1. Backup first.** Tag and branch `backup-before-L` at `efbf30c`, both pushed and checked with `git ls-remote`. [RESTORE.md](RESTORE.md) has the commands, committed on their own (`d2f358d`) before any change to the design.
+
+**L2. A name: «الخلاصة»** (the essence). It is the distilled version of the seven directions you liked, not an eighth idea. The name appears only in code comments and these documents.
+
+**L3. One typeface: Alexandria.**
+- Choice: Alexandria, variable 100 to 900, in two self-hosted files cut from the same font (Arabic 39 KB, Latin 30 KB), with tabular figures. The page's own language comes first in `--font`, so an Arabic page needs no Latin file until Latin text appears.
+- Why: the brief allows two typefaces at most; one is more coherent. K and C, your favourites for boldness, were both drawn in Alexandria alone, and its geometric Arabic carries very large headlines and small labels alike. Its 100 weight gives the thin empty figures («0», «404») without a second family.
+- Not done: keeping Tajawal for text (two families for no gain), or Baloo for headings (it would fight the wordmark, which is drawn from Baloo).
+- The wordmark stays a drawing from Baloo, and the app mark is unchanged, as asked.
+
+**L4. One palette.** Warm paper (`#F4EFE4`) and ink (`#15201D`); the brand teal as a field (`#0B5E52`); teal as the accent inside the app; gold (`#E7B243`) only for money; one coral (`#B23F27`) for "you owe"; red only for errors. Dark mode is its own palette: near-black `#0D1211`, a dark teal field `#0A3D36`, mint `#4FCBB3`. Every text pair keeps 4.5:1 and every mark 3:1 in both themes; `tests/design-system.test.js` checks 52 pairs in each theme.
+
+**L5. Where the teal field goes (K).** The first screen of the home page and the top of a group's page, nowhere else. Inside the app, surfaces are paper and bone, and teal is an accent.
+
+## The three signature moments
+
+**L6. The intro (F).**
+- Choice: on the teal field, ق and ة start 15% of the word's width apart and slide together over 0.82 s (right to left in both languages, as Arabic joins); the dots and the shadda drop in; at 1.55 s the word flies to the wordmark in the header (0.7 s) and the page rises under it. About 2.3 s in all (K asked for about 2.5).
+- Kept from before: once a session (`gattaIntroSeen`), skippable by a tap anywhere, Esc, Enter or Space, and a failsafe: the script ends it at 5.4 s, and the CSS hides the layer and takes it out of reach of taps at 5.5 s whatever happens (the invisible-layer fix). The page under it has the same safety net, so it can't stay hidden.
+- Added in the self-check (L27, L28): Tab skips too; the tap that skips no longer presses what is under it; if the intro's animations fail, the page shows at once; if its script never runs, the first script in the page settles everything at 5.6 s.
+- Reduced motion: the still word for 0.9 s, then a 320 ms fade.
+- It lives in `index.html` (the eight pieces of the wordmark, a few styles, one short script) and loads nothing: no script file, no font of its own, no external host. `gatta-intro/gatta-intro.js` and its Google Fonts request are deleted.
+
+**L7. The hero sum (F, K).** Four names and what each paid (240, 80, 60, 0) stand on one gold rule; the amounts run together into the total, 380, the rule breaks into four equal pieces and 95 lands on each. About 2.3 s, once a visit, only while the poster is on screen. The finished poster is in `index.html`, so it reads without the script. The four shares stay in one row on phones from 390 px (K's improvement), 2 × 2 below. Reduced motion and the flat version: a crossfade.
+
+**L8. «خالصين» (G).** When every balance is zero, one thread per member comes in from alternate sides, the threads weave into one Sadu band, and the band divides into as many equal parts as there are members (2 to 12), each ending on whole teeth (a tooth is one 22 px tile). About 1.7 s, once a group (`gatta_stamped`, as the stamp was). It replaces the stamp. It is the only place the Sadu appears. Polls and the checklist never show it: they have no money.
+
+## One home for each idea
+
+**L9. The parapet (I).** A row of small stepped merlons, a 24 × 12 px tile with 4 px steps, drawn as a mask in the colour of what lies below it. Two homes: the lower edge of the home's teal field, and the edge of the sign-in card's head. My first tile had 2 px steps and read as a zigzag at phone size; the 4 px steps read as Najdi.
+
+**L10. Bars on one gold line (C).** "How it works" is one chart: the four amounts as bars, one gold line at the fair share; once in view the bars settle onto it, under 600 ms. Its resting state (the bars at what each paid, the line across) already says who is over and who is under, so reduced motion loses nothing. The headline is as big as the hero's (C's boldness).
+
+**L11. Balances as a score sheet (J).**
+- Choice: a line down the middle, «لهم» and «عليهم», each column totalled under a double gold rule. Amounts owed to someone are teal; what others owe stays ink; only your own debt is coral. Whoever is square is listed under the sheet with the finjan, and who pays whom follows in short lines.
+- The extra request: the who-pays-whom lines need the suggested transfers, which the balances endpoint doesn't return, so the tab also calls the existing `GET /groups/{id}/simplify`, the same request «مين يحوّل لمين» makes, and keeps the answer for that tab. If it fails, the sheet still shows, without the lines. No change to the API, the database or how anything is saved.
+- Not done: colouring every debt coral. With 11 people owing, the sheet turned into a wall of coral and the one that matters, yours, no longer stood out.
+
+**L12. The calculator's cards (J).** A hand of cards above the form: one card a person, their share or what they get back (+) or owe (−). Dealt from above in 380 ms, 35 ms apart, when the split first appears or the number of people changes; never while typing the same split. More than six people: five cards and «+N». A person without a name shows their number. The flat version and reduced motion fade them in. They are a picture (`aria-hidden`); the text says everything.
+
+**L13. The finjan (H).** A line-drawn cup, 19 × 14 px, in the 2 px line, beside each member who is square. The first time in a visit it gives the "enough" shake: 560 ms, after 280 ms. With reduced motion it stays still.
+
+**L14. Calm inside the app.** Dashboard, groups, tools, dialogs and the sign-in card: paper and bone, teal as the accent, gold only on totals. The dashboard's net figure is the one big number, with the gold rule.
+
+**L15. The wheel.**
+- Choice: a new frame (a paper disc, 2 px of paper between slices, a 2 px ink ring with a tick at each border, a hub with a dot), a pin for the pointer, and a winner card with the name large and a rule in the winner's colour; the other slices step back into one quiet field (L29).
+- 12 colours: deep teal, sand, coral, teal-black, mint, gold, rust, bone, sea, bronze, peach, khaki. Each slice has its own colour, and neighbours never share a tier (deep, middle, light), the last and the first included: with 4, 7 or 10 slices the last slice takes the next colour instead. Checked with the colour-blindness simulations: in light, words at least 5.41:1 and neighbours at least 14.1 apart (ΔE ×100, protanopia, the worst case); in dark, 5.05:1 and 11.2.
+- Kept: the fair pick (`crypto.getRandomValues`, the winner drawn before the spin), «لفّها مرة ثانية» and «استبعد هذا ولفّ», Space and Enter, the announcement, labels never upside down, the result at once with reduced motion.
+- The spin keeps its 3.8 s. The brief caps everything but three moments at 600 ms; a 600 ms spin would look like a glitch and tell nobody it was fair. It only plays when someone presses «لفّ العجلة».
+
+**L16. Nothing here, not found, not loaded.** Typography instead of pictures: a thin «0», a thin «404» with the gold rule (money: «القطّة فاضية…»), words and «جرّب مرة ثانية», and a running 2 px line for loading (still with reduced motion).
+
+**L17. `404.html`** is rebuilt from the site's own tokens, font faces, header and lost-page rules, so it looks like L. Its test now also checks that the figure and the drawings are the site's.
+
+## Details
+
+**L18. The focus ring is gold on the teal field.** Ink on the teal field measured about 2.2:1, below the 3:1 a focus ring needs. On the field (the home's first screen, the group band, the intro) the ring is gold (4.0:1 light, 6.3:1 dark).
+
+**L19. The group's band reaches the window's edges without widening the page.** It is painted with a wide shadow and clipped, instead of a stretched pseudo-element, which made phones 990 px wide.
+
+**L20. Words.** Changed or new, in both languages; the index.html copies follow.
+- Sign in: «هلا والله» / "Welcome back"; register: «ابدأ قطّتك» / "Start your Gatta", "One minute, and your first group is ready." (v2's titles were about taking your seat at the table, which is gone.)
+- A group you can't open: «هذا القروب لأعضائه بس» / "This group is for its members only".
+- Hero line: «قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل، وتقول لكم مين يحوّل لمين.» / "Gatta adds up what everyone paid, splits it fairly and tells you who pays whom."
+- The score sheet: «لهم» / «عليهم» ("Owed" / "Owe"), «المجموع», «ولا أحد.», «خالصين» ("Settled") for the names that are square; the settled state: «خالصين.» / "All settled."
+- Full stops added where a sentence lacked one: the calculator's privacy lines, the first-group guide's three steps, the copy-failed message.
+- 18 keys nothing used any more are removed from both languages.
+- The big statements end with a full stop on purpose: «خلّوا القسمة علينا.», «نجمع، نحسب، ونسوّي.», «خالصين.». BRAND_GUIDELINES.md §9 says so.
+
+**L21. Tests: 93 to 82.** Removed: `tests/table.test.js` (11 tests of seat placement, for the table that's gone), the hero heading's font subset test, and the box picture test. Rewritten: the font tests (every font file is Alexandria, from this site, nothing from Google), the contrast pairs (L's tokens), the wheel's colour order (12 colours, never the same tier side by side), the 404 page (its figure and drawings are the site's). Added: two, the second in the self-check (L33). All 82 pass.
+
+**L22. Sound.** Removed at the start of round 3 (`2c5b1f4`); checked again for L: no audio file, no audio element, no audio API anywhere.
+
+**L23. The calculator says each thing once.** The bill was under the big figure and again in the rows, the number of people repeated the field above it, and in who-paid-what the total was in the line and in the rows. Now the rows appear only with a tip (bill, tip, total), and who-paid-what's total and fair share are one line. Copy and Share still give the full summary.
+
+**L24. English says "settled".** The new strings first said "square"; every other English string says "settled", so they do too.
+
+**L25. One regression I caused and fixed.** Rewriting the group's tabs, I dropped the button beside the title of the vote and checklist tabs («أضف غرض», «تصويت جديد»). Found in the screen-by-screen review, restored, and the actions, handlers and API calls of every script were then compared with the last commit: identical.
+
+## Found in the self-check, and fixed
+
+**L26. The hero sum measured its middle once.** If you scrolled while it played, the four shares flew in from where the middle had been and, for a moment, covered the link under the poster. It now measures the middle again when the sum splits, and the figures never catch taps.
+
+**L27. The tap that skipped the intro also pressed the button under it.** On a phone, a tap on the intro scrolled straight to the calculator. The click that follows a skipping tap is now caught on its way down; the next tap works as usual. Tab also skips now, and the focus goes on into the page.
+
+**L28. A broken intro gives the page back at once.** If the intro's animation code fails, the page now shows at once instead of after the 5.4 s failsafe. If the intro's script never runs at all, the first script in the page settles everything at 5.6 s, so the hero sum and the guest sign-in prompt still start (before, they waited for an event that never came).
+
+**L29. The wheel's result.** The slices that weren't picked faded to a third of their colour: pastel in light mode, muddy olive and brown in dark, and their names hard to read. Now they step back to one neutral under the disc, the borders stay as 2 px paper lines, and their names turn to the muted ink (5.7:1 light, 7.2:1 dark). The picked slice keeps its colour, and the card under the wheel still names it.
+
+**L30. "How it works" on wide screens.** From 900 px the chart stands beside the big headline, their feet on one line, and the three steps run under both. Before, the chart sat alone under the headline with half the width empty.
+
+**L31. The currency in the who-pays-whom lines.** axe found the small «ر.س» there faded below 4.5:1 on coral and teal (3.5 and 4.3). It now takes the muted ink, as in the score sheet.
+
+**L32. Esc in a dialog opened from the phone menu.** The focus goes back to the menu button, not to the button inside the closed menu, which nobody could see. That was already the app's behaviour; my keyboard check expected the hidden button and was corrected.
+
+**L33. The intro's join ran on the main thread.** The frame report showed the intro at 52 to 56 frames a second with the processor slowed 6× (the middle of three visits), while scrolling held 58 to 60. Chrome can't hand the `translate` property of an SVG to the compositor, so the letters joined on the main thread and waited whenever the page's scripts were loading underneath. Each letter now slides inside its own HTML box with `transform`, which the compositor runs: 58 to 60 at 6×, same look, same timing. A new test keeps every script on `transform`.
+
+## How I checked
+
+- **Tests:** all 82 pass (`node --test tests/*.test.js`).
+- **Every screen, every size:** 820 screens (360, 390, 768, 1280 and 1440 px × Arabic and English × light and dark, guest and signed in, every dialog): no sideways scrolling, no overlap, no cut-off text, no console errors. The home page again at 7 widths after L30.
+- **Keyboard only:** 958 stops with Tab alone. Every control shows its focus, can be reached and has a name; dialogs keep the focus and give it back on Esc. Two places where the order goes back up a column on wide screens (the wheel's button to the suggestions field, the last tool card to the calculator tab): reading order, same as round 2, accepted then.
+- **axe:** 204 screens in four variants: 4 findings, all L31; after the fix, 0.
+- **The intro, case by case:** plays and lands on the header wordmark (2.3 s on a phone, 2.3 s on a laptop, 2.4 s with the CPU slowed 4×); once a session; skipped by Esc, Enter, Space, Tab, a tap and a click (gone in about 240 ms, nothing pressed, nothing scrolled); reduced motion (still word, gone at 1.26 s); flat version; animations broken on purpose (page at once); script removed (page at 5.6 s); scripts off (the finished page, no layer).
+- **Reduced motion everywhere:** nothing travels: the hero sum and the cards crossfade, the bars and «خالصين» rest, the finjan stays still, the wheel shows its result at once with a 200 ms fade. With full motion every moment plays as described above.
+
+## Numbers
+
+Measured on the final build (`4f7c5b6`) against redesign-v2 (`43b12c3`) on 29 December, in turns, with the laptop plugged in for every run (checked before each one; a run during which the charger went in or out would have been done again). The processor check took 139 to 173 ms before the frame visits (about 150 ms is normal speed).
+
+**Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop. L's first-visit scores: 97, 97, 97, 97, 97 on the phone; 100, 100, 100 on desktop. A first visit plays the intro, as a new visitor sees it.
+
+|  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+|---|---|---|---|---|---|---|
+| Phone, first visit, the intro plays: v2 | 98 | 1.3 s | 2.1 s | 5 ms | 0.001 | 357 KB |
+| Phone, first visit, the intro plays: L | 97 | 1.1 s | 2.6 s | 0 ms | 0.000 | 249 KB |
+| Phone, intro already seen: v2 | 100 | 1.2 s | 1.5 s | 0 ms | 0.000 | 297 KB |
+| Phone, intro already seen: L | 100 | 1.1 s | 1.7 s | 0 ms | 0.000 | 249 KB |
+| Desktop, first visit, the intro plays: v2 | 100 | 0.4 s | 0.5 s | 0 ms | 0.000 | 357 KB |
+| Desktop, first visit, the intro plays: L | 100 | 0.3 s | 0.6 s | 0 ms | 0.000 | 249 KB |
+| Desktop, intro already seen: v2 | 100 | 0.3 s | 0.4 s | 0 ms | 0.000 | 297 KB |
+| Desktop, intro already seen: L | 100 | 0.3 s | 0.4 s | 0 ms | 0.000 | 249 KB |
+
+- **A first visit on a phone scores 97 every time** (v2: 95 to 98, middle 98). Its largest paint is the hero's headline, which the intro uncovers as the word reaches the header (2.6 s; v2's was a drawing inside the box, at 2.1 s). L downloads 30% less (249 KB against 357 KB), and nothing blocks the page.
+- **Best practices reads 79 for both builds** only because the test server is plain http (Lighthouse's two HTTPS checks); every other check in that group passes. Accessibility 100 and SEO 100 in every L run.
+
+**Frames a second** (Chrome's frame report, middle of 3 visits; first visit / later visit)
+
+| Frames a second | Phone, full speed | 4× | 6× | Laptop, full speed | 4× | 6× |
+|---|---|---|---|---|---|---|
+| The intro | 59 / 60 | 60 / 59 | 60 / 58 | 60 / 59 | 59 / 59 | 58 / 58 |
+| The hand-off: the hero sum | 60 / 60 | 60 / 60 | 59 / 59 | 57 / 57 | 57 / 56 | 54 / 54 |
+| Scrolling to «how it works» | 60 / 60 | 59 / 60 | 58 / 60 | 59 / 60 | 57 / 60 | 57 / 60 |
+| Through «how it works» (the bars) | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Into the tools | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling (all 6 visits) | none | none | none | none | none | none |
+
+- **The intro** runs on the compositor (L33), so it holds its frames while the page loads underneath. The few frames it misses at 6× come with the first paint, when the whole first screen is drawn for the first time, and at the hand-over to the page.
+- **The hand-off on the laptop** reads a little under 60 because the frame report counts every frame the display skips as dropped, including frames where nothing on screen changed. In traces at full speed every one of them was such a frame: the first frames of the gather and the last of the gold rule move less than a pixel, and every frame with something new on it arrived in time. At 6×, two in one visit of two were real.
+- **Scrolling to «how it works» on a laptop's first visit** misses a frame or two while the graphics process draws the page below the first screen for the first time; later visits read 60.
+- **Against v2** (concept/qa/smoothness.md, 23 December): scrolling read 58 to 60 then and reads 57 to 60 now, 60 everywhere past the first screen; v2's intro read 56 to 59, L's reads 58 to 60.
+
+**Weight**
+
+|  | v2 | L |
+|---|---|---|
+| Fonts | 16 files, 148 KB (three families) | 2 files, 69 KB (Alexandria, Arabic and Latin) |
+| Site code: HTML, CSS and JavaScript, without the 404 page | 802 KB | 603 KB |
+| The 404 page | 30 KB | 15 KB |
+| What the intro downloads | `gatta-intro.js` (77 KB) and Baloo Bhaijaan 2 from Google Fonts | nothing: it is inside `index.html` |
+| Requests to other hosts | Google Fonts, on a first visit | none |
+| Sound files | none (removed at the start of round 3; v2 had a welcome sound) | none |
+| Tests | 93 | 82, all passing |
+
+**Checks**: every test passes (82). 820 screens at 5 widths in Arabic and English, light and dark: no sideways scrolling, overlap, cut-off text or console error. 958 keyboard stops. axe: 0 issues on 204 screens.
+
+## Not sure: your call
+
+1. **Alexandria everywhere.** It carries the big headlines very well; in long Arabic paragraphs at 15 to 16 px it is a little wide. If you'd rather have a quieter text face, a second family for body text is the one thing the brief still allows (two at most). I kept one for coherence.
+2. **A group of 13 makes a long score sheet** (two names under «لهم», eleven under «عليهم»). Everything is readable and nothing is cut, but on a phone the sheet alone is about 1.7 screens tall, because each name keeps what they paid and their share under it, as in v2. Folding the sheet after eight names, or leaving those two lines to the Expenses tab, would shorten it.
+3. **The calculator before anything is typed, on a desktop:** two outlined cards and one line of help beside a tall form. Quiet on purpose; it could look empty to you.
+4. **Signs on the cards in Arabic:** a share you get back reads «164+» on screen, which is how an Arabic line orders a sign and a number (the plus is read first, on the right). I left the browser's order rather than force "+164".
+5. **The wheel's spin, 3.8 s** (L15), the one motion longer than 600 ms besides the three moments.
+6. **A pale winning slice on the wheel** (sand, bone, peach) stands out less from the neutral field in light mode. The pin and the card under the wheel still name it.
+7. **If the intro's script never runs at all** (a blocker that removes inline scripts, for example), the teal layer covers the page until 5.5 to 5.6 s. Anything shorter could cut a real intro on a slow phone. Every other failure gives the page back at once.
+
+---
+
 # Decisions, round 2
 
 Every choice I made on my own during round 2 (started 22 December 2026, while you were asleep), with the alternatives and the reason, so you can check them in one place. The newest entries of each section are at the bottom. Things I could not do are under [Blocked](#blocked).
