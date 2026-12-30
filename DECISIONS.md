@@ -1,3 +1,201 @@
+# Decisions, round 5: «المجلس», a night majlis
+
+Every choice I made on my own in round 5 (30 December 2026), with the reason and what I didn't do. The audit this round answers is [V5_AUDIT.md](V5_AUDIT.md), and each decision names the audit items it fixes (F1, H3 …). Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new. Round 4.1's decisions follow below, unchanged.
+
+Branch `creative-redesign`, started from `redesign-v4.1` (`b8ed462`). That commit is also saved as `backup-before-v5`, a tag and a branch on GitHub, and [RESTORE.md](RESTORE.md) has the commands to go back. Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **The first screen is a night majlis, dark in both themes** (V1–V3). I built three heroes, and this is the one where the brass, the Sadu red and the teal have light to shine in. In the light theme the first screen is still night; everything under it follows the theme.
+2. **The dallah is brass, shows its coffee through a window and empties as it pours** (V7). The level falls cup by cup, by the volume of its belly, and it tips further as it empties: 46° full, 84° nearly empty. A little coffee stays at the bottom (7%), as in a real dallah.
+3. **Headings: Kufam 800 in Arabic, Zain 800 in English** (V5). Kufam's Latin, with its curled W, is gone from the English headline.
+4. **Inside the app, the figures that matter sit on a small piece of the same night** (V9): your balance on the dashboard, a group's top, the transfer you confirm, and «خالصين». Everything you work on (forms, lists, tools) stays on paper.
+5. **The default example has no names: «أنت، الثاني، الثالث، الرابع»** (V11), "You, B, C, D" in English. Names come only from «شباب | بنات».
+6. **Some of round 4's rules changed** (V15). Gold is now on every pot, the Sadu dyes are on the stage cards' woven trim, and the hairline warp is gone from the working screens.
+7. **Tests: 89 before, 101 now**, none removed. The 12 new ones check the dallah's level after each cup, that it is empty after the last, the tilt, the timing, that the scene drawn into the page is pour.js's own, and that the stage wears the night theme's colours.
+
+## The hero
+
+**V1. Three heroes, built and compared. A «المجلس» is on the site.** (F2, F4, F5, H1, H2, H8)
+
+I built all three as working pages, with the same brass dallah, Sadu band and porcelain finjans, and looked at each at 390 × 844 and 1280 × 800, poured and before the pour, in both themes.
+
+- **A «المجلس», built.** A night majlis: a warm lamp behind the dallah, the band across the wall, four finjans on the floor, the rest of the room in shadow. Dark in both themes.
+- **B «الضحى».** The same scene in daylight, on cream paper, in the light theme (night in the dark theme).
+- **C «المنقار».** A close-up: the dallah's beak, very large and cut off by the screen's edge, pouring into one big finjan with «95 ر.س» under it.
+
+| | A «المجلس» | B «الضحى» | C «المنقار» |
+|---|---|---|---|
+| First five seconds | A film: the lights come up, the band is woven in, the pour. It feels like an opening. | Pleasant, but it reads as round 4.1 with better drawings. | Dramatic, but the shapes take a moment to read as a dallah. |
+| The brass | Glows: light metal on a dark wall. | On cream it turns mustard and loses its shine. | Big and shiny, but cut off. |
+| The concept | Whole: the full pot, then four cups at the same level. | Whole. | Half: one cup can't show a fair split. |
+| Colour | Teal, Sadu red, gold and cream are rich on charcoal. | The red and the gold are muted on cream. | Little room for the band. |
+| Phone | The title on top, the scene under it, then the button. | As A. | The dallah becomes shapes behind the title, and the title runs into it. |
+| The dallah's silhouette | Seen whole: beak, waist, stepped neck, crescent. | Seen whole. | The neck, the lid and the crescent are off screen. |
+| Risk | A dark first screen for a light-theme visitor. | Two heroes, one for each theme. | Abstract, and the fair split is missing. |
+
+- **Why A:** it is the only one that does the whole brief at once: an opening like a film, the band and the dallah as the stars, rich but restrained colour. Brass needs a dark ground to look like metal; on cream (B) it looks like paint.
+- **The light theme:** the night is the hero's scene, not a theme. While the hero is under it, the header takes the stage's colours; below the hero, everything follows the visitor's theme. A light-theme visitor sees a night opening, then their own paper.
+- **Taken from the others:** from B, the paper and its grain for everything you work on inside the app (V4); from C, the scale: on a laptop the dallah is as big as the first screen allows (V2).
+
+**V2. The composition: big type over the scene, and the scene as big as each screen allows.** (F5, H3, H6)
+
+- **Phone:** the title (Kufam 800, 38 px on a 390 px screen), the scene under it, then the lede and «احسبها الحين». At 360 × 640, 390 × 664, 390 × 844 and 412 × 780 the title, the whole scene, the lede and the main button are on the first screen; only the link «كيف تشتغل قطّة؟» is below it.
+- **Desktop, from 900 px wide:** the title runs across the top, up to 76 px (and never more than a tenth of the screen's height). Under it, the lede and the buttons sit beside the scene. The scene grows into the room the title leaves beside it, as long as its band stays under the lede and, in Arabic, the dallah stays clear of the title's last word. It is all CSS, so nothing moves once the page is drawn.
+- **Your laptop:** a 1280 × 800 screen at 150% scaling leaves a maximized browser about 1280 × 665. There the scene is 298 px tall (217 before this fix); at 1920 × 950 it is 545 px.
+- Every first screen from 900 × 560 to 1920 × 1200 fits exactly, with nothing past the fold.
+- On a desktop the band runs behind the buttons, so «كيف تشتغل قطّة؟» is a quiet dark plate there. Phones keep the underlined link.
+
+**V3. The opening is one film: the intro hands over to the hero without a cut.** (F3, I1–I4)
+
+- The intro still weaves «قطّة» row by row (round 4.1's shuttle), but on the night wall instead of flat paper, and without the grid of hairlines.
+- As the word flies to the header, the film starts under it: the lamp comes up, the band's four strips are woven in from either side, and the dallah lifts with the whole pot (380), pours 95 into each of four cups, and goes back to its place. A little steam rises.
+- It plays once a visit (a tab). A tap, scrolling or leaving the tab finishes it at once. With reduced motion, or on a second view, the scene is simply there, poured.
+- The scene is written into the page already poured, so it reads without any script and nothing shifts when the script arrives.
+- Not done: a separate cinematic intro before the hero (a second wait), or sound.
+
+## Materials and light
+
+**V4. Paper, wool, brass and porcelain, under one lamp.** (F1, H8, I1)
+
+- **Paper:** a fine grain (an SVG noise of a few hundred bytes) on the hero's wall, the stage cards, the three steps of «كيف تشتغل قطّة؟», the tool cards and the dialogs. Light grain on dark paper, dark grain on light paper. It is felt more than seen.
+- **Wool:** the band's Sadu motif is ribbed like wool, under a drape that rounds it: light along its top edge, shade along its foot, and a soft shadow on the wall under it.
+- **Brass:** tools/art.mjs draws the dallah from its profile (`node tools/art.mjs --write`): a highlight down the body, a dark core, light catching each step of the neck, a glint across the coffee window.
+- **Porcelain:** the finjans are white porcelain with a gold rim and shade inside the cup.
+- **Light:** one lamp behind the dallah warms the wall, the room beyond it falls into shadow, and each object has a soft shadow on the floor.
+- Not done: photos, 3D renders, blur (no backdrop-filter), or anything heavier than SVG and CSS.
+
+## Typography
+
+**V5. Kufam 800 for Arabic headings, Zain 800 for English headings, Zain for every other word.** (H7, the jury's notes on type)
+
+- **The comparison:** I set the hero line, «خالصين», «قطّتك 95 ر.س» and «380» in 29 settings of 26 typefaces: Kufam 700, 800 and 900, Reem Kufi, Alexandria, Noto Kufi Arabic, El Messiri, Rakkas, Qahiri, Changa, Lalezar, Mirza, Readex Pro, Zain 800 and 900, Beiruti, Badeen Display, Ruwudu, Noto Naskh Arabic, Amiri, Aref Ruqaa, Katibeh, Lemonada, Baloo Bhaijaan 2, IBM Plex Sans Arabic, Tajawal, Almarai, Cairo and Marhey.
+- **Kufam 800:** square like the weave, confident at display sizes, and every letter reads at a glance («نجمع» stays «نجمع»). At 700 the line looked thin in front of a dark scene; 900 added weight without adding character.
+- **Not chosen:**
+  - the clean interface faces (Alexandria, Cairo, Tajawal, Almarai, IBM Plex Sans Arabic, Readex Pro, Noto Kufi Arabic, Beiruti): correct, but on every app already;
+  - the calligraphic ones (Aref Ruqaa, Amiri, Rakkas, Katibeh, Noto Naskh Arabic, Mirza, El Messiri): beautiful, but formal, and round against the square weave;
+  - the playful ones (Lalezar, Lemonada, Baloo Bhaijaan 2, Marhey): cartoonish;
+  - the display faces (Qahiri, Badeen Display, Ruwudu): hard to read in a sentence;
+  - Changa: square, but it looks like a game;
+  - Reem Kufi: its «ج» makes «نجمع» read «نبمع»;
+  - Zain 800 or 900 for the headings: the headings and the text would be one voice.
+- **English headings:** Zain 800, Zain's own Latin, instead of Kufam's Latin, whose curled W made "We pool it together" look amateur. Zain is already the text face, so the site still uses two typefaces.
+- **Text:** Zain 400 and 700, as before.
+- **Weight:** a first visit preloads three font files: 92 KB in Arabic, 63 KB in English. Every font is self-hosted.
+
+## Motion
+
+**V6. Motion with weight, and each motion says something.** (the jury's notes on motion, C3)
+
+- **Anticipation:** the dallah lifts and carries before it tips (620 ms), as a host's hand does.
+- **Weight:** the emptier it is, the further it tips (46° to 84°), with the beak held high enough for the body to clear the cups.
+- **Follow-through:** the coffee's surface in the window stays level while the brass turns, a little late, then settles.
+- **The stream** starts strong, thins and breaks, and a last drop falls.
+- **The cups:** each one's coffee rises with a ripple and settles, and all of them end at the same level.
+- **Settling:** the dallah eases back to its place (620 ms), and the steam rises once and fades (1.5 s).
+- **What each motion says:** the lights come up (we are gathered), the band is woven (the money comes together), the pour (it is shared fairly), the steam (it's done).
+- **The rules stay:** only transform and opacity animate (a test checks it), nothing decorative loops, nothing takes over the scrolling, and outside the four signature moments (the intro, the hero, the pour and «خالصين») nothing takes more than 600 ms.
+
+## The dallah and the pour
+
+**V7. A brass dallah that starts full, shows its coffee and empties with every cup.** (C1–C4)
+
+- **The silhouette:** the long curved beak from the upper body, the waisted body, the stepped neck, the cone lid with its crescent finial, and the handle.
+- **The window:** a stylised cutaway in the belly shows the coffee inside, with a glint on the "glass" and a surface that sways a little as the dallah turns.
+- **The level:** the dallah holds exactly what the cups get. After each cup the level falls by that cup's share of the volume, measured on the belly's real shape (a solid of revolution): slower in the wide middle, faster near the top and the bottom. After the last cup only the dregs are left, 7% of what it held. That is "empty or nearly empty", as the brief says, and how a real dallah ends.
+- **The tilt:** 46° when full, up to 84° when nearly empty, set by what is left.
+- **The timing:** 3.5 s for one or two cups, up to 4.5 s for eight; four cups take 3.8 s. More cups share the time, so it never drags.
+- **The cups:** one per person, each labelled «قطّته» with its amount. Above eight people: eight cups and «+N».
+- **Again, skip, calm:** «صبّ مرة ثانية» fills the dallah and pours again. A tap finishes the pour. With reduced motion the end shows at once.
+- **Weak phones:** the cups fill together while the dallah stays in place and its level falls; no stream, no steam. This flat version is used from the start with 2 GB of memory or less, 2 cores or less, 4 GB and 4 cores or less, or Save-Data on. Otherwise it takes over if the frames fall under 45 a second for a whole second while something moves, for the rest of the visit.
+- **Tested without the page** (pour-core.js, tests/pour.test.js): the level after each cup with three and with eight cups, empty after the last, unequal shares, more than eight people, the tilt, the timing, and that the CSS and the drawing in the page start full and end at the same dregs as pour.js.
+
+## Inside the app
+
+**V8. «خالصين», the one earned moment, is a moment now.** (K1)
+
+- It is a corner of the night majlis, in both themes: the band across the card, an empty finjan on the floor for each member (eight at most, then «+N»), and the word under them, bigger.
+- The first time a group is seen settled, the lamp comes up, the band is woven in from either side, the cups rise, the word and then the sentence roll up into their lines, and the cups give the guest's shake one after the other: about 2 s, once.
+- Later, and with reduced motion, it is simply there. The flat version only brings the strips up.
+
+**V9. The stage: the figures that matter on a piece of the night, the work on paper.** (D1, D3, G1)
+
+- Your balance on the dashboard, a group's top and the transfer you confirm are small stage cards: the night's colours, the lamp's warmth at the start corner, the grain, and a strip of the band woven along the foot.
+- The dashboard: «لك» on teal or «عليك» on coral, as a chip, and the figure big.
+- A group's top: its name, what it has spent in gold, how many expenses, and its people as a row of initials (six, four on a phone) with how many in all. The group reads as a gathering.
+- **Why:** each screen gets one place for the eye to land, made of the same materials as the hero. Forms, lists and tools stay on calm paper, so working stays quick and clear.
+- Not done: the whole app at night (tiring to work in), or every card on the stage (it would stop meaning "this is the figure").
+
+**V10. Cards, figures and the paper's details.** (D2, D3, G3, T1, M1, A1, A2, E1, S1, S2)
+
+- **Group cards:** «لك» or «عليك» over a bigger figure with a lighter currency, and «خالص» beside an empty finjan.
+- **Empty states:** an empty finjan, the coffee not poured yet, instead of the giant «0».
+- **The tools:** each card is on the paper's grain, its icon on a round plate of the teal's quiet ground, and a forward arrow at its foot nudges towards the tool under the pointer. A card reads as a door, not a block of text.
+- **The calculator:** «قطّته» over each cup and the labels a size up; «ابدأ من جديد» is a quiet word at the foot of the form instead of the boldest button under the answer; secondary buttons are drawn with the fields' edge.
+- **Dialogs:** a sheet of the same paper, set down with a little weight (280 ms; it leaves at once), its title in the display face. The amount is the form's big figure, a soft teal halo marks the field in focus, and the transfer being confirmed is a small stage card in the colour of its row.
+- **The expenses' total:** the pot in gold, over a hairline, as at the foot of each step on the home page.
+- **Sign-in:** a corner of the night majlis beside the form (the wordmark under the lamp, the band, the dallah and two cups; on a phone only the band). The demo account is an invitation instead of a row that looked like a field.
+- **The page that isn't there:** the dallah tipped over an empty finjan, a last drop and nothing after it, over «404» and «القطّة فاضية…».
+- **«كيف تشتغل قطّة؟»:** three sheets of paper, each with its own drawing in the hero's objects: what each one paid as a thread of wool (spun out once as it comes into view, 600 ms), four cups at the same level, and the three transfers ending in «خالصين.». The sentences tell the story and the figures live in the drawings; tests/story.test.js checks every figure against the calculator.
+- **A group's tabs on a phone** already fade at the edge that scrolls (G2): kept.
+
+## The brief's pending items
+
+**V11. The default example: «أنت، الثاني، الثالث، الرابع».** (H5)
+
+- As the brief asks. Names (فهد، نواف، سعود or ريم، سارة، نوف) appear only after «شباب» or «بنات»; pressing the same button again goes back to no names.
+- English: "You, B, C, D". "Second, Third, Fourth" reads oddly in "Second for dessert", and "Friend 2" is long under a cup.
+- A field's example still has to be a name, so the fields' hints keep نور، جود، ريان until the visitor picks, then follow the cups' names.
+
+**V12. The wordmark: 48 px on a desktop, 38 px on a phone (34 px under 360 px wide), a link home on every screen, and the intro lands on it.** (I3, N1)
+
+- The «GATTA» lockup is gone from the header, where it was noise beside the Arabic (N1). It stays on the sign-in card, where the brand introduces itself.
+
+**V13. `scroll-padding-top` is the header's real height plus 16 px.** (N3, C6)
+
+- The header is 64 px tall, 76 px from 641 px wide. One variable (`--header-h`) carries it, so a focused or scrolled-to field stops 16 px under the header, whatever its height (WCAG 2.4.11). The calculator's answer column sticks under the same height.
+
+**V14. Round 4.1's seven open points, settled.**
+
+1. *Kufam rather than Reem Kufi:* kept, at 800 now (V5). After 26 typefaces, Kufam is still the best square face whose letters read at a glance.
+2. *«نجمع القطّة سوا» rather than «نجمعها سوا»:* kept. On a first screen with nothing above it, «ها» has nothing to point to.
+3. *The neutral names نور، جود، ريان:* out of the example, as the brief asks (V11). They stay only as the fields' hints, where a name is needed and no gender should be guessed.
+4. *«قطّته» beside «دفع»:* kept, and now also over each cup. It is the generic masculine, as in «له / عليه»; the alternative («دفع 240 · قطّة 95») reads like a receipt.
+5. *The pour once a visit:* kept, for the hero and the calculator. «صبّ مرة ثانية» pours again whenever the visitor wants.
+6. *The warp at 1.36:1:* settled by removing it from the working screens. The audit's jury read the hairlines as a debug grid; the paper's grain gives the surfaces their texture instead.
+7. *The wordmark at 40/34 px:* now 48/38 px, as the brief asks (V12).
+
+## Rules I changed
+
+**V15. Round 4's rules, changed where the craft needed it.**
+
+- **Gold** was only for the dallah, the coffee and money. It is now also on every pot, a sum of money: a group's total, the expenses' total, the foot of each step on the home page. A pot is money, so this reads the same rule more widely.
+- **The Sadu dyes** were only on the band, the warp and the wheel. They are now also on the stage cards' woven trim and on «خالصين»'s band: the same band, cut to size.
+- **One line weight:** kept for drawings. The heavy ink lines over totals became hairlines; a total carries its weight through its size and its gold instead.
+- **Secondary buttons** were drawn in ink. Now they use the fields' edge (3:1 at least) and take the ink under the pointer: fewer black outlines everywhere.
+- **The night stage in the light theme:** new. The stage is a scene, not a theme (V1, V9).
+
+## Found in the self-check, and fixed
+
+- On a 1280 × 800 laptop at 150% scaling, the scene was a strip under the title and the dallah 170 px tall (V2).
+- At 1280 × 800 and 1920 × 950 the first screen ran 8 and 24 px past the fold: the room kept for the paddings and gaps didn't grow with the screen's height, as they do.
+- Once the scene grew, its band rose into the English lede. It stays under the lede now.
+- On a desktop, «كيف تشتغل قطّة؟» was hard to read where the band runs behind it (V2).
+- In the dark theme the members' initials were loose letters on dark paper. Their circles have a hairline now.
+- «قطّة كل واحد» under the second step had plain spaces, so it could break across two lines.
+- The share image (og-image.jpg) was still round 4.1's loom with نور، جود، ريان. It is the new first screen now, rendered by the site itself (concept/brand/og-image.css says how).
+- Copy: «لـ» and a space before a name showed as a stray letter; «ما زبطت» isn't white dialect; the tagline had no full stop; in English "Share" named two different things side by side (COPY_CHANGES.md).
+
+## Not sure: your call
+
+1. **A night first screen in the light theme** (V1). It is the strongest opening, but a light-theme visitor gets a dark hero. A hero that follows the theme would be B's daylight version, which was clearly weaker.
+2. **On short laptops the scene is a little bigger in English than in Arabic** (V2). In Arabic the title ends above the dallah, and the dallah stops before it reaches the title's last word. At 1920 × 950: 545 px in Arabic, 565 px in English.
+3. **«ما ضبطت هالمرة»** for the general error. Many people say «ما زبطت», but it's Hijazi; «ضبطت» is the white dialect.
+4. **"You, B, C, D" in English** (V11).
+5. **"Pays" over the calculator's cups in English**, because "Share" is the button beside them (COPY_CHANGES.md).
+6. **7% of dregs left in the dallah** (V7): "nearly empty" and true to life. At 0% the window would look dry and broken.
+7. **The woven trim brings the Sadu dyes into the app** (V15). It ties the app to the hero; without it the stage cards would be plain dark boxes.
+
 # Decisions, round 4.1: polishing «السدو والقهوة»
 
 Every choice I made on my own while polishing round 4 (30 December 2026): the words, the example's names, the header wordmark, the dallah and its pour, the Sadu grid and the type, each with the reason and what I didn't do. Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new, with its reason. Round 4's decisions follow below, unchanged.
