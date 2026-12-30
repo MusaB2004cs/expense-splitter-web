@@ -1813,9 +1813,11 @@ function animatedAttrs(baseClass, index) {
   return `class="${baseClass} stagger-in" style="animation-delay:${Math.min(index, 4) * 15}ms"`;
 }
 
-/** Nothing here yet: the figure itself, in the thinnest weight ("0", or "404" for a page that isn't there). 404.html
-    shows the same figure, drawn the same way. */
+/** A page that isn't there: its figure, «404», in the display face's thin figures. 404.html shows the same figure,
+    drawn the same way. */
 const emptyFigure = (figure) => `<p class="empty-figure" aria-hidden="true">${figure}</p>`;
+/** Nothing here yet: an empty finjan, the coffee not poured yet. */
+const emptyCup = () => '<span class="empty-cup" aria-hidden="true"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg></span>';
 
 function renderSpinner() {
   return `<div class="center-py"><span class="loader" role="status" aria-label="${escapeHtml(t('loading'))}"></span></div>`;
@@ -1824,7 +1826,7 @@ function renderSpinner() {
 function renderEmptyState(titleKey, descKey, actionHtml = '') {
   return `
     <div class="empty-state">
-      ${emptyFigure('0')}
+      ${emptyCup()}
       <p class="empty-title">${t(titleKey)}</p>
       <p>${t(descKey)}</p>
       ${actionHtml}
@@ -2639,7 +2641,7 @@ function renderBalanceSummary(groups, animate) {
           <dd class="bento-meta">${escapeHtml(cents ? t(metaKey, { groups: countLabel('groupCount', count) }) : t(noneKey))}</dd>
         </div>`;
   return `
-    <section class="dash-summary${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
+    <section class="dash-summary on-stage${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
       <div class="dash-summary-main">
         <div class="dash-summary-head">
           <h2 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h2>
@@ -2650,11 +2652,12 @@ function renderBalanceSummary(groups, animate) {
       </div>
       <dl class="dash-summary-split">${sideTile(owedCents, owedGroups, 'is-pos', 'summaryOwedToYou', 'bentoOwedFrom', 'bentoNoneOwed')}${sideTile(oweCents, oweGroups, 'is-owe', 'summaryYouOwe', 'bentoOweIn', 'bentoNoneOwe')}
       </dl>
+      <span class="dash-summary-trim" aria-hidden="true">${weaveStrip(24, 40)}</span>
     </section>`;
 }
 
-/* A group: its name and its people, your balance at the foot. The link covers all of it, so a group opens in a new
-   tab like any other page. */
+/* A group: its name and its people, your balance at the foot: «لك» or «عليك» over the figure, or the empty finjan and
+   «خالص». The link covers all of it, so a group opens in a new tab like any other page. */
 const groupHref = (id) => '#/group/' + encodeURIComponent(id);
 
 function renderGroupCard(g, index) {
@@ -2665,9 +2668,9 @@ function renderGroupCard(g, index) {
   const id = escapeHtml(g.id);
   let foot;
   if (g.fresh) foot = `<span class="balance-label">${t('groupFresh')}</span>`;
-  else if (tone === 'zero') foot = `<span class="balance-label">${t('stampSettled')}</span>`;
+  else if (tone === 'zero') foot = `<span class="balance-label">${finjanHtml()}${t('stampSettled')}</span>`; // the empty finjan: enough, thank you
   else foot = `<span class="balance-label">${status.label}</span>
-        <span class="balance-amount ${status.cls}">${known ? fmtAmount(g.my_balance) : '—'}</span>`;
+        <span class="balance-amount ${status.cls}">${known ? amountHtml(g.my_balance) : '—'}</span>`;
   return `
     <article ${animatedAttrs('group-card' + (tone ? ' is-' + tone : ''), index)}>
       <div class="group-card-top">
@@ -3105,12 +3108,11 @@ function renderSettledState() {
    drape. Each strip is cut from the 88-unit tile and scaled by its height, so the band's motif keeps its proportions
    at any width; --i is the strip's place, for the weave. */
 const BAND_STRIPS = [[0, 6], [6, 11], [11, 16], [16, 22]];
+const weaveStrip = (y, h, attrs = '') => `<svg viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" focusable="false"${attrs}>`
+  + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-weave)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-ribs)"/></svg>`;
 function bandHtml() {
-  return BAND_STRIPS.map(([a, b], i) => {
-    const y = a * 4, h = (b - a) * 4;
-    return `<svg class="band-row" viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%;--i:${i}" focusable="false">`
-      + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-weave)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-ribs)"/></svg>`;
-  }).join('') + '<i class="band-drape"></i>';
+  return BAND_STRIPS.map(([a, b], i) => weaveStrip(a * 4, (b - a) * 4,
+    ` class="band-row" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%;--i:${i}"`)).join('') + '<i class="band-drape"></i>';
 }
 
 /* «خالصين», earned: the lamp, the band on the wall and an empty finjan on the floor for each member (eight at most,

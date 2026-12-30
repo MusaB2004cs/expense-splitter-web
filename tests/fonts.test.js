@@ -97,7 +97,7 @@ test('the heading face is asked only for the weights it has: 800, and 400 for th
   }
   assert.ok(checked >= 6, checked + ' rules');
   const figures = [...app.matchAll(/emptyFigure\('([^']*)'\)/g), ...notFound.matchAll(/class="empty-figure"[^>]*>([^<]*)</g)].map((m) => m[1]);
-  assert.ok(figures.length >= 3, figures.join(' '));
+  assert.ok(figures.length >= 2, figures.join(' ')); // «404», in app.js and in 404.html (an empty state has a finjan)
   for (const figure of figures) assert.match(figure, /^[0-9]+$/, 'the empty figure is digits only');
 });
 
