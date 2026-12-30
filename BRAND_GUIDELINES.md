@@ -37,7 +37,7 @@ The Latin name is **GATTA** in spaced capitals (`#g-gatta`). It only ever appear
 - **Clear space**: x is a fifth of H, about one dot of the «ق». Keep 2x clear on every side: no text, edge or picture inside it.
 - **Smallest size**: 20 px high on a screen (39 px wide), 40 px for the stacked lockup, and GATTA never under 8 px high. In print, 8 mm high.
 - **Colours**: teal (`--wordmark`: #08806F on light, #4FCBB3 on dark); cream on the app mark's teal tile; plain black or plain white for print, embossing or a one-colour stamp.
-- **In the header** it is a link to the home page («/»), named «قطّة: الصفحة الرئيسية» ("Gatta: home page"), on every screen and on the 404 page. Its target is at least 44 px high; the keyboard's focus ring sits 4 px around it; a pointer over it lightens it to 78%.
+- **In the header** it is a link to the home page («/»), named «قطّة: الصفحة الرئيسية» ("Gatta: home page"), on every screen and on the 404 page. Its target is at least 44 px high; the keyboard's focus ring sits 4 px around it; a pointer over it lightens the drawing to 78%, while the focus ring stays sharp.
 - **Moving**: only in the intro, where it is woven in row by row and then flies to the header, landing on the header's size whatever it is. Nowhere else.
 - **Never**: stretch, slant or rotate it; outline it; add a shadow, glow or gradient; colour it coral, gold or red; set it over a busy photo or over the Sadu; set the Latin name first on an Arabic page; add a cat.
 

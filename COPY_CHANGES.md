@@ -79,6 +79,9 @@ Every Arabic and English string that changed in round 4.1 (30 December 2026), ol
 | `toolsTitle` | قائمة الأدوات | أدوات الطلعة | Outing tools (unchanged) | «قائمة الأدوات» was a literal "list of tools"; this says what they are for (and matches the English). |
 | `drawBtn` | قرّع لنا | سوّ قرعة | Pick for us (unchanged) | «قرّع لنا» is unusual; «سوّ قرعة» is what people say. |
 | `wheelInputPh` | مثلاً: كبسة | مثلًا: كبسة | e.g. Kabsa (unchanged) | Tanween spelled the same way everywhere. |
+| `descBudget` | كم طلع عليك من قطّاتك هالشهر، وحط لك ميزانية تمشي عليها. | شوف كم طلع عليك من قطّاتك هالشهر، وحط لك ميزانية تمشي عليها. | What your outings cost you this month, with an optional budget. (unchanged) | It began with «كم» but asked nothing; «شوف» makes it a sentence. |
+| `noQattatDesc` | أي مصروف ينضاف في قطّاتك ينحسب هنا تلقائياً. | أي مصروف ينضاف في قروباتك ينحسب هنا تلقائيًا. | Every expense added in your groups shows up here automatically. (unchanged) | Expenses are added in groups, as the English says, not "in your qattas"; tanween spelled as everywhere else. |
+| `errAlreadyDecided` | الخيار محسوم. | التصويت محسوم من قبل. | This one is already decided. (unchanged) | «الخيار محسوم» didn't say what was decided: the poll is. |
 
 ## Signing in
 
@@ -116,5 +119,5 @@ Every Arabic and English string that changed in round 4.1 (30 December 2026), ol
 ## Read and left as they were
 
 - **The two emails** (the reset code and "your password changed"): they live in the API (`expense-splitter/resources/views/mail/`), which this round does not touch. Read through: no «حصّة», short, natural Saudi wording («هلا …،», «الرمز صالح 10 دقائق بس.», «إذا مو أنت اللي غيّرتها …»). Nothing to change.
-- **Everything else**: the other 505 Arabic strings were read one by one on the screens they belong to and kept. They already follow the voice: Saudi white dialect, «القروب», «خالص / خالصين», imperatives such as «اكتب»، «جرّب»، «اختار», sentences that end with a full stop, «ر.س» kept.
+- **Everything else**: the other 502 Arabic strings were read one by one on the screens they belong to and kept. They already follow the voice: Saudi white dialect, «القروب», «خالص / خالصين», imperatives such as «اكتب»، «جرّب»، «اختار», sentences that end with a full stop, «ر.س» kept.
 - **Members' rows** keep the generic masculine of «العضو» («له / عليه», «دفع», now «قطّته»), as Arabic interfaces do for a person whose gender the app doesn't know. Only the examples, which the site writes itself, had to stop guessing.

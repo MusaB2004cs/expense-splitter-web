@@ -450,9 +450,10 @@
   .brand svg { display: block; flex-shrink: 0; }
   .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
   .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
-  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; transition: opacity var(--t-ui) ease; }
+  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; }
+  a.brand svg { transition: opacity var(--t-ui) ease; } /* a pointer lightens the drawing, not the link: the focus ring stays sharp */
   a.brand:focus-visible { outline-offset: 4px; }
-  @media (hover: hover) { a.brand:hover { opacity: 0.78; } }
+  @media (hover: hover) { a.brand:hover svg { opacity: 0.78; } }
 
   /* ---- Loading: a short line runs along a track. One transform, no repaint ------------------------------ */
   .loader { position: relative; display: inline-block; width: 96px; height: var(--line); overflow: hidden; border-radius: var(--radius-full); background: var(--border); }
@@ -705,7 +706,7 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=8a70949ccb', 'hero.js?v=4501ad0cf4', // small: the first screen's moment, the loom
-      'app.js?v=d223517daf',
+      'app.js?v=d35125e42f',
       'quick-calc-core.js?v=6902639a15', 'pour.js?v=47d3fcf61c', 'quick-calc.js?v=cb52beea36', // the calculator: its maths, its coffee, its form
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=f51375eac4' // they use app.js (and the last two the wheel)
     ];

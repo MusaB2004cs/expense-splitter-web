@@ -194,7 +194,8 @@
   .brand svg { display: block; flex-shrink: 0; }
   .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
   .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
-  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; transition: opacity var(--t-ui) ease; }
+  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; }
+  a.brand svg { transition: opacity var(--t-ui) ease; } /* a pointer lightens the drawing, not the link: the focus ring stays sharp */
   a.brand:focus-visible { outline-offset: 4px; }
   .lang-toggle:active { transform: scale(0.94); }
 
@@ -211,7 +212,7 @@
     .btn:not(:disabled):hover { transform: translateY(-1px); }
     .btn:not(:disabled):hover::after { opacity: 0.08; }
     .lang-toggle:hover { background: var(--surface-hover); }
-    a.brand:hover { opacity: 0.78; }
+    a.brand:hover svg { opacity: 0.78; }
   }
   @media (max-width: 640px) {
     main.lost { padding-inline: var(--space-4); }
