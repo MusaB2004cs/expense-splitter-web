@@ -173,6 +173,7 @@ On the night wall of the first screen, lit by the lamp (an even warmth over the 
 | 0 to 0.18 s | The night wall, the word under its wool |
 | 0.18 to 1.3 s | The seven rows are woven, 120 ms apart, 400 ms each; each row's thread fades once it has passed |
 | 1.42 to 2.12 s | The word flies to the header and lands on the wordmark exactly (within 0.05 px, at 48 px and at 38 px); the hero's film starts (`gatta:intro-landing`); the wool fades from 1.68 s and taps reach the page from then |
+| 1.94 to 2.64 s | The words rise in under it, 600 ms each: the title once the word has cleared its lines (1.94 s), then the lede, the buttons and the names (2.04 s). They are script animations, so they finish after the intro has gone; a tap on the hero shows them at once, and when the intro is skipped they are simply there as its layer fades |
 
 | Case | What happens |
 |---|---|

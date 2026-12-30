@@ -697,10 +697,8 @@
   .intro-skip { position: absolute; inset-inline-end: var(--pad); bottom: max(24px, env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
   html.intro-on :is(.home-header .app-header-inner, .hero-title, .hero-pitch, .hero-side .examples) { animation: intro-hide 5.5s linear both; }
   @keyframes intro-hide { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  html.intro-on.intro-landing :is(.home-header .app-header-inner, .hero-title, .hero-pitch, .hero-side .examples) { animation: riseIn var(--t-arc) var(--ease-out) both; }
-  html.intro-on.intro-landing .home-header .app-header-inner { animation-name: fadeIn; }
-  html.intro-on.intro-landing .hero-title { animation-delay: 320ms; } /* once the word has flown past it */
-  html.intro-on.intro-landing :is(.hero-pitch, .hero-side .examples) { animation-delay: 440ms; }
+  html.intro-on.intro-landing .home-header .app-header-inner { animation: fadeIn var(--t-arc) var(--ease-out) both; }
+  html.intro-on.intro-landing :is(.hero-title, .hero-pitch, .hero-side .examples) { animation: none; } /* the word's flight raises them (fly(), below), and they finish rising after the intro has gone; skipped, they are simply there as the layer fades */
   html.intro-on .home-header .brand-word { visibility: hidden; } /* the intro's word lands on it, and takes its place as the intro goes */
 
   /* ---- Startup (the script below) ----------------------------------------------------------------------
@@ -810,7 +808,7 @@
     var scripts = [
       'motion.js?v=9418f77c62',
       'app.js?v=5ed178091f',
-      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=c9d8290dec', // the coffee (how much, then the picture), and the first screen's film, which pours it
+      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=4ee9d546d1', // the coffee (how much, then the picture), and the first screen's film, which pours it
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b721674657' // they use app.js (and the last two the wheel)
     ];
@@ -1017,6 +1015,14 @@
       removeEventListener('keydown', onKey, true);
       removeEventListener('pointerdown', onTap, true);
       word.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + (target.width / w.width).toFixed(4) + ')' }], { duration: 700, easing: IO, fill: 'forwards' });
+      /* The page rises in under it: the title once the word has cleared its lines (about 480 ms into the flight on a phone,
+         505 ms on a laptop), then the lede, the buttons and the names. Script animations, so they run to their end after
+         the intro's classes have gone (at 740 ms); a tap on the hero finishes them with its film (hero.js) */
+      var RISE = [{ opacity: 0, transform: 'translateY(0.4em)' }, { opacity: 1, transform: 'none' }];
+      [['.hero-title', 520], ['.hero-pitch', 620], ['.hero-side .examples', 620]].forEach(function (t) {
+        var el = document.querySelector(t[0]);
+        if (el) el.animate(RISE, { id: 'gatta-rise', duration: 600, delay: t[1], easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+      });
       intro.querySelector('.intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: 'linear', fill: 'forwards' });
       intro.querySelector('.intro-skip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards' });
       window.dispatchEvent(new CustomEvent('gatta:intro-landing')); // the hero's film starts under the word (hero.js)

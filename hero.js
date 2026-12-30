@@ -77,6 +77,8 @@
     hero.classList.remove('is-film');
     hero.setAttribute('data-film', 'done');
     if (pour.state !== 'poured') pour.finish();
+    // the words rising in under the intro's word (index.html, fly()) are there at once too
+    if (document.getAnimations) document.getAnimations().forEach((a) => { if (a.id === 'gatta-rise') a.finish(); });
   }
 
   function play() {
