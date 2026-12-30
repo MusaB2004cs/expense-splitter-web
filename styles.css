@@ -460,6 +460,10 @@ html[dir="ltr"] .stage-card { background: radial-gradient(70% 120% at 0% 0%, rgb
 /* There is no page at this address, or no group behind it. 404.html has the same rules */
 .lost { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-6) 0 var(--space-7); text-align: center; }
 .lost .empty-figure { font-size: clamp(5rem, 3rem + 10vw, 9rem); color: var(--text); margin-bottom: var(--space-2); }
+.lost-art { position: relative; width: 280px; height: 190px; direction: ltr; } /* drawn left to right, as every scene */
+.lost-dallah { position: absolute; right: 54px; top: -14px; width: 128px; height: auto; overflow: visible; transform: rotate(-42deg); transform-origin: 93.5% 48.7%; filter: drop-shadow(0 10px 10px rgba(var(--shadow-rgb), 0.3)); }
+.lost-cup { position: absolute; left: 94px; top: 135px; width: 58px; height: auto; overflow: visible; filter: drop-shadow(0 6px 5px rgba(var(--shadow-rgb), 0.22)); }
+.lost-drop { position: absolute; left: 120px; top: 122px; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: linear-gradient(#d6a246, #8a5a17); } /* the last drop, and nothing after it */
 .lost-title { font-family: var(--font-display); font-size: var(--fs-head-md); font-weight: 800; line-height: 1.35; text-wrap: balance; }
 .lost p { max-width: 36ch; color: var(--text-muted); }
 .lost .btn { margin-top: var(--space-4); }

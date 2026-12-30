@@ -1847,11 +1847,15 @@ function renderErrorState(action, err) {
     </div>`;
 }
 
+/* The pot is empty: the dallah tipped over an empty finjan, and nothing but a last drop comes out. 404.html draws the
+   same (tests/not-found.test.js) */
+const LOST_ART = '<div class="lost-art" aria-hidden="true"><svg class="lost-dallah" viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/><use href="#g-dallah-glass"/></svg><i class="lost-drop"></i><svg class="lost-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg></div>';
 /** A page with nothing at its address: 'lost' (the address itself), 'groupGone' or 'groupClosed' (a group you can't open).
     404.html is the same page for addresses the server doesn't know. */
 function renderLost(kind = 'lost') {
   return `
     <div class="lost">
+      ${LOST_ART}
       ${emptyFigure('404')}
       <h1 class="lost-title" tabindex="-1">${t(kind + 'Title')}</h1>
       <p>${t(kind + 'Desc')}</p>
