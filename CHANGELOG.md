@@ -2,6 +2,46 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 5: «المجلس», a night majlis (tag `redesign-v5`)
+
+Started from the tag `redesign-v4.1`, also saved as `backup-before-v5` ([RESTORE.md](RESTORE.md) has the commands to go back). The same soul, staged: «السدو والقهوة» in a night majlis, made of paper, wool, brass and porcelain under one lamp, with a dallah that empties with every cup, and the same craft inside the app. Choices are in [DECISIONS.md](DECISIONS.md) (round 5), the audit they answer in [V5_AUDIT.md](V5_AUDIT.md), every changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v4.1 beside v5 in [concept/final-v5/](concept/final-v5/index.html).
+
+**Added**
+- **The night majlis**, the first screen, in both themes. One lamp burns behind the dallah, the Sadu band runs across the wall, four porcelain finjans sit on the floor, and the room beyond is in shadow. While the stage is under the header, the header and the browser's bar take its colours.
+- **The hero's film.** As the intro's word flies to the header, the lights come up and the camera settles in on the dallah. The band's four strips are woven in from either side. Then the dallah lifts with the whole pot (380) and pours 95 into each cup. It plays once a visit; a tap, scrolling or leaving the tab finishes it.
+- **A brass dallah with a window.** The coffee shows through a cutaway in its belly.
+  - After each cup the level falls by that cup's share of the belly's volume, and the dallah tips further as it empties (46° to 84°). A little coffee stays at the bottom (7%).
+  - `pour-core.js` holds the maths, tested without the page. `tools/art.mjs` draws the dallah and the finjans, and `tools/hero-scene.mjs` the scene.
+- **Materials:** a fine paper grain, wool ribs and a drape on the band, brass highlights, porcelain cups with a gold rim, and soft shadows.
+- **«خالصين» as a moment:** a corner of the majlis with the band, an empty finjan for each member and the word bigger. It plays the first time a group is seen settled, about 2 s, once.
+- **Stage cards in the app:** your balance, a group's top and the transfer you confirm each sit on a small piece of the night, with a woven trim.
+- **The sign-in card** has a corner of the majlis beside the form. **404.html** shows the dallah tipped over an empty finjan.
+
+**Changed**
+- **Headings: Kufam 800 in Arabic, Zain 800 in English.** Kufam's Latin is gone, and Zain 400/700 stays for text. The fonts are 167 KB in all: a first visit loads 92 KB in Arabic, 63 KB in English.
+- **The default example has no names:** «أنت، الثاني، الثالث، الرابع» ("You, B, C, D"). Names come only from «شباب | بنات».
+- **The header's wordmark** is 48 px on a desktop and 38 px on a phone, with no «GATTA» beside it. It is a link home on every screen, and the intro lands on it exactly.
+- **`scroll-padding-top`** is the header's real height plus 16 px (WCAG 2.4.11).
+- **The desktop hero:** the title runs across the top, with the stage under it and the words and buttons under the band. The scene is as big as the screen allows: in a 1280 × 665 window the dallah is 274 px tall.
+- **The intro** weaves on the lit wall instead of flat paper, without the grid. The warp's hairlines are gone from the working screens too.
+- **"How it works":** three sheets of paper, each with a drawing in the hero's objects.
+- **Round 4's rules:**
+  - gold on every pot;
+  - the Sadu dyes on the stage cards' trim and on «خالصين»;
+  - hairlines under totals;
+  - secondary buttons drawn with the fields' edge;
+  - the night stage in both themes.
+- **The share image** is the new first screen.
+
+**Fixed along the way**
+- On a laptop at 150% scaling the scene was a strip, with a dallah 170 px tall. The first screen also ran past the fold at 1280 × 800 and 1920 × 950.
+- On a desktop the band ran behind «كيف تشتغل قطّة؟».
+- Windows drew a cream scrollbar down the edge of the night, and while the intro played its strip showed the paper.
+- In the dark theme the members' initials were loose letters, and «قطّة كل واحد» could break across two lines.
+- «لـ» and a space before a name showed as a stray letter.
+
+Tests: 89 → 104, none removed.
+
 ## Round 4.1: polishing «السدو والقهوة» (tag `redesign-v4.1`)
 
 Started from the tag `redesign-v4`. The same direction, polished: the words, the example's names, the header wordmark, the dallah and its pour, the Sadu grid and the type. Choices are in [DECISIONS.md](DECISIONS.md) (round 4.1), every changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v4 beside v4.1 in [concept/final-v4.1/](concept/final-v4.1/index.html).
