@@ -90,8 +90,8 @@ Zain's Arabic has two weights, so 500 shows as 400 and 600 as 700: write 400 or 
 | «كيف تشتغل قطّة؟», the calculator's and the tools' titles | Kufam 800 | `--fs-head-lg` (28 to 52 px) |
 | Page titles, a group's name, the wheel's winner | Kufam 800 | `--fs-head-md` (26 to 44 px) |
 | Step titles, dialog titles, the sign-in and reset titles | Kufam 800 | `--fs-head-sm` (22 to 30 px), dialogs `--fs-xl` |
-| «خالصين» | Kufam 800 | `--fs-figure` |
-| Big figures (the net, a share, the pot, an amount being typed) | Zain 700 | `--fs-figure`, `--fs-2xl` to `--fs-4xl` |
+| «خالصين» | Kufam 800 | 36 to 56 px |
+| Big figures (the net, a share, a group's total, an amount being typed) | Zain 700 | `--fs-2xl` to `--fs-4xl`, `--fs-figure` (a group's total) |
 | Body | Zain 400 | `--fs-md` |
 | Labels, buttons, amounts in rows | Zain 700 | `--fs-sm` to `--fs-xl` |
 | «404» | Kufam 400 (its figures only) | larger than `--fs-4xl`, on the lost page |
