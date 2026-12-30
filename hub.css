@@ -97,17 +97,20 @@
   .hub-card:hover::after { opacity: 1; }
 }
 
+.hub-card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--grain-dark); pointer-events: none; } /* the paper's grain, as under the steps */
+:root[data-theme="dark"] .hub-card::before { background: var(--grain-light); }
 .hub-card-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 var(--line) var(--accent-soft);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent-soft);
   color: var(--accent-text);
 }
+.hub-card-icon .icon { width: 22px; height: 22px; }
 /* All four tools wear teal: coral and gold mean money in this app, so they don't decorate (BRAND_GUIDELINES.md) */
 
 .hub-card-text { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
@@ -123,6 +126,13 @@
   text-wrap: balance; /* two short lines, not a word alone on the second */
 }
 .hub-card-stat:empty { border-top: 0; }
+.hub-card-foot { display: flex; align-items: flex-end; gap: var(--space-3); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.hub-card-foot .hub-card-stat { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.hub-card-go { flex: none; margin-bottom: 2px; color: var(--accent-text); transition: transform var(--t-ui) var(--ease-out); } /* the way in */
+@media (hover: hover) {
+  html[dir="ltr"] .hub-card:hover .hub-card-go { transform: translateX(3px); }
+  html[dir="rtl"] .hub-card:hover .hub-card-go { transform: scaleX(-1) translateX(3px); }
+}
 
 /* ---------- Signed-in dashboard ----------
    Your groups (with the balance summary), then the tools; the quick calculator (moved here by app.js) sits in a

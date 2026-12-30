@@ -290,7 +290,7 @@
           <span class="hub-card-text">
             <span class="hub-card-title">${t(tool.titleKey)}</span>
             <span class="hub-card-desc">${t(tool.descKey)}</span>
-            <span class="hub-card-stat">${value}</span>
+            <span class="hub-card-foot"><span class="hub-card-stat">${value}</span>${Gatta.icon('forward', 16, 'hub-card-go')}</span>
           </span>
         </a>`;
     }).join('');
