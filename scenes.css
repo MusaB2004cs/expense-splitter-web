@@ -78,8 +78,7 @@
 .sadu-part { display: block; width: 100%; height: auto; }
 .sadu.is-joining .sadu-piece { animation: sadu-join 560ms var(--ease-out) 160ms both; }
 .sadu.is-joining .sadu-cup { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 780ms both; }
-.settled.is-joining :is(.settled-word, .settled-desc) { animation: riseIn var(--t-arc) var(--ease-out) 360ms both; }
-.settled.is-joining .settled-desc { animation-delay: 440ms; }
+/* the words under it are simply there: the band and the cups are the moment (words never fade, DESIGN_SYSTEM.md) */
 @keyframes sadu-join { from { transform: translateX(var(--dx)); } }
 .settled-word { font-family: var(--font-display); font-size: var(--fs-figure); font-weight: 700; line-height: 1.2; color: var(--text); }
 .settled-desc { max-width: 40ch; color: var(--text-muted); text-wrap: balance; } /* two centred lines, never one word alone on the second */
@@ -98,5 +97,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pour-fill, .pour-fill svg { transition: none; }
-  .finjan.is-shaking, .sadu.is-joining :is(.sadu-piece, .sadu-cup), .settled.is-joining :is(.settled-word, .settled-desc) { animation: none; }
+  .finjan.is-shaking, .sadu.is-joining :is(.sadu-piece, .sadu-cup) { animation: none; }
 }

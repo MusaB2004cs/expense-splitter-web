@@ -3048,7 +3048,6 @@ function weave(host, play) {
     + `<svg class="sadu-part" viewBox="0 0 ${w} 30" style="aspect-ratio:${w} / 30" focusable="false"><rect width="${w}" height="30" fill="url(#g-sadu)"/></svg></span>`).join('');
   if (!play || prefersReducedMotion()) return;
   host.classList.add('is-joining');
-  settled.classList.add('is-joining');
   const { motion } = window.Gatta || {};
   if (motion) motion.watch(1400);
 }
