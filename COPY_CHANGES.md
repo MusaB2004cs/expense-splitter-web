@@ -1,3 +1,53 @@
+# Copy changes, round 5
+
+Every Arabic and English string that changed in round 5 (30 December 2026), old → new, with the reason. Round 5 was mostly visual, so the list is short: the words that moved into pictures, the default example without names, and what a native read and a proofread found. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5). "Key" is the string's name in `app.js` (`translations`); index.html carries the same words where it shows them before the script runs.
+
+**What changed, in short**
+
+- **The default example has no names:** «أنت، الثاني، الثالث، الرابع» (English: You, B, C, D). Names appear only when the visitor picks «شباب» (فهد، نواف، سعود) or «بنات» (ريم، سارة، نوف). A field's example still has to be a name, so the fields' hints keep names given to boys and girls alike (نور، جود، ريان) until the visitor picks.
+- **The numbers moved out of the sentences and into the pictures.** Each step of «كيف تشتغل قطّة؟» now has its own drawing: what each one paid on a thread of wool with «القطّة 380 ر.س» at the foot, four finjans filled to the same level with «قطّة كل واحد 95 ر.س», and the three transfers ending in «خالصين.». The sentences tell the story and the rule, and stop repeating digits that the drawings already show.
+- **Each finjan says «قطّته»** with its amount, in the hero and in the calculator. In English the calculator's cups say "Pays", because "Share" is the button beside them.
+- **What a native Saudi read and a proofread changed:** «إلى» before a name instead of «لـ» and a space (it showed as a stray letter), «ما ضبطت» (white dialect) instead of «ما زبطت», a full stop at the end of the tagline, and one curly apostrophe made straight like the rest.
+- **Nothing else changed.** All 563 Arabic and 541 English strings were read again. The 22 strings with no English are Arabic plural forms (two, few, many) that English doesn't have.
+
+## Home page
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| (example names) | نور، جود، ريان | الثاني، الثالث، الرابع | Noor, Jood, Rayan → B, C, D | The brief: the default example uses no names, and names come only from «شباب \| بنات». After «أنت», the order («الثاني» …) says who is who without guessing anyone's gender. In English, "You, B, C, D" fits the narrow cup labels; "Second" or "Friend 2" read worse in "{name} for dessert". |
+| `act1Text` | أنت دفعت المشاوي 240، و{nameA} الحلا 80، و{nameB} العصيرات 60، ومحفظة {nameC} في البيت. كله ينجمع في القطّة: 380 ر.س. | أنت دفعت المشاوي، و{nameA} الحلا، و{nameB} العصيرات، ومحفظة {nameC} في البيت. | You paid 240 for the grills, {nameA} 80 for dessert, {nameB} 60 for juices, and {nameC}'s wallet stayed at home. It all goes in the pot: 380 SAR. → You paid for the grills, {nameA} for dessert, {nameB} for juices, and {nameC}'s wallet stayed at home. | What each one paid is drawn in the step now, each amount on its own thread of wool, with «القطّة 380 ر.س» at the foot. Digits in both places made the step a wall of numbers. |
+| `act2Text` | نقسمها على أربعة: قطّة كل واحد 95 ر.س. يعني أنت لك 145، وعلى {nameA} 15، وعلى {nameB} 35، وعلى {nameC} 95. | نقسم القطّة على أربعة بالتساوي. | Split four ways, that's 95 SAR each. You get 145 back; {nameA} owes 15, {nameB} 35 and {nameC} 95. → We split the pot four ways, evenly. | The step shows four equal finjans with «قطّة كل واحد 95 ر.س» at its foot. The sentence states the rule; the drawing shows the result. |
+| `act3Text` | ثلاث تحويلات بس، كلها لك أنت: من {nameC} 95، ومن {nameB} 35، ومن {nameA} 15. وبعدها؟ خالصين. | اللي دفع أقل من قطّته يحوّل الفرق، وكلها لك أنت. ثلاث تحويلات بس. | Just three transfers. You get 95 from {nameC}, 35 from {nameB} and 15 from {nameA}. And then? All settled. → Whoever paid less than their share sends the difference, all of it to you. Just three transfers. | The three transfers are drawn in the step. The old sentence listed them but never said why they happen; this one gives the rule in one line. |
+| `heroSumText` | أنت دفعت 240 ر.س، و{nameA} 80، و{nameB} 60، و{nameC} ولا ريال. المجموع 380، يعني قطّة كل واحد 95 ر.س. | (removed) | You paid 240 SAR, {nameA} 80, {nameB} 60 and {nameC} nothing. 380 in all, so 95 SAR each. → (removed) | The hero shows the sum instead of telling it: the dallah pours 380 into four finjans, «قطّته 95» under each. The full story is one scroll away in «كيف تشتغل قطّة؟». |
+| `heroSumPaid` | اللي دفعه كل واحد. | (removed) | What each one paid. → (removed) | It labelled the old hero's threads, which are gone. |
+| `heroPot` | (new) | القطّة | (new) → The pot | New: the foot of the first step, «القطّة 380 ر.س». |
+| `howEach` | (new) | قطّة كل واحد | (new) → Each person's share | New: the foot of the second step, «قطّة كل واحد 95 ر.س», with no-break spaces so it never splits. |
+| (share image's alt text) | قطّة: نجمع القطّة سوا، ونقسمها بالعدل. أربعة أسماء وأربعة خيوط تنجمع في شريط واحد، ينقسم على أربعة: قطّة كل واحد 95 ر.س. | قطّة: نجمع القطّة سوا، ونقسمها بالعدل. دلّة نحاس قدّام شريط سدو، صبّت القطّة كلها، 380، في أربعة فناجين بالتساوي: قطّة كل واحد 95 ر.س. | (Arabic only) | The picture a shared link shows is the new first screen, so its description says what is in it now. |
+
+## The calculator
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `qcCupShare` | (new) | قطّته | (new) → Pays | New: the label over each finjan when the calculator pours the result. In English, "Share" was also the name of the button beside the cups, so the cups say what each person does: pays. |
+| `qcTransferSentence` | على {from} تحويل {amount} لـ {to} | على {from} تحويل {amount} إلى {to} | (unchanged) | «لـ» joined to a name by a no-break space shows as a stray letter, «لـ نور». «إلى» reads cleanly before any name. |
+| `qcPrivacyMember` | (unchanged) | (unchanged) | This stays on your device and isn’t added to your groups. → This stays on your device and isn't added to your groups. | The only curly apostrophe in the English; the rest are straight. |
+
+## Fields' examples
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `phName` | {nameA} أحمد | {hintA} أحمد | {nameA} Ahmed → {hintA} Ahmed | The default example's «الثاني» isn't a name, and a name field's example must be one. Field hints keep نور، جود، ريان until the visitor picks «شباب» or «بنات», then follow the same names as the cups. |
+| `phItemWho` | {nameB} | {hintB} | {nameB} → {hintB} | Same. |
+| `phLedgerPerson` | {nameC} | {hintC} | {nameC} → {hintC} | Same. |
+
+## Groups, sign-in and errors
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `settleSentence` | بنسجّل تحويل {amount} من {from} لـ {to}، والأرصدة تتحدّث على طول. | بنسجّل تحويل {amount} من {from} إلى {to}، والأرصدة تتحدّث على طول. | (unchanged) | Same as `qcTransferSentence`: «لـ» and a space before a name showed as a stray letter. |
+| `authTagline` | قسّم المصاريف مع شلّتك بدون إحراج | قسّم المصاريف مع شلّتك بدون إحراج. | Split expenses with friends, effortlessly → Split expenses with friends, minus the awkwardness. | It is a sentence, so it takes a full stop like the hero's line. The English now says what the Arabic says («بدون إحراج»): the awkwardness, not the effort. |
+| `errGeneric` | ما زبطت هالمرة، جرّب مرة ثانية. | ما ضبطت هالمرة، جرّب مرة ثانية. | (unchanged) | «زبطت» is Hijazi and Levantine. «ضبطت» is what the white dialect says. |
+
 # Copy changes, round 4.1
 
 Every Arabic and English string that changed in round 4.1 (30 December 2026), old → new, with the reason. The rules behind them are in [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) (Voice and the glossary); the decisions are in [DECISIONS.md](DECISIONS.md) (round 4.1). "Key" is the string's name in `app.js` (`translations`); index.html and 404.html carry the same words where they show them before the script runs.
