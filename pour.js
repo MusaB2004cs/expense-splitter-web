@@ -121,12 +121,16 @@
       el.row.classList.toggle('has-names', !!(m.names && m.names.some(Boolean)));
       requestAnimationFrame(fit);
     }
-    /* Labels that don't fit under their cups give way to one line (quick-calc.js writes it): measured, not guessed */
+    /* Labels that don't fit under their cups give way: measured, not guessed, and always drawn in full first (a
+       hidden row measures nothing). Names too wide: the shares alone (the names are in the words under the cups).
+       Shares too wide as well: one line under the cups says it (quick-calc.js writes it). */
     function fit() {
       if (!el.row || !el.labels.length) return;
+      host.classList.remove('is-tight', 'is-unnamed');
       const slot = el.row.clientWidth * STEP / shape.width - 4;
-      const widest = Math.max(...el.labels.map((l) => l.scrollWidth));
-      host.classList.toggle('is-tight', widest > slot);
+      const widest = (part) => Math.max(0, ...el.labels.map((l) => { const e = l.querySelector(part); return e ? e.offsetWidth : 0; }));
+      host.classList.toggle('is-unnamed', widest('b') > slot);
+      host.classList.toggle('is-tight', widest('span') > slot);
     }
 
     function clear() {
