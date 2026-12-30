@@ -40,12 +40,12 @@
 .pour-ground { inset-inline: 0; top: 93.458%; height: var(--line); border-radius: 1px; background: var(--border-strong); } /* the ground line: 200 of the 214 units */
 .pour-cup > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 /* the coffee rises in a window that slides down as far as the coffee in it slides up (pour.js): empty, both at the cup's floor */
-.pour-fill { overflow: hidden; transform: translateY(83.696%); transition: transform var(--t-scene) var(--ease-out); }
-.pour-fill svg { display: block; width: 100%; height: 100%; fill: var(--coffee); transform: translateY(-83.696%); transition: transform var(--t-scene) var(--ease-out); }
+.pour-fill { overflow: hidden; transform: translateY(77.955%); transition: transform var(--t-scene) var(--ease-out); }
+.pour-fill svg { display: block; width: 100%; height: 100%; fill: var(--coffee); transform: translateY(-77.955%); transition: transform var(--t-scene) var(--ease-out); }
 .pour-finjan, .pour-dallah svg { fill: none; stroke-width: var(--line); stroke-linecap: round; stroke-linejoin: round; }
 .pour-finjan { stroke: var(--text); }
 .pour-cup.is-pointed .pour-finjan { stroke: var(--accent); }
-.pour-dallah { transform-origin: 55.5% 97.35%; } /* the middle of its base: it stands and turns on it */
+/* .pour-dallah turns about its handle, where the host holds it: pour.js sets the point */
 .pour-dallah svg { display: block; width: 100%; height: 100%; overflow: visible; stroke: var(--gold); }
 .pour-stream { width: var(--line); translate: -50% 0; transform-origin: 50% 0; border-radius: 1px; background: var(--coffee); opacity: 0; }
 .pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
@@ -74,7 +74,7 @@
 .settled { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-7) var(--space-4) var(--space-6); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .sadu { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, calc(var(--teeth, 2) * 22px))); justify-content: center; width: 100%; margin-bottom: var(--space-4); direction: ltr; }
 .sadu-piece { --dx: calc((var(--i) - (var(--n) - 1) / 2) * 10px); display: grid; justify-items: center; gap: 6px; } /* a member's cup on their piece; --dx: how far apart they start */
-.sadu-cup { width: min(30px, 64%); aspect-ratio: 64 / 46; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
+.sadu-cup { width: min(30px, 64%); aspect-ratio: 56 / 44; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
 .sadu-part { display: block; width: 100%; height: auto; }
 .sadu.is-joining .sadu-piece { animation: sadu-join 560ms var(--ease-out) 160ms both; }
 .sadu.is-joining .sadu-cup { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 780ms both; }
@@ -85,7 +85,7 @@
 
 /* ---- The finjan beside a settled member's name: the first time they are square it gives the guest's little
    shake (app.js remembers), then it just stands there ---- */
-.finjan { width: 19px; height: 14px; flex: none; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
+.finjan { width: 18px; height: 14px; flex: none; fill: none; stroke: var(--text); stroke-width: var(--line); stroke-linejoin: round; overflow: visible; transform-origin: 50% 100%; }
 .finjan.is-shaking { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 280ms both; }
 @keyframes finjan-shake {
   0%, 100% { transform: rotate(0deg); }

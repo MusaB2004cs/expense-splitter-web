@@ -110,7 +110,7 @@ Every motif is drawn with the same 2 px line, flat fills and 2 px corners, so th
 | The warp: one hairline at every column edge | G | Under the landing page (the hero, then "how it works", fading out) and the top of a group, fading out under its name | Never inside cards, never on signed-in pages below the header |
 | A shuttle weaving «قطّة» | G | The intro, then the wordmark in the header | |
 | The loom: threads, one band, equal pieces | G | The home page's first screen | |
-| The dallah and the finjans pouring | H | Under the calculator's answer | |
+| The dallah and the finjans pouring: a Gulf dallah (a pear body with a gentle waist, a stepped neck, the beak leaving the upper body as a crescent, a rounded-cone lid with a bead, a bud and a crescent, the handle from under the rim to the belly; the body and the beak are one outline) and small handleless finjans with a turned-out lip on a low foot | H | Under the calculator's answer | |
 | The Sadu band, woven | G | «خالصين», when a group is settled; its dyes also make the wheel's rim | |
 | The finjan, alone and still | H | Beside a member who is square (it shakes once: «بس، كفاية») | |
 | A thread a balance | G | A group's balances and the calculator's who-paid-what | |
@@ -132,7 +132,7 @@ Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dr
 |---|---|---|---|
 | The weave | First visit of the session | ≈ 2.2 s | Once a session |
 | The loom | Home, first screen | ≈ 3.3 s | Once a visit, while on screen |
-| The pour | Under the calculator's answer | ≈ 3.5 s (four cups) | When an answer appears and typing has paused, and with «صبّ مرة ثانية» |
+| The pour | Under the calculator's answer | ≈ 3.7 s (four cups) | The first answer of a visit, once typing has paused; and «صبّ مرة ثانية» |
 
 **The quiet ones:** «خالصين» (the band's pieces close up in 560 ms, then the empty finjans shake together, 560 ms: about 1.3 s in all, once a group, `gatta_stamped`), a settled member's finjan shaking once (560 ms, once for each member while they stay square, `gatta_shook`), lists coming in (200 ms), a dialog rising (200 ms over a 120 ms dimming). The wheel's spin (3.8 s) is the tool itself, started by a press, and is shown at once with reduced motion.
 
@@ -184,7 +184,7 @@ The form is a paper card. The answer is the pour, then the words under it: the w
 
 - **Equal split:** «كل واحد يدفع 95.00 ر.س» in teal, the bill under it. With a tip, the bill, the tip and the total as rows, then what each share holds. Rounding says what it collects and the difference.
 - **Who paid what:** one row a person with their balance and a thread as long as it, teal if they get money back, coral if they owe; the names that are square under it with a still finjan; then who pays whom in short lines.
-- **The pour:** a dallah, one gold line, pours one finjan a person, the first on the right as coffee is served, and moves from cup to cup; every cup ends at the same level when the split is equal, with its share under it (and the person's name, in the second mode). With different shares («حصص مختلفة») each cup holds its own share, the largest at two thirds. It waits until typing has paused for 650 ms and the cups are on screen, takes about 3.5 s, and a tap on it finishes it at once. «صبّ مرة ثانية» pours again. Later answers refill the cups in place. Eight cups at most; more people are «+N». Labels are measured: names too wide for their cups give way first and the shares stay; shares too wide as well (eight cups on a phone) are left to the words. A finjan is never filled to the brim: two thirds is a full one. The scene is a picture (`aria-hidden`); the words say everything.
+- **The pour:** a Gulf dallah in one gold line, held by its handle, serves one finjan a person, the first on the right as coffee is served. Over each cup it turns about the handle until the beak points down; a thin stream falls behind the rim, the coffee rises to that person's share and settles, and the stream thins and stops as the dallah straightens. It is carried a little higher to the next guest, and at the end it is carried back above its place and set down. Every cup ends at the same level when the split is equal, with its share under it (and the person's name, in the second mode). With «مو بالتساوي» each cup holds its own share, the largest at two thirds. It plays by itself once a visit (`gattaPoured` in `sessionStorage`), for the first answer, when typing has paused for 650 ms and the cups are on screen: about 3.7 s, and a tap on it finishes it at once. Later answers change the cups in place: the coffee glides to its new level and the shares that changed roll in, 400 ms at most. «صبّ مرة ثانية» pours again. Eight cups at most; more people are «+N». Labels are measured: names too wide for their cups give way first and the shares stay; shares too wide as well (eight cups on a phone) are left to the words. A finjan is never filled to the brim: two thirds is a full one. The scene is a picture (`aria-hidden`); the words say everything.
 - On phones the answer comes under the form. From 900 px it stands beside the form, the pour at its top, and stays in view.
 
 ## Inside the app

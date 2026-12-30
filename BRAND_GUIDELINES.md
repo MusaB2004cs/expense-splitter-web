@@ -138,7 +138,7 @@ Each Saudi detail has one home, and all are drawn with the same 2 px line, round
 | **The warp**: one faint hairline at every column edge | The loom the page is built on | Under the landing page and the top of a group, fading out |
 | **«قطّة» woven in** | Everyone's threads make the name | The intro |
 | **The loom**: threads, one band, equal pieces | What each paid, the pot, the fair shares | The home page's first screen |
-| **The dallah and the finjans** | Sharing it fairly: every cup the same | The calculator's answer |
+| **The dallah and the finjans** | Sharing it fairly: every cup the same. A Gulf dallah as it really is: the long crescent beak from the upper body, the waisted body, the stepped neck, the tall lid with its crescent finial, the handle; small handleless finjans | The calculator's answer |
 | **The Sadu band** | Everyone's threads in one weave, whole again | «خالصين», when a group is settled; the wheel's rim |
 | **The finjan's shake** | «بس، كفاية»: enough, nothing more to pay | Beside a member who is square, once; the empty cups on «خالصين» |
 | **A thread a balance** | How much, and which way | A group's balances, the calculator's who-paid-what |
@@ -160,7 +160,7 @@ Each Saudi detail has one home, and all are drawn with the same 2 px line, round
 
 Motion shows money being gathered and shared. It never decorates.
 
-- **Three signature moments, and only three**: the weave of the intro (≈ 2.2 s, once a session), the loom on the home page (≈ 3.3 s, once a visit) and the pour in the calculator (≈ 3.5 s, when an answer appears; «صبّ مرة ثانية» pours again, a tap finishes it).
+- **Three signature moments, and only three**: the weave of the intro (≈ 2.2 s, once a session), the loom on the home page (≈ 3.3 s, once a visit) and the pour in the calculator (≈ 3.7 s, for the first answer of a visit; later answers glide in place within 400 ms; «صبّ مرة ثانية» pours again, a tap finishes it).
 - **Everything else is quick and quiet**, 600 ms at most for each part: «خالصين» closing up and its cups shaking (about 1.3 s in all, once a group), a finjan's shake, lists and dialogs. The wheel's spin is the one exception, because the spin is the tool.
 - Only position, size and opacity move, so a phone never lays the page out again in the middle of a movement.
 - "Reduce motion" gets a calm version that is complete: every final state, without anything travelling. Weak phones get a flat version of the same moments: the loom crossfades, the cups fill together.
