@@ -33,8 +33,11 @@ Started from the tag `redesign-v3` (L). G «السدو الحديث» is the ide
 - The pour on wide screens sat in the middle of its column, away from the words it illustrates.
 - The warp ran on into the calculator; it now fades out under "how it works".
 - The pour's stream was four animations on one element, which Chrome can't run on the compositor; it is one animation over the whole pour now.
-- A first visit downloaded the other language's fonts before the page showed: the calculator's for a name typed in the other language (now when it is first touched, or 4 s after the intro, once the loom is done), and the language switch's one word (now two small cuts of Zain's bold, drawn the same to the pixel). The phone's first visit scores 96 instead of 95.
+- A first visit downloaded the other language's fonts before the page showed: the calculator's for a name typed in the other language (now when it is first touched, or 4 s after the intro, once the loom is done), and the language switch's one word (now two small cuts of Zain's bold, drawn the same to the pixel). The phone's first visit scores 96 (the middle of five runs) instead of 95.
 - A pale winner on the wheel (sky, cream, blush) hardly stood out from the slices that step back; the drawn slice is now outlined in the one ink line.
+- The calculator's answer set its currency as large and as teal as the number; it now steps back as on every other figure.
+- The cups' labels stayed hidden after eight cups or more until the page was reloaded; and names too wide for their cups (English names in «مين دفع كم» on a phone) took the shares with them. Now the names give way and the shares stay.
+- «لـ» could end a line alone in the settle sentence; it is tied to the name after it.
 
 ## Round 3: direction L «الخلاصة» (tag `redesign-v3`)
 
