@@ -638,7 +638,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
 .balance-row-value { font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
 
-/* The expenses, totalled at the foot under a line of the one weight */
+/* The expenses, totalled at the foot over a hairline: the pot, in gold, like the foot of each step on the home page */
 .expense-list .list-row { padding-block: var(--space-3); }
 .expense-list .avatar-circle { width: 36px; height: 36px; }
 .money-total {
@@ -648,11 +648,12 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
   gap: var(--space-3);
   margin: 0 var(--space-5);
   padding: var(--space-3) 0 var(--space-4);
-  border-top: var(--line) solid var(--text);
+  box-shadow: inset 0 1px 0 var(--border-strong);
   font-weight: 700;
   color: var(--text);
 }
-.money-total-amount { font-size: var(--fs-xl); font-weight: 700; white-space: nowrap; }
+.money-total-amount { font-size: var(--fs-2xl); font-weight: 700; line-height: 1.1; color: var(--gold-text); white-space: nowrap; }
+.money-total-amount .amt-cur { font-size: var(--fs-md); font-weight: 400; color: var(--text-muted); opacity: 1; }
 
 /* ==========================================================================
    Balances: a calm row each, «لهم» first, then «عليهم». The name and the figure, and under them the balance as a

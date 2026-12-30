@@ -2961,10 +2961,10 @@ function renderExpensesTab(g) {
         <span class="expense-row-amount">${fmtAmount(e.amount)}</span>
       </div>`;
   }).join('');
-  // The expenses, totalled at the foot under a line of the one weight
+  // The expenses, totalled at the foot over a hairline: the pot, in gold (as at the foot of each step on the home page)
   return header + `
     <div class="panel-card expense-list">${rows}
-      <div class="money-total"><span>${t('receiptTotal')}</span><span class="money-total-amount">${fmtAmount(totalCents / 100)}</span></div>
+      <div class="money-total"><span>${t('receiptTotal')}</span><span class="money-total-amount">${amountHtml(totalCents / 100)}</span></div>
     </div>`;
 }
 
