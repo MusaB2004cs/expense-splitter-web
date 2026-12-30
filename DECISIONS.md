@@ -12,7 +12,12 @@ Branch `creative-redesign`, started from `redesign-v4.1` (`b8ed462`). That commi
 4. **Inside the app, the figures that matter sit on a small piece of the same night** (V9): your balance on the dashboard, a group's top, the transfer you confirm, and «خالصين». Everything you work on (forms, lists, tools) stays on paper.
 5. **The default example has no names: «أنت، الثاني، الثالث، الرابع»** (V11), "You, B, C, D" in English. Names come only from «شباب | بنات».
 6. **Some of round 4's rules changed** (V15). Gold is now on every pot, the Sadu dyes are on the stage cards' woven trim, and the hairline warp is gone from the working screens.
-7. **Tests: 89 before, 101 now**, none removed. The 12 new ones check the dallah's level after each cup, that it is empty after the last, the tilt, the timing, that the scene drawn into the page is pour.js's own, and that the stage wears the night theme's colours.
+7. **Tests: 89 before, 104 now**, none removed. The 15 new ones check:
+   - the dallah: its level after each cup, that it is empty after the last, the tilt and the timing;
+   - that the scene drawn into the page is pour.js's own;
+   - that the stage wears the night theme's colours, and its scrollbar too;
+   - that the intro's wool is the colour of its wall;
+   - that the words beside the hero's scene use the scene's own proportions.
 
 ## The hero
 
@@ -185,6 +190,35 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 - «قطّة كل واحد» under the second step had plain spaces, so it could break across two lines.
 - The share image (og-image.jpg) was still round 4.1's loom with نور، جود، ريان. It is the new first screen now, rendered by the site itself (concept/brand/og-image.css says how).
 - Copy: «لـ» and a space before a name showed as a stray letter; «ما زبطت» isn't white dialect; the tagline had no full stop; in English "Share" named two different things side by side (COPY_CHANGES.md).
+
+## The wow test
+
+I filmed the first 10 s of a first visit on a phone (390 × 844) and in your laptop's window (1280 × 665, with Windows' scrollbars), frame by frame. Then I judged every half second against V5_AUDIT.md and against one question: would a visitor say "wow" within 5 s? There were three rounds.
+
+**Round 1**
+
+- **Phone: an opening.** The lights come up, the band is woven in and the dallah pours, all within 5 s. But the intro's wall was one flat dark colour, so the first second still looked like round 4.1 in the dark.
+- **Laptop: not yet.**
+  - The scene was 298 px tall and the dallah 255 px, under a title that left the top of the screen empty beside it.
+  - The buttons sat on the band.
+  - The band was as bright at the screen's edges as behind the dallah, so nothing led the eye.
+  - Windows drew a cream scrollbar down the edge of the night.
+- **Fixed:**
+  - **The desktop layout** (V2): the title across the top, the stage under it, the words and the buttons under the band. At 1280 × 665 the scene is 320 px tall and the dallah 274 px.
+  - **One lamp, one pool of light:** the wall and the band fall into shadow towards the screen's edges and the words. The band's far ends went from 122 to 59 in brightness, and the lamp's centre from 78 to 94.
+  - **The stage's scrollbar** is the night's: its track the wall's colour, its thumb a control's edge (3:1). Below the hero it is the paper's.
+  - **The intro's wall** is lit by the same lamp, grain and all, from the first frame. The wool that covers the word is the lit wall's own colour (a test keeps the two equal).
+
+**Round 2**
+
+- **Laptop: composed.** The lamp's pool takes the eye straight to the dallah, and the words read on the dark beside the cups.
+- **Phone:** the pour is believable. The gaps between the title, the scene and the lede are a little loose, but each part has room.
+- **Still wrong:**
+  - While the intro holds the page there is no scrollbar, and its strip showed the paper: a cream line beside the wall.
+  - The stage stood still while the lights came up: a still life with moving parts.
+- **Fixed:**
+  - The strip is the colour of the wall's edge while the intro plays.
+  - **The camera settles in.** As the lights come up, the stage comes 4% closer, slowing to rest over 2.6 s as the pour begins. The words stay where they are, and weak phones skip it. It costs nothing measurable: the hero stays at 60 frames a second on the laptop and on a phone slowed 4 and 6 times.
 
 ## Not sure: your call
 

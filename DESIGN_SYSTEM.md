@@ -15,7 +15,7 @@ Three rules hold the whole system together:
 | `index.html`, first `<style>` | **All tokens**, the nine font faces, the header, buttons, and the whole first screen: the hero «المجلس», the art (the dallah, the finjans), the pour's styles and the intro |
 | `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">`: the wordmark, the brass dallah and porcelain finjans, the Sadu weave (`#g-weave`, ribbed like wool by `#g-ribs`), the icons |
 | `index.html`, scripts | Before the first paint: theme, language, whether the intro plays, and the stage's colours for the header (`html.home-stage`). Just after `<body>`: the intro. Just after the hero: the start of its film |
-| `hero.js` | The hero's film (the lights, the band woven in, then the pour) and the threads of «كيف تشتغل قطّة؟» |
+| `hero.js` | The hero's film (the lights and the camera, the band woven in, then the pour) and the threads of «كيف تشتغل قطّة؟» |
 | `pour-core.js` | The pour's arithmetic, without the page: the dallah's level after each cup, its tilt, the timing (`tests/pour.test.js`) |
 | `pour.js` | The pour (`Gatta.pour`): the hero's and the calculator's |
 | `tools/art.mjs` | Paints the dallah and the finjans from numbers into `index.html`: `node tools/art.mjs --write` |
@@ -142,7 +142,7 @@ Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dr
 | Moment | Where | Length | Plays |
 |---|---|---|---|
 | The weave | First visit of the session | ≈ 2.2 s | Once a session |
-| The hero's film | Home, first screen, from the moment the intro's word flies to the header: the lights come up (0.85 s), the band's four strips are woven in from either side (to 2 s), the dallah lifts and pours | ≈ 5.2 s with four cups | Once a visit; a tap, scrolling it away or leaving the tab finishes it |
+| The hero's film | Home, first screen, from the moment the intro's word flies to the header: the lights come up (0.85 s) while the camera settles in on the dallah (the stage 4% closer, slowing to rest over 2.6 s; the words stay put; not in the flat version), the band's four strips are woven in from either side (to 2 s), the dallah lifts and pours | ≈ 5.2 s with four cups | Once a visit; a tap, scrolling it away or leaving the tab finishes it |
 | The pour | The hero, and under the calculator's answer | 3.5 s for one or two cups, up to 4.5 s for eight (3.8 s for four) | The calculator: the first answer of a visit, once typing has paused; «صبّ مرة ثانية» pours again |
 | «خالصين» | A group, the first time it is seen settled | ≈ 2 s | Once a group (`gatta_stamped`) |
 
