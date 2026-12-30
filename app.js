@@ -2641,7 +2641,7 @@ function renderBalanceSummary(groups, animate) {
           <dd class="bento-meta">${escapeHtml(cents ? t(metaKey, { groups: countLabel('groupCount', count) }) : t(noneKey))}</dd>
         </div>`;
   return `
-    <section class="dash-summary on-stage${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
+    <section class="dash-summary stage-card on-stage${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
       <div class="dash-summary-main">
         <div class="dash-summary-head">
           <h2 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h2>
@@ -2652,7 +2652,7 @@ function renderBalanceSummary(groups, animate) {
       </div>
       <dl class="dash-summary-split">${sideTile(owedCents, owedGroups, 'is-pos', 'summaryOwedToYou', 'bentoOwedFrom', 'bentoNoneOwed')}${sideTile(oweCents, oweGroups, 'is-owe', 'summaryYouOwe', 'bentoOweIn', 'bentoNoneOwe')}
       </dl>
-      <span class="dash-summary-trim" aria-hidden="true">${weaveStrip(24, 40)}</span>
+      ${stageTrim()}
     </section>`;
 }
 
@@ -2762,17 +2762,19 @@ async function loadGroup(groupId, { silent = false } = {}) {
   }
 }
 
-/** The top of a group's page, on the faint warp: its name, and what it has spent, the pot, in gold. Without
-    `expenses` (the dashboard's copy, while the group loads) the sums are still to come. */
+/** The top of a group's page, a stage card (the night majlis): its name, what it has spent, the pot, in gold, and its
+    people, sitting together as a row of initials. Without `expenses` (the dashboard's copy, while the group loads) the
+    sums and the faces are still to come. */
 function renderGroupHeader(g) {
-  const isCreator = sameId(g.created_by, state.currentUser.id);
+  const me = state.currentUser.id;
+  const isCreator = sameId(g.created_by, me);
   const desc = localizedField(g.description);
   const wait = '<span class="stat-wait" aria-hidden="true"></span>';
   const total = g.expenses && g.expenses.reduce((sum, e) => sum + toCents(e.amount), 0) / 100; // summed in halalas: no float drift
   const people = g.expenses ? g.members.length : g.member_count;
+  const crowd = g.expenses ? `<span class="crowd" aria-hidden="true">${g.members.slice(0, 6).map((m) => renderAvatar(localizedName(m), sameId(m.id, me))).join('')}</span>` : ''; // the count beside them says how many in all
   return `
-    <div class="group-detail-header">
-      <div class="warp" aria-hidden="true"></div>
+    <div class="group-detail-header stage-card on-stage">
       <div class="group-detail-info">
         <h1 class="group-detail-title" tabindex="-1">${bdi(localizedField(g.name))}</h1>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
@@ -2784,8 +2786,9 @@ function renderGroupHeader(g) {
       <dl class="group-stats">
         <div class="group-stat group-stat-total"><dt>${t('totalSpent')}</dt><dd>${g.expenses ? amountHtml(total) : wait}</dd></div>
         <div class="group-stat"><dt>${t('expensesCount')}</dt><dd>${g.expenses ? g.expenses.length : wait}</dd></div>
-        <div class="group-stat"><dt>${t('tabMembers')}</dt><dd>${people}</dd></div>
+        <div class="group-stat group-stat-people"><dt>${t('tabMembers')}</dt><dd>${crowd}<span>${people}</span></dd></div>
       </dl>
+      ${stageTrim()}
     </div>`;
 }
 
@@ -3110,6 +3113,9 @@ function renderSettledState() {
 const BAND_STRIPS = [[0, 6], [6, 11], [11, 16], [16, 22]];
 const weaveStrip = (y, h, attrs = '') => `<svg viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" focusable="false"${attrs}>`
   + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-weave)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-ribs)"/></svg>`;
+/** A strip of the band woven along the foot of a stage card (the dashboard's balance, a group's top): its red middle,
+    between the two gold threads */
+const stageTrim = () => `<span class="stage-trim" aria-hidden="true">${weaveStrip(24, 40)}</span>`;
 function bandHtml() {
   return BAND_STRIPS.map(([a, b], i) => weaveStrip(a * 4, (b - a) * 4,
     ` class="band-row" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%;--i:${i}"`)).join('') + '<i class="band-drape"></i>';

@@ -308,29 +308,33 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-3); }
 
-/* Your balance across every group: the net, then what you're owed and what you owe. It is the one piece of the night
-   majlis on the dashboard (.on-stage, the night theme's colours in both themes): the lamp's warmth at the corner, the
-   grain, and a strip of the Sadu band woven along its foot */
-.dash-summary {
+/* A stage card: a piece of the night majlis inside the app, where the money is summed up (your balance, a group's
+   top). With .on-stage it wears the night theme's colours in both themes; the lamp's warmth at its start corner, the
+   grain, and a strip of the Sadu band woven along its foot (stageTrim() in app.js). Everything else is paper */
+.stage-card {
+  --trim-h: 18px;
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--trim-h);
   overflow: hidden;
-  --trim-h: 18px;
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: radial-gradient(70% 120% at 100% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg);
   box-shadow: 0 22px 44px -30px rgba(20, 14, 6, 0.6);
+}
+html[dir="ltr"] .stage-card { background: radial-gradient(70% 120% at 0% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg); } /* the lamp is at the start corner */
+.stage-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-light); }
+.stage-trim { position: absolute; left: 0; right: 0; bottom: 0; height: var(--trim-h); overflow: hidden; box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
+.stage-trim svg { display: block; width: 100%; height: 100%; }
+
+/* Your balance across every group: the net, then what you're owed and what you owe */
+.dash-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--trim-h);
   animation: fadeInUp var(--t-ui) var(--ease-out) backwards;
 }
-.dash-summary::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-light); }
-[dir="ltr"] .dash-summary { background: radial-gradient(70% 120% at 0% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg); } /* the lamp is at the start corner */
-.dash-summary-trim { position: absolute; left: 0; right: 0; bottom: 0; height: var(--trim-h); overflow: hidden; box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
-.dash-summary-trim svg { display: block; width: 100%; height: 100%; }
 .dash-summary.no-entrance { animation: none; } /* re-rendered from cache or for a language switch */
 .dash-summary-main { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; padding: var(--space-5) var(--space-5); }
 .dash-summary-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
@@ -474,22 +478,18 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 .center-py { display: flex; justify-content: center; padding: var(--space-7) 0; }
 
 /* ==========================================================================
-   A group: its top is on the warp (its name, then what it has spent on a line of the one weight); the warp fades
-   out before the tabs, and everything under them is plain paper
+   A group: its top is a stage card (its name, then what it has spent and its people); everything under the tabs is
+   plain paper
    ========================================================================== */
 
 .group-detail-header {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
-  padding: var(--space-2) 0 var(--space-5);
+  padding: var(--space-5) var(--space-6) calc(var(--space-5) + var(--trim-h));
 }
-/* the warp, from the top of the page down to the figures, almost gone by then. Texture only */
-.group-detail-header > .warp { inset: calc((var(--main-top) + var(--control-h-sm) + var(--space-2)) * -1) 0 0; padding: 0; -webkit-mask-image: linear-gradient(#000 30%, transparent 92%); mask-image: linear-gradient(#000 30%, transparent 92%); }
 .group-detail-info { min-width: 0; }
 .group-detail-title { font-family: var(--font-display); font-size: var(--fs-head-md); font-weight: 800; line-height: 1.35; margin-bottom: 4px; overflow-wrap: anywhere; }
 .group-detail-desc { color: var(--text-muted); font-size: var(--fs-md); overflow-wrap: anywhere; }
@@ -497,12 +497,17 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 .group-detail-meta:empty { display: none; }
 
 /* What it has spent, the pot, in gold; how many expenses and people beside it */
-.group-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-7); margin: var(--space-2) 0 0; padding-top: var(--space-4); box-shadow: inset 0 var(--line) 0 var(--text); }
+.group-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-7); margin: var(--space-2) 0 0; padding-top: var(--space-4); box-shadow: inset 0 1px 0 var(--border-strong); }
 .group-stats .group-stat { min-width: 0; }
 .group-stats .group-stat dt { font-size: var(--fs-sm); color: var(--text-muted); }
 .group-stats .group-stat dd { margin-top: 2px; font-size: var(--fs-2xl); font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
 .group-stats .group-stat-total dd { font-size: var(--fs-figure); line-height: 1.1; color: var(--gold-text); }
 .group-stats .group-stat-total .amt-cur { font-size: max(0.4em, 0.875rem); font-weight: 400; color: var(--text-muted); opacity: 1; }
+/* Its people, side by side: up to six initials (four on a phone), overlapping a little, then how many in all */
+.group-stat-people dd { display: flex; align-items: center; gap: var(--space-3); }
+.crowd { display: flex; padding-inline-start: 6px; }
+.crowd .avatar-circle { width: 34px; height: 34px; margin-inline-start: -6px; font-size: var(--fs-xs); box-shadow: 0 0 0 2px var(--bg); }
+@media (max-width: 640px) { .crowd .avatar-circle { width: 30px; height: 30px; } .crowd .avatar-circle:nth-child(n+5) { display: none; } }
 /* A sum that is on its way */
 .stat-wait { display: inline-block; width: 3.2em; height: 0.62em; border-radius: var(--radius-full); background: currentColor; opacity: 0.22; }
 
@@ -832,7 +837,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   .group-card-balance { min-height: 0; } /* one card a row: nothing to line up with */
 
   .group-guide { padding: var(--space-4); margin-bottom: var(--space-5); }
-  .group-detail-header { padding-bottom: var(--space-4); }
+  .group-detail-header { padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--trim-h)); }
   .btn-refresh { width: var(--control-h-sm); padding: 0; }
   .btn-refresh .btn-label { display: none; }
   .group-stats { column-gap: var(--space-5); }
