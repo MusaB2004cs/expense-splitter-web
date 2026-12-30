@@ -105,7 +105,7 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 - **The level:** the dallah holds exactly what the cups get. After each cup the level falls by that cup's share of the volume, measured on the belly's real shape (a solid of revolution): slower in the wide middle, faster near the top and the bottom. After the last cup only the dregs are left, 7% of what it held. That is "empty or nearly empty", as the brief says, and how a real dallah ends.
 - **The tilt:** 46° when full, up to 84° when nearly empty, set by what is left.
 - **The timing:** 3.5 s for one or two cups, up to 4.5 s for eight; four cups take 3.8 s. More cups share the time, so it never drags.
-- **The cups:** one per person, each labelled «قطّته» with its amount. Above eight people: eight cups and «+N».
+- **The cups:** one per person. In the calculator each is labelled «قطّته» with its amount. In the hero each has its person's name and 95, and the dallah is labelled «القطّة 380»: the example's names are what «شباب | بنات» changes, and beside «أنت» the word would have to be «قطّتك». Above eight people: eight cups and «+N».
 - **Again, skip, calm:** «صبّ مرة ثانية» fills the dallah and pours again. A tap finishes the pour. With reduced motion the end shows at once.
 - **Weak phones:** the cups fill together while the dallah stays in place and its level falls; no stream, no steam. This flat version is used from the start with 2 GB of memory or less, 2 cores or less, 4 GB and 4 cores or less, or Save-Data on. Otherwise it takes over if the frames fall under 45 a second for a whole second while something moves, for the rest of the visit.
 - **Tested without the page** (pour-core.js, tests/pour.test.js): the level after each cup with three and with eight cups, empty after the last, unequal shares, more than eight people, the tilt, the timing, and that the CSS and the drawing in the page start full and end at the same dregs as pour.js.
@@ -195,6 +195,7 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 5. **"Pays" over the calculator's cups in English**, because "Share" is the button beside them (COPY_CHANGES.md).
 6. **7% of dregs left in the dallah** (V7): "nearly empty" and true to life. At 0% the window would look dry and broken.
 7. **The woven trim brings the Sadu dyes into the app** (V15). It ties the app to the hero; without it the stage cards would be plain dark boxes.
+8. **«قطّته» over the calculator's cups, names over the hero's** (V7). The brief asks for «قطّته» on each cup. In the hero the cups belong to named people, starting with «أنت», where «قطّته» would be wrong («قطّتك») and would push out the names the visitor can change.
 
 # Decisions, round 4.1: polishing «السدو والقهوة»
 
