@@ -3013,7 +3013,7 @@ async function loadAsyncTab(tab) {
 /* The finjan beside a settled member's name gives its little shake once (enough, thank you): the first time they are
    seen square in this group. Remembered here; owing again forgets it, so being square again shakes it again. */
 function finjanHtml(memberId, shake) {
-  return `<svg class="finjan${shake ? ' is-shaking' : ''}" aria-hidden="true" focusable="false"><use href="#g-finjan"/></svg>`;
+  return `<svg class="finjan${shake ? ' is-shaking' : ''}" viewBox="0 0 64 54" aria-hidden="true" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg>`;
 }
 function shookOnce(balances) {
   let seen = null;
@@ -3105,7 +3105,7 @@ function weave(host, play) {
   host.style.setProperty('--n', n);
   host.style.setProperty('--teeth', teeth);
   host.innerHTML = Array.from({ length: n }, (_, i) => `<span class="sadu-piece" style="--i:${i}">`
-    + '<svg class="sadu-cup" focusable="false"><use href="#g-finjan"/></svg>'
+    + '<svg class="sadu-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg>'
     + `<svg class="sadu-part" viewBox="0 0 ${w} 30" style="aspect-ratio:${w} / 30" focusable="false"><rect width="${w}" height="30" fill="url(#g-sadu)"/></svg></span>`).join('');
   if (!play || prefersReducedMotion()) return;
   host.classList.add('is-joining');

@@ -551,7 +551,7 @@
         </section>` : '';
     const square = r.people.filter((p) => !p.balanceHalalas);
     const squareHtml = square.length
-      ? `<section class="tally-group is-zero"><h3 class="tally-head">${esc(tr('sheetSquare'))}</h3><ul class="tally-list">${square.map((p) => `<li><svg class="finjan" aria-hidden="true" focusable="false"><use href="#g-finjan"/></svg><bdi>${esc(p.name)}</bdi></li>`).join('')}</ul></section>`
+      ? `<section class="tally-group is-zero"><h3 class="tally-head">${esc(tr('sheetSquare'))}</h3><ul class="tally-list">${square.map((p) => `<li><svg class="finjan" viewBox="0 0 64 54" aria-hidden="true" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg><bdi>${esc(p.name)}</bdi></li>`).join('')}</ul></section>`
       : '';
     const tallyHtml = `<div class="tally qc-tally">${group('pos', 'sheetOwed', r.people.filter((p) => p.balanceHalalas > 0))}${group('owe', 'sheetOwes', r.people.filter((p) => p.balanceHalalas < 0))}${squareHtml}</div>`;
 
