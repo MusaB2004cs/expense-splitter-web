@@ -87,6 +87,39 @@ test('the stage wears the night theme\'s colours', () => {
   for (const [name, value] of Object.entries(stage)) assert.equal(value, dark[name], name);
 });
 
+/* While the stage is under the header, the page's own scrollbar is the night's too: the wall and a control's edge. The
+   page's only: inner scrollers (a dialog's) keep the browser's */
+test('the stage\'s scrollbar: the wall\'s colour and a control\'s edge, at least 3:1', () => {
+  const rule = inline.match(/html\.home-stage\s*\{\s*scrollbar-color:\s*(#[0-9a-f]{6})\s+(#[0-9a-f]{6});\s*\}/i);
+  assert.ok(rule, 'html.home-stage { scrollbar-color: <thumb> <track>; }');
+  assert.equal(rule[2], dark['--bg'], 'the track is the stage\'s --bg');
+  assert.equal(rule[1], dark['--field-border'], 'the thumb is the stage\'s --field-border');
+  assert.ok(contrast(dark, '--field-border', '--bg') >= 3);
+  assert.match(inline, /html\.home-stage body\s*\{\s*scrollbar-color:\s*auto;\s*\}/, 'not passed on to inner scrollers');
+});
+
+/* The intro's lit wall: the wool that covers the word's rows is one flat colour, so it must be the wall's own colour
+   there (the hero's lamp, 10% over the night), or it would show as it shrinks */
+test('the intro\'s wool is the lit wall\'s own colour: the lamp, 10% over the night', () => {
+  const wall = inline.match(/html\.home-stage \.intro-bg\s*\{\s*background:[^;]*,\s*(#[0-9a-f]{6});\s*\}/i);
+  const wool = inline.match(/html\.home-stage \.intro-cover\s*\{\s*background:\s*(#[0-9a-f]{6});\s*\}/i);
+  const lamp = inline.match(/\.stage-glow\s*\{[^}]*rgba\((\d+), (\d+), (\d+), [\d.]+\)/);
+  assert.ok(wall && wool && lamp, 'the wall, the wool and the hero\'s lamp');
+  assert.equal(wool[1], wall[1]);
+  const night = colour(dark, '--bg').map((c) => c * 255);
+  const lit = night.map((c, i) => Math.round(c + 0.1 * (+lamp[i + 1] - c)));
+  assert.equal(wall[1].toLowerCase(), '#' + lit.map((c) => c.toString(16).padStart(2, '0')).join(''));
+});
+
+/* On a desktop the words beside the hero's scene start under its band, so they work out its size too, from the same
+   proportions as the scene itself (#hero-pour's --w and --h, which tools/hero-scene.mjs writes) */
+test('the words beside the hero\'s scene use the scene\'s own proportions', () => {
+  const scene = html.match(/id="hero-pour" style="--w:(\d+);--h:(\d+)"/);
+  const pitch = inline.match(/\.hero-pitch\s*\{[^}]*--w:\s*(\d+);\s*--h:\s*(\d+);/);
+  assert.ok(scene && pitch, 'both proportions');
+  assert.deepEqual([pitch[1], pitch[2]], [scene[1], scene[2]]);
+});
+
 /* The warp, the empty track a thread is spun along: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name}: the warp is a step off the ground, 1.3 to 1.5:1`, () => {

@@ -41,10 +41,10 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 **V2. The composition: big type over the scene, and the scene as big as each screen allows.** (F5, H3, H6)
 
 - **Phone:** the title (Kufam 800, 38 px on a 390 px screen), the scene under it, then the lede and «احسبها الحين». At 360 × 640, 390 × 664, 390 × 844 and 412 × 780 the title, the whole scene, the lede and the main button are on the first screen; only the link «كيف تشتغل قطّة؟» is below it.
-- **Desktop, from 900 px wide:** the title runs across the top, up to 76 px (and never more than a tenth of the screen's height). Under it, the lede and the buttons sit beside the scene. The scene grows into the room the title leaves beside it, as long as its band stays under the lede and, in Arabic, the dallah stays clear of the title's last word. It is all CSS, so nothing moves once the page is drawn.
-- **Your laptop:** a 1280 × 800 screen at 150% scaling leaves a maximized browser about 1280 × 665. There the scene is 298 px tall (217 before this fix); at 1920 × 950 it is 545 px.
+- **Desktop, from 900 px wide:** the title runs across the top, up to 76 px (and never more than a tenth of the screen's height). Under it, the stage: the scene on one side, and on the other the lede and the buttons, under the band and level with the cups, never on the band. The scene grows into the room the title leaves beside it, as long as its band stays under the title and, in Arabic, the dallah stays clear of the title's last word. It is all CSS, so nothing moves once the page is drawn. (Until the wow test the lede and the buttons sat beside the scene above the band, which kept the scene lower and smaller, and on a laptop the band ran behind the buttons: see The wow test.)
+- **Your laptop:** a 1280 × 800 screen at 150% scaling leaves a maximized browser about 1280 × 665. There the scene is 320 px tall and the dallah 274 px (round 4.1's scene: 217 px); at 1366 × 657 the scene is 349 px, at 960 × 600 228 px, at 1920 × 950 545 px.
 - Every first screen from 900 × 560 to 1920 × 1200 fits exactly, with nothing past the fold.
-- On a desktop the band runs behind the buttons, so «كيف تشتغل قطّة؟» is a quiet dark plate there. Phones keep the underlined link.
+- The buttons are never on the band, so «كيف تشتغل قطّة؟» is the same underlined link on a desktop as on a phone. (It was a quiet dark plate while the band ran behind it.)
 
 **V3. The opening is one film: the intro hands over to the hero without a cut.** (F3, I1–I4)
 
@@ -179,8 +179,8 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 
 - On a 1280 × 800 laptop at 150% scaling, the scene was a strip under the title and the dallah 170 px tall (V2).
 - At 1280 × 800 and 1920 × 950 the first screen ran 8 and 24 px past the fold: the room kept for the paddings and gaps didn't grow with the screen's height, as they do.
-- Once the scene grew, its band rose into the English lede. It stays under the lede now.
-- On a desktop, «كيف تشتغل قطّة؟» was hard to read where the band runs behind it (V2).
+- Once the scene grew, its band rose into the English lede. It stayed under the lede, until the wow test put the lede under the band.
+- On a desktop, «كيف تشتغل قطّة؟» was hard to read where the band ran behind it (V2). Now nothing is on the band.
 - In the dark theme the members' initials were loose letters on dark paper. Their circles have a hairline now.
 - «قطّة كل واحد» under the second step had plain spaces, so it could break across two lines.
 - The share image (og-image.jpg) was still round 4.1's loom with نور، جود، ريان. It is the new first screen now, rendered by the site itself (concept/brand/og-image.css says how).
