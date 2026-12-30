@@ -717,7 +717,7 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
 .modal-close:active { transform: scale(0.92); }
 .modal-form { display: flex; flex-direction: column; gap: var(--space-4); }
 .modal-body { display: flex; flex-direction: column; gap: var(--space-3); }
-.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
+.modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); } /* two buttons too wide for one row (larger text, a long label) take a row each, in reading order */
 .modal-body + .modal-footer { margin-top: var(--space-5); }
 .settle-description { font-size: var(--fs-md); color: var(--text); line-height: 1.8; }
 .settle-ticket-slot:empty { display: none; }
