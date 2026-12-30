@@ -491,12 +491,12 @@
     pointer-events: none;
   }
   .loom-name { grid-column: name; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-  .loom-n { grid-column: n; display: grid; justify-items: end; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
-  .loom-n > span { grid-area: 1 / 1; transition: opacity var(--t-scene) ease; }
+  .loom-n { grid-column: n; display: grid; justify-items: end; padding-block: 0.12em; overflow: hidden; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
+  .loom-n > span { grid-area: 1 / 1; }
   .loom-share { color: var(--accent-text); }
-  .loom-paid { opacity: 0; }
   /* the pot: one figure for the one band, in the column of figures, at the height of the band */
-  .loom-total { grid-row: 1 / -1; grid-column: n; align-self: center; justify-self: end; font-size: calc(var(--fs-figure) * 1.3); font-weight: 700; line-height: 1; color: var(--gold-text); opacity: 0; transition: opacity var(--t-scene) ease; }
+  .loom-total { grid-row: 1 / -1; grid-column: n; align-self: center; justify-self: end; padding-block: 0.12em; overflow: hidden; font-size: calc(var(--fs-figure) * 1.3); font-weight: 700; line-height: 1; color: var(--gold-text); }
+  .loom-total > b { display: block; font-weight: inherit; }
   .loom-tracks { position: relative; grid-column: track; grid-row: 1 / -1; align-self: stretch; }
   .loom-guide { position: absolute; inset-inline: 0; top: calc(var(--rowh) * var(--r) + var(--rowh) / 2); height: 1px; background: var(--border); }
   .loom-thread, .loom-piece { position: absolute; inset-inline-start: 0; top: calc(var(--rowh) * var(--r) + (var(--rowh) - var(--th)) / 2); height: var(--th); border-radius: var(--radius-xs); }
@@ -514,16 +514,26 @@
     background-repeat: repeat-x;
     background-position: var(--bx, 0) 0, var(--bx, 0) 100%;
   }
-  .loom-note { display: grid; margin-top: 14px; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
-  .loom-note > span { grid-area: 1 / 1; transition: opacity var(--t-ui) ease; }
-  .loom-note-a { opacity: 0; }
+  .loom-note { display: grid; overflow: hidden; margin-top: 14px; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
+  .loom-note > span { grid-area: 1 / 1; }
   .loom-note-b { color: var(--accent-text); }
+  /* The figures and the words under them roll, never fade (DESIGN_SYSTEM.md, Motion, rule 6): the old one goes up out
+     of its line while the new one comes up into it, at full strength all the way. --roll: 0 in its line, 1 waiting
+     under it, -1 gone over it; out of sight, it is also transparent, once it has rolled away (--after). */
+  .loom-n > span, .loom-total > b, .loom-note > span {
+    transform: translateY(calc(var(--roll, 0) * 115%));
+    opacity: var(--seen, 1);
+    transition: transform var(--t-scene) var(--ease-out), opacity 0s linear var(--after, 0s);
+  }
+  .loom-paid, .loom-total > b, .loom-note-a { --roll: -1; --seen: 0; --after: var(--t-scene); } /* the loom finished */
   /* before the weave (hero.js): what each one paid, a thread each */
-  .loom[data-stage] .loom-thread, .loom[data-stage] .loom-paid, .loom[data-stage] .loom-note-a { opacity: 1; }
-  .loom[data-stage] .loom-piece, .loom[data-stage] .loom-share, .loom[data-stage] .loom-note-b { opacity: 0; }
+  .loom[data-stage] .loom-thread { opacity: 1; }
+  .loom[data-stage] .loom-piece { opacity: 0; }
+  .loom[data-stage] .loom-paid, .loom[data-stage] .loom-note-a { --roll: 0; --seen: 1; --after: 0s; }
+  .loom[data-stage] .loom-share, .loom[data-stage] .loom-total > b, .loom[data-stage] .loom-note-b { --roll: 1; --seen: 0; --after: var(--t-scene); }
   /* woven into one band: the pot */
-  .loom[data-stage="pot"] .loom-paid { opacity: 0; }
-  .loom[data-stage="pot"] .loom-total { opacity: 1; }
+  .loom[data-stage="pot"] .loom-paid { --roll: -1; --seen: 0; --after: var(--t-scene); }
+  .loom[data-stage="pot"] .loom-total > b { --roll: 0; --seen: 1; --after: 0s; }
   .loom.is-cut .loom-share, .loom.is-cut .loom-note-b { transition-delay: 520ms; } /* the shares come as the pieces land */
   html.is-lite .loom-thread, html.is-lite .loom-piece { transition: opacity var(--t-scene) ease; } /* weak phones: the loom just crossfades (hero.js) */
 
@@ -603,7 +613,8 @@
     .btn:not(:disabled):hover { transform: none !important; }
     .loader::after { animation: none !important; width: 100%; transform: none; } /* the calm loader: the whole line, still */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    .loom-n > span, .loom-total, .loom-thread, .loom-piece, .loom-note > span { transition: opacity var(--t-scene) ease !important; }
+    .loom-n > span, .loom-total > b, .loom-thread, .loom-piece, .loom-note > span { transition: opacity var(--t-scene) ease !important; }
+    .loom-n > span, .loom-total > b, .loom-note > span { transform: none !important; } /* nothing rolls: the figures crossfade in place */
   }
 </style>
 <script>
@@ -669,7 +680,7 @@
     var scripts = [
       'motion.js?v=8a70949ccb', 'hero.js?v=48ab69c563', // small: the first screen's moment, the loom
       'app.js?v=985186b117',
-      'quick-calc-core.js?v=6902639a15', 'pour.js?v=d68c5d4105', 'quick-calc.js?v=aea83dc6ff', // the calculator: its maths, its coffee, its form
+      'quick-calc-core.js?v=6902639a15', 'pour.js?v=fe8584514a', 'quick-calc.js?v=aea83dc6ff', // the calculator: its maths, its coffee, its form
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=477998aee2' // they use app.js (and the last two the wheel)
     ];
     start.app = function () { // called at the end of <body>
@@ -698,7 +709,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=b5c9c2e5f8', 1], ['quick-calc.css?v=f6c88c2a09', 1], ['forgot-password.css?v=6c51acafcc', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=50b19d5bc5', 1], ['scenes.css?v=3e94a4ce46', 1]].forEach(function (s) {
+    [['styles.css?v=b5c9c2e5f8', 1], ['quick-calc.css?v=f6c88c2a09', 1], ['forgot-password.css?v=6c51acafcc', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=50b19d5bc5', 1], ['scenes.css?v=6c50faec2c', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -713,7 +724,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=b5c9c2e5f8"><link rel="stylesheet" href="quick-calc.css?v=f6c88c2a09"><link rel="stylesheet" href="forgot-password.css?v=6c51acafcc"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=50b19d5bc5"><link rel="stylesheet" href="scenes.css?v=3e94a4ce46"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=b5c9c2e5f8"><link rel="stylesheet" href="quick-calc.css?v=f6c88c2a09"><link rel="stylesheet" href="forgot-password.css?v=6c51acafcc"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=50b19d5bc5"><link rel="stylesheet" href="scenes.css?v=6c50faec2c"></noscript>
 </head>
 <body>
 
@@ -940,7 +951,7 @@
             <span class="loom-name" style="grid-row:2" data-i18n="heroName2" data-en="Nawaf">نواف</span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
             <span class="loom-name" style="grid-row:3" data-i18n="heroName3" data-en="Sara">سارة</span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
             <span class="loom-name" style="grid-row:4" data-i18n="heroName4" data-en="Fahad">فهد</span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
-            <span class="loom-total">380</span>
+            <span class="loom-total"><b>380</b></span>
             <div class="loom-tracks">
               <i class="loom-guide" style="--r:0"></i><i class="loom-guide" style="--r:1"></i><i class="loom-guide" style="--r:2"></i><i class="loom-guide" style="--r:3"></i>
               <i class="loom-thread t1" style="--r:0;--p:240;--at:0"></i>

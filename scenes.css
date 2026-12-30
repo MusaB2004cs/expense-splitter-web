@@ -52,7 +52,7 @@
 /* under each cup: its name (who paid what) and its share. A transition here would outrank the pour's own fades */
 .pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); font-variant-numeric: tabular-nums; }
 .pour-labels.has-names { height: 3.1em; }
-.pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; line-height: 1.5; white-space: nowrap; }
+.pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; padding-inline: 0.25em; overflow: hidden; line-height: 1.5; white-space: nowrap; } /* it clips its share, which rolls up into its line (pour.js) */
 .pour-label > * { unicode-bidi: plaintext; }
 .pour-label b { max-width: 7em; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
 .pour-label span { font-weight: 700; color: var(--accent-text); opacity: 0; }

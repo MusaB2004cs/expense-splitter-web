@@ -142,10 +142,11 @@ Rules:
 3. Nothing loops for more than 5 seconds except loading indicators. In a background tab everything pauses. Nothing is pinned, snapped or scrolled for the visitor.
 4. No `backdrop-filter` anywhere. No sound anywhere.
 5. Scripts move things with `transform`, never with the `translate`, `rotate` or `scale` properties: Chrome can't hand those properties of an SVG to the compositor, so they wait for the main thread. A test checks.
+6. Inside a moment, words and figures roll, never fade: the old one goes up out of its line as the new one comes up into it, at full strength the whole way, and its line clips it (`odometer`, the loom's figures and notes, the cups' shares). A fading word is faint for a moment, and a contrast check made at that moment fails: Lighthouse checks the first screen while the loom plays. With reduced motion they crossfade in place instead.
 
 **With "reduce motion" on:** the intro is the still word, then a 320 ms fade; the loom shows what each one paid, then the finished pieces, without anything moving; the cups are simply full; «خالصين» shows its band already joined and the cups still; no finjan shakes; the wheel shows its result at once; the loader is a still line.
 
-**The flat version (`html.is-lite`)**, for phones that can't keep up: the loom crossfades from the threads to the pieces, and the cups fill together while the dallah stays where it is. Used from the start with 2 GB of memory or less, 2 cores or fewer, 4 GB together with 4 cores, or Save-Data on. On other devices frames are counted while something really moves; under 45 a second for a whole second, and the page switches for the rest of the visit (`gatta_pace` in `sessionStorage`). In code: `Gatta.motion.lite()` and the event `gatta:lite`.
+**The flat version (`html.is-lite`)**, for phones that can't keep up: the loom crossfades from the threads to the pieces (its figures still roll), and the cups fill together while the dallah stays where it is. Used from the start with 2 GB of memory or less, 2 cores or fewer, 4 GB together with 4 cores, or Save-Data on. On other devices frames are counted while something really moves; under 45 a second for a whole second, and the page switches for the rest of the visit (`gatta_pace` in `sessionStorage`). In code: `Gatta.motion.lite()` and the event `gatta:lite`.
 
 `Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `inView(el, fn)`, `rest(el)`, `reel(steps)`, `odometer(el, text)`, `lite()`, `watch(ms)`. Each is described in the file.
 

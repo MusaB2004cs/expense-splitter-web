@@ -97,6 +97,9 @@
     }
 
     const amounts = () => el.labels.map((l) => l.querySelector('span')).filter(Boolean);
+    /* A share comes up into its line under the cup (the label clips it), at full strength the whole way: it rolls,
+       never fades (DESIGN_SYSTEM.md, Motion, rule 6) */
+    const ROLL_IN = [{ transform: 'translateY(115%)' }, { transform: 'none' }];
 
     /* The cups as the answer has them: coffee to each level, a label under each */
     function fillTo(levels) {
@@ -162,9 +165,9 @@
       host.classList.remove('is-poured');
       fillTo(model.levels); // the end, under the animations: whatever stops them, the cups are right
       if (again) again.hidden = false;
-      if (motion.lite()) { // weak phones: the cups fill together, nothing travels
+      if (motion.lite()) { // weak phones: the cups fill together and the dallah stays put; only the shares come up
         el.fills.forEach((f, i) => rise(i, { duration: 520, delay: 60 + i * 50, easing: OUT, fill: 'backwards' }));
-        amounts().forEach((a, i) => anims.push(a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 + i * 50, fill: 'backwards' })));
+        amounts().forEach((a, i) => anims.push(a.animate(ROLL_IN, { duration: 300, delay: 200 + i * 50, easing: OUT, fill: 'backwards' })));
         timers.push(setTimeout(finish, 640 + el.fills.length * 50));
         return;
       }
@@ -195,7 +198,7 @@
         flow(t + each, i, L.toFixed(1), 0);
         rise(i, { duration: each * 0.72, delay: t + each * 0.2, easing: OUT, fill: 'backwards' });
         const amount = el.labels[i].querySelector('span');
-        if (amount) anims.push(amount.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: t + each * 0.5, fill: 'backwards' }));
+        if (amount) anims.push(amount.animate(ROLL_IN, { duration: 260, delay: t + each * 0.5, easing: OUT, fill: 'backwards' }));
         t += each;
         at(t, pose(i), IO);
         if (i < n - 1) { // the host straightens a little and steps to the next guest
