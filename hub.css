@@ -230,13 +230,20 @@
   overscroll-behavior: contain;
   animation: rise var(--t-ui) var(--ease-out);
 }
-.auth-modal-close { /* over the drawing, so it keeps a plate of its own */
+.auth-modal-close { /* over the night scene: a faint plate of cream, the cross in cream (the night's own text colours) */
   position: absolute;
   top: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  background: rgba(243, 235, 221, 0.08);
+  color: #f3ebdd;
+}
+.auth-modal-close:hover { background: rgba(243, 235, 221, 0.16); color: #f3ebdd; }
+@media (max-height: 560px) and (max-width: 859px) { /* no scene (a phone on its side): over the form, as any dialog's */
+  .auth-modal-close, .auth-modal-close:hover { background: var(--surface-2); color: var(--text); }
+}
+@media (max-height: 760px) and (max-width: 859px) {
+  .auth-card.is-resetting .auth-modal-close, .auth-card.is-resetting .auth-modal-close:hover { background: var(--surface-2); color: var(--text); }
 }
 
 /* ---------- Tool views ---------- */

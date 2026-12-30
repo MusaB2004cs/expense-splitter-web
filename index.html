@@ -801,7 +801,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=c9f0296540', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=b6770640e8', 1]].forEach(function (s) {
+    [['styles.css?v=13087d6591', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=fe3cb7b968', 1], ['scenes.css?v=b6770640e8', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -816,7 +816,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=c9f0296540"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=b6770640e8"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=13087d6591"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=fe3cb7b968"><link rel="stylesheet" href="scenes.css?v=b6770640e8"></noscript>
 </head>
 <body>
 
@@ -1578,9 +1578,17 @@
   <div class="modal-overlay hidden" id="modal-auth">
     <div class="auth-card auth-card-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title tab-login">
       <button type="button" class="modal-close auth-modal-close" data-close-modal="modal-auth" aria-label="إغلاق" data-i18n-aria-label="closeLabel"><svg class="icon icon-20" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
-      <div class="auth-scene">
-        <span class="brand brand-stacked" aria-hidden="true"><svg class="brand-word" focusable="false"><use href="#g-word"/></svg><svg class="brand-latin" focusable="false"><use href="#g-gatta"/></svg></span>
-        <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
+      <!-- A corner of the night majlis (.on-stage): the wordmark and its line under the lamp, then the Sadu band on the
+           wall with the dallah and two poured cups in front of it (on a phone, only the band) -->
+      <div class="auth-scene on-stage">
+        <div class="auth-words">
+          <span class="brand brand-stacked" aria-hidden="true"><svg class="brand-word" focusable="false"><use href="#g-word"/></svg><svg class="brand-latin" focusable="false"><use href="#g-gatta"/></svg></span>
+          <p class="brand-tagline" data-i18n="authTagline">قسّم المصاريف مع شلّتك بدون إحراج</p>
+        </div>
+        <div class="auth-majlis" aria-hidden="true">
+          <span class="auth-band"><svg class="band-row" viewBox="0 0 20000 24" preserveAspectRatio="xMidYMin slice" style="top:0.000%;height:27.273%" focusable="false"><rect y="0" width="20000" height="24" fill="url(#g-weave)"/><rect y="0" width="20000" height="24" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 24 20000 20" preserveAspectRatio="xMidYMin slice" style="top:27.273%;height:22.727%" focusable="false"><rect y="24" width="20000" height="20" fill="url(#g-weave)"/><rect y="24" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 44 20000 20" preserveAspectRatio="xMidYMin slice" style="top:50.000%;height:22.727%" focusable="false"><rect y="44" width="20000" height="20" fill="url(#g-weave)"/><rect y="44" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 64 20000 24" preserveAspectRatio="xMidYMin slice" style="top:72.727%;height:27.273%" focusable="false"><rect y="64" width="20000" height="24" fill="url(#g-weave)"/><rect y="64" width="20000" height="24" fill="url(#g-ribs)"/></svg><i class="band-drape"></i></span><i class="auth-floor"></i>
+          <span class="auth-table"><svg class="auth-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><ellipse cx="32" cy="15" rx="22.6" ry="5" fill="url(#gf-coffee)"/><ellipse cx="27" cy="14" rx="8" ry="1.6" fill="#fff4d6" opacity=".35"/><use href="#g-finjan-lip"/></svg><svg class="auth-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><ellipse cx="32" cy="15" rx="22.6" ry="5" fill="url(#gf-coffee)"/><ellipse cx="27" cy="14" rx="8" ry="1.6" fill="#fff4d6" opacity=".35"/><use href="#g-finjan-lip"/></svg><svg class="auth-dallah" viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/><use href="#g-dallah-glass"/></svg></span>
+        </div>
       </div>
 
       <div class="auth-body">

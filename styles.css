@@ -59,30 +59,47 @@
   overflow: hidden;
   animation: rise var(--t-ui) var(--ease-out);
 }
+/* The scene is a corner of the night majlis (.on-stage: the night colours in both themes): the lamp over the wordmark,
+   the grain, and at its foot the Sadu band on the wall with the dallah and two poured cups on the floor in front of it.
+   On a phone only the band shows, as a strip under the wordmark */
 .auth-scene {
   position: relative;
+  isolation: isolate;
   display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-  padding: var(--space-6) var(--space-5) var(--space-5);
-  background: var(--bg);
-  border-bottom: var(--line) solid var(--text);
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  color: var(--text);
+  background: radial-gradient(90% 70% at 50% 12%, rgba(226, 170, 80, 0.17), rgba(226, 170, 80, 0) 72%), var(--bg);
   text-align: center;
 }
+.auth-scene::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-light); }
+.auth-words { display: grid; justify-items: center; align-content: center; gap: var(--space-1); padding: var(--space-6) var(--space-5) var(--space-4); }
 .auth-scene .brand { color: var(--wordmark); }
+.auth-majlis { position: relative; height: 22px; }
+.auth-majlis > * { position: absolute; display: block; }
+.auth-band { left: 0; right: 0; top: 0; height: 100%; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06); }
+.auth-floor, .auth-table { display: none; }
+.auth-table { left: 0; right: 0; bottom: 18px; justify-content: center; align-items: flex-end; gap: 14px; direction: ltr; } /* drawn left to right, the dallah on the right as in every scene */
+.auth-cup { width: 46px; height: auto; overflow: visible; filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.55)); }
+.auth-dallah { width: 132px; height: auto; margin-inline-start: 6px; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.6)); }
 .auth-body { padding: var(--space-5) var(--space-5) var(--space-5); }
 .auth-head { margin-bottom: var(--space-4); text-align: center; }
 .auth-title { font-family: var(--font-display); font-size: var(--fs-head-sm); font-weight: 800; line-height: 1.35; }
 .auth-lead { margin-top: 2px; font-size: var(--fs-md); color: var(--text-muted); }
 @media (min-width: 860px) {
   .auth-card { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); max-width: 880px; }
-  .auth-scene { order: 1; align-content: center; gap: var(--space-3); padding: var(--space-7) var(--space-6); border-bottom: 0; border-inline-start: var(--line) solid var(--text); }
+  .auth-scene { order: 1; }
+  .auth-words { gap: var(--space-3); padding: var(--space-7) var(--space-6) var(--space-5); }
+  .auth-majlis { height: 196px; }
+  .auth-band { top: 20px; height: 82px; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
+  .auth-floor { display: block; left: 0; right: 0; top: 150px; bottom: 0; background: linear-gradient(#1f1812, var(--bg) 80%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
+  .auth-table { display: flex; }
   .auth-scene .brand-stacked .brand-word { height: 76px; }
   .auth-scene .brand-tagline { max-width: 22ch; font-size: var(--fs-lg); }
   .auth-body { align-self: center; padding: var(--space-6) var(--space-6) var(--space-5); }
 }
 @media (max-height: 760px) and (max-width: 859px) {
-  .auth-scene { padding: var(--space-4) var(--space-4) var(--space-4); }
+  .auth-words { padding: var(--space-4); }
   .auth-scene .brand-tagline { display: none; }
   .auth-card.is-resetting .auth-scene { display: none; }
 }
@@ -115,7 +132,7 @@
 }
 .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-/* The demo account: one plain row, the way in at its end */
+/* The demo account: an invitation, on the teal's own quiet ground, the way in at its end */
 .guest-pass {
   display: flex;
   align-items: center;
@@ -123,9 +140,9 @@
   width: 100%;
   min-height: 52px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--border-strong);
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--accent-soft);
   color: var(--text);
   font-size: var(--fs-md);
   font-weight: 700;
@@ -139,7 +156,7 @@
 .guest-pass:disabled { cursor: progress; }
 .guest-pass > .spinner { margin-inline: auto; }
 @media (hover: hover) {
-  .guest-pass:not(:disabled):hover { background: var(--surface-2); }
+  .guest-pass:not(:disabled):hover { border-color: var(--accent); }
   html[dir="ltr"] .guest-pass:not(:disabled):hover .guest-pass-go { transform: translateX(3px); }
   html[dir="rtl"] .guest-pass:not(:disabled):hover .guest-pass-go { transform: scaleX(-1) translateX(3px); }
 }
