@@ -114,5 +114,14 @@
   hero.addEventListener('pointerdown', () => { if (!done) finish(); else if (pour.state === 'pouring') pour.finish(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && !root.classList.contains('intro-on')) finish(); });
 
+  /* How it works, under the hero: what each one paid is spun out as a thread of wool when the steps come into view,
+     once (600 ms, scenes.css). Already in view, or with reduced motion, the threads are simply there */
+  const how = document.getElementById('how');
+  const paid = how && how.querySelector('.how-paid');
+  if (paid && !motion.reduced() && typeof motion.inView === 'function' && paid.getBoundingClientRect().top > innerHeight) {
+    how.classList.add('is-waiting');
+    motion.inView(paid, () => how.classList.remove('is-waiting'), 0.6);
+  }
+
   Gatta.hero = { play, finish };
 })();
