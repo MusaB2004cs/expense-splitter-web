@@ -224,7 +224,7 @@
   outline: none;
   border-color: var(--accent);
   background: var(--field-bg-focus);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accent-soft); /* the edge, then a soft halo of the teal's quiet ground */
 }
 .field textarea { resize: vertical; min-height: 84px; }
 .field input.invalid, .field select.invalid, .field textarea.invalid { border-color: var(--negative); box-shadow: 0 0 0 1px var(--negative); }
@@ -233,6 +233,9 @@
 .field input[type="email"],
 .field input[type="password"],
 .field .input-ltr { direction: ltr; text-align: -webkit-match-parent; text-align: match-parent; }
+/* An amount is the form's figure: big and bold, like the calculator's total */
+.field .input-money { min-height: 60px; padding-block: 6px; font-size: var(--fs-2xl); font-weight: 700; line-height: 1.2; }
+.field .input-money::placeholder { font-weight: 400; }
 
 .split-hint { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
 .field-hint { font-size: var(--fs-sm); color: var(--text-muted); }
@@ -629,6 +632,8 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
   flex-shrink: 0;
 }
 .avatar-circle.avatar-you { background: var(--accent-solid); color: var(--on-accent); }
+/* On dark paper (and on the stage) a circle of bone barely shows against the card: a hairline draws it */
+:root[data-theme="dark"] .avatar-circle:not(.avatar-you), .on-stage .avatar-circle:not(.avatar-you) { border: 1px solid var(--border-strong); }
 
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
 .balance-row-value { font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
@@ -705,10 +710,13 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .transfer.is-out .transfer-amount { color: var(--owe); }
 .transfer.is-in .transfer-amount { color: var(--positive); }
 .transfer .you-tag { font-weight: 400; }
-/* The one being confirmed, in the dialog: bigger, on bone */
-.settle-card { display: grid; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); }
+/* The one being confirmed, in the dialog: money moving, so a small stage card (.stage-card.on-stage, the trim at its
+   foot), in the same colour as the row it came from: coral if you pay, green if it comes to you */
+.settle-card { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) calc(var(--space-4) + var(--trim-h)); border-radius: var(--radius-md); }
 .settle-card .transfer-route { font-size: var(--fs-lg); }
 .settle-card .transfer-amount { font-size: var(--fs-3xl); line-height: 1.2; }
+.settle-card.is-out .transfer-amount { color: var(--owe); }
+.settle-card.is-in .transfer-amount { color: var(--positive); }
 
 /* ==========================================================================
    Modals
@@ -727,23 +735,27 @@ html[data-theme="dark"]:has(> .modal-open) { background: color-mix(in srgb, rgb(
   padding: var(--space-4);
   z-index: 100;
   overscroll-behavior: contain;
-  animation: fadeIn var(--t-micro) ease;
+  animation: fadeIn var(--t-ui) ease;
 }
+/* A sheet of the same paper as the tools and the steps (its grain), set down with a little weight: it rises and
+   settles from a hair smaller, 280 ms. It leaves at once */
 .modal-card {
   width: 100%;
   max-width: 440px;
-  background: var(--surface);
+  background: var(--grain-dark), var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: var(--space-5);
-  animation: rise var(--t-ui) var(--ease-out);
+  animation: dialog-in 280ms var(--ease-out);
   max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
 }
+:root[data-theme="dark"] .modal-card { background: var(--grain-light), var(--surface); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 .modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
-.modal-header h2 { font-size: var(--fs-xl); font-weight: 700; }
+.modal-header h2 { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 800; line-height: 1.35; }
 .modal-close { /* a quiet icon button, like the header's */
   flex-shrink: 0;
   border: 0;

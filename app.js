@@ -3298,7 +3298,8 @@ handleSubmit('form-add-expense', 'add-expense-error', async () => {
 function renderSettleDescription() {
   const tr = state.pendingSettlement;
   if (!tr) return;
-  $('settle-ticket').innerHTML = `<div class="settle-card">${transferRoute(tr, state.currentUser.id)}<span class="transfer-amount">${amountHtml(tr.amount)}</span></div>`; // a picture (aria-hidden): the sentence says it
+  const me = state.currentUser.id;
+  $('settle-ticket').innerHTML = `<div class="settle-card stage-card on-stage${transferTone(tr, me)}">${transferRoute(tr, me)}<span class="transfer-amount">${amountHtml(tr.amount)}</span>${stageTrim()}</div>`; // a picture (aria-hidden): the sentence says it
   $('settle-description').textContent = t('settleSentence', {
     from: isolate(tr.fromName),
     to: isolate(tr.toName),
