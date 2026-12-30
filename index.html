@@ -241,6 +241,7 @@
      strip down the side of the night. The dialogs' and lists' scrollbars keep the browser's */
   html.home-stage { scrollbar-color: #85796a #15120e; }
   html.home-stage body { scrollbar-color: auto; }
+  html.home-stage.intro-lock { background: #201b14; } /* while the intro holds the page still there is no scrollbar, only its strip, which shows the page's canvas: the colour of the intro's wall at its edge, grain and all */
 
   body {
     margin: 0;
@@ -541,6 +542,7 @@
   html.home-stage .home-header .btn-ghost { border-color: var(--border-strong); } /* on the stage, the outline steps back */
   /* the scene: the stage around pour.js's cups and dallah, in the scene's own units (see tools/hero-scene.mjs) */
   .hero-pour .pour-scene { width: 100%; }
+  .hero-pour { transform-origin: 76% 46%; } /* the dallah: the hero's film moves the camera in on it (hero.js) */
   .stage-glow { left: 18%; width: 112%; top: -62%; height: 176%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 172, 76, 0.4), rgba(232, 172, 76, 0.14) 50%, rgba(232, 172, 76, 0)); } /* the lamp's warmth on the wall, behind the dallah */
   .stage-band { left: -100vw; right: -100vw; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 18px 26px -14px rgba(0, 0, 0, 0.8); }
   .band-row { position: absolute; left: 0; width: 100%; display: block; }
@@ -808,7 +810,7 @@
     var scripts = [
       'motion.js?v=9418f77c62',
       'app.js?v=5ed178091f',
-      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=2343f39929', // the coffee (how much, then the picture), and the first screen's film, which pours it
+      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=c9d8290dec', // the coffee (how much, then the picture), and the first screen's film, which pours it
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b721674657' // they use app.js (and the last two the wheel)
     ];

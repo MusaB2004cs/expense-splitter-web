@@ -1,8 +1,9 @@
 /*
  * قطّة / Gatta: the home page's first screen, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
  *
- * A night majlis. As the intro's word flies to the header, the lights come up on the stage and the Sadu band is woven
- * onto the wall: its four strips come in from either side in turn, as the shuttle goes back and forth. Then the brass
+ * A night majlis. As the intro's word flies to the header, the lights come up on the stage, the camera settles in on
+ * the dallah, and the Sadu band is woven onto the wall: its four strips come in from either side in turn, as the
+ * shuttle goes back and forth. Then the brass
  * dallah, holding the whole pot (380), lifts and pours it into four finjans, each to the same level: 95 apiece (pour.js
  * plays that part, from the same scene). About 5 s, once a visit. A tap finishes it at once, and so does scrolling it
  * away or leaving the tab. Reduced motion, or poured already this visit: the scene as index.html draws it. Weak phones
@@ -62,6 +63,7 @@
   const glow = hero.querySelector('.stage-glow');
   const strips = [...hero.querySelectorAll('.band-row')];
   const LIGHTS = 'cubic-bezier(0.45, 0, 0.25, 1)', WEAVE = 'cubic-bezier(0.3, 0.6, 0.2, 1)'; // WEAVE: a thread drawn through, slowing as it comes taut
+  const CAMERA = 'cubic-bezier(0.22, 0.55, 0.25, 1)'; // a long, slowing glide that comes to rest without a stop
   let anims = [], timers = [], started = false, done = !film;
 
   /** The scene as index.html draws it, whatever was playing */
@@ -89,6 +91,9 @@
     if (!lite) {
       motion.watch(2000);
       anims.push(glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, delay: 260, easing: 'ease-out', fill: 'backwards' }));
+      // the camera: while the lights come up it moves in on the dallah, 4% closer, and is at rest as the pour gets going.
+      // The stage only (the scene and its cups' names): the words over it are titles, and stay where they are
+      anims.push(host.animate([{ transform: 'scale(0.96)' }, { transform: 'none' }], { duration: 2600, easing: CAMERA, fill: 'backwards' }));
       // the band: each strip comes in from a side, the first from the right (as Arabic is written), the next from the left
       strips.forEach((strip, i) => {
         const from = (i % 2 ? -1 : 1) * 30;

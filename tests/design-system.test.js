@@ -96,6 +96,7 @@ test('the stage\'s scrollbar: the wall\'s colour and a control\'s edge, at least
   assert.equal(rule[1], dark['--field-border'], 'the thumb is the stage\'s --field-border');
   assert.ok(contrast(dark, '--field-border', '--bg') >= 3);
   assert.match(inline, /html\.home-stage body\s*\{\s*scrollbar-color:\s*auto;\s*\}/, 'not passed on to inner scrollers');
+  assert.match(inline, /html\.home-stage\.intro-lock\s*\{\s*background:\s*#[0-9a-f]{6};\s*\}/i, 'while the intro holds the page, its strip is the wall\'s, not the paper\'s');
 });
 
 /* The intro's lit wall: the wool that covers the word's rows is one flat colour, so it must be the wall's own colour
