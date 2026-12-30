@@ -596,7 +596,7 @@
       const people = core.parseCount(calc.equal.people);
       if (people.ok) seats = people.count;
       const shares = r ? Array.from({ length: Math.min(seats, 8) }, (_, i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i])) : null;
-      picture.show({ key: 'equal', cups: seats, names: null, labels: shares && shares.map(short), levels: shares && levelsOf(shares) });
+      picture.show({ key: 'equal', cups: seats, names: shares && shares.map(() => tr('qcCupShare')), labels: shares && shares.map(short), levels: shares && levelsOf(shares) }); // «قطّته» over each share
       return;
     }
     const names = displayNames().slice(0, 8);

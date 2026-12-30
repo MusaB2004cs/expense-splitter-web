@@ -359,8 +359,10 @@
 
   .btn-primary { --btn-layer: #000; background: var(--accent-solid); color: var(--on-accent); }
   :root[data-theme="dark"] .btn-primary { --btn-layer: #fff; }
-  /* Secondary: drawn with the one line, in the text colour, on whatever it sits on */
-  .btn-ghost { background: transparent; color: var(--text); border-color: var(--text); }
+  /* Secondary: drawn with the one line, a step quieter than the text (the fields' own edge, 3:1 at least), on
+     whatever it sits on; the line takes the text colour under the pointer */
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--field-border); }
+  @media (hover: hover) { .btn-ghost:not(:disabled):hover { border-color: var(--text); } }
 
   .btn-sm { min-height: var(--control-h-sm); padding: 6px 14px; font-size: var(--fs-sm); }
   /* Hover only for devices that really hover (no "sticky" hover on touch) */
@@ -768,9 +770,9 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=8a70949ccb',
-      'app.js?v=37e7bee6f8',
+      'app.js?v=e03d71ee37',
       'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=2343f39929', // the coffee (how much, then the picture), and the first screen's film, which pours it
-      'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=e951bc6391', // the calculator: its maths, its form (its cups are pour.js's)
+      'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=ab89958b33', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=f51375eac4' // they use app.js (and the last two the wheel)
     ];
     start.app = function () { // called at the end of <body>
@@ -799,7 +801,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=c9f0296540', 1], ['quick-calc.css?v=ca174f4db4', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=b6770640e8', 1]].forEach(function (s) {
+    [['styles.css?v=c9f0296540', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=b6770640e8', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -814,7 +816,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=c9f0296540"><link rel="stylesheet" href="quick-calc.css?v=ca174f4db4"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=b6770640e8"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=c9f0296540"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=b6770640e8"></noscript>
 </head>
 <body>
 
@@ -1198,6 +1200,13 @@
                 <p class="field-hint" id="qc-weights-hint" data-i18n="qcWeightsHint" hidden>كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.</p>
               </fieldset>
             </div>
+            <!-- Clearing the form belongs to the form: a quiet word at its foot -->
+            <div class="qc-reset-row">
+              <button type="button" class="qc-reset" id="qc-reset" data-qc-action="reset">
+                <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
+                <span data-i18n="qcReset">ابدأ من جديد</span>
+              </button>
+            </div>
           </div>
 
           <div class="qc-output">
@@ -1229,10 +1238,6 @@
               <button type="button" class="btn btn-ghost qc-guest-only" id="qc-save-month" disabled>
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-pie"/></svg>
                 <span data-i18n="qcSaveMonth">أضفها لقطّتي</span>
-              </button>
-              <button type="button" class="btn btn-ghost" id="qc-reset" data-qc-action="reset">
-                <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
-                <span data-i18n="qcReset">ابدأ من جديد</span>
               </button>
             </div>
             <p class="qc-cta qc-guest-only">
