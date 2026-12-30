@@ -38,7 +38,7 @@ Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). U
 | Quiet panels, tabs | `--surface-2`, `--surface-hover` | `#ede4d2`, `#e6dcc8` | `#26201a`, `#2e271f` |
 | Text, charcoal | `--text`, `--text-muted`, `--text-faint` | `#1f1a14`, `#5c5244`, `#675d4e` | `#f3ebdd`, `#b9ad99`, `#a89d8a` |
 | Lines | `--border`, `--border-strong`, `--field-border` (a field's edge) | `#e0d5c0`, `#cdbfa5`, `#8c8170` | `#322b23`, `#4a4034`, `#85796a` |
-| The warp | `--warp` | `#e7ddc9` | `#231d17` |
+| The warp | `--warp` | `#dccfb6` | `#332a21` |
 | Press it | `--accent-solid` with `--on-accent` | `#0b6e5f` with `#fbf7ee` | `#46cdb7` with `#0e1a17` |
 | Teal words, teal marks | `--accent-text`, `--accent`, `--accent-soft` | `#095e51`, `#0b6e5f`, `#dceae2` | `#5fd6c1`, `#46cdb7`, `#14302a` |
 | Money coming to you | `--positive`, `--positive-solid` (its thread), `--positive-soft` | `#095e51`, `#0e7c6b`, `#dceae2` | `#5fd6c1`, `#2db29c`, `#14302a` |

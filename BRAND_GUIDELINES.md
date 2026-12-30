@@ -75,7 +75,7 @@ One palette: the brand teal, gold for the coffee and money, warm paper and charc
 | **The coffee** | `--coffee` | #D6A54E | #C99B46 | inside the finjan's line |
 | A pot's total in words | `--gold-text` | #7A4E0A | #E9BB5C | 6.3 / 9.8 |
 | **The Sadu dyes**: madder red, black, cream | `--sadu-red`, `--sadu-ink`, `--sadu-cream` | #9A3626, #2A2420, #EFE3C8 | #B9473A, #0D0B08, #E6D8BB | |
-| The warp, the faint grid | `--warp` | #E7DDC9 | #231D17 | 1.2 / 1.1: texture, on purpose |
+| The warp, the faint grid | `--warp` | #DCCFB6 | #332A21 | 1.36 / 1.33: seen on an ordinary screen, still faint; every word over it keeps 4.5:1 |
 
 - **Teal is what you can press, a share, or money coming to you. Coral is money you owe. Red is only for errors. Gold is the dallah, the coffee and money itself** (a pot's total): never a button, a badge or an ornament.
 - **The Sadu dyes stay in the weave**: the «خالصين» band, the loom's threads, the warp and the wheel. Softly: never a background, never behind words.
