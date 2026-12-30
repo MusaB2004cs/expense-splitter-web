@@ -38,6 +38,8 @@ Started from the tag `redesign-v3` (L). G «السدو الحديث» is the ide
 - The calculator's answer set its currency as large and as teal as the number; it now steps back as on every other figure.
 - The cups' labels stayed hidden after eight cups or more until the page was reloaded; and names too wide for their cups (English names in «مين دفع كم» on a phone) took the shares with them. Now the names give way and the shares stay.
 - «لـ» could end a line alone in the settle sentence; it is tied to the name after it.
+- Lighthouse read accessibility 97 on a second visit: it checks the first screen while the loom plays, and caught the pot's total half faded. The loom's figures and words, and the cups' shares, now roll into their lines at full strength instead of fading, so none is faint at any moment; the finished loom and cups are the same to the pixel.
+- «خالصين.» and its line faded in under the band; they are simply there now, and the band closing and the cups shaking are the whole moment.
 
 ## Round 3: direction L «الخلاصة» (tag `redesign-v3`)
 

@@ -193,7 +193,7 @@ The form is a paper card. The answer is the pour, then the words under it: the w
 - **A group:** its top on the warp, fading out under the name (display face) and a 2 px rule over the counts and the total in gold. The back link is a plain link. Everything under the tabs is calm, plain paper.
 - **Balances:** two short lists, «لهم» and «عليهم». Each row is a name, an amount (teal if they get it, coral if they owe it) and a thread whose length is the balance against the largest one. Whoever is square is listed under it with the finjan. Who pays whom follows in short lines, from → to, the amount.
 - **«مين يحوّل لمين»:** one row a transfer: from → to, the amount, «سجّل التحويل». Your own is the filled button. The confirm dialog shows the transfer large on a quiet panel.
-- **«خالصين»:** when every balance is truly zero, the band's pieces, one a member (2 to 8), close up into one Sadu band, then the empty finjans on them shake once together. Once a group; after that, and with reduced motion, the band is simply there. A group without expenses is new, not settled: it gets the empty state instead.
+- **«خالصين»:** when every balance is truly zero, the band's pieces, one a member (2 to 8), close up into one Sadu band, then the empty finjans on them shake once together; the words under it stay still. Once a group; after that, and with reduced motion, the band is simply there. A group without expenses is new, not settled: it gets the empty state instead.
 - A page that opens puts the focus on its title, the only `h1` in view. A refresh or a change of language draws the page again without replaying anything.
 
 ## The wheel («فكّنا من الحيرة»)
