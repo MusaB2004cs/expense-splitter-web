@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك.">
+<meta name="description" content="قسّم المصاريف مع شلّتك بالعدل: احسب قطّة كل واحد، وخلّ العجلة تختار، ووزّع أغراض الطلعة، وسجّل ذممك.">
 <meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
 <!-- API address of the deployed backend. On localhost / 127.0.0.1 the app always uses the local
@@ -26,12 +26,12 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="قطّة | Gatta — قسّم المصاريف مع شلّتك">
-<meta property="og:description" content="قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك.">
+<meta property="og:description" content="قسّم المصاريف مع شلّتك بالعدل: احسب قطّة كل واحد، وخلّ العجلة تختار، ووزّع أغراض الطلعة، وسجّل ذممك.">
 <meta property="og:image" content="og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="قطّة: ننسجها سوا، ونقسمها بالعدل. أربعة خيوط في نسيج واحد، مقسوم على أربعة: 95&nbsp;ر.س لكل واحد.">
+<meta property="og:image:alt" content="قطّة: نجمع القطّة سوا، ونقسمها بالعدل. أربعة أسماء وأربعة خيوط تنجمع في شريط واحد، ينقسم على أربعة: قطّة كل واحد 95&nbsp;ر.س.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   /* ---- Design tokens --------------------------------------------------------------------------------
@@ -490,7 +490,8 @@
     border-block: var(--line) solid var(--text);
     pointer-events: none;
   }
-  .loom-name { grid-column: name; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .loom-name { grid-column: name; overflow: hidden; padding-block: 0.15em; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; line-height: 1.3; color: var(--text-muted); white-space: nowrap; } /* it clips its name, which rolls in when «شباب | بنات» changes it (app.js) */
+  .loom-name > span { display: block; }
   .loom-n { grid-column: n; display: grid; justify-items: end; padding-block: 0.12em; overflow: hidden; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
   .loom-n > span { grid-area: 1 / 1; }
   .loom-share { color: var(--accent-text); }
@@ -514,7 +515,16 @@
     background-repeat: repeat-x;
     background-position: var(--bx, 0) 0, var(--bx, 0) 100%;
   }
-  .loom-note { display: grid; overflow: hidden; margin-top: 14px; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
+  .loom-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 10px; }
+  .loom-note { display: grid; overflow: hidden; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
+  /* «شباب | بنات»: two quiet toggle buttons after their label; the one that is down is teal and underlined with the one line */
+  .examples { display: flex; align-items: center; font-size: var(--fs-sm); color: var(--text-muted); }
+  .examples-label { margin-inline-end: 2px; }
+  .examples-label::after { content: ':'; }
+  .examples-btn { position: relative; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .examples-btn + .examples-btn::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 1.1em; margin-top: -0.55em; background: var(--border-strong); }
+  .examples-btn[aria-pressed="true"] { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: 7px; }
+  @media (hover: hover) { .examples-btn:hover { color: var(--text); } .examples-btn[aria-pressed="true"]:hover { color: var(--accent-text); } }
   .loom-note > span { grid-area: 1 / 1; }
   .loom-note-b { color: var(--accent-text); }
   /* The figures and the words under them roll, never fade (DESIGN_SYSTEM.md, Motion, rule 6): the old one goes up out
@@ -678,10 +688,10 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
-      'motion.js?v=8a70949ccb', 'hero.js?v=48ab69c563', // small: the first screen's moment, the loom
-      'app.js?v=44682370d5',
-      'quick-calc-core.js?v=6902639a15', 'pour.js?v=fe8584514a', 'quick-calc.js?v=aea83dc6ff', // the calculator: its maths, its coffee, its form
-      'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=477998aee2' // they use app.js (and the last two the wheel)
+      'motion.js?v=8a70949ccb', 'hero.js?v=4501ad0cf4', // small: the first screen's moment, the loom
+      'app.js?v=644df81b2f',
+      'quick-calc-core.js?v=6902639a15', 'pour.js?v=fe8584514a', 'quick-calc.js?v=cb52beea36', // the calculator: its maths, its coffee, its form
+      'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=f51375eac4' // they use app.js (and the last two the wheel)
     ];
     start.app = function () { // called at the end of <body>
       if (!start.home) { document.write(scripts.map(function (f) { return '<script src="' + f + '" defer><\/script>'; }).join('')); return; }
@@ -789,7 +799,7 @@
     <svg class="intro-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg>
     <div class="intro-rows"><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span></div>
   </div>
-  <button class="intro-skip" type="button" tabindex="-1" data-i18n="introSkip" data-en="Skip">تخطّي</button>
+  <button class="intro-skip" type="button" tabindex="-1" data-i18n="introSkip" data-en="Skip">تجاوز</button>
 </div>
 <script>
   (function () {
@@ -928,7 +938,7 @@
               <button type="button" class="btn btn-primary" data-open-auth="register" data-i18n="menuSignup" data-en="Create account">حساب جديد</button>
               <nav class="menu-links" aria-label="القائمة" data-i18n-aria-label="menuLabel" data-en="Menu">
                 <a href="#quick-calc" data-i18n="menuCalc" data-en="Calculator">الحاسبة</a>
-                <a href="#home-tools" data-i18n="toolsTitle" data-en="Outing tools">قائمة الأدوات</a>
+                <a href="#home-tools" data-i18n="toolsTitle" data-en="Outing tools">أدوات الطلعة</a>
                 <a href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
               </nav>
             </div>
@@ -943,14 +953,14 @@
            and the band is cut into four equal pieces (hero.js). The finished loom is drawn here, so it reads without any script. -->
       <section class="hero" id="hero" aria-labelledby="hero-title">
         <div class="warp" aria-hidden="true"></div>
-        <h1 class="hero-title" id="hero-title" data-i18n="heroTitle" data-en="We weave it together, and split it fairly.">ننسجها سوا، ونقسمها بالعدل.</h1>
+        <h1 class="hero-title" id="hero-title" data-i18n="heroTitle" data-en="We pool it together and split it fairly.">نجمع القطّة سوا، ونقسمها بالعدل.</h1>
         <figure class="loom" id="hero-loom">
-          <figcaption class="sr-only" data-i18n="heroSumText" data-en="Reem paid 240&nbsp;SAR, Nawaf 80, Sara 60 and Fahad nothing. 380 in all, so 95&nbsp;SAR each.">ريم دفعت 240&nbsp;ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95&nbsp;ر.س على كل واحد.</figcaption>
+          <figcaption class="sr-only" data-i18n="heroSumText" data-en="You paid 240&nbsp;SAR, Noor 80, Jood 60 and Rayan nothing. 380 in all, so 95&nbsp;SAR each.">أنت دفعت 240&nbsp;ر.س، ونور 80، وجود 60، وريان ولا ريال. المجموع 380، يعني قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</figcaption>
           <div class="loom-stage" aria-hidden="true">
-            <span class="loom-name" style="grid-row:1" data-i18n="heroName1" data-en="Reem">ريم</span><span class="loom-n" style="grid-row:1"><span class="loom-paid">240</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:2" data-i18n="heroName2" data-en="Nawaf">نواف</span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:3" data-i18n="heroName3" data-en="Sara">سارة</span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:4" data-i18n="heroName4" data-en="Fahad">فهد</span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:1"><span data-i18n="heroName1" data-en="You">أنت</span></span><span class="loom-n" style="grid-row:1"><span class="loom-paid">240</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:2"><span data-i18n="heroName2" data-en="Noor">نور</span></span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:3"><span data-i18n="heroName3" data-en="Jood">جود</span></span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:4"><span data-i18n="heroName4" data-en="Rayan">ريان</span></span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
             <span class="loom-total"><b>380</b></span>
             <div class="loom-tracks">
               <i class="loom-guide" style="--r:0"></i><i class="loom-guide" style="--r:1"></i><i class="loom-guide" style="--r:2"></i><i class="loom-guide" style="--r:3"></i>
@@ -963,12 +973,20 @@
               <i class="loom-piece" style="--r:3"><b class="t2" style="flex:35"></b><b class="t3" style="flex:60"></b></i>
             </div>
           </div>
-          <p class="loom-note" aria-hidden="true"><span class="loom-note-a" data-i18n="heroSumPaid" data-en="What each one paid.">اللي دفعه كل واحد.</span><span class="loom-note-b" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: 95&nbsp;ر.س لكل واحد.</span></p>
+          <div class="loom-foot">
+            <p class="loom-note" aria-hidden="true"><span class="loom-note-a" data-i18n="heroSumPaid" data-en="What each one paid.">اللي دفعه كل واحد.</span><span class="loom-note-b" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</span></p>
+            <!-- «شباب | بنات»: which names the example uses (app.js). Neither pressed: names given to boys and girls alike -->
+            <div class="examples" role="group" aria-labelledby="examples-label">
+              <span class="examples-label" id="examples-label" data-i18n="examplesLabel" data-en="Example names">أسماء المثال</span>
+              <button type="button" class="examples-btn" data-examples="boys" aria-pressed="false" data-i18n="examplesBoys" data-en="Guys">شباب</button>
+              <button type="button" class="examples-btn" data-examples="girls" aria-pressed="false" data-i18n="examplesGirls" data-en="Girls">بنات</button>
+            </div>
+          </div>
         </figure>
         <div class="hero-foot">
-          <p class="hero-lede" data-i18n="heroLede" data-en="Gatta adds up what everyone paid, splits it fairly and tells you who pays whom.">قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل، وتقول لكم مين يحوّل لمين.</p>
+          <p class="hero-lede" data-i18n="heroLede" data-en="Type who paid what, and we'll work out everyone's share and who pays whom.">اكتب مين دفع وكم، ونحسب لك قطّة&nbsp;كل&nbsp;واحد ومين يحوّل لمين.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبوها الحين</a>
+            <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبها الحين</a>
             <a class="hero-link" href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
           </div>
         </div>
@@ -979,6 +997,15 @@
         if (document.documentElement.lang === 'en') document.querySelectorAll('[data-en]').forEach(function (el) {
           if (el.hasAttribute('data-i18n-aria-label')) el.setAttribute('aria-label', el.getAttribute('data-en')); else el.textContent = el.getAttribute('data-en');
         });
+        /* «شباب | بنات», as the visitor left it: the loom's names before the first paint (app.js has the same lists and does the rest) */
+        (function (names) {
+          var set = null, list, i;
+          try { set = localStorage.getItem('gatta_examples'); } catch (e) { /* no storage: the mixed names */ }
+          if (set !== 'boys' && set !== 'girls') return;
+          list = names[document.documentElement.lang === 'en' ? 'en' : 'ar'][set];
+          for (i = 0; i < 3; i++) document.querySelector('[data-i18n="heroName' + (i + 2) + '"]').textContent = list[i];
+          document.querySelector('[data-examples="' + set + '"]').setAttribute('aria-pressed', 'true');
+        })({ ar: { boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] }, en: { boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] } });
         /* The loom starts from what each one paid (hero.js weaves it); if hero.js never comes, the loom is simply finished */
         (function (loom) {
           loom.setAttribute('data-stage', 'paid');
@@ -991,9 +1018,9 @@
         <div class="warp" aria-hidden="true"></div>
         <h2 class="how-title" id="how-title" data-i18n="howTitle">كيف تشتغل قطّة؟</h2>
         <ol class="how-steps">
-          <li><h3 data-i18n="act1Title">نجمع</h3><p data-i18n="act1Text">ريم دفعت المشاوي 240، ونواف الحلا 80، وسارة العصيرات 60، وفهد نسي محفظته. كله ينجمع في القطّة: 380 ر.س.</p></li>
-          <li><h3 data-i18n="act2Title">نحسب</h3><p data-i18n="act2Text">نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95.</p></li>
-          <li><h3 data-i18n="act3Title">نسوّي</h3><p data-i18n="act3Text">ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين.</p></li>
+          <li><h3 data-i18n="act1Title">نجمع</h3><p data-i18n="act1Text">أنت دفعت المشاوي 240، ونور الحلا 80، وجود العصيرات 60، ومحفظة ريان في البيت. كله ينجمع في القطّة: 380&nbsp;ر.س.</p></li>
+          <li><h3 data-i18n="act2Title">نقسم</h3><p data-i18n="act2Text">نقسمها على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س. يعني أنت لك 145، وعلى نور 15، وعلى جود 35، وعلى ريان 95.</p></li>
+          <li><h3 data-i18n="act3Title">نصفّي</h3><p data-i18n="act3Text">ثلاث تحويلات بس، كلها لك أنت: من ريان 95، ومن جود 35، ومن نور 15. وبعدها؟ خالصين.</p></li>
         </ol>
       </section>
 
@@ -1041,7 +1068,7 @@
                 <p class="qc-error" id="qc-people-error" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label for="qc-tip" data-i18n="qcTipLabel">الخدمة / البقشيش % (اختياري)</label>
+                <label for="qc-tip" data-i18n="qcTipLabel">نسبة الخدمة أو البقشيش (اختياري)</label>
                 <input type="text" id="qc-tip" class="input-ltr" data-qc-field="tip" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" aria-describedby="qc-tip-hint qc-tip-error">
                 <p class="field-hint" id="qc-tip-hint" data-i18n="qcTipHint">من 0 إلى 30%</p>
                 <p class="qc-error" id="qc-tip-error" aria-live="polite"></p>
@@ -1061,7 +1088,7 @@
               <div class="qc-people-head" aria-hidden="true">
                 <span data-i18n="qcColName">الاسم</span>
                 <span data-i18n="qcColPaid">دفع (ر.س)</span>
-                <span class="qc-col-weight" data-i18n="qcColWeight">الحصّة</span>
+                <span class="qc-col-weight" data-i18n="qcColWeight">القطّات</span>
               </div>
               <ol class="qc-people" id="qc-people-list"></ol>
               <p class="qc-error" id="qc-weights-error" aria-live="polite"></p>
@@ -1074,9 +1101,9 @@
                 <legend data-i18n="qcSplitLegend">كيف نقسم المجموع؟</legend>
                 <div class="qc-segment">
                   <label class="qc-seg"><input type="radio" name="qc-split" value="equal" checked><span data-i18n="qcSplitEqual">بالتساوي</span></label>
-                  <label class="qc-seg"><input type="radio" name="qc-split" value="custom" aria-describedby="qc-weights-hint"><span data-i18n="qcSplitCustom">حصص مختلفة</span></label>
+                  <label class="qc-seg"><input type="radio" name="qc-split" value="custom" aria-describedby="qc-weights-hint"><span data-i18n="qcSplitCustom">مو بالتساوي</span></label>
                 </div>
-                <p class="field-hint" id="qc-weights-hint" data-i18n="qcWeightsHint" hidden>مثلاً: 1، 1، 2، يعني صاحب الـ&nbsp;2 يدفع ضعف الباقين.</p>
+                <p class="field-hint" id="qc-weights-hint" data-i18n="qcWeightsHint" hidden>كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.</p>
               </fieldset>
             </div>
           </div>
@@ -1094,22 +1121,22 @@
             <!-- The summary is re-announced politely on each change; the long lists are not -->
             <div class="qc-results" id="qc-results" aria-live="polite">
               <div class="qc-summary is-empty" id="qc-summary" aria-atomic="true">
-                <p class="qc-headline" data-i18n="qcEqualPrompt">اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول.</p>
+                <p class="qc-headline" data-i18n="qcEqualPrompt">اكتب المبلغ وعدد الأشخاص، وتطلع لك قطّة&nbsp;كل&nbsp;واحد هنا على طول.</p>
               </div>
               <div class="qc-details" id="qc-details" aria-live="off"></div>
             </div>
             <div class="qc-actions">
               <button type="button" class="btn btn-primary" id="qc-copy" data-qc-action="copy" disabled>
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
-                <span data-i18n="qcCopy">نسخ النتيجة</span>
+                <span data-i18n="qcCopy">انسخ النتيجة</span>
               </button>
               <button type="button" class="btn btn-ghost" id="qc-share" data-qc-action="share" disabled>
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>
-                <span data-i18n="qcShare">مشاركة</span>
+                <span data-i18n="qcShare">شارك</span>
               </button>
               <button type="button" class="btn btn-ghost qc-guest-only" id="qc-save-month" disabled>
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-pie"/></svg>
-                <span data-i18n="qcSaveMonth">أضفها لحصّتي</span>
+                <span data-i18n="qcSaveMonth">أضفها لقطّتي</span>
               </button>
               <button type="button" class="btn btn-ghost" id="qc-reset" data-qc-action="reset">
                 <svg class="icon icon-16" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>
@@ -1118,7 +1145,7 @@
             </div>
             <p class="qc-cta qc-guest-only">
               <span data-i18n="qcCtaText">تبي تحفظ القطّة وتتابع مين دفع؟</span>
-              <a href="#tab-register" class="qc-cta-link" id="qc-signup" data-qc-action="signup" data-i18n="qcCtaLink">سجّل مجاناً</a>
+              <a href="#tab-register" class="qc-cta-link" id="qc-signup" data-qc-action="signup" data-i18n="qcCtaLink">سجّل مجانًا</a>
             </p>
             <!-- Signed in: the next step is a real قطّة (app.js opens the new-group dialog) -->
             <p class="qc-cta qc-member-only">
@@ -1135,7 +1162,7 @@
         <!-- The four tools; guests keep their data in localStorage (hub.js) -->
         <section class="home-tools" id="home-tools" aria-labelledby="home-tools-title">
           <div class="home-tools-head">
-            <h2 id="home-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+            <h2 id="home-tools-title" data-i18n="toolsTitle">أدوات الطلعة</h2>
             <p class="view-subtitle" data-i18n="toolsSubtitle">جرّبها الحين، ما تحتاج حساب.</p>
           </div>
           <div class="hub-grid" id="home-tools-grid"></div>
@@ -1231,7 +1258,7 @@
             </section>
 
             <section class="dash-section dash-tools" aria-labelledby="dash-tools-title">
-              <h2 class="dash-section-title" id="dash-tools-title" data-i18n="toolsTitle">قائمة الأدوات</h2>
+              <h2 class="dash-section-title" id="dash-tools-title" data-i18n="toolsTitle">أدوات الطلعة</h2>
               <!-- two labelled groups of tool cards (hub.js) -->
               <div class="hub-groups" id="dashboard-tools"></div>
             </section>
@@ -1412,7 +1439,7 @@
         </div>
         <div class="field" id="item-who-field" hidden>
           <label for="item-who" data-i18n="itemWhoLabel">مين بيجيبه؟ (اختياري)</label>
-          <input type="text" id="item-who" maxlength="40" autocomplete="off" placeholder="سعود" data-i18n-placeholder="phItemWho">
+          <input type="text" id="item-who" maxlength="40" autocomplete="off" placeholder="جود" data-i18n-placeholder="phItemWho">
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="modal-add-item" data-i18n="cancel">إلغاء</button>
@@ -1468,14 +1495,14 @@
 
       <!-- The demo account: one tap -->
       <button type="button" class="guest-pass" id="btn-guest-login">
-        <span class="guest-pass-text" data-i18n="tryGuest">جرّب الحساب التجريبي</span>
+        <span class="guest-pass-text" data-i18n="tryGuest">ادخل بالحساب التجريبي</span>
         <svg class="icon icon-20 icon-flip guest-pass-go" aria-hidden="true" focusable="false"><use href="#i-forward"/></svg>
       </button>
 
       <div class="auth-divider"><span data-i18n="orDivider">أو</span></div>
 
       <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login" data-i18n="loginTab">تسجيل الدخول</button>
+        <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login" data-i18n="loginTab">دخول</button>
         <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="form-register" data-i18n="registerTab">حساب جديد</button>
       </div>
 
@@ -1503,7 +1530,7 @@
         <div class="form-error" id="register-error" role="alert" hidden></div>
         <div class="field">
           <label for="register-name" data-i18n="nameLabel">اسمك</label>
-          <input type="text" id="register-name" autocomplete="name" maxlength="100" placeholder="سارة أحمد" data-i18n-placeholder="phName">
+          <input type="text" id="register-name" autocomplete="name" maxlength="100" placeholder="نور أحمد" data-i18n-placeholder="phName">
         </div>
         <div class="field">
           <label for="register-email" data-i18n="emailLabel">الإيميل</label>
@@ -1529,7 +1556,7 @@
             </button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" data-i18n="registerSubmit">أنشئ حسابي</button>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="registerSubmit">سوّ حسابي</button>
       </form>
 
       <!-- Forgot password: 3 steps shown in place of the login form (forgot-password.js) -->
@@ -1582,7 +1609,7 @@
             <p class="fp-sent-to">
               <span data-i18n="fpSentTo">الإيميل:</span>
               <bdi class="fp-email-chip" id="fp-sent-email" dir="ltr"></bdi>
-              <button type="button" class="fp-link" id="fp-change-email" data-i18n="fpChangeEmail">تغيير الإيميل</button>
+              <button type="button" class="fp-link" id="fp-change-email" data-i18n="fpChangeEmail">غيّر الإيميل</button>
             </p>
           </div>
           <div class="form-error" id="fp-code-error" role="alert" hidden></div>
@@ -1663,7 +1690,7 @@
     </div>
   </div>
 
-  <!-- Personal tools (hub.js): «دفتر الذمّة» + «حصّتي هالشهر», and moving guest data into an account -->
+  <!-- Personal tools (hub.js): «دفتر الذمّة» + «قطّتي هالشهر», and moving guest data into an account -->
   <div class="modal-overlay hidden" id="modal-ledger">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-ledger-title">
       <div class="modal-header">
@@ -1681,7 +1708,7 @@
         </fieldset>
         <div class="field">
           <label for="ledger-person" data-i18n="ledgerPersonLabel">الاسم</label>
-          <input type="text" id="ledger-person" maxlength="80" autocomplete="off" placeholder="أبو فهد" data-i18n-placeholder="phLedgerPerson">
+          <input type="text" id="ledger-person" maxlength="80" autocomplete="off" placeholder="ريان" data-i18n-placeholder="phLedgerPerson">
         </div>
         <div class="field">
           <label for="ledger-amount" data-i18n="expenseAmountLabel">المبلغ (ر.س)</label>

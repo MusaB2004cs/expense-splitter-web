@@ -24,7 +24,7 @@ test('everyone ends up even, with three transfers', () => {
   bill.transfers.forEach(({ from, to, amountHalalas }) => { left[from] += amountHalalas; left[to] -= amountHalalas; });
   assert.deepEqual(left, [0, 0, 0, 0]); // otherwise the stamp never lands
   assert.equal(bill.transfers.length, 3); // «ثلاث تحويلات بس»
-  assert.ok(bill.transfers.every(({ to }) => to === 0)); // «كلها لريم»
+  assert.ok(bill.transfers.every(({ to }) => to === 0)); // «كلها لك أنت»
 });
 
 test('every amount is a round number, so nobody has to think about halalas', () => {

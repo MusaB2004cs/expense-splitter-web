@@ -30,18 +30,18 @@ const translations = {
     authLoginTitle: 'هلا والله',
     authLoginLead: 'ادخل وكمّل من وين ما وقفت.',
     authGroupLead: 'ادخل، ونفتح لك القروب على طول.',
-    authRegisterTitle: 'ابدأ قطّتك',
+    authRegisterTitle: 'حيّاك في قطّة',
     authRegisterLead: 'دقيقة وحدة، وتسوّي أول قروب.',
-    tryGuest: 'جرّب الحساب التجريبي',
+    tryGuest: 'ادخل بالحساب التجريبي',
     orDivider: 'أو',
-    loginTab: 'تسجيل الدخول',
+    loginTab: 'دخول',
     registerTab: 'حساب جديد',
     emailLabel: 'الإيميل',
     passwordLabel: 'كلمة المرور',
     loginSubmit: 'دخول',
     nameLabel: 'اسمك',
     confirmPasswordLabel: 'تأكيد كلمة المرور',
-    registerSubmit: 'أنشئ حسابي',
+    registerSubmit: 'سوّ حسابي',
     demoNote: 'مشروع للعرض، فلا تكتب فيه بيانات حقيقية.',
     logout: 'تسجيل الخروج',
     accountLabel: 'حسابك',
@@ -104,17 +104,17 @@ const translations = {
     tabSettlements: 'مين يحوّل لمين',
     paidWord: 'دفع',
     paidByName: 'من جيب {name}', // no verb: a verb would say whether {name} is a man or a woman
-    shareWord: 'الحصّة',
+    shareWord: 'قطّته',
     totalSpent: 'إجمالي المصاريف',
     expensesCount: 'عدد المصاريف',
-    perMemberShare: 'على كل واحد: {amount}',
+    perMemberShare: 'قطّة\u00a0كل\u00a0واحد: {amount}',
     loading: 'لحظة…',
     emptyGroupsTitle: 'ما عندك قروب للحين',
     emptyGroupsDesc: 'سوّ قروب للرحلة أو العشاء أو الاستراحة، وتابع مين دفع ومين عليه.',
     emptyGroupsCta: 'سوّ أول قروب',
     noExpensesTitle: 'القطّة لسه فاضية',
     noExpensesDesc: 'سجّل أول مصروف، ونحسب لك مين له ومين عليه.',
-    allSettledDesc: 'ما فيه تحويلات مطلوبة، كل واحد دفع اللي عليه.',
+    allSettledDesc: 'ما فيه تحويلات، كل واحد دفع قطّته.',
     loadErrorTitle: 'ما قدرنا نحمّل البيانات',
     retry: 'جرّب مرة ثانية',
     settleBtn: 'سجّل التحويل',
@@ -137,7 +137,7 @@ const translations = {
     errInvalidAmount: 'اكتب مبلغ صحيح أكبر من صفر.',
     errAmountTooLarge: 'المبلغ كبير زيادة.',
     errExpenseDescRequired: 'اكتب اسم المصروف.',
-    errForbidden: 'ما عندك صلاحية لهذا.',
+    errForbidden: 'ما عندك صلاحية تسوّي هذا.',
     errNotFound: 'اللي تدوّر عليه ما عاد موجود، يمكن انحذف.',
     createdByYouSuffix: '(أنت)',
     errNetwork: 'ما قدرنا نوصل للسيرفر. شيّك على النت وجرّب مرة ثانية.',
@@ -146,13 +146,13 @@ const translations = {
 
     closeLabel: 'إغلاق',
     toggleThemeLabel: 'تبديل الوضع الليلي',
-    phName: 'سارة أحمد',
+    phName: '{nameA} أحمد',
     phGroupName: 'رحلة جدة',
     phGroupDesc: 'السكن والأكل والبنزين',
     phExpenseDesc: 'عشاء الخميس',
 
     /* Quick Gatta calculator: home page section #quick-calc (quick-calc.js) */
-    qcJumpCta: 'احسبوها الحين',
+    qcJumpCta: 'احسبها الحين',
     qcTitle: 'حاسبة قطّة السريعة',
     qcLead: 'قسّم الفاتورة أو صفِّ الحساب بين الشلّة في ثواني.',
     qcPrivacy: 'بدون تسجيل: الحسبة كلها تصير في متصفحك، وما نرسل أي بيانات.',
@@ -165,7 +165,7 @@ const translations = {
     qcPeopleHint: 'من 2 إلى 50 شخص',
     qcPeopleDec: 'نقّص شخص',
     qcPeopleInc: 'زوّد شخص',
-    qcTipLabel: 'الخدمة / البقشيش % (اختياري)',
+    qcTipLabel: 'نسبة الخدمة أو البقشيش (اختياري)',
     qcTipHint: 'من 0 إلى 30%',
     qcRoundLegend: 'التقريب (اختياري)',
     qcRoundNone: 'بدون',
@@ -173,30 +173,30 @@ const translations = {
     qcRound5: 'لأقرب 5\u00a0ر.س',
     qcColName: 'الاسم',
     qcColPaid: 'دفع (ر.س)',
-    qcColWeight: 'الحصّة',
+    qcColWeight: 'القطّات',
     qcAddPerson: 'أضف شخص',
     qcMaxPeople: 'وصلت للحد الأقصى: 50 شخص',
     qcSplitLegend: 'كيف نقسم المجموع؟',
     qcSplitEqual: 'بالتساوي',
-    qcSplitCustom: 'حصص مختلفة',
-    qcWeightsHint: 'مثلاً: 1، 1، 2، يعني صاحب الـ\u00a02 يدفع ضعف الباقين.',
-    qcCopy: 'نسخ النتيجة',
-    qcShare: 'مشاركة',
+    qcSplitCustom: 'مو بالتساوي',
+    qcWeightsHint: 'كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.',
+    qcCopy: 'انسخ النتيجة',
+    qcShare: 'شارك',
     qcReset: 'ابدأ من جديد',
     qcCtaText: 'تبي تحفظ القطّة وتتابع مين دفع؟',
-    qcCtaLink: 'سجّل مجاناً',
+    qcCtaLink: 'سجّل مجانًا',
     qcCtaMemberText: 'تبي تسجّلها مع الشلّة وتتابع مين دفع؟',
     qcCtaMemberLink: 'سوّ قروب جديد',
     qcPersonDefault: 'شخص {n}',
     qcPourAgain: 'صبّ مرة ثانية',
     qcNameAria: 'اسم الشخص {n}',
     qcPaidAria: 'المبلغ من جيب {name}',
-    qcWeightAria: 'حصّة {name}',
+    qcWeightAria: 'كم قطّة على {name}',
     qcRemoveAria: 'احذف {name}',
-    qcEqualPrompt: 'اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول.',
+    qcEqualPrompt: 'اكتب المبلغ وعدد الأشخاص، وتطلع لك قطّة\u00a0كل\u00a0واحد هنا على طول.',
     qcPaidPrompt: 'اكتب كم دفع كل شخص، وتطلع لك التحويلات هنا على طول.',
     qcFixErrors: 'صحّح اللي بالأحمر عشان تطلع النتيجة.',
-    qcEachPays: 'كل واحد يدفع {amount}',
+    qcEachPays: 'قطّة\u00a0كل\u00a0واحد {amount}',
     qcGroupPays_one: 'شخص واحد يدفع {amount}',
     qcGroupPays_two: 'شخصين يدفعون {amount}',
     qcGroupPays_few: '{n} أشخاص يدفعون {amount}',
@@ -205,10 +205,10 @@ const translations = {
     qcGroupsJoin: '، و',
     qcRemainderNote: 'المبلغ ما ينقسم بالتساوي، فوزّعنا الباقي ({amount}) هللة هللة على أول الأشخاص.',
     qcBill: 'الفاتورة',
-    qcTipAmount: 'الخدمة / البقشيش ({pct}%)',
+    qcTipAmount: 'الخدمة أو البقشيش ({pct}%)',
     qcGrandTotal: 'الإجمالي مع البقشيش',
     qcPeopleCount: 'عدد الأشخاص',
-    qcPerPerson: 'على كل واحد',
+    qcPerPerson: 'قطّة\u00a0كل\u00a0واحد',
     qcPerBill: 'من الفاتورة',
     qcPerTip: 'من البقشيش',
     qcPerTotal: 'المجموع',
@@ -220,14 +220,14 @@ const translations = {
     qcExtra: 'زيادة {amount} عن الإجمالي',
     qcShort: 'ناقص {amount} عن الإجمالي',
     qcNoDiff: 'نفس الإجمالي بالضبط',
-    qcAllEven: 'الكل خالص! ما فيه تحويلات',
+    qcAllEven: 'كلكم خالصين! ما فيه تحويلات',
     qcTransfers_one: 'تحويل واحد ويخلص الحساب',
     qcTransfers_two: 'تحويلين ويخلص الحساب',
     qcTransfers_few: '{n} تحويلات ويخلص الحساب',
     qcTransfers_many: '{n} تحويل ويخلص الحساب',
     qcTransfers_other: '{n} تحويل ويخلص الحساب',
     qcTotalSpent: 'إجمالي المصاريف',
-    qcFairShare: 'على كل واحد',
+    qcFairShare: 'قطّة\u00a0كل\u00a0واحد',
     qcTransfersTitle: 'التحويلات',
     qcBalancesTitle: 'الأرصدة',
     qcTransferSentence: 'على {from} تحويل {amount} لـ\u00a0{to}',
@@ -237,7 +237,7 @@ const translations = {
     qcErrTotalEmpty: 'اكتب مبلغ الفاتورة.',
     qcErrAmountInvalid: 'اكتب رقم صحيح، مثل 150 أو 87.50.',
     qcErrAmountNegative: 'المبلغ ما يكون بالسالب.',
-    qcErrAmountTooLarge: 'المبلغ لازم يكون 1,000,000 ر.س أو أقل.',
+    qcErrAmountTooLarge: 'أكثر شي مليون ر.س.',
     qcErrAmountDecimals: 'خانتين بعد الفاصلة بالكثير (هللات).',
     qcErrAmountZero: 'المبلغ لازم يكون أكبر من صفر.',
     qcErrPeopleEmpty: 'اكتب عدد الأشخاص.',
@@ -246,10 +246,10 @@ const translations = {
     qcErrPeopleTooMany: 'أكثر شي 50 شخص.',
     qcErrTipInvalid: 'اكتب نسبة صحيحة، مثل 10.',
     qcErrTipRange: 'النسبة من 0 إلى 30%.',
-    qcErrWeightInvalid: 'اكتب حصّة صحيحة، مثل 1 أو 2.',
-    qcErrWeightRange: 'الحصّة من 0 إلى 100.',
+    qcErrWeightInvalid: 'اكتب عدد القطّات، مثل 1 أو 2.',
+    qcErrWeightRange: 'القطّات من 0 إلى 100.',
     qcErrDecimals: 'خانتين بعد الفاصلة بالكثير.',
-    qcErrWeightsZero: 'لازم شخص واحد على الأقل تكون حصّته أكبر من صفر.',
+    qcErrWeightsZero: 'لازم يكون على واحد منكم قطّة على الأقل.',
 
     /* Forgot password: 3-step flow in the auth card (forgot-password.js) */
     fpForgotLink: 'نسيت كلمة المرور؟',
@@ -268,7 +268,7 @@ const translations = {
     fpCodeResent: 'إذا كان الإيميل مسجّل عندنا، بيوصلك رمز جديد من 6 أرقام.',
     fpCodeStillValid: 'الرمز اللي أرسلناه قبل شوي لسه شغّال، اكتبه هنا.',
     fpSentTo: 'الإيميل:',
-    fpChangeEmail: 'تغيير الإيميل',
+    fpChangeEmail: 'غيّر الإيميل',
     fpCodeLabel: 'رمز التحقق',
     fpDigitLabel: 'الرقم {n} من {total}',
     fpCodeHint: 'الرمز صالح 10 دقائق، وتقدر تلصقه كامل مرة وحدة.',
@@ -342,7 +342,7 @@ const translations = {
     yourVoteTag: 'صوتك',
     pollVoteHint: 'اضغط على خيار عشان تصوّت، ولو غيّرت رأيك اضغطه مرة ثانية.',
     closePollBtn: 'اقفل التصويت',
-    drawBtn: 'قرّع لنا',
+    drawBtn: 'سوّ قرعة',
     pollTieNote: 'تعادل! خلّوا القرعة تحسمها.',
     pollNoVotesNote: 'محد صوّت، خلّوا القرعة تختار.',
     pollWinner: 'الفايز: {label}',
@@ -392,7 +392,7 @@ const translations = {
     /* Home hub + personal tools (hub.js) */
     guestBannerText: 'بياناتك محفوظة في هذا الجهاز بس.',
     guestBannerCta: 'سجّل دخول واحفظها في حسابك',
-    toolsTitle: 'قائمة الأدوات',
+    toolsTitle: 'أدوات الطلعة',
     toolsSubtitle: 'جرّبها الحين، ما تحتاج حساب.',
     toolsGroupShared: 'مع الشلّة',
     toolsGroupPersonal: 'لك بروحك',
@@ -407,7 +407,7 @@ const translations = {
     groupClosedTitle: 'هذا القروب لأعضائه بس',
     groupClosedDesc: 'اطلب من صاحب القروب يضيفك بإيميلك.',
     toolLedger: 'دفتر الذمّة',
-    toolBudget: 'حصّتي هالشهر',
+    toolBudget: 'قطّتي هالشهر',
     descPolls: 'محتارين؟ اكتبوا اقتراحاتكم وخلّوا العجلة تختار، أو صوّتوا.',
     descChecklist: 'وزّعوا أغراض الطلعة وكل واحد يعرف وش عليه.',
     descLedger: 'سجّل وش لك عند الناس ووش عليك لهم، لين يصير كله خالص.',
@@ -447,7 +447,7 @@ const translations = {
     ledgerModalTitle: 'ذمّة جديدة',
     ledgerDirectionLabel: 'وش نوعها؟',
     ledgerPersonLabel: 'الاسم',
-    phLedgerPerson: 'أبو فهد',
+    phLedgerPerson: '{nameC}',
     phLedgerNote: 'سلفة عشاء الخميس',
     errLedgerPersonRequired: 'اكتب الاسم.',
     confirmDeleteLedger: 'أكيد تبي تحذف ذمّة {name}؟',
@@ -456,7 +456,7 @@ const translations = {
     toastLedgerPending: 'رجعت باقي',
     toastLedgerDeleted: 'حذفناها من الدفتر',
 
-    budgetSubtitle: 'نجمع حصّتك من كل قطّاتك هالشهر تلقائياً.',
+    budgetSubtitle: 'نجمع لك كل قطّاتك هالشهر تلقائيًا.',
     budgetSpentLabel: 'طلع عليك هالشهر',
     budgetTargetOf: 'من ميزانية {amount}',
     budgetLeft: 'باقي لك {amount}',
@@ -483,10 +483,10 @@ const translations = {
     qattaOfTotal: 'من فاتورة {total}',
     noQattatTitle: 'ما فيه قطّات هالشهر',
     noQattatDesc: 'أي مصروف ينضاف في قطّاتك ينحسب هنا تلقائياً.',
-    noQattatDescGuest: 'احسب قطّة بالحاسبة واضغط «أضفها لحصّتي».',
+    noQattatDescGuest: 'احسب قطّة بالحاسبة واضغط «أضفها لقطّتي».',
     openCalcBtn: 'احسب قطّة',
-    qcSaveMonth: 'أضفها لحصّتي',
-    toastQattaSaved: 'أضفنا حصّتك ({amount}) لهالشهر',
+    qcSaveMonth: 'أضفها لقطّتي',
+    toastQattaSaved: 'أضفنا قطّتك ({amount}) لهالشهر',
     toastQattaDeleted: 'شلناها من حسبة هالشهر',
     budgetModalTitle: 'ميزانيتك الشهرية',
     budgetAmountLabel: 'كم تبي تصرف بالشهر؟ (ر.س)',
@@ -498,7 +498,7 @@ const translations = {
     localPollHint: 'صوّتوا من نفس الجوال: كل واحد يضغط خياره ويعطيه اللي بعده.',
     undoVoteBtn: 'تراجع عن آخر صوت',
     itemWhoLabel: 'مين بيجيبه؟ (اختياري)',
-    phItemWho: 'سعود',
+    phItemWho: '{nameB}',
     markDoneBtn: 'جاهز',
     undoDoneBtn: 'رجّعه',
     itemDoneYou: 'جبته',
@@ -517,7 +517,7 @@ const translations = {
     voteSubtitle: 'صوّتوا، ولو تعادلتوا القرعة تحسمها.',
     wheelListTitle: 'اقتراحاتكم',
     wheelCount: '{n} من {max}',
-    wheelInputPh: 'مثلاً: كبسة',
+    wheelInputPh: 'مثلًا: كبسة',
     wheelFullPh: 'العجلة مليانة',
     wheelAddBtn: 'أضف',
     wheelSamples: 'مندي، شاورما، برجر، بيتزا',
@@ -575,34 +575,38 @@ const translations = {
     guideStep3: 'نقسّمها بينكم',
     guideStep3Desc: 'ونقول لكم مين يحوّل لمين.',
     guideDone: 'جاهز',
-    heroLede: 'قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل، وتقول لكم مين يحوّل لمين.',
+    heroLede: 'اكتب مين دفع وكم، ونحسب لك قطّة\u00a0كل\u00a0واحد ومين يحوّل لمين.',
     menuLabel: 'القائمة',
     menuSignup: 'حساب جديد',
     menuCalc: 'الحاسبة',
-    heroName1: 'ريم',
-    heroName2: 'نواف',
-    heroName3: 'سارة',
-    heroName4: 'فهد',
+    heroName1: 'أنت',
+    heroName2: '{nameA}',
+    heroName3: '{nameB}',
+    heroName4: '{nameC}',
 
     switchLangShort: 'غيّر اللغة للإنجليزي، EN',
     heroCue: 'كيف تشتغل قطّة؟',
     act1Title: 'نجمع',
-    act1Text: 'ريم دفعت المشاوي 240، ونواف الحلا 80، وسارة العصيرات 60، وفهد نسي محفظته. كله ينجمع في القطّة: 380 ر.س.',
-    act2Title: 'نحسب',
-    act2Text: 'نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95.',
-    act3Title: 'نسوّي',
-    act3Text: 'ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين.',
-    heroTitle: 'ننسجها سوا، ونقسمها بالعدل.',
-    heroSumText: 'ريم دفعت 240\u00a0ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95\u00a0ر.س على كل واحد.',
+    act1Text: 'أنت دفعت المشاوي 240، و{nameA} الحلا 80، و{nameB} العصيرات 60، ومحفظة {nameC} في البيت. كله ينجمع في القطّة: 380\u00a0ر.س.',
+    act2Title: 'نقسم',
+    act2Text: 'نقسمها على أربعة: قطّة\u00a0كل\u00a0واحد 95\u00a0ر.س. يعني أنت لك 145، وعلى {nameA} 15، وعلى {nameB} 35، وعلى {nameC} 95.',
+    act3Title: 'نصفّي',
+    act3Text: 'ثلاث تحويلات بس، كلها لك أنت: من {nameC} 95، ومن {nameB} 35، ومن {nameA} 15. وبعدها؟ خالصين.',
+    heroTitle: 'نجمع القطّة سوا، ونقسمها بالعدل.',
+    heroSumText: 'أنت دفعت 240\u00a0ر.س، و{nameA} 80، و{nameB} 60، و{nameC} ولا ريال. المجموع 380، يعني قطّة\u00a0كل\u00a0واحد 95\u00a0ر.س.',
     heroSumPaid: 'اللي دفعه كل واحد.',
-    heroSumShare: '380 على أربعة: 95\u00a0ر.س لكل واحد.',
+    heroSumShare: '380 على أربعة: قطّة\u00a0كل\u00a0واحد 95\u00a0ر.س.',
     howTitle: 'كيف تشتغل قطّة؟',
-    introSkip: 'تخطّي',
+    introSkip: 'تجاوز',
     sheetOwed: 'لهم',
     sheetOwes: 'عليهم',
     sheetSquare: 'خالصين',
     moveTo: 'إلى',
     settledWord: 'خالصين.',
+    examplesLabel: 'أسماء المثال',
+    examplesBoys: 'شباب',
+    examplesGirls: 'بنات',
+    brandHome: 'قطّة: الصفحة الرئيسية',
   },
   en: {
     authTagline: 'Split expenses with friends, effortlessly',
@@ -611,7 +615,7 @@ const translations = {
     authLoginTitle: 'Welcome back',
     authLoginLead: 'Log in and pick up where you left off.',
     authGroupLead: "Log in and we'll take you straight to the group.",
-    authRegisterTitle: 'Start your Gatta',
+    authRegisterTitle: 'Welcome to Gatta',
     authRegisterLead: 'One minute, and your first group is ready.',
     tryGuest: 'Try the demo account',
     orDivider: 'or',
@@ -723,7 +727,7 @@ const translations = {
 
     closeLabel: 'Close',
     toggleThemeLabel: 'Toggle dark mode',
-    phName: 'Sara Ahmed',
+    phName: '{nameA} Ahmed',
     phGroupName: 'Trip to Jeddah',
     phGroupDesc: 'Stay, food and fuel',
     phExpenseDesc: 'Thursday dinner',
@@ -742,7 +746,7 @@ const translations = {
     qcPeopleHint: '2 to 50 people',
     qcPeopleDec: 'Fewer people',
     qcPeopleInc: 'More people',
-    qcTipLabel: 'Service / tip % (optional)',
+    qcTipLabel: 'Service or tip, % (optional)',
     qcTipHint: '0 to 30%',
     qcRoundLegend: 'Rounding (optional)',
     qcRoundNone: 'None',
@@ -750,13 +754,13 @@ const translations = {
     qcRound5: 'Nearest 5\u00a0SAR',
     qcColName: 'Name',
     qcColPaid: 'Paid (SAR)',
-    qcColWeight: 'Share',
+    qcColWeight: 'Shares',
     qcAddPerson: 'Add person',
     qcMaxPeople: "That's the maximum: 50 people",
     qcSplitLegend: 'How to split the total',
     qcSplitEqual: 'Equally',
-    qcSplitCustom: 'Custom shares',
-    qcWeightsHint: 'Example: 1, 1, 2, where a share of 2 pays twice as much as the others.',
+    qcSplitCustom: 'Not equally',
+    qcWeightsHint: 'Everyone counts as 1; type 2 for someone who pays double.',
     qcCopy: 'Copy result',
     qcShare: 'Share',
     qcReset: 'Start over',
@@ -768,9 +772,9 @@ const translations = {
     qcPourAgain: 'Pour again',
     qcNameAria: 'Name of person {n}',
     qcPaidAria: 'Amount {name} paid',
-    qcWeightAria: "{name}'s share",
+    qcWeightAria: 'Shares for {name}',
     qcRemoveAria: 'Remove {name}',
-    qcEqualPrompt: 'Enter the total and the number of people to see the result here instantly.',
+    qcEqualPrompt: "Enter the total and the number of people to see each person's share here.",
     qcPaidPrompt: 'Enter what each person paid to see who owes whom.',
     qcFixErrors: 'Fix the highlighted fields to see the result.',
     qcEachPays: 'Each person pays {amount}',
@@ -779,7 +783,7 @@ const translations = {
     qcGroupsJoin: ', ',
     qcRemainderNote: "It doesn't divide evenly, so the leftover {amount} goes one halala at a time to the first people.",
     qcBill: 'Bill',
-    qcTipAmount: 'Service / tip ({pct}%)',
+    qcTipAmount: 'Service or tip ({pct}%)',
     qcGrandTotal: 'Total with tip',
     qcPeopleCount: 'People',
     qcPerPerson: 'Per person',
@@ -794,7 +798,7 @@ const translations = {
     qcExtra: '{amount} more than the total',
     qcShort: '{amount} short of the total',
     qcNoDiff: 'matches the total exactly',
-    qcAllEven: "Everyone's even! No transfers needed",
+    qcAllEven: 'All square! No transfers needed',
     qcTransfers_one: 'One transfer settles everyone',
     qcTransfers_other: '{n} transfers settle everyone',
     qcTotalSpent: 'Total spent',
@@ -817,7 +821,7 @@ const translations = {
     qcErrPeopleTooMany: 'At most 50 people.',
     qcErrTipInvalid: 'Enter a percentage, like 10.',
     qcErrTipRange: 'Between 0% and 30%.',
-    qcErrWeightInvalid: 'Enter a share, like 1 or 2.',
+    qcErrWeightInvalid: 'Enter a number of shares, like 1 or 2.',
     qcErrWeightRange: 'Between 0 and 100.',
     qcErrDecimals: 'Use at most 2 decimal places.',
     qcErrWeightsZero: 'At least one person needs a share above zero.',
@@ -1009,7 +1013,7 @@ const translations = {
     ledgerModalTitle: 'New entry',
     ledgerDirectionLabel: 'Type',
     ledgerPersonLabel: 'Name',
-    phLedgerPerson: 'Fahad',
+    phLedgerPerson: '{nameC}',
     phLedgerNote: 'Thursday dinner',
     errLedgerPersonRequired: 'Write the name.',
     confirmDeleteLedger: 'Delete the entry for {name}?',
@@ -1056,7 +1060,7 @@ const translations = {
     localPollHint: 'Vote on one phone: tap your pick, then pass it on.',
     undoVoteBtn: 'Undo last vote',
     itemWhoLabel: "Who's bringing it? (optional)",
-    phItemWho: 'Saud',
+    phItemWho: '{nameB}',
     markDoneBtn: 'Done',
     undoDoneBtn: 'Undo',
     itemDoneYou: 'You got it',
@@ -1133,25 +1137,25 @@ const translations = {
     guideStep3: 'We split it for you',
     guideStep3Desc: 'And show who pays whom.',
     guideDone: 'Done',
-    heroLede: 'Gatta adds up what everyone paid, splits it fairly and tells you who pays whom.',
+    heroLede: "Type who paid what, and we'll work out everyone's share and who pays whom.",
     menuLabel: 'Menu',
     menuSignup: 'Create account',
     menuCalc: 'Calculator',
-    heroName1: 'Reem',
-    heroName2: 'Nawaf',
-    heroName3: 'Sara',
-    heroName4: 'Fahad',
+    heroName1: 'You',
+    heroName2: '{nameA}',
+    heroName3: '{nameB}',
+    heroName4: '{nameC}',
 
     switchLangShort: 'Switch to Arabic, عربي',
     heroCue: 'How does it work?',
     act1Title: 'We pool',
-    act1Text: 'Reem paid 240 for the grills, Nawaf 80 for dessert, Sara 60 for juices, and Fahad forgot his wallet. It all goes in the pot: 380 SAR.',
-    act2Title: 'We count',
-    act2Text: 'Split four ways, that is 95 SAR each. So Reem is owed 145, Nawaf owes 15, Sara owes 35 and Fahad owes 95.',
+    act1Text: "You paid 240 for the grills, {nameA} 80 for dessert, {nameB} 60 for juices, and {nameC}'s wallet stayed at home. It all goes in the pot: 380\u00a0SAR.",
+    act2Title: 'We split',
+    act2Text: "Split four ways, that's 95\u00a0SAR each. You get 145 back; {nameA} owes 15, {nameB} 35 and {nameC} 95.",
     act3Title: 'We settle',
-    act3Text: 'Just three transfers, all to Reem: 95 from Fahad, 35 from Sara and 15 from Nawaf. And then? All settled.',
-    heroTitle: 'We weave it together, and split it fairly.',
-    heroSumText: 'Reem paid 240\u00a0SAR, Nawaf 80, Sara 60 and Fahad nothing. 380 in all, so 95\u00a0SAR each.',
+    act3Text: 'Just three transfers. You get 95 from {nameC}, 35 from {nameB} and 15 from {nameA}. And then? All settled.',
+    heroTitle: 'We pool it together and split it fairly.',
+    heroSumText: 'You paid 240\u00a0SAR, {nameA} 80, {nameB} 60 and {nameC} nothing. 380 in all, so 95\u00a0SAR each.',
     heroSumPaid: 'What each one paid.',
     heroSumShare: '380 split four ways: 95\u00a0SAR each.',
     howTitle: 'How does it work?',
@@ -1161,7 +1165,21 @@ const translations = {
     sheetSquare: 'Settled',
     moveTo: 'to',
     settledWord: 'All settled.',
+    examplesLabel: 'Example names',
+    examplesBoys: 'Guys',
+    examplesGirls: 'Girls',
+    brandHome: 'Gatta: home page',
   },
+};
+
+/* The example's names (the home page's loom and story, and the examples in a few fields: {nameA}, {nameB}, {nameC} in
+   the translations). The site never guesses who is reading, so the first person is «أنت», written the same for him and
+   her, and until the visitor picks «شباب» or «بنات» the friends have names given to boys and girls alike. Examples
+   only: never a real person's name. index.html swaps the loom's names before the first paint with the same lists
+   (tests/static-copy.test.js keeps them the same). */
+const EXAMPLE_NAMES = {
+  ar: { mixed: ['نور', 'جود', 'ريان'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
+  en: { mixed: ['Noor', 'Jood', 'Rayan'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
 };
 
 /* ==========================================================================
@@ -1187,7 +1205,7 @@ const GUEST_EMAIL = 'guest@gatta.demo';
 const GUEST_PASSWORD = 'guest12345';
 const GUEST_NAME = 'ضيف';
 
-const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped', shook: 'gatta_shook', groupCount: 'gatta_group_count' };
+const STORAGE_KEYS = { token: 'gatta_token', user: 'gatta_user', lang: 'gatta_lang', theme: 'gatta_theme', stamped: 'gatta_stamped', shook: 'gatta_shook', groupCount: 'gatta_group_count', examples: 'gatta_examples' };
 const LEGACY_STORAGE_KEYS = ['gatta_user_id']; // left over from the mock-data build
 
 /* localStorage can throw (private mode, disabled storage) — never let that crash the app */
@@ -1569,7 +1587,7 @@ const api = {
   async deleteLedgerEntry(entryId) {
     await request('DELETE', `/me/ledger/${enc(entryId)}`);
   },
-  getOutings(month, tzOffset) { // «حصّتي هالشهر»: month = 'YYYY-MM' in the user's calendar
+  getOutings(month, tzOffset) { // «قطّتي هالشهر»: month = 'YYYY-MM' in the user's calendar
     return request('GET', `/me/outings?month=${enc(month)}&tz_offset=${enc(tzOffset)}`);
   },
   setBudget(amount) { // null removes it
@@ -1620,6 +1638,7 @@ const state = {
   tabCache: {},              // { balances, settlements, polls, checklist } for the current group version
   pendingSettlement: null,
   currentTool: null,         // #/tools/<id> (hub.js)
+  examples: /^(boys|girls)$/.test(storage.get(STORAGE_KEYS.examples) || '') ? storage.get(STORAGE_KEYS.examples) : 'mixed', // «شباب | بنات»
 };
 
 /* ==========================================================================
@@ -1632,6 +1651,10 @@ const $ = (id) => document.getElementById(id);
 function t(key, vars) {
   const dict = translations[state.lang] || translations.ar;
   let str = dict[key] ?? translations.ar[key] ?? key;
+  if (str.includes('{name') && /\{name[ABC]\}/.test(str)) { // the example's names, as «شباب | بنات» has them
+    const names = (EXAMPLE_NAMES[state.lang] || EXAMPLE_NAMES.ar)[state.examples] || EXAMPLE_NAMES.ar.mixed;
+    str = str.replace(/\{name([ABC])\}/g, (match, x) => names['ABC'.indexOf(x)]);
+  }
   if (vars) str = str.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
   return str;
 }
@@ -2098,7 +2121,7 @@ function showAppSection() {
 
 /* The quick calculator is one element (quick-calc.js keeps its inputs): on the home page for
    guests, on the dashboard once signed in. .is-member swaps the guest-only bits (the no-sign-up
-   note, «أضفها لحصّتي», the sign-up link) for the signed-in ones. */
+   note, «أضفها لقطّتي», the sign-up link) for the signed-in ones. */
 const quickCalcHome = $('quick-calc') ? $('quick-calc').parentNode : null;
 function placeQuickCalc(signedIn) {
   const calc = $('quick-calc');
@@ -2355,6 +2378,26 @@ document.querySelectorAll('.theme-toggle').forEach((el) =>
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flipTheme();
     document.startViewTransition(flipTheme).ready.catch(() => {}); // a skipped crossfade is harmless
   }));
+
+/* «شباب | بنات» (under the home page's loom): which names the examples use. Two toggle buttons; pressing the one that is
+   down again goes back to the names given to boys and girls alike. Only examples change, never anyone's real name.
+   The loom's names roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
+function setExamples(set) {
+  state.examples = set;
+  if (set === 'mixed') storage.remove(STORAGE_KEYS.examples); else storage.set(STORAGE_KEYS.examples, set);
+  document.querySelectorAll('[data-examples]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.examples === set)));
+  const names = [...document.querySelectorAll('.loom-name > span')];
+  const before = names.map((n) => n.textContent);
+  translateWithin(document.body);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  names.forEach((n, i) => {
+    if (n.textContent !== before[i] && n.animate) n.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 360, delay: i * 40, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+  });
+}
+document.querySelectorAll('[data-examples]').forEach((b) => {
+  b.setAttribute('aria-pressed', String(b.dataset.examples === state.examples));
+  b.addEventListener('click', () => setExamples(b.getAttribute('aria-pressed') === 'true' ? 'mixed' : b.dataset.examples));
+});
 
 /* ==========================================================================
    10. ROUTING  (#/dashboard, #/group/:id, #/tools/:id)

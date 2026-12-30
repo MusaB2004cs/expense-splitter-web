@@ -15,6 +15,10 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const source = app.slice(app.indexOf('const translations = {') + 'const translations = '.length, app.indexOf('\n};', app.indexOf('const translations = {')) + 2);
 const translations = new Function('return ' + source)();
+/* The example's names ({nameA}, {nameB}, {nameC}): the page is written with the names given to boys and girls alike */
+const namesAt = app.indexOf('const EXAMPLE_NAMES = {');
+const names = new Function('return ' + app.slice(namesAt + 'const EXAMPLE_NAMES = '.length, app.indexOf('\n};', namesAt) + 2))();
+const withNames = (text, lang) => (typeof text === 'string' ? text.replace(/\{name([ABC])\}/g, (_, x) => names[lang].mixed['ABC'.indexOf(x)]) : text);
 
 const plain = (s) => s.replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 const tags = [...html.matchAll(/<[a-z][^<>]*\sdata-(?:i18n|en)[^<>]*>([^<]*)/g)].map(([whole, text]) => {
@@ -42,7 +46,7 @@ test('sentences end with a full stop: every error, and every page subtitle (BRAN
 test('every static Arabic copy is the Arabic translation', () => {
   for (const { text, key, label, hint, attribute } of tags) {
     for (const [name, value] of [[key, text], [label, attribute('aria-label')], [hint, attribute('placeholder')]]) {
-      if (name) assert.equal(value, translations.ar[name], name);
+      if (name) assert.equal(value, withNames(translations.ar[name], 'ar'), name);
     }
   }
 });
@@ -50,7 +54,15 @@ test('every static Arabic copy is the Arabic translation', () => {
 test('every English copy on the first screen is the English translation', () => {
   const early = tags.filter((t) => t.attribute('data-en') !== null);
   assert.ok(early.length > 15, early.length + ' found');
-  for (const t of early) assert.equal(t.attribute('data-en'), translations.en[t.label || t.key], t.label || t.key);
+  for (const t of early) assert.equal(t.attribute('data-en'), withNames(translations.en[t.label || t.key], 'en'), t.label || t.key);
+});
+
+test('«شباب | بنات»: the names index.html puts on the loom before the first paint are the ones app.js uses', () => {
+  const inline = html.match(/\}\)\(\{ ar: \{ boys: (\[[^\]]*\]), girls: (\[[^\]]*\]) \}, en: \{ boys: (\[[^\]]*\]), girls: (\[[^\]]*\]) \} \}\);/);
+  assert.ok(inline, 'the lists in the hero\'s script');
+  const [arBoys, arGirls, enBoys, enGirls] = inline.slice(1).map((list) => JSON.parse(list.replace(/'/g, '"')));
+  assert.deepEqual({ arBoys, arGirls, enBoys, enGirls }, { arBoys: names.ar.boys, arGirls: names.ar.girls, enBoys: names.en.boys, enGirls: names.en.girls });
+  for (const lang of ['ar', 'en']) for (const set of ['mixed', 'boys', 'girls']) assert.equal(names[lang][set].length, 3, lang + ' ' + set);
 });
 
 /* Each language has its own font files, with the space and punctuation in both. One character outside its own files
@@ -67,7 +79,8 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
   test(`every character of the ${lang} text is in its own font files`, () => {
     const files = faces.filter((f) => f.family === 'Zain ' + own);
     assert.ok(files.length >= 1, files.length + ' files');
-    for (const [key, text] of Object.entries(translations[lang])) {
+    const examples = Object.fromEntries(Object.entries(names[lang]).map(([set, list]) => ['names.' + set, list.join(' ')]));
+    for (const [key, text] of Object.entries({ ...translations[lang], ...examples })) {
       if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
       for (const char of String(text).replace(/\{\w+\}/g, '')) {
         if (!otherScript.test(char)) assert.ok(files.some((f) => f.has(char.codePointAt(0))), `${key}: ${JSON.stringify(char)}`);

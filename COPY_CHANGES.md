@@ -1,0 +1,120 @@
+# Copy changes, round 4.1
+
+Every Arabic and English string that changed in round 4.1 (30 December 2026), old → new, with the reason. The rules behind them are in [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) (Voice and the glossary); the decisions are in [DECISIONS.md](DECISIONS.md) (round 4.1). "Key" is the string's name in `app.js` (`translations`); index.html and 404.html carry the same words where they show them before the script runs.
+
+**What changed, in short**
+
+- **The hero line:** «ننسجها سوا، ونقسمها بالعدل.» → «نجمع القطّة سوا، ونقسمها بالعدل.» The words say what the site does; the loom under them shows the weaving.
+- **«حصّة» is gone everywhere.** Your own amount is «قطّتك» («قطّتي هالشهر», «أضفها لقطّتي»); the per-person amount is «قطّة كل واحد» («قطّة كل واحد 95 ر.س»); in a member's row it is «قطّته», beside «دفع». In "who paid what", the weights are counted in qattas: «كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.» Balances keep the plain «لك / عليك / له / عليه».
+- **No gender is guessed.** The home page's example starts from «أنت» and uses names given to boys and girls alike (نور، جود، ريان) until the visitor picks «شباب» or «بنات»; no verb follows a name in the example's sentences. The examples inside fields (a name, who brings an item, a ledger entry) follow the same choice.
+- **Buttons are verbs** («انسخ النتيجة»، «شارك»، «غيّر الإيميل»، «سوّ حسابي»), and one action has one name («دخول» on the tab, the button and the header).
+- **«قطّة كل واحد» never breaks across two lines**, and an amount never leaves its currency (no-break spaces).
+- **English** follows the meaning, not the words: it keeps "share" where Arabic says «قطّة».
+
+## Home page and header
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `heroTitle` | ننسجها سوا، ونقسمها بالعدل. | نجمع القطّة سوا، ونقسمها بالعدل. | We weave it together, and split it fairly. → We pool it together and split it fairly. | «ننسجها» was a metaphor that means nothing in words. The line now says what the site does; the loom under it shows the weaving. |
+| `heroLede` | قطّة تجمع اللي دفعه كل واحد، وتقسمه بينكم بالعدل، وتقول لكم مين يحوّل لمين. | اكتب مين دفع وكم، ونحسب لك قطّة كل واحد ومين يحوّل لمين. | Gatta adds up what everyone paid, splits it fairly and tells you who pays whom. → Type who paid what, and we'll work out everyone's share and who pays whom. | The old line repeated the title. This one says how it works, with the brand word for the share. |
+| `heroName1` | ريم | أنت | Reem → You | The visitor is the first person of the example, so no gender is guessed («أنت» is written the same for both). |
+| `heroName2` | نواف | {nameA} | Nawaf → {nameA} | The example's names come from the «شباب \| بنات» choice; neutral names until the visitor picks one. |
+| `heroName3` | سارة | {nameB} | Sara → {nameB} | Same. |
+| `heroName4` | فهد | {nameC} | Fahad → {nameC} | Same. |
+| `heroSumText` | ريم دفعت 240 ر.س، ونواف 80، وسارة 60، وفهد ما دفع شي. المجموع 380، يعني 95 ر.س على كل واحد. | أنت دفعت 240 ر.س، و{nameA} 80، و{nameB} 60، و{nameC} ولا ريال. المجموع 380، يعني قطّة كل واحد 95 ر.س. | Reem paid 240 SAR, Nawaf 80, Sara 60 and Fahad nothing. 380 in all, so 95 SAR each. → You paid 240 SAR, {nameA} 80, {nameB} 60 and {nameC} nothing. 380 in all, so 95 SAR each. | «ريم دفعت … وفهد ما دفع» gave each name a gender. No verb follows a name now; «قطّة كل واحد» for the share. |
+| `heroSumShare` | 380 على أربعة: 95 ر.س لكل واحد. | 380 على أربعة: قطّة كل واحد 95 ر.س. | 380 split four ways: 95 SAR each. (unchanged) | The per-person amount is «قطّة كل واحد» everywhere. |
+| `act2Title` | نحسب | نقسم | We count → We split | Echoes the hero line («نجمع … ونقسمها»): pool, split, settle. |
+| `act3Title` | نسوّي | نصفّي | We settle (unchanged) | «نسوّي» alone reads "we do"; «نصفّي الحساب» is what people say for settling up. |
+| `act1Text` | ريم دفعت المشاوي 240، ونواف الحلا 80، وسارة العصيرات 60، وفهد نسي محفظته. كله ينجمع في القطّة: 380 ر.س. | أنت دفعت المشاوي 240، و{nameA} الحلا 80، و{nameB} العصيرات 60، ومحفظة {nameC} في البيت. كله ينجمع في القطّة: 380 ر.س. | Reem paid 240 for the grills, Nawaf 80 for dessert, Sara 60 for juices, and Fahad forgot his wallet. It all goes in the pot: 380 SAR. → You paid 240 for the grills, {nameA} 80 for dessert, {nameB} 60 for juices, and {nameC}'s wallet stayed at home. It all goes in the pot: 380 SAR. | «ريم دفعت … وفهد نسي محفظته» gave two names a gender. Now no verb follows a name, and the amount keeps its currency on its line. |
+| `act2Text` | نقسمها على أربعة: 95 ر.س على كل واحد. يعني ريم لها 145، ونواف عليه 15، وسارة عليها 35، وفهد عليه 95. | نقسمها على أربعة: قطّة كل واحد 95 ر.س. يعني أنت لك 145، وعلى {nameA} 15، وعلى {nameB} 35، وعلى {nameC} 95. | Split four ways, that is 95 SAR each. So Reem is owed 145, Nawaf owes 15, Sara owes 35 and Fahad owes 95. → Split four ways, that's 95 SAR each. You get 145 back; {nameA} owes 15, {nameB} 35 and {nameC} 95. | «له / عليه / عليها» told each name's gender; «لك» and «على فلان» don't. «قطّة كل واحد» for the share. |
+| `act3Text` | ثلاث تحويلات بس، كلها لريم: فهد 95، وسارة 35، ونواف 15. وبعدها؟ خالصين. | ثلاث تحويلات بس، كلها لك أنت: من {nameC} 95، ومن {nameB} 35، ومن {nameA} 15. وبعدها؟ خالصين. | Just three transfers, all to Reem: 95 from Fahad, 35 from Sara and 15 from Nawaf. And then? All settled. → Just three transfers. You get 95 from {nameC}, 35 from {nameB} and 15 from {nameA}. And then? All settled. | Same story, told without a gendered word. |
+| `introSkip` | تخطّي | تجاوز | Skip (unchanged) | «تخطّي» reads as a feminine imperative; «تجاوز» is the usual "Skip" and has no gender. |
+| `examplesLabel` | (new) | أسماء المثال | (new) → Example names | New: the label of the «شباب \| بنات» switch. |
+| `examplesBoys` | (new) | شباب | (new) → Guys | New. |
+| `examplesGirls` | (new) | بنات | (new) → Girls | New. |
+| `brandHome` | (new) | قطّة: الصفحة الرئيسية | (new) → Gatta: home page | New: the wordmark is a link to the home page now. |
+
+## The calculator
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `qcJumpCta` | احسبوها الحين | احسبها الحين | Split it now (unchanged) | The site speaks to one person everywhere else («اكتب»، «جرّب»). |
+| `qcTipLabel` | الخدمة / البقشيش % (اختياري) | نسبة الخدمة أو البقشيش (اختياري) | Service / tip % (optional) → Service or tip, % (optional) | The «%» and the slash floated in the middle of the label. |
+| `qcTipAmount` | الخدمة / البقشيش ({pct}%) | الخدمة أو البقشيش ({pct}%) | Service / tip ({pct}%) → Service or tip ({pct}%) | «أو» reads better than a slash. |
+| `qcColWeight` | الحصّة | القطّات | Share → Shares | «حصّة» is gone. Everyone counts for one qatta, and someone can count for two. |
+| `qcSplitCustom` | حصص مختلفة | مو بالتساوي | Custom shares → Not equally | Says the choice plainly, beside «بالتساوي». |
+| `qcWeightsHint` | مثلاً: 1، 1، 2، يعني صاحب الـ 2 يدفع ضعف الباقين. | كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف. | Example: 1, 1, 2, where a share of 2 pays twice as much as the others. → Everyone counts as 1; type 2 for someone who pays double. | The brand word as the unit, and an instruction instead of a puzzle («صاحب الـ 2»). |
+| `qcWeightAria` | حصّة {name} | كم قطّة على {name} | {name}'s share → Shares for {name} | «حصّة» is gone. |
+| `qcErrWeightInvalid` | اكتب حصّة صحيحة، مثل 1 أو 2. | اكتب عدد القطّات، مثل 1 أو 2. | Enter a share, like 1 or 2. → Enter a number of shares, like 1 or 2. | «حصّة» is gone. |
+| `qcErrWeightRange` | الحصّة من 0 إلى 100. | القطّات من 0 إلى 100. | Between 0 and 100. (unchanged) | «حصّة» is gone. |
+| `qcErrWeightsZero` | لازم شخص واحد على الأقل تكون حصّته أكبر من صفر. | لازم يكون على واحد منكم قطّة على الأقل. | At least one person needs a share above zero. (unchanged) | «حصّة» is gone, and it's shorter. |
+| `qcCopy` | نسخ النتيجة | انسخ النتيجة | Copy result (unchanged) | Buttons are imperatives. |
+| `qcShare` | مشاركة | شارك | Share (unchanged) | Buttons are imperatives. |
+| `qcCtaLink` | سجّل مجاناً | سجّل مجانًا | Create a free account (unchanged) | Tanween on the letter before the alif, the recommended spelling, used the same way everywhere now. |
+| `qcEqualPrompt` | اكتب مبلغ الفاتورة وعدد الأشخاص، وتطلع لك النتيجة هنا على طول. | اكتب المبلغ وعدد الأشخاص، وتطلع لك قطّة كل واحد هنا على طول. | Enter the total and the number of people to see the result here instantly. → Enter the total and the number of people to see each person's share here. | Says what comes out, in the brand word. |
+| `qcEachPays` | كل واحد يدفع {amount} | قطّة كل واحد {amount} | Each person pays {amount} (unchanged) | The per-person amount is «قطّة كل واحد». |
+| `qcPerPerson` | على كل واحد | قطّة كل واحد | Per person (unchanged) | Same. |
+| `qcFairShare` | على كل واحد | قطّة كل واحد | Each person's share (unchanged) | Same. |
+| `qcAllEven` | الكل خالص! ما فيه تحويلات | كلكم خالصين! ما فيه تحويلات | Everyone's even! No transfers needed → All square! No transfers needed | «الكل خالص» put everyone in the singular. |
+| `qcErrAmountTooLarge` | المبلغ لازم يكون 1,000,000 ر.س أو أقل. | أكثر شي مليون ر.س. | The amount must be 1,000,000 SAR or less. (unchanged) | The same shape as «أكثر شي 50 شخص.», and a word instead of seven digits. |
+| `qcSaveMonth` | أضفها لحصّتي | أضفها لقطّتي | Add to my share (unchanged) | «حصّتي» is gone; the button names the tool it adds to («قطّتي هالشهر»). |
+
+## Groups and balances
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `errForbidden` | ما عندك صلاحية لهذا. | ما عندك صلاحية تسوّي هذا. | You don't have permission to do that. (unchanged) | «لهذا» was left hanging. |
+| `shareWord` | الحصّة | قطّته | share (unchanged) | «الحصّة» is gone. Beside «دفع» in a member's row, so «القطّة» (the pot) can't be misread. |
+| `perMemberShare` | على كل واحد: {amount} | قطّة كل واحد: {amount} | Each member's share: {amount} (unchanged) | The per-person amount is «قطّة كل واحد». |
+| `allSettledDesc` | ما فيه تحويلات مطلوبة، كل واحد دفع اللي عليه. | ما فيه تحويلات، كل واحد دفع قطّته. | No transfers needed: everyone paid their share. (unchanged) | Shorter, and in the brand word. |
+
+## Tools (the wheel, polls, «قطّتي هالشهر»)
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `toastQattaSaved` | أضفنا حصّتك ({amount}) لهالشهر | أضفنا قطّتك ({amount}) لهالشهر | Added your share ({amount}) to this month (unchanged) | «حصّتك» is gone. |
+| `noQattatDescGuest` | احسب قطّة بالحاسبة واضغط «أضفها لحصّتي». | احسب قطّة بالحاسبة واضغط «أضفها لقطّتي». | Split a bill with the calculator and tap “Add to my share”. (unchanged) | The button's new name. |
+| `toolBudget` | حصّتي هالشهر | قطّتي هالشهر | My share this month (unchanged) | «حصّتي» is gone: your share is «قطّتك». |
+| `budgetSubtitle` | نجمع حصّتك من كل قطّاتك هالشهر تلقائياً. | نجمع لك كل قطّاتك هالشهر تلقائيًا. | Your share of every split this month, added up for you. (unchanged) | «حصّتك من كل قطّاتك» said "share" twice; one brand word now. |
+| `toolsTitle` | قائمة الأدوات | أدوات الطلعة | Outing tools (unchanged) | «قائمة الأدوات» was a literal "list of tools"; this says what they are for (and matches the English). |
+| `drawBtn` | قرّع لنا | سوّ قرعة | Pick for us (unchanged) | «قرّع لنا» is unusual; «سوّ قرعة» is what people say. |
+| `wheelInputPh` | مثلاً: كبسة | مثلًا: كبسة | e.g. Kabsa (unchanged) | Tanween spelled the same way everywhere. |
+
+## Signing in
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `authRegisterTitle` | ابدأ قطّتك | حيّاك في قطّة | Start your Gatta → Welcome to Gatta | «ابدأ قطّتك» now clashes with «قطّتك» (your share). A Saudi welcome instead, the same in writing for him and her. |
+| `tryGuest` | جرّب الحساب التجريبي | ادخل بالحساب التجريبي | Try the demo account (unchanged) | «جرّب الحساب التجريبي» said "try" twice. |
+| `loginTab` | تسجيل الدخول | دخول | Log in (unchanged) | One action, one name: the tab now matches the button and the header («دخول»). |
+| `registerSubmit` | أنشئ حسابي | سوّ حسابي | Create my account (unchanged) | The everyday verb, as in «سوّ القروب»; «أنشئ» is formal. |
+
+## Forgot password
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `fpChangeEmail` | تغيير الإيميل | غيّر الإيميل | Change email (unchanged) | Buttons are imperatives. |
+
+## Examples inside fields
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `phName` | سارة أحمد | {nameA} أحمد | Sara Ahmed → {nameA} Ahmed | A name field's example guessed the visitor's gender («سارة أحمد»). It follows «شباب \| بنات» now, neutral by default. |
+| `phItemWho` | سعود | {nameB} | Saud → {nameB} | Same («سعود»). |
+| `phLedgerPerson` | أبو فهد | {nameC} | Fahad → {nameC} | Same («أبو فهد»). |
+
+`{nameA}`, `{nameB}` and `{nameC}` are the example's three friends: نور، جود، ريان by default (Noor, Jood, Rayan), فهد، نواف، سعود with «شباب», ريم، سارة، نوف with «بنات» (`EXAMPLE_NAMES` in app.js).
+
+## Outside the translations
+
+| Where | Before | Now | Why |
+|---|---|---|---|
+| The page's description, its share description and the app manifest | قسّم المصاريف مع شلّتك بدون إحراج: احسب القطّة، خلّوا العجلة تختار، وزّعوا الأغراض، وسجّل ذممك. | قسّم المصاريف مع شلّتك بالعدل: احسب قطّة كل واحد، وخلّ العجلة تختار، ووزّع أغراض الطلعة، وسجّل ذممك. | It talked to one person and to a group in the same sentence («قسّم … خلّوا»); now to one person throughout, with «قطّة كل واحد». |
+| The share image and its description (og-image.jpg) | «ننسجها سوا، ونقسمها بالعدل.», ريم / نواف / سارة / فهد, «95 ر.س لكل واحد» | «نجمع القطّة سوا، ونقسمها بالعدل.», أنت / نور / جود / ريان, «قطّة كل واحد 95 ر.س» | The new line and the neutral example. |
+| The wordmark in the header (and on the 404 page) | a picture named «قطّة» | a link named «قطّة: الصفحة الرئيسية» | It goes to the home page now. |
+
+## Read and left as they were
+
+- **The two emails** (the reset code and "your password changed"): they live in the API (`expense-splitter/resources/views/mail/`), which this round does not touch. Read through: no «حصّة», short, natural Saudi wording («هلا …،», «الرمز صالح 10 دقائق بس.», «إذا مو أنت اللي غيّرتها …»). Nothing to change.
+- **Everything else**: the other 505 Arabic strings were read one by one on the screens they belong to and kept. They already follow the voice: Saudi white dialect, «القروب», «خالص / خالصين», imperatives such as «اكتب»، «جرّب»، «اختار», sentences that end with a full stop, «ر.س» kept.
+- **Members' rows** keep the generic masculine of «العضو» («له / عليه», «دفع», now «قطّته»), as Arabic interfaces do for a person whose gender the app doesn't know. Only the examples, which the site writes itself, had to stop guessing.

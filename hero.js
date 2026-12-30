@@ -1,11 +1,12 @@
 /*
  * قطّة / Gatta — the loom, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
  *
- * What each one paid is a thread: Reem's 240, Nawaf's 80, Sara's 60, and nothing from Fahad. The threads are woven
- * into one band, the pot of 380, and the band is cut into four equal pieces that go back to the four: 95 each, a piece
- * of Reem's thread for everyone, with Nawaf's and Sara's in the last two. About 3.3 s, once a visit, when the intro
- * has landed (or at once when it has already played this session), and only while the loom is on screen. Reduced
- * motion, or a phone on the flat version: the threads simply fade into the pieces.
+ * What each one paid is a thread: your 240, a friend's 80, another's 60, and nothing from the third (their names follow
+ * «شباب | بنات», app.js). The threads are woven into one band, the pot of 380, and the band is cut into four equal
+ * pieces that go back to the four: 95 each, a piece of your thread for everyone, with the two friends' threads in the
+ * last two. About 3.3 s, once a visit, when the intro has landed (or at once when it has already played this session),
+ * and only while the loom is on screen. Reduced motion, or a phone on the flat version: the threads simply fade into
+ * the pieces.
  *
  * The finished loom is drawn by index.html, so without this file it simply reads that way. The inline script after
  * it sets data-stage="paid" (what each one paid) as it is parsed, and takes it off again if this file never arrives.

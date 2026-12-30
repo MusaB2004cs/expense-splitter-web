@@ -51,7 +51,7 @@ Unchanged since round 2: the «ق» of the wordmark on its own, cream on teal, w
 | Dots | Coin gold #F3C25A, flat: no rim, no shine, nothing that could read as a pair of eyes |
 | Letter height | 68% of the tile, dots included; 56% in the maskable icon (Android crops it to a circle, so it stays inside the middle 80%); 75% in the favicons, so it survives at 16 px |
 
-Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.jpg` (1200 × 630): the loom on warm paper, the wordmark, the line «ننسجها سوا، ونقسمها بالعدل.».
+Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.jpg` (1200 × 630): the loom on warm paper, the wordmark, the line «نجمع القطّة سوا، ونقسمها بالعدل.» and the example's neutral names (أنت، نور، جود، ريان).
 
 - **Never**: put the whole wordmark in the icon (it can't be read at 60 px); use another tile colour on another platform; animate the mark; add a border or a shadow to it.
 
@@ -170,10 +170,13 @@ Motion shows money being gathered and shared. It never decorates.
 
 Talk like the friend in the group who's good with numbers: warm, short, exact.
 
-- **Arabic**: Saudi white dialect, easy for any Arab to read. Asking is the plain imperative Saudi apps use for everyone («اكتب»، «جرّب»), never «أدخل» or «يرجى». Words for people don't assume a gender: «شلّتك», not «ربعك». Next to someone's name, no verb that would say whether they're a man or a woman: «من جيب ريم», «من عند نواف», «سؤال سارة». (A row's «له» and «عليه» follow «العضو», as Arabic does for a member.) Buttons are imperatives too: «أضف», «احفظ», «احذف», «أكّد الرمز», «سوّ القروب», «صبّ مرة ثانية»; only Cancel and Close keep their nouns, «إلغاء» and «إغلاق». One action has one name everywhere: «أضفه للقطّة». What happened is said by us, in the plural («سجّلنا المصروف»), never «تم ... بنجاح» or «حدث خطأ». No blame: «ما قدرنا نحفظ، جرّب مرة ثانية».
+- **Arabic**: Saudi white dialect, easy for any Arab to read. Asking is the plain imperative Saudi apps use for everyone («اكتب»، «جرّب»), never «أدخل» or «يرجى». Words for people don't assume a gender: «شلّتك», not «ربعك». Next to someone's name, no verb that would say whether they're a man or a woman: «من جيب ريم», «من عند نواف», «سؤال سارة». (A row's «له», «عليه», «دفع» and «قطّته» follow «العضو», as Arabic does for a member.) **The site never guesses the reader's gender**: its examples start from «أنت», written the same for him and her, and use names given to boys and girls alike (نور، جود، ريان) until the visitor picks «شباب» or «بنات» under the home page's loom; the example's sentences put no verb after a name («المشاوي … وعلى نور 15»، «ومحفظة ريان في البيت»). Buttons are imperatives too: «أضف», «احفظ», «احذف», «أكّد الرمز», «سوّ القروب», «صبّ مرة ثانية»; only Cancel and Close keep their nouns, «إلغاء» and «إغلاق». One action has one name everywhere: «أضفه للقطّة». What happened is said by us, in the plural («سجّلنا المصروف»), never «تم ... بنجاح» or «حدث خطأ». No blame: «ما قدرنا نحفظ، جرّب مرة ثانية».
 - **Everyday words**: «الإيميل»، «لازم»، «مو»، «الحين»، «بس»، «مرة ثانية». A password's length is counted in «خانات».
+- **Plain words, pictures for the metaphor**: the loom shows the weaving and the dallah the pouring; the words never do («ننسجها», «نصبّها» and the like are out). The one exception is the replay button under the pour, «صبّ مرة ثانية», which names what it does.
+- **The share is «قطّة», never «حصّة»**: your own amount is «قطّتك» («قطّتي هالشهر», «أضفها لقطّتي»), the per-person amount «قطّة كل واحد» («قطّة كل واحد 95 ر.س», kept on one line with no-break spaces), a member's own amount «قطّته». In "who paid what", weights are counted in qattas: «كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.» Where the brand word would be awkward, plain «لك / عليك» (and «له / عليه» for a member).
+- **Spelling**: tanween on the letter before the alif («مجانًا»، «مثلًا»، «تلقائيًا»).
 - **English**: plain and friendly, sentence case everywhere ("New group", not "New Group"), contractions are fine. "You", never "the user".
-- **Punctuation**: Arabic text uses «،» «؛» «؟» and «…». Quotation marks are «» in Arabic and "" in English. A sentence ends with a full stop in both languages: every error, hint, description and page subtitle. Buttons, labels, titles, placeholders, ranges («من 2 إلى 50 شخص») and one-line confirmations («سجّلنا المصروف») never do. The two big statements end with one on purpose, because they are said with confidence: «ننسجها سوا، ونقسمها بالعدل.» and «خالصين.».
+- **Punctuation**: Arabic text uses «،» «؛» «؟» and «…». Quotation marks are «» in Arabic and "" in English. A sentence ends with a full stop in both languages: every error, hint, description and page subtitle. Buttons, labels, titles, placeholders, ranges («من 2 إلى 50 شخص») and one-line confirmations («سجّلنا المصروف») never do. The two big statements end with one on purpose, because they are said with confidence: «نجمع القطّة سوا، ونقسمها بالعدل.» and «خالصين.».
 - **Numbers**: exact, never "about". Names stay as people wrote them.
 
 ### Glossary
@@ -182,6 +185,10 @@ Talk like the friend in the group who's good with numbers: warm, short, exact.
 |---|---|---|---|
 | قطّة | Gatta | The brand | |
 | القطّة | the pot | The money everyone puts in | قطّة for a group |
+| قطّتك، قطّتي | your share, my share | Your own part of the pot | حصّتك، نصيبك |
+| قطّة كل واحد | each person's share, … each | The per-person amount | حصّة كل واحد، على كل واحد (as a label) |
+| قطّته | (their) share | A member's own part, in their row | الحصّة |
+| القطّات (in "who paid what") | shares | How many parts a person pays: 1 each, 2 for double | الحصص، الأوزان |
 | القروب، قروباتي، قروب جديد | group, My groups, New group | People sharing costs in the app | مجموعة، قطّاتي |
 | صاحب القروب | owner | Whoever made the group | منشئ، Creator |
 | الأعضاء، عضو | members, member | The people in a group | |
@@ -199,4 +206,7 @@ Talk like the friend in the group who's good with numbers: warm, short, exact.
 | فكّنا من الحيرة | Help us decide | The raffle wheel and polls | |
 | مين بيجيب وش؟ | Who's bringing what? | The shared checklist | |
 | دفتر الذمّة | IOU ledger | Who owes whom, outside a group | |
-| حصّتي هالشهر | My share this month | Your share of this month's pots, against a budget | قطّاتي |
+| قطّتي هالشهر | My share this month | Your share of this month's pots, against a budget | حصّتي، قطّاتي |
+| أسماء المثال: شباب \| بنات | Example names: Guys \| Girls | Which names the home page's example uses | |
+| دخول | Log in | Signing in: the tab, the button and the header | تسجيل الدخول (on a button or tab) |
+| أدوات الطلعة | Outing tools | The four tools | قائمة الأدوات |

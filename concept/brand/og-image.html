@@ -185,11 +185,15 @@
      self-hosted: nothing from another host. Each comes in two files. The Arabic ones are Google's text= subsets of
      the Arabic letters plus the space, the digits and the punctuation, so an Arabic page needs only its Arabic files;
      the Latin ones are Google's latin subset. Each unicode-range lists only what its file really has. --font puts the
-     page's own language first. See fonts/README.txt. */
+     page's own language first. The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
+     «EN» and «عربي» (.lang-toggle asks for 701), so that word never fetches the other language's whole bold file.
+     See fonts/README.txt. */
   @font-face { font-family: 'Zain Arabic'; font-weight: 400; font-display: swap; src: url(../../fonts/zain-400-arabic.woff2?v=d52dc84b6a) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Arabic'; font-weight: 700; font-display: swap; src: url(../../fonts/zain-700-arabic.woff2?v=e9c5ccb1a3) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 400; font-display: swap; src: url(../../fonts/zain-400-latin.woff2?v=639db30726) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 700; font-display: swap; src: url(../../fonts/zain-700-latin.woff2?v=ffb9144e4a) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: 'Zain Arabic'; font-weight: 701; font-display: swap; src: url(../../fonts/zain-toggle-arabic.woff2?v=86fa48e559) format('woff2'); unicode-range: U+628, U+631, U+639, U+64A; }
+  @font-face { font-family: 'Zain Latin'; font-weight: 701; font-display: swap; src: url(../../fonts/zain-toggle-latin.woff2?v=2f81af27f5) format('woff2'); unicode-range: U+45, U+4E; }
   @font-face { font-family: 'Reem Kufi Arabic'; font-weight: 400 700; font-display: swap; src: url(../../fonts/reem-kufi-var-arabic.woff2?v=ac3f62c85e) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+65A, U+660-669, U+66E-671, U+674, U+679-67A, U+67E, U+686, U+688, U+68E, U+691, U+695, U+698, U+6A0-6A1, U+6A4, U+6A9, U+6AC, U+6AE-6AF, U+6B5, U+6BA-6BE, U+6C0-6C3, U+6C6, U+6CA-6CC, U+6CE-6D0, U+6D2-6D5, U+6E1, U+6E4, U+6F0-6F9, U+762, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Reem Kufi Latin'; font-weight: 400 700; font-display: swap; src: url(../../fonts/reem-kufi-var-latin.woff2?v=99554d5210) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
 
@@ -344,7 +348,8 @@
   .app-header-brand { display: flex; align-items: center; min-width: 0; }
   .app-header-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
 
-  /* The language switch is one button that names the other language */
+  /* The language switch is one button that names the other language. Weight 701 is Zain's bold, from the two small
+     faces cut for this word (see the fonts above) */
   .lang-toggle {
     display: inline-flex;
     align-items: center;
@@ -357,7 +362,7 @@
     border-radius: var(--radius-sm);
     color: inherit;
     font-size: var(--fs-sm);
-    font-weight: 700;
+    font-weight: 701;
     cursor: pointer;
     transition: transform var(--t-ui) var(--ease-out);
   }
@@ -458,13 +463,14 @@
     border-block: var(--line) solid var(--text);
     pointer-events: none;
   }
-  .loom-name { grid-column: name; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-  .loom-n { grid-column: n; display: grid; justify-items: end; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
-  .loom-n > span { grid-area: 1 / 1; transition: opacity var(--t-scene) ease; }
+  .loom-name { grid-column: name; overflow: hidden; padding-block: 0.15em; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; line-height: 1.3; color: var(--text-muted); white-space: nowrap; } /* it clips its name, which rolls in when «شباب | بنات» changes it (app.js) */
+  .loom-name > span { display: block; }
+  .loom-n { grid-column: n; display: grid; justify-items: end; padding-block: 0.12em; overflow: hidden; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
+  .loom-n > span { grid-area: 1 / 1; }
   .loom-share { color: var(--accent-text); }
-  .loom-paid { opacity: 0; }
   /* the pot: one figure for the one band, in the column of figures, at the height of the band */
-  .loom-total { grid-row: 1 / -1; grid-column: n; align-self: center; justify-self: end; font-size: calc(var(--fs-figure) * 1.3); font-weight: 700; line-height: 1; color: var(--gold-text); opacity: 0; transition: opacity var(--t-scene) ease; }
+  .loom-total { grid-row: 1 / -1; grid-column: n; align-self: center; justify-self: end; padding-block: 0.12em; overflow: hidden; font-size: calc(var(--fs-figure) * 1.3); font-weight: 700; line-height: 1; color: var(--gold-text); }
+  .loom-total > b { display: block; font-weight: inherit; }
   .loom-tracks { position: relative; grid-column: track; grid-row: 1 / -1; align-self: stretch; }
   .loom-guide { position: absolute; inset-inline: 0; top: calc(var(--rowh) * var(--r) + var(--rowh) / 2); height: 1px; background: var(--border); }
   .loom-thread, .loom-piece { position: absolute; inset-inline-start: 0; top: calc(var(--rowh) * var(--r) + (var(--rowh) - var(--th)) / 2); height: var(--th); border-radius: var(--radius-xs); }
@@ -482,16 +488,35 @@
     background-repeat: repeat-x;
     background-position: var(--bx, 0) 0, var(--bx, 0) 100%;
   }
-  .loom-note { display: grid; margin-top: 14px; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
-  .loom-note > span { grid-area: 1 / 1; transition: opacity var(--t-ui) ease; }
-  .loom-note-a { opacity: 0; }
+  .loom-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 10px; }
+  .loom-note { display: grid; overflow: hidden; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
+  /* «شباب | بنات»: two quiet toggle buttons after their label; the one that is down is teal and underlined with the one line */
+  .examples { display: flex; align-items: center; font-size: var(--fs-sm); color: var(--text-muted); }
+  .examples-label { margin-inline-end: 2px; }
+  .examples-label::after { content: ':'; }
+  .examples-btn { position: relative; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .examples-btn + .examples-btn::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 1.1em; margin-top: -0.55em; background: var(--border-strong); }
+  .examples-btn[aria-pressed="true"] { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: 7px; }
+  @media (hover: hover) { .examples-btn:hover { color: var(--text); } .examples-btn[aria-pressed="true"]:hover { color: var(--accent-text); } }
+  .loom-note > span { grid-area: 1 / 1; }
   .loom-note-b { color: var(--accent-text); }
+  /* The figures and the words under them roll, never fade (DESIGN_SYSTEM.md, Motion, rule 6): the old one goes up out
+     of its line while the new one comes up into it, at full strength all the way. --roll: 0 in its line, 1 waiting
+     under it, -1 gone over it; out of sight, it is also transparent, once it has rolled away (--after). */
+  .loom-n > span, .loom-total > b, .loom-note > span {
+    transform: translateY(calc(var(--roll, 0) * 115%));
+    opacity: var(--seen, 1);
+    transition: transform var(--t-scene) var(--ease-out), opacity 0s linear var(--after, 0s);
+  }
+  .loom-paid, .loom-total > b, .loom-note-a { --roll: -1; --seen: 0; --after: var(--t-scene); } /* the loom finished */
   /* before the weave (hero.js): what each one paid, a thread each */
-  .loom[data-stage] .loom-thread, .loom[data-stage] .loom-paid, .loom[data-stage] .loom-note-a { opacity: 1; }
-  .loom[data-stage] .loom-piece, .loom[data-stage] .loom-share, .loom[data-stage] .loom-note-b { opacity: 0; }
+  .loom[data-stage] .loom-thread { opacity: 1; }
+  .loom[data-stage] .loom-piece { opacity: 0; }
+  .loom[data-stage] .loom-paid, .loom[data-stage] .loom-note-a { --roll: 0; --seen: 1; --after: 0s; }
+  .loom[data-stage] .loom-share, .loom[data-stage] .loom-total > b, .loom[data-stage] .loom-note-b { --roll: 1; --seen: 0; --after: var(--t-scene); }
   /* woven into one band: the pot */
-  .loom[data-stage="pot"] .loom-paid { opacity: 0; }
-  .loom[data-stage="pot"] .loom-total { opacity: 1; }
+  .loom[data-stage="pot"] .loom-paid { --roll: -1; --seen: 0; --after: var(--t-scene); }
+  .loom[data-stage="pot"] .loom-total > b { --roll: 0; --seen: 1; --after: 0s; }
   .loom.is-cut .loom-share, .loom.is-cut .loom-note-b { transition-delay: 520ms; } /* the shares come as the pieces land */
   html.is-lite .loom-thread, html.is-lite .loom-piece { transition: opacity var(--t-scene) ease; } /* weak phones: the loom just crossfades (hero.js) */
 
@@ -571,7 +596,8 @@
     .btn:not(:disabled):hover { transform: none !important; }
     .loader::after { animation: none !important; width: 100%; transform: none; } /* the calm loader: the whole line, still */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    .loom-n > span, .loom-total, .loom-thread, .loom-piece, .loom-note > span { transition: opacity var(--t-scene) ease !important; }
+    .loom-n > span, .loom-total > b, .loom-thread, .loom-piece, .loom-note > span { transition: opacity var(--t-scene) ease !important; }
+    .loom-n > span, .loom-total > b, .loom-note > span { transform: none !important; } /* nothing rolls: the figures crossfade in place */
   }
 
   /* ---- The share image: the stacked lockup, the headline, the finished loom, on the warp ---- */
@@ -640,17 +666,17 @@
 <main class="og">
   <div class="warp" aria-hidden="true"></div>
   <div class="og-top">
-    <h1 class="og-title">ننسجها سوا، ونقسمها بالعدل.</h1>
+    <h1 class="og-title">نجمع القطّة سوا، ونقسمها بالعدل.</h1>
     <div class="og-lockup" aria-label="قطّة"><svg class="og-word" aria-hidden="true"><use href="#g-word"/></svg><svg class="og-latin" aria-hidden="true"><use href="#g-gatta"/></svg></div>
   </div>
   <div></div>
   <figure class="loom">
           <div class="loom-stage" aria-hidden="true">
-            <span class="loom-name" style="grid-row:1" data-i18n="heroName1" data-en="Reem">ريم</span><span class="loom-n" style="grid-row:1"><span class="loom-paid">240</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:2" data-i18n="heroName2" data-en="Nawaf">نواف</span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:3" data-i18n="heroName3" data-en="Sara">سارة</span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:4" data-i18n="heroName4" data-en="Fahad">فهد</span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
-            <span class="loom-total">380</span>
+            <span class="loom-name" style="grid-row:1"><span data-i18n="heroName1" data-en="You">أنت</span></span><span class="loom-n" style="grid-row:1"><span class="loom-paid">240</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:2"><span data-i18n="heroName2" data-en="Noor">نور</span></span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:3"><span data-i18n="heroName3" data-en="Jood">جود</span></span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
+            <span class="loom-name" style="grid-row:4"><span data-i18n="heroName4" data-en="Rayan">ريان</span></span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
+            <span class="loom-total"><b>380</b></span>
             <div class="loom-tracks">
               <i class="loom-guide" style="--r:0"></i><i class="loom-guide" style="--r:1"></i><i class="loom-guide" style="--r:2"></i><i class="loom-guide" style="--r:3"></i>
               <i class="loom-thread t1" style="--r:0;--p:240;--at:0"></i>
@@ -662,7 +688,9 @@
               <i class="loom-piece" style="--r:3"><b class="t2" style="flex:35"></b><b class="t3" style="flex:60"></b></i>
             </div>
           </div>
-          <p class="loom-note" aria-hidden="true"><span class="loom-note-a" data-i18n="heroSumPaid" data-en="What each one paid.">اللي دفعه كل واحد.</span><span class="loom-note-b" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: 95&nbsp;ر.س لكل واحد.</span></p>
+          <div class="loom-foot">
+            <p class="loom-note" aria-hidden="true"><span class="loom-note-a" data-i18n="heroSumPaid" data-en="What each one paid.">اللي دفعه كل واحد.</span><span class="loom-note-b" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</span></p>
+          </div>
         </figure>
 </main>
 </body>

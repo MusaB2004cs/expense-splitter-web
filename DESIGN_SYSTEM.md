@@ -173,7 +173,7 @@ The intro is in `index.html` itself (drawings, styles and a short script). It lo
 
 ## The home page
 
-- **First screen: the loom.** The headline «ننسجها سوا، ونقسمها بالعدل.», then four names and what each paid as threads: Reem 240, Nawaf 80, Sara 60, Fahad nothing. The threads slide into one band, the pot of 380 in gold, and the band is cut into four equal pieces, 95 each in teal, a piece of Reem's thread for everyone and Nawaf's and Sara's in the last two (`hero.js`). Where the warp crosses a thread there are small ticks, so it reads as woven. The finished loom is in `index.html`, so it reads the same without the script.
+- **First screen: the loom.** The headline «نجمع القطّة سوا، ونقسمها بالعدل.», then four names and what each paid as threads: you («أنت») 240, then three friends 80, 60 and nothing (نور، جود، ريان until the visitor picks «شباب» or «بنات» under the loom: the names roll in, `app.js`). The threads slide into one band, the pot of 380 in gold, and the band is cut into four equal pieces, 95 each in teal, a piece of your thread for everyone and the two friends' threads in the last two (`hero.js`). Where the warp crosses a thread there are small ticks, so it reads as woven. The finished loom is in `index.html`, so it reads the same without the script.
 - **How it works.** «كيف تشتغل قطّة؟» in the display face, and three steps, «نجمع»، «نحسب»، «نسوّي», each under a 2 px rule: the same dinner in words. The warp runs on from the hero and fades out before the calculator. `tests/story.test.js` keeps the loom's `DINNER` and the sentences in step.
 - **The calculator.** See below.
 - **The tools.** Four cards, paper, one icon each.
