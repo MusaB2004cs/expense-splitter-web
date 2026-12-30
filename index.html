@@ -433,12 +433,17 @@
     .menu { display: block; }
   }
 
-  /* ---- Brand: the wordmark and the Latin name, drawn from the sprite at the top of <body> ---------------- */
+  /* ---- Brand: the wordmark and the Latin name, drawn from the sprite at the top of <body>. In the header it is a
+     link to the home page, as tall as the controls beside it (BRAND_GUIDELINES.md, Logo: GATTA 0.31 H tall, 0.37 H
+     away); the intro's word lands on it, whatever its size. It never moves: a pointer over it only lightens it ---------- */
   .art { position: absolute; }
-  .brand { display: inline-flex; align-items: flex-end; gap: 10px; min-width: 0; color: var(--wordmark); }
+  .brand { --brand-h: 40px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
   .brand svg { display: block; flex-shrink: 0; }
-  .brand-word { height: 28px; aspect-ratio: 1706 / 872; fill: currentColor; }
-  .brand-latin { height: 8.5px; aspect-ratio: 4052 / 641; fill: var(--text-muted); }
+  .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
+  .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
+  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; transition: opacity var(--t-ui) ease; }
+  a.brand:focus-visible { outline-offset: 4px; }
+  @media (hover: hover) { a.brand:hover { opacity: 0.78; } }
 
   /* ---- Loading: a short line runs along a track. One transform, no repaint ------------------------------ */
   .loader { position: relative; display: inline-block; width: 96px; height: var(--line); overflow: hidden; border-radius: var(--radius-full); background: var(--border); }
@@ -604,12 +609,14 @@
   @media (max-width: 640px) {
     .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
     .app-header .brand-latin { display: none; } /* the controls need the room */
+    .app-header .brand { --brand-h: 34px; }
   }
-  @media (max-width: 380px) { .app-header .brand-word { height: 24px; } }
+  @media (max-width: 380px) { .app-header .brand { --brand-h: 32px; } }
   @media (max-width: 359px) { /* 44px controls and the name only fit with tighter spacing */
     .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
     .app-header-actions { gap: 2px; }
     .lang-toggle { padding: 0 6px; }
+    .app-header .brand { --brand-h: 30px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -689,7 +696,7 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=8a70949ccb', 'hero.js?v=4501ad0cf4', // small: the first screen's moment, the loom
-      'app.js?v=644df81b2f',
+      'app.js?v=de7a45733c',
       'quick-calc-core.js?v=6902639a15', 'pour.js?v=fe8584514a', 'quick-calc.js?v=cb52beea36', // the calculator: its maths, its coffee, its form
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=f51375eac4' // they use app.js (and the last two the wheel)
     ];
@@ -915,10 +922,10 @@
     <header class="app-header home-header" role="banner">
       <div class="app-header-inner">
         <div class="app-header-brand">
-          <span class="brand" role="img" aria-label="قطّة">
+          <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-i18n-aria-label="brandHome" data-en="Gatta: home page">
             <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
             <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
-          </span>
+          </a>
         </div>
         <div class="app-header-actions">
           <button class="lang-toggle" id="lang-toggle-auth" type="button" aria-label="غيّر اللغة للإنجليزي، EN" data-i18n-aria-label="switchLangShort" data-en="Switch to Arabic, عربي">
@@ -1190,10 +1197,10 @@
     <header class="app-header">
       <div class="app-header-inner">
         <div class="app-header-brand">
-          <span class="brand" role="img" aria-label="قطّة">
+          <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-i18n-aria-label="brandHome">
             <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
             <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
-          </span>
+          </a>
         </div>
 
         <div class="app-header-actions">

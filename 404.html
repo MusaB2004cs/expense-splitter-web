@@ -187,10 +187,12 @@
   }
   html[lang="ar"] .lang-toggle [data-lang="ar"], html[lang="en"] .lang-toggle [data-lang="en"] { display: none; }
   .art { position: absolute; }
-  .brand { display: inline-flex; align-items: flex-end; gap: 10px; min-width: 0; color: var(--wordmark); }
+  .brand { --brand-h: 40px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
   .brand svg { display: block; flex-shrink: 0; }
-  .brand-word { height: 28px; aspect-ratio: 1706 / 872; fill: currentColor; }
-  .brand-latin { height: 8.5px; aspect-ratio: 4052 / 641; fill: var(--text-muted); }
+  .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
+  .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
+  a.brand { padding-block: max(0px, calc((44px - var(--brand-h)) / 2)); border-radius: var(--radius-sm); text-decoration: none; transition: opacity var(--t-ui) ease; }
+  a.brand:focus-visible { outline-offset: 4px; }
   .lang-toggle:active { transform: scale(0.94); }
 
   /* ---- The empty figure: what the site shows when something isn't there ---- */
@@ -206,10 +208,15 @@
     .btn:not(:disabled):hover { transform: translateY(-1px); }
     .btn:not(:disabled):hover::after { opacity: 0.08; }
     .lang-toggle:hover { background: var(--surface-hover); }
+    a.brand:hover { opacity: 0.78; }
   }
   @media (max-width: 640px) {
     main.lost { padding-inline: var(--space-4); }
+    .brand { --brand-h: 34px; }
+    .brand .brand-latin { display: none; } /* as in the site's header */
   }
+  @media (max-width: 380px) { .brand { --brand-h: 32px; } }
+  @media (max-width: 359px) { .brand { --brand-h: 30px; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -224,7 +231,7 @@
 <header class="app-header">
   <div class="app-header-inner">
     <div class="app-header-brand">
-      <a class="brand" href="/" aria-label="قطّة">
+      <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-ar="قطّة: الصفحة الرئيسية" data-en="Gatta: home page">
         <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
         <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
       </a>
@@ -247,10 +254,11 @@
 
 <script>
   (function () {
-    var root = document.documentElement, button = document.querySelector('.lang-toggle');
+    var root = document.documentElement, button = document.querySelector('.lang-toggle'), brand = document.querySelector('.brand');
     function name() { // what CSS can't switch: the tab's title and the button's label
       document.title = document.querySelector('h1 [lang=' + root.lang + ']').textContent + (root.lang === 'en' ? ' | Gatta' : ' | قطّة');
       button.setAttribute('aria-label', button.getAttribute('data-' + root.lang));
+      brand.setAttribute('aria-label', brand.getAttribute('data-' + root.lang));
     }
     name();
     button.addEventListener('click', function () {

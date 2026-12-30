@@ -2506,6 +2506,24 @@ window.addEventListener('popstate', (e) => {
 $('btn-back-dashboard').addEventListener('click', () => goToDashboard('push'));
 $('btn-back-tool').addEventListener('click', () => goToDashboard('push'));
 
+/* The wordmark is a link to the home page («/»): a member's groups, a guest's home page, from its top. Without a page load,
+   unless a key or another button asks for a new tab. hub.js draws a guest's home page when the address changes. */
+document.querySelectorAll('a.brand').forEach((link) => link.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const toTop = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (state.currentUser) {
+    if (isDashboardVisible()) toTop();
+    else goToDashboard('push');
+    return;
+  }
+  if (location.hash) {
+    history.pushState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  }
+  toTop();
+}));
+
 /* ==========================================================================
    11. DASHBOARD
    ========================================================================== */
