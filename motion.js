@@ -8,7 +8,7 @@
  *   - with "reduce motion" on, nothing travels: what changes fades;
  *   - on a phone that can't keep up, the same moments are drawn flat (html.is-lite);
  *   - in a background tab, everything is paused.
- * The site has three signature moments (the intro, the loom, the pour) and one earned one inside the app («خالصين»);
+ * The site has three signature moments (the intro, the hero's film, the pour) and one earned one inside the app («خالصين»);
  * everything else lasts --t-arc at most.
  *
  * window.Gatta.motion (see DESIGN_SYSTEM.md):
@@ -36,8 +36,8 @@
   const reduced = () => calm.matches;
 
   /* ---- The flat version ----
-     The same moments without travel or depth (html.is-lite): the loom crossfades instead of weaving, the cups fill
-     together while the dallah stays put. Used from the start on weak phones and with Save-Data on. On the others, frames are counted while
+     The same moments without travel or depth (html.is-lite): the hero's lights come up without the weaving, the cups
+     fill together while the dallah stays put and empties. Used from the start on weak phones and with Save-Data on. On the others, frames are counted while
      something really moves: under 45 a second for a second, and it's the flat one for the rest of the visit. */
   const STEADY = 45;
   const root = document.documentElement;

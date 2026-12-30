@@ -426,7 +426,7 @@
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-/* under the name, a thread in the winning slice's colour, woven like the loom's */
+/* under the name, a thread in the winning slice's colour, woven: the warp crosses it (--tick) */
 .wheel-result-label::after {
   content: '';
   display: block;

@@ -1,8 +1,8 @@
 /* ==========================================================================
    قطّة / Gatta — base and shared components (direction G + H «السدو والقهوة», see DESIGN_SYSTEM.md)
-   Inside the app everything is calm: plain paper surfaces, teal for what you can press, for shares and for money
-   coming to you, coral for what you owe, gold only for a pot of money. The warp shows faintly at the top of a
-   group and fades out before its tabs. Tokens, the fonts and the first screen are in index.html's first <style>.
+   Inside the app everything is calm: paper surfaces, teal for what you can press, for shares and for money coming
+   to you, coral for what you owe, gold only for a pot of money. The figures that matter (your balance, a group's
+   top, the transfer you confirm) sit on a small piece of the night majlis, .stage-card. Tokens, the fonts and the first screen are in index.html's first <style>.
    ========================================================================== */
 
 /* ==========================================================================

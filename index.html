@@ -38,7 +38,7 @@
      The one place colours, type, spacing and motion are defined (see DESIGN_SYSTEM.md, «السدو والقهوة»: the Sadu
      and the coffee). They are inline because the first paint needs them. Undyed wool and goat-hair charcoal; brand
      teal for shares, numbers and whatever you can press; gold only for the dallah, the coffee and money; one coral
-     for "owes". The Sadu dyes (madder red, black, cream) live only in the band, the warp and the wheel.
+     for "owes". The Sadu dyes (madder red, black, cream) live only in the band and the wheel.
      tests/design-system.test.js checks every text pair (4.5:1) and every mark (3:1). */
   :root {
     color-scheme: light;
@@ -56,9 +56,8 @@
     --field-border: #8c8170;
     --shadow-rgb: 31, 26, 20;
 
-    /* The warp: the faint lines the landing page and the top of a group are laid out on (6 columns, 12 on wide screens) */
+    /* The warp: the faintest line, a step off the paper: the empty track a thread is spun along («كيف تشتغل قطّة؟») */
     --warp: #dccfb6;
-    --cols: 6;
 
     /* Teal: shares, numbers, whatever you can press, and money coming to you */
     --accent: #0b6e5f;
@@ -84,14 +83,10 @@
     --coffee: #d6a54e;
     --gold-text: #7a4e0a;
 
-    /* What each one paid is a thread; the Sadu dyes, only in the band, the warp and the wheel */
-    --thread-1: #0b6e5f;
-    --thread-2: #d29a33;
-    --thread-3: #a23a2a;
+    /* The Sadu dyes of the wheel's woven rim (the band is drawn with its own, in #g-weave) */
     --sadu-red: #9a3626;
-    --sadu-ink: #2a2420;
     --sadu-cream: #efe3c8;
-    --tick: rgba(246, 240, 228, 0.5); /* where the warp crosses over a thread */
+    --tick: rgba(246, 240, 228, 0.5); /* where the warp crosses a woven thread: the wheel winner's */
 
     --field-bg: #fffcf5;
     --field-bg-focus: #ffffff;
@@ -114,7 +109,6 @@
     --fs-2xl: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
     --fs-3xl: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
     --fs-4xl: clamp(2.6rem, 1.7rem + 3.6vw, 4.6rem);
-    --fs-display: clamp(2.25rem, 1.2rem + 4.5vw, 5rem);
     /* Kufam's headings, by role: a section of the landing page, a page's title, a step or a card's title. Kufam is
        wide and its letters are big for their size, so these are smaller than the figures' steps of the same name */
     --fs-head-lg: clamp(1.75rem, 1.1rem + 2.8vw, 3.25rem);
@@ -161,7 +155,6 @@
     --font: 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
     --font-display: 'Zain Latin', 'Kufam Arabic', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
   }
-  @media (min-width: 900px) { :root { --cols: 12; } }
   @media (min-width: 641px) { :root { --header-h: 76px; } }
   /* Night: the black goat-hair tent, the same teal, gold and coral, lit */
   :root[data-theme="dark"] {
@@ -201,11 +194,7 @@
     --coffee: #c99b46;
     --gold-text: #e9bb5c;
 
-    --thread-1: #2db29c;
-    --thread-2: #e0ae4e;
-    --thread-3: #d8634c;
     --sadu-red: #b9473a;
-    --sadu-ink: #0d0b08;
     --sadu-cream: #e6d8bb;
     --tick: rgba(21, 18, 14, 0.42);
 
@@ -470,10 +459,6 @@
   @keyframes loader-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
   html[dir="rtl"] .loader::after { animation-direction: reverse; }
 
-  /* ---- The warp: fine lines down the landing page and the top of a group, one at every column edge. The page is
-     laid out on them; they are texture, never words, and nearly the colour of the wool ---------------------- */
-  .warp { position: absolute; inset: 0; z-index: -1; max-width: var(--page); margin: 0 auto; padding: 0 var(--pad); pointer-events: none; }
-  .warp::before { content: ''; display: block; height: 100%; background: linear-gradient(to right, var(--warp) 1px, transparent 1px) 0 0 / calc((100% - 1px) / var(--cols)) 100% repeat-x; }
 
   /* ---- Home page ---------------------------------------------------------------------------------------- */
   .view-home { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--bg); }
@@ -667,7 +652,7 @@
   .pour.is-unnamed .pour-labels.has-names { height: 1.6em; }
   html.is-lite :is(.pour-stream, .pour-drip, .finjan-steam) { display: none; } /* weak phones: the cups fill together, no stream */
 
-  /* ---- The intro: on the warp, a shuttle weaves «قطّة» in, row by row, back and forth, then the word goes to its
+  /* ---- The intro: on the night wall, a shuttle weaves «قطّة» in, row by row, back and forth, then the word goes to its
      place in the header (the script just after <body>). It is drawn only when that script runs, and it ends by
      itself at 5.5 s whatever happens: hidden, and out of reach of every tap, before its animation is over, so a
      faded layer can never keep catching taps. What it lands on waits under it with the same safety net. -------- */
@@ -731,8 +716,6 @@
     .btn:not(:disabled):hover { transform: none !important; }
     .loader::after { animation: none !important; width: 100%; transform: none; } /* the calm loader: the whole line, still */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    .loom-n > span, .loom-total > b, .loom-thread, .loom-piece, .loom-note > span { transition: opacity var(--t-scene) ease !important; }
-    .loom-n > span, .loom-total > b, .loom-note > span { transform: none !important; } /* nothing rolls: the figures crossfade in place */
   }
 </style>
 <script>
@@ -800,7 +783,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
-      'motion.js?v=8a70949ccb',
+      'motion.js?v=9418f77c62',
       'app.js?v=5ed178091f',
       'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=2343f39929', // the coffee (how much, then the picture), and the first screen's film, which pours it
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=ab89958b33', // the calculator: its maths, its form (its cups are pour.js's)
@@ -832,7 +815,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=8382e651ec', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=96def93f87', 1], ['scenes.css?v=b6770640e8', 1]].forEach(function (s) {
+    [['styles.css?v=e5fe813fb7', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=f7e6930f2f', 1], ['scenes.css?v=d233db2c19', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -847,7 +830,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=8382e651ec"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=96def93f87"><link rel="stylesheet" href="scenes.css?v=b6770640e8"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=e5fe813fb7"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=f7e6930f2f"><link rel="stylesheet" href="scenes.css?v=d233db2c19"></noscript>
 </head>
 <body>
 
@@ -907,8 +890,8 @@
   <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M8 6.57l8 13.86M16 6.57l-8 13.86"/><path d="M10.5 3h3L12 5.5z"/></symbol>
 </svg>
 
-<!-- The intro: a first visit of the session only (the first script in <head> sets html.intro-on). On the warp the page
-     is laid out on, a shuttle weaves «قطّة» in, row by row, back and forth, and the word goes to its place in the
+<!-- The intro: a first visit of the session only (the first script in <head> sets html.intro-on). On the night wall of
+     the first screen, a shuttle weaves «قطّة» in, row by row, back and forth, and the word goes to its place in the
      header. A tap, Esc or Enter skips it; with reduced motion it is a still word that fades. The CSS ends it at 5.5 s
      whatever happens. -->
 <div class="intro" id="intro" aria-hidden="true">
@@ -996,7 +979,7 @@
       });
     } catch (x) { settle('failed'); return; }
 
-    /* Woven: the word goes to the wordmark in the header, and the page rises in under it, on the same warp */
+    /* Woven: the word goes to the wordmark in the header, and the page rises in under it, on the same night */
     later(function () { try { fly(); } catch (x) { settle('failed'); } }, 1420);
     function fly() {
       var list = document.querySelectorAll('.app-header .brand-word'), target = null, i, b;

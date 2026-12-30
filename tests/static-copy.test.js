@@ -58,7 +58,7 @@ test('every English copy on the first screen is the English translation', () => 
   for (const t of early) assert.equal(t.attribute('data-en'), withNames(translations.en[t.label || t.key], 'en'), t.label || t.key);
 });
 
-test('«شباب | بنات»: the names index.html puts on the loom before the first paint are the ones app.js uses', () => {
+test('«شباب | بنات»: the names index.html puts on the hero before the first paint are the ones app.js uses', () => {
   const inline = html.match(/\}\)\(\{ ar: \{ boys: (\[[^\]]*\]), girls: (\[[^\]]*\]) \}, en: \{ boys: (\[[^\]]*\]), girls: (\[[^\]]*\]) \} \}\);/);
   assert.ok(inline, 'the lists in the hero\'s script');
   const [arBoys, arGirls, enBoys, enGirls] = inline.slice(1).map((list) => JSON.parse(list.replace(/'/g, '"')));

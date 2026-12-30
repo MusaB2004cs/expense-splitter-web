@@ -44,7 +44,7 @@ const contrast = (theme, a, b) => {
 
 /* Every colour that carries words, with every ground it is used on (WCAG AA: 4.5:1) */
 const TEXT = {
-  '--text': ['--bg', '--surface', '--surface-2', '--surface-hover', '--field-bg', '--accent-soft', '--positive-soft', '--warp'], // the soft two: under a poll's vote bars; --warp: a word crossing the warp's hairlines
+  '--text': ['--bg', '--surface', '--surface-2', '--surface-hover', '--field-bg', '--accent-soft', '--positive-soft', '--warp'], // the soft two: under a poll's vote bars; --warp: a word beside the threads' empty track
   '--text-muted': ['--bg', '--surface', '--surface-2', '--surface-hover', '--accent-soft', '--positive-soft', '--warp'],
   '--text-faint': ['--bg', '--surface', '--surface-2', '--field-bg'],
   '--accent-text': ['--bg', '--surface', '--surface-2', '--accent-soft', '--warp'],
@@ -53,7 +53,7 @@ const TEXT = {
   '--positive': ['--bg', '--surface', '--surface-2', '--positive-soft', '--warp'],
   '--owe': ['--bg', '--surface', '--surface-2', '--owe-soft'],
   '--negative': ['--bg', '--surface', '--negative-soft'],
-  '--gold-text': ['--bg', '--surface', '--warp'], // the pot: the loom's total, a group's spending
+  '--gold-text': ['--bg', '--surface', '--warp'], // the pot: the steps' sums, a group's spending, the expenses' total
 };
 /* Marks, borders of controls and large lettering (3:1) */
 const MARKS = {
@@ -87,7 +87,7 @@ test('the stage wears the night theme\'s colours', () => {
   for (const [name, value] of Object.entries(stage)) assert.equal(value, dark[name], name);
 });
 
-/* The warp under the landing page and the top of a group: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */
+/* The warp, the empty track a thread is spun along: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name}: the warp is a step off the ground, 1.3 to 1.5:1`, () => {
     const ratio = contrast(theme, '--warp', '--bg');
