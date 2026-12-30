@@ -308,6 +308,8 @@
   line-height: 1.2;
   color: var(--accent-text); /* a share: teal */
 }
+/* the currency steps back in ink, as under a group's total (the faded teal would fail AA) */
+.qc-headline .amt-cur { opacity: 1; color: var(--text-muted); }
 .qc-amount .qc-sr-only { user-select: none; } /* copying takes the number once */
 /* Uneven split (quick-calc.js wraps each group in .qc-part): a line per group, figures small enough for a phone */
 .qc-part { display: block; }

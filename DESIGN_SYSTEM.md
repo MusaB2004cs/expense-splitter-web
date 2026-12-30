@@ -89,6 +89,7 @@ Zain has two weights, so 500 shows as 400 and 600 or 800 as 700: write 400 or 70
 - Arabic is never letter-spaced. Uppercase and tracking are for short Latin labels only.
 - Figures are tabular (`font-variant-numeric: tabular-nums`), so amounts line up.
 - An amount never wraps away from its currency (a no-break space, `&nbsp;` or `\u00a0`).
+- In a figure the number leads and the currency steps back (`.amt-cur`: half the size at most, regular weight, in `--text-muted` beside a coloured number): the dashboard, a group's total and balances, the calculator's answer.
 - Big headlines and short centred texts balance their lines (`text-wrap: balance`): no word alone on the last line.
 - The wordmark is drawn (`#g-word`, `#g-gatta`), never typed, so it is right before any font loads. It is unchanged since round 2, and so is the app mark.
 

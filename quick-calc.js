@@ -315,8 +315,8 @@
     const figure = (text) => (text.match(/\d[\d.,]*/) || [''])[0];
     amounts.forEach((node, i) => {
       const to = figure(now[i]);
-      const html = esc(now[i]);
-      node.innerHTML = `<span class="qc-sr-only">${html}</span><span aria-hidden="true">${html.replace(to, `<span class="qc-roll">${esc(figure(before[i]))}</span>`)}</span>`;
+      // the figure rolls; the currency keeps its own span (the first digits in the markup are the figure's)
+      node.innerHTML = `<span class="qc-sr-only">${esc(now[i])}</span><span aria-hidden="true">${node.innerHTML.replace(to, `<span class="qc-roll">${esc(figure(before[i]))}</span>`)}</span>`;
       motion.odometer(node.querySelector('.qc-roll'), to, root.classList.contains('is-member') ? { duration: 200, gap: 10 } : undefined);
     });
   }
@@ -339,9 +339,8 @@
   /* Who-paid-what: the rows animate in when the shape of the answer changes (the people, or who pays whom), and stay
      still while amounts are being typed. */
   let paidShape = '';
-  const amountHtml = (halalas) => `<span class="qc-amount">${esc(money(halalas))}</span>`;
-  /* In the rows the figure leads and the currency steps back, as on a group's balances (app.js) */
-  const rowAmountHtml = (halalas) => `<span class="qc-amount">${esc(core.formatAmount(halalas))}&nbsp;<span class="amt-cur">${esc(tr('currency'))}</span></span>`;
+  /* The figure leads and the currency steps back, as on every figure of the site (the dashboard, a group's balances) */
+  const amountHtml = (halalas) => `<span class="qc-amount">${esc(core.formatAmount(halalas))}&nbsp;<span class="amt-cur">${esc(tr('currency'))}</span></span>`;
   const icon = (name) => (window.Gatta && window.Gatta.icon ? window.Gatta.icon(name, 16) : '');
   const statHtml = (label, value) => `<div class="group-stat"><dt>${esc(label)}</dt><dd>${value}</dd></div>`;
 
@@ -541,7 +540,7 @@
     const row = (p) => `
           <li class="tally-row" style="--k:${(Math.abs(p.balanceHalalas) / most).toFixed(4)}">
             <span class="tally-name"><bdi>${esc(p.name)}</bdi></span>
-            <span class="tally-amount">${rowAmountHtml(Math.abs(p.balanceHalalas))}</span>
+            <span class="tally-amount">${amountHtml(Math.abs(p.balanceHalalas))}</span>
             <span class="tally-thread" aria-hidden="true"></span>
             <span class="tally-meta"><span class="facts"><span>${esc(`${tr('paidWord')} ${money(p.paidHalalas)}`)}</span> <span>${esc(`${tr('shareWord')} ${money(p.shareHalalas)}`)}</span></span></span>
           </li>`;
