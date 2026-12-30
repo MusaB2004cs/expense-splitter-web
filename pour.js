@@ -6,7 +6,7 @@
  * rises to that person's share and settles, and the stream thins and stops as the dallah straightens and moves on to
  * the next guest. All to the same level when the split is equal.
  * It plays by itself once a visit, the first time an answer appears (when typing has paused and the cups are on
- * screen): about 3.5 s, and a tap finishes it at once. After that the cups follow the answer in place: the coffee
+ * screen): about 3.7 s for four cups, and a tap finishes it at once. After that the cups follow the answer in place: the coffee
  * glides to its new level and the changed amounts roll in, within 400 ms. «صبّ مرة ثانية» pours again.
  * Reduced motion: the cups are simply full. Weak phones (html.is-lite): the cups fill together and the dallah stays
  * where it is. Eight cups at most; more people are «+N».
