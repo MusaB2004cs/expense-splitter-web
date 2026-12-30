@@ -2996,7 +2996,7 @@ async function loadAsyncTab(tab) {
     if (!config.even) return; // polls and the checklist: no money, so no «خالصين»
     const even = !!g.expenses.length && config.even(data);
     const had = wasStamped(g.id, even);
-    weave(panel.querySelector('.sadu'), even && !had);
+    weave(panel.querySelector('.settled-scene'), even && !had);
   };
 
   const cached = state.tabCache[tab];
@@ -3088,37 +3088,48 @@ function renderSettlements(transfers) {
   return `<ol class="transfer-list">${items}</ol>`;
 }
 
-/** Nobody owes anybody: «خالصين», over the Sadu band and its empty finjans, which weave() draws once it is on the page. */
+/** Nobody owes anybody: «خالصين», under the Sadu band and the members' empty finjans, which weave() draws once it is
+    on the page. A corner of the night majlis, in both themes (.on-stage wears the night theme's colours). */
 function renderSettledState() {
   const g = state.currentGroupData;
   if (!g.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
   return `
-    <div class="settled" data-parts="${Math.max(2, Math.min(g.members.length, 8))}">
-      <div class="sadu" aria-hidden="true"></div>
-      <h3 class="settled-word">${t('settledWord')}</h3>
-      <p class="settled-desc">${t('allSettledDesc')}</p>
+    <div class="settled on-stage" data-people="${Math.max(2, g.members.length)}">
+      <div class="settled-scene" aria-hidden="true"></div>
+      <h3 class="settled-word"><span>${t('settledWord')}</span></h3>
+      <p class="settled-desc"><span>${t('allSettledDesc')}</span></p>
     </div>`;
 }
 
-/* «خالصين», earned. A piece of the Sadu band for each member (eight at most), each on whole teeth (a tooth is one
-   22-unit tile of #g-sadu), so that joined they run on without a seam; an empty finjan stands on each. The first
-   time a group is seen settled (wasStamped) the pieces close up into one whole band and the cups give the guest's
-   shake together, about 1.3 s (scenes.css); after that, and with reduced motion, it is simply there, whole. */
+/* The hero's Sadu band (tools/hero-scene.mjs draws the same): four strips of #g-weave, ribbed like wool, under one
+   drape. Each strip is cut from the 88-unit tile and scaled by its height, so the band's motif keeps its proportions
+   at any width; --i is the strip's place, for the weave. */
+const BAND_STRIPS = [[0, 6], [6, 11], [11, 16], [16, 22]];
+function bandHtml() {
+  return BAND_STRIPS.map(([a, b], i) => {
+    const y = a * 4, h = (b - a) * 4;
+    return `<svg class="band-row" viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%;--i:${i}" focusable="false">`
+      + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-weave)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-ribs)"/></svg>`;
+  }).join('') + '<i class="band-drape"></i>';
+}
+
+/* «خالصين», earned: the lamp, the band on the wall and an empty finjan on the floor for each member (eight at most,
+   then «+N»). The first time a group is seen settled (wasStamped) the band is woven in, the word rolls up and the
+   cups give the guest's shake one after the other, about 2 s (scenes.css); after that, and with reduced motion, it
+   is simply there. */
 function weave(host, play) {
   if (!host) return;
   const settled = host.parentElement;
-  const n = Number(settled.dataset.parts) || 2;
-  const teeth = n <= 3 ? 3 : 2;
-  const w = teeth * 22;
-  host.style.setProperty('--n', n);
-  host.style.setProperty('--teeth', teeth);
-  host.innerHTML = Array.from({ length: n }, (_, i) => `<span class="sadu-piece" style="--i:${i}">`
-    + '<svg class="sadu-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg>'
-    + `<svg class="sadu-part" viewBox="0 0 ${w} 30" style="aspect-ratio:${w} / 30" focusable="false"><rect width="${w}" height="30" fill="url(#g-sadu)"/></svg></span>`).join('');
+  const people = Number(settled.dataset.people) || 2;
+  const n = Math.min(people, 8);
+  const cups = Array.from({ length: n }, (_, i) => `<span class="settled-cup" style="--i:${i}"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg></span>`).join('');
+  host.innerHTML = '<i class="settled-glow"></i>'
+    + `<span class="settled-band">${bandHtml()}</span><i class="settled-floor"></i>`
+    + `<span class="settled-cups">${cups}${people > n ? `<span class="settled-more">+${people - n}</span>` : ''}</span>`;
   if (!play || prefersReducedMotion()) return;
-  host.classList.add('is-joining');
+  settled.classList.add('is-weaving');
   const { motion } = window.Gatta || {};
-  if (motion) motion.watch(1400);
+  if (motion) motion.watch(2100);
 }
 
 /* ---- Group detail interactions ---- */

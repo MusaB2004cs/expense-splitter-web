@@ -37,23 +37,45 @@
 .pour-again { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .pour-again:hover { text-decoration: underline; text-underline-offset: 6px; } }
 
-/* ---- «خالصين» (app.js, once a group): the members' pieces of the Sadu band join into one whole band, and the
-   empty finjans standing on it give the guest's shake together: enough, thank you. Later, and with reduced
-   motion, it is simply there, whole and still. The band is the Sadu's own red, black and cream. ---- */
-.sadu-ground { fill: var(--sadu-red); }
-.sadu-thread { fill: var(--sadu-ink); }
-.sadu-tooth { fill: var(--sadu-cream); }
-.settled { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-7) var(--space-4) var(--space-6); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.sadu { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, calc(var(--teeth, 2) * 22px))); justify-content: center; width: 100%; margin-bottom: var(--space-4); direction: ltr; }
-.sadu-piece { --dx: calc((var(--i) - (var(--n) - 1) / 2) * 10px); display: grid; justify-items: center; gap: 6px; } /* a member's cup on their piece; --dx: how far apart they start */
-.sadu-cup { width: min(34px, 70%); aspect-ratio: 64 / 54; overflow: visible; transform-origin: 50% 92%; } /* the porcelain finjan, empty */
-.sadu-part { display: block; width: 100%; height: auto; }
-.sadu.is-joining .sadu-piece { animation: sadu-join 560ms var(--ease-out) 160ms both; }
-.sadu.is-joining .sadu-cup { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) 780ms both; }
-/* the words under it are simply there: the band and the cups are the moment (words never fade, DESIGN_SYSTEM.md) */
-@keyframes sadu-join { from { transform: translateX(var(--dx)); } }
-.settled-word { font-family: var(--font-display); font-size: var(--fs-figure); font-weight: 800; line-height: 1.2; color: var(--text); }
-.settled-desc { max-width: 40ch; color: var(--text-muted); text-wrap: balance; } /* two centred lines, never one word alone on the second */
+/* ---- «خالصين» (app.js, once a group): a corner of the night majlis. The hero's Sadu band hangs across the card, the
+   members' empty finjans stand on the floor in front of it (eight at most, then «+N»), and the word is under them.
+   The first time a group is seen settled the band's four strips are woven in from either side, the word rolls up into
+   its line, and the cups give the guest's shake one after the other, as a guest does when he has had enough: about
+   2 s. Later, and with reduced motion, it is simply there. It wears the night theme in both themes (.on-stage). ---- */
+.settled { position: relative; isolation: isolate; display: grid; justify-items: center; padding: 0 var(--space-4) var(--space-6); overflow: hidden; text-align: center; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 18px 40px -28px rgba(20, 14, 6, 0.55); }
+.settled::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain-light); } /* the grain over the wall, the band and the floor */
+.settled-scene { --floor: 124px; position: relative; width: calc(100% + 2 * var(--space-4)); height: 148px; margin-bottom: var(--space-4); }
+.settled-scene > * { position: absolute; display: block; }
+.settled-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 8, 6, 0.78), rgba(10, 8, 6, 0) 22%, rgba(10, 8, 6, 0) 78%, rgba(10, 8, 6, 0.78)); } /* the room beyond the lamp, in shadow */
+.settled-glow { left: 10%; right: 10%; top: -110%; height: 260%; border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 170, 80, 0.26), rgba(226, 170, 80, 0.09) 50%, rgba(226, 170, 80, 0)); } /* the lamp on the wall */
+.settled-band { left: 0; right: 0; top: 30px; height: 66px; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
+.settled-floor { left: 0; right: 0; top: var(--floor); bottom: 0; background: linear-gradient(#1f1812, var(--bg) 70%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
+.settled-cups { left: 0; right: 0; bottom: calc(100% - var(--floor) - 3px); z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: clamp(6px, 2.4vw, 20px); padding-inline: var(--space-4); }
+.settled-cup { position: relative; width: clamp(36px, 10vw, 52px); flex: none; }
+.settled-cup::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); } /* its shadow on the floor */
+.settled-cup svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 92%; }
+.settled-more { align-self: center; min-width: 2.5em; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 700; }
+.settled-word { position: relative; z-index: 2; padding-block: 0.08em; overflow: hidden; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); font-weight: 800; line-height: 1.2; color: var(--text); } /* its line clips it as it rolls up */
+.settled-word > span { display: inline-block; }
+.settled-band .band-row { left: -60%; width: 220%; } /* wider than the card, so that as a strip is woven in its end is never seen */
+.settled-desc { position: relative; z-index: 2; max-width: 40ch; margin-top: var(--space-2); overflow: hidden; color: var(--text-muted); text-wrap: balance; } /* two centred lines, never one word alone on the second */
+.settled-desc > span { display: block; }
+.settled.is-weaving .settled-glow { animation: settled-light 1000ms var(--ease-out) both; }
+.settled.is-weaving .band-row { --from: 20%; animation: settled-strip 1100ms cubic-bezier(0.3, 0.6, 0.2, 1) calc(80ms + var(--i) * 110ms) both; }
+.settled.is-weaving .band-row:nth-child(even) { --from: -20%; }
+.settled.is-weaving .settled-cup { animation: settled-cup 520ms var(--ease-out) calc(320ms + var(--i) * 45ms) both; }
+.settled.is-weaving .settled-cup svg { animation: finjan-shake 560ms cubic-bezier(0.36, 0, 0.3, 1) calc(1150ms + var(--i) * 55ms) both; }
+.settled.is-weaving .settled-word > span { animation: settled-roll 760ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+.settled.is-weaving .settled-desc > span { animation: settled-roll 700ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; } /* the words roll up into their lines, at full strength (they never fade) */
+@keyframes settled-light { from { opacity: 0; } }
+@keyframes settled-strip { from { opacity: 0; transform: translateX(var(--from)); } }
+@keyframes settled-cup { from { opacity: 0; transform: translateY(10px); } }
+@keyframes settled-roll { from { transform: translateY(110%); } }
+html.is-lite .settled.is-weaving .band-row { animation-name: settled-light; } /* the flat version: the strips simply come up */
+@media (min-width: 641px) {
+  .settled-scene { --floor: 142px; height: 168px; }
+  .settled-band { top: 34px; height: 76px; }
+}
 
 /* ---- The finjan beside a settled member's name: the first time they are square it gives the guest's little
    shake (app.js remembers), then it just stands there ---- */
@@ -68,5 +90,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .finjan.is-shaking, .sadu.is-joining :is(.sadu-piece, .sadu-cup) { animation: none; }
+  .finjan.is-shaking, .settled.is-weaving :is(.settled-glow, .band-row, .settled-cup, .settled-cup svg, .settled-word > span, .settled-desc > span) { animation: none; }
 }

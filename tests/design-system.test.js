@@ -79,10 +79,10 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   }
 }
 
-/* The home page's stage (the hero, and the header and the intro over it) is dark in both themes: the night theme's
-   colours, so everything checked above for the night holds there too */
+/* The home page's stage (the hero, and the header and the intro over it) and «خالصين» in the app (.on-stage) are dark
+   in both themes: the night theme's colours, so everything checked above for the night holds there too */
 test('the stage wears the night theme\'s colours', () => {
-  const stage = tokensOf('.hero, html.home-stage .home-header, html.home-stage .intro');
+  const stage = tokensOf('.hero, html.home-stage .home-header, html.home-stage .intro, .on-stage');
   assert.ok(Object.keys(stage).length >= 10, Object.keys(stage).length + ' tokens');
   for (const [name, value] of Object.entries(stage)) assert.equal(value, dark[name], name);
 });
