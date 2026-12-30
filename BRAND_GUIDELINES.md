@@ -86,15 +86,15 @@ One palette: the brand teal, gold for the coffee and money, warm paper and charc
 
 ## 4. Type
 
-Two typefaces, both self-hosted: eight files, 154 KB together. A first visit to an Arabic page loads the three Arabic ones, 85 KB, and the language switch's «EN», a 2.5 KB cut of Zain's bold; the Latin files come later, for a name typed in English in the calculator. Nothing is loaded from Google or any other host.
+Two typefaces, both self-hosted: nine files, 164 KB together. A first visit to an Arabic page loads the three Arabic ones, 92 KB, and the language switch's «EN», a 2.5 KB cut of Zain's bold; the Latin files come later, for a name typed in English in the calculator. Nothing is loaded from Google or any other host.
 
 - **Zain**, for every word: a clean, open Arabic text face with a matching Latin, in two weights. Its digits are tabular.
-- **Reem Kufi**, for big headings only: a modern Kufi, square like the weave, so the headings and the Sadu speak the same geometry. Never for body text, labels or amounts.
+- **Kufam**, for big headings only: a modern Kufi, square like the weave, so the headings and the Sadu speak the same geometry, with every letter drawn the way people read it (its «ج» is never mistaken for a «ب»). Never for body text, labels or amounts.
 
 | Face, weight | For |
 |---|---|
-| Reem Kufi 700 | Headlines, page titles, section titles, «خالصين», the wheel's winner |
-| Reem Kufi 400 | The empty figure only («0», «404») |
+| Kufam 700 | Headlines, section and page titles, step titles, «خالصين», the wheel's winner |
+| Kufam 400 | The empty figure only («0», «404»): a file of its ten digits |
 | Zain 700 | Big figures, buttons, labels, names, amounts in a list |
 | Zain 400 | Everything people read |
 
@@ -105,17 +105,26 @@ Two typefaces, both self-hosted: eight files, 154 KB together. A first visit to 
 | md | `--fs-md` | 18 px | Text, fields, buttons |
 | lg | `--fs-lg` | 20 px | Card and dialog titles, amounts in a list |
 | xl | `--fs-xl` | 22 to 26 px | Section and dialog titles, a balance, a transfer |
-| 2xl | `--fs-2xl` | 26 to 34 px | Step titles, the sign-in title, a group's total, the bill as it is typed |
-| 3xl | `--fs-3xl` | 34 to 52 px | Page titles, a group's name, the 404 title |
-| 4xl | `--fs-4xl` | 42 to 74 px | "How it works", the calculator's and the tools' titles, the dashboard's figure, the empty figure |
-| figure | `--fs-figure` | 28 to 48 px | The loom's figures, «خالصين» |
-| display | `--fs-display` | 40 to 90 px | The home page's headline |
+| 2xl | `--fs-2xl` | 26 to 34 px | A group's figures, the bill as it is typed |
+| 3xl | `--fs-3xl` | 34 to 52 px | A transfer's amount, the calculator's answer in the dashboard |
+| 4xl | `--fs-4xl` | 42 to 74 px | The calculator's answer, the dashboard's figure, a month's total, the empty figure |
+| figure | `--fs-figure` | 28 to 48 px | The loom's figures, a group's total, «خالصين» |
+
+Kufam's headings have their own steps, smaller than the figures': Kufam is wide and its letters are big for their size.
+
+| Step | Token | Size | Used for |
+|---|---|---|---|
+| head-sm | `--fs-head-sm` | 22 to 30 px | Step titles, the sign-in and reset titles |
+| head-md | `--fs-head-md` | 26 to 44 px | Page titles, a group's name, the 404 title, the wheel's winner |
+| head-lg | `--fs-head-lg` | 28 to 52 px | "How it works", the calculator's and the tools' titles |
+| display | `--fs-display` | 36 to 80 px | The home page's headline |
 
 Zain is drawn small on its body, so its steps are a little larger than a typical Latin scale: Arabic at 18 px reads like Latin at 16.
 
 - **Big and sure on the home page, plain inside the app.** The landing headline is the largest thing on screen; signed-in screens use the display face only for a page title.
 - Arabic is never letter-spaced and never set in capitals. Spaced capitals are for short Latin labels only, three words at most.
-- Nothing under 14 px. Fields are 18 px on touch screens, so iPhones don't zoom into them.
+- Nothing under 14 px, and 14 px only for a label of a word or two; a sentence is 16 px at least. Fields are 18 px on touch screens, so iPhones don't zoom into them.
+- **No word alone on a last line.** Titles balance their lines; other text avoids a lone last word. Every title the site writes fits on one line on a 360 px phone, and the headline on two.
 - **Money**: two decimals, always (4,066.55). Thousands separated by a comma. «ر.س» after the number in Arabic, SAR in English, never wrapped away from it. Western digits in both languages, the way Saudi banks write amounts.
 
 ## 5. Icons

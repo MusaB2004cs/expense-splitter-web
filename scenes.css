@@ -20,11 +20,11 @@
 /* ---- How it works: on the same warp, three steps, each under a line of the one weight. Words only ---- */
 .how { position: relative; isolation: isolate; max-width: var(--page); margin: 0 auto; padding: clamp(72px, 11vw, 140px) var(--pad) clamp(56px, 8vw, 104px); }
 .how > .warp { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); } /* the warp runs on from the hero and fades out before the calculator */
-.how-title { max-width: 16ch; font-size: var(--fs-4xl); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.how-title { max-width: 16ch; font-size: var(--fs-head-lg); font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .how-steps { list-style: none; display: grid; gap: var(--space-6); margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
 @media (min-width: 760px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .how-steps li { padding-top: var(--space-4); box-shadow: inset 0 var(--line) 0 var(--text); }
-.how-steps h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; line-height: 1.35; }
+.how-steps h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--fs-head-sm); font-weight: 700; line-height: 1.35; }
 .how-steps p { color: var(--text-muted); text-wrap: pretty; }
 
 /* ---- The pour (pour.js): the dallah, in one gold line, pours a finjan for each person, every one to its share.

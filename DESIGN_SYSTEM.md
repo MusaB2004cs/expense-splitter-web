@@ -68,29 +68,35 @@ Two families, both self-hosted, nothing from Google or any other host (a test re
 | Family | For | Files | Size |
 |---|---|---|---|
 | **Zain**, 400 and 700 | Every word: body, labels, buttons, figures | `fonts/zain-400-arabic.woff2`, `zain-700-arabic.woff2`, `zain-400-latin.woff2`, `zain-700-latin.woff2` | 34, 34, 21, 21 KB |
-| **Reem Kufi**, variable 400 to 700 | Big headings only: the hero, page titles, section titles, «خالصين», the empty figure, the wheel's winner | `fonts/reem-kufi-var-arabic.woff2`, `reem-kufi-var-latin.woff2` | 16, 20 KB |
+| **Kufam**, 700 | Big headings only: the hero, section and page titles, step titles, «خالصين», the wheel's winner | `fonts/kufam-700-arabic.woff2`, `kufam-700-latin.woff2` | 23, 18 KB |
+| **Kufam**, 400, figures only | The empty figure («0», «404»): its ten digits | `fonts/kufam-400-figures.woff2` | 5.6 KB |
 | **Zain** bold, declared at 701 | The language switch's one word: «عربي» and «EN» only | `fonts/zain-toggle-arabic.woff2`, `zain-toggle-latin.woff2` | 4.4, 2.5 KB |
 
-`--font` puts the page's language first (`'Zain Arabic', 'Zain Latin', …` in Arabic, the other way round in English), so an Arabic page downloads no Latin file until there is Latin text on it. Each `unicode-range` declares only what its file holds (`fonts/README.txt`).
+`--font` puts the page's language first (`'Zain Arabic', 'Zain Latin', …` in Arabic, the other way round in English), so an Arabic page downloads no Latin file until there is Latin text on it. Each `unicode-range` declares exactly what its file holds: `tests/fonts.test.js` reads the files and checks it. A first visit preloads its language's three files (Zain 400 and 700, Kufam 700): 92 KB in Arabic, 60 KB in English; the test keeps that under 95 KB.
+
+Kufam's Arabic file holds the letters Saudi Arabic uses (with پ چ ڤ گ ک ی, for names), the digits and the punctuation. A letter it lacks in a group's name comes from Zain, already loaded.
 
 Zain has two weights, so 500 shows as 400 and 600 or 800 as 700: write 400 or 700. The one exception is the language switch, at 701: that weight picks two small cuts of Zain's bold, the same letters with their hinting, that hold only «عربي» and «EN», so the switch never makes a page fetch the other language's whole bold file for one word. Nothing else may use 701.
 
 | Use | Face, weight | Size token |
 |---|---|---|
-| The hero's headline | Reem Kufi 700 | `--fs-display` |
-| "How it works", the calculator's and the tools' titles | Reem Kufi 700 | `--fs-4xl` |
-| Page titles, a group's name | Reem Kufi 700 | `--fs-3xl` |
-| Step titles, the sign-in title, «خالصين» | Reem Kufi 700 | `--fs-2xl`, `--fs-figure` |
+| The hero's headline | Kufam 700 | `--fs-display` (36 px on a phone, 80 px at most) |
+| "How it works", the calculator's and the tools' titles | Kufam 700 | `--fs-head-lg` (28 to 52 px) |
+| Page titles, a group's name, the wheel's winner | Kufam 700 | `--fs-head-md` (26 to 44 px) |
+| Step titles, the sign-in and reset titles | Kufam 700 | `--fs-head-sm` (22 to 30 px) |
+| «خالصين» | Kufam 700 | `--fs-figure` |
 | Big figures (the net, a share, the pot) | Zain 700 | `--fs-figure`, `--fs-4xl` |
 | Body | Zain 400 | `--fs-md` |
 | Labels, buttons, amounts in rows | Zain 700 | `--fs-sm` to `--fs-xl` |
-| The empty figure («0», «404») | Reem Kufi 400 | `--fs-4xl`, larger on the lost page |
+| The empty figure («0», «404») | Kufam 400 (its figures only) | `--fs-4xl`, larger on the lost page |
 
 - Arabic is never letter-spaced. Uppercase and tracking are for short Latin labels only.
 - Figures are tabular (`font-variant-numeric: tabular-nums`), so amounts line up.
 - An amount never wraps away from its currency (a no-break space, `&nbsp;` or `\u00a0`).
 - In a figure the number leads and the currency steps back (`.amt-cur`: half the size at most, regular weight, in `--text-muted` beside a coloured number): the dashboard, a group's total and balances, the calculator's answer.
-- Big headlines and short centred texts balance their lines (`text-wrap: balance`): no word alone on the last line.
+- No word alone on a last line. Headings balance their lines (`text-wrap: balance`, on every `h1` to `h4` and the classes that act as headings); every other text is `text-wrap: pretty` (set on `body`). Where neither can help, a three-word title on two lines, the last two words are tied with a no-break space («مين بيجيب\u00a0وش؟»), so the first word goes down alone, never the last.
+- Kufam's headings have their own steps (`--fs-head-lg`, `-md`, `-sm`): Kufam is wide and big for its size, and Zain's figures keep `--fs-2xl` to `--fs-4xl`. On a 360 px phone every title the site writes fits on one line, and the hero on two.
+- Body text is 18 px (`--fs-md`), secondary text 16 px (`--fs-sm`); 14 px (`--fs-xs`) is for labels of a word or two, never a sentence. A currency beside a figure is never under 13 px.
 - The wordmark is drawn (`#g-word`, `#g-gatta`), never typed, so it is right before any font loads. It is unchanged since round 2, and so is the app mark.
 
 ## Space, corners, line

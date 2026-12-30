@@ -74,10 +74,10 @@
     --shadow-md: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 12px 26px -18px rgba(var(--shadow-rgb), 0.3);
     --shadow-lg: 0 2px 6px rgba(var(--shadow-rgb), 0.06), 0 28px 60px -28px rgba(var(--shadow-rgb), 0.42);
 
-    /* Type: two families. Zain for every word and every number (its digits are tabular); Reem Kufi, a square Kufi
+    /* Type: two families. Zain for every word and every number (its digits are tabular); Kufam, a square Kufi
        that sits on the grid, for the big headings only */
     --font: 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Reem Kufi Arabic', 'Reem Kufi Latin', 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Kufam Arabic', 'Kufam Latin', 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
     /* The scale (BRAND_GUIDELINES.md, Type): Zain is small for its size, so the steps start at 14px; the bigger ones grow with the window */
     --fs-xs: 0.875rem;
     --fs-sm: 1rem;
@@ -122,7 +122,7 @@
   }
   :root[lang="en"] { /* the page's own language first: see Fonts */
     --font: 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Reem Kufi Latin', 'Reem Kufi Arabic', 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Kufam Latin', 'Kufam Arabic', 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
   }
   @media (min-width: 900px) { :root { --cols: 12; } }
   /* Night: the black goat-hair tent, the same teal, gold and coral, lit */
@@ -181,11 +181,12 @@
   }
 
   /* ---- Fonts ------------------------------------------------------------------------------------------
-     Zain (400 and 700) and Reem Kufi (variable, 400 to 700), both SIL Open Font License (licences beside the files),
-     self-hosted: nothing from another host. Each comes in two files. The Arabic ones are Google's text= subsets of
-     the Arabic letters plus the space, the digits and the punctuation, so an Arabic page needs only its Arabic files;
-     the Latin ones are Google's latin subset. Each unicode-range lists only what its file really has. --font puts the
-     page's own language first. The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
+     Zain (400 and 700) and Kufam (700), both SIL Open Font License (licences beside the files), self-hosted: nothing
+     from another host. Each comes in two files. The Arabic ones are Google's text= subsets of the Arabic letters plus
+     the space, the digits and the punctuation, so an Arabic page needs only its Arabic files; Zain's Latin ones are
+     Google's latin subset, Kufam's a text= subset of the ASCII letters. Each unicode-range lists only what its file
+     really has (tests/fonts.test.js reads them). --font puts the page's own language first. Kufam at 400 is only its
+     ten figures, for the big «0» and «404». The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
      «EN» and «عربي» (.lang-toggle asks for 701), so that word never fetches the other language's whole bold file.
      See fonts/README.txt. */
   @font-face { font-family: 'Zain Arabic'; font-weight: 400; font-display: swap; src: url(../../fonts/zain-400-arabic.woff2?v=d52dc84b6a) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
@@ -194,8 +195,10 @@
   @font-face { font-family: 'Zain Latin'; font-weight: 700; font-display: swap; src: url(../../fonts/zain-700-latin.woff2?v=ffb9144e4a) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
   @font-face { font-family: 'Zain Arabic'; font-weight: 701; font-display: swap; src: url(../../fonts/zain-toggle-arabic.woff2?v=86fa48e559) format('woff2'); unicode-range: U+628, U+631, U+639, U+64A; }
   @font-face { font-family: 'Zain Latin'; font-weight: 701; font-display: swap; src: url(../../fonts/zain-toggle-latin.woff2?v=2f81af27f5) format('woff2'); unicode-range: U+45, U+4E; }
-  @font-face { font-family: 'Reem Kufi Arabic'; font-weight: 400 700; font-display: swap; src: url(../../fonts/reem-kufi-var-arabic.woff2?v=ac3f62c85e) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+65A, U+660-669, U+66E-671, U+674, U+679-67A, U+67E, U+686, U+688, U+68E, U+691, U+695, U+698, U+6A0-6A1, U+6A4, U+6A9, U+6AC, U+6AE-6AF, U+6B5, U+6BA-6BE, U+6C0-6C3, U+6C6, U+6CA-6CC, U+6CE-6D0, U+6D2-6D5, U+6E1, U+6E4, U+6F0-6F9, U+762, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
-  @font-face { font-family: 'Reem Kufi Latin'; font-weight: 400 700; font-display: swap; src: url(../../fonts/reem-kufi-var-latin.woff2?v=99554d5210) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+  @font-face { font-family: 'Kufam Arabic'; font-weight: 700; font-display: swap; src: url(../../fonts/kufam-700-arabic.woff2) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+660-669, U+670, U+67E, U+686, U+6A4, U+6A9, U+6AF, U+6CC, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Kufam Latin'; font-weight: 700; font-display: swap; src: url(../../fonts/kufam-700-latin.woff2) format('woff2'); unicode-range: U+20-7E, U+A0, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Kufam Arabic'; font-weight: 400; font-display: swap; src: url(../../fonts/kufam-400-figures.woff2) format('woff2'); unicode-range: U+20, U+30-39; }
+  @font-face { font-family: 'Kufam Latin'; font-weight: 400; font-display: swap; src: url(../../fonts/kufam-400-figures.woff2) format('woff2'); unicode-range: U+20, U+30-39; }
 
   /* ---- Base -------------------------------------------------------------------------------------------- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -228,7 +231,7 @@
   body.modal-open { overflow: hidden; }
 
   h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.3; }
-  /* The big headings are Reem Kufi: page titles, and the landing page's own */
+  /* The big headings are Kufam: page titles, and the landing page's own */
   h1, .hero-title, .how-title, .qc-title, .home-tools-head h2 { font-family: var(--font-display); }
   p { margin: 0; }
   dl, dd { margin: 0; }
@@ -605,7 +608,7 @@
   .og { --cols: 12; position: relative; isolation: isolate; box-sizing: border-box; width: 1200px; height: 630px; padding: 52px 72px 46px; display: grid; grid-template-rows: auto 1fr auto; row-gap: 22px; }
   .og > .warp { max-width: none; padding: 0 72px; }
   .og-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
-  .og-title { margin: 6px 0 0; font-family: var(--font-display); font-size: 62px; font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; max-width: 13ch; }
+  .og-title { margin: 6px 0 0; font-family: var(--font-display); font-size: 56px; font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; max-width: 16ch; } /* Kufam is wide: two lines at 56px */
   .og-lockup { display: grid; justify-items: center; color: var(--wordmark); flex: none; }
   .og-word { width: 157px; height: 80px; fill: currentColor; }
   .og-latin { width: 101px; height: 16px; margin-top: 8px; fill: currentColor; }

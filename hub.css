@@ -13,7 +13,7 @@
 .guest-tool-view.home-wrap { padding-top: var(--space-6); }
 .home-tools { padding-top: var(--space-8); }
 .home-tools-head { max-width: 40rem; margin-bottom: var(--space-6); }
-.home-tools-head h2 { font-size: var(--fs-4xl); font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; }
+.home-tools-head h2 { font-size: var(--fs-head-lg); font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; }
 .home-tools-head .view-subtitle { margin-top: var(--space-3); font-size: var(--fs-lg); }
 
 /* ---------- The menu in the phone header (its button is styled in index.html) ---------- */
@@ -111,7 +111,7 @@
 /* All four tools wear teal: coral and gold mean money in this app, so they don't decorate (BRAND_GUIDELINES.md) */
 
 .hub-card-text { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
-.hub-card-title { font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; }
+.hub-card-title { font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .hub-card-desc { font-size: var(--fs-sm); line-height: 1.7; color: var(--text-muted); }
 .hub-card-stat {
   margin-top: auto;
@@ -120,6 +120,7 @@
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
+  text-wrap: balance; /* two short lines, not a word alone on the second */
 }
 .hub-card-stat:empty { border-top: 0; }
 
@@ -403,7 +404,7 @@
   margin: 4px 0 var(--space-4);
   color: var(--text);
   font-family: var(--font-display);
-  font-size: var(--fs-3xl);
+  font-size: var(--fs-head-md);
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;

@@ -312,7 +312,7 @@ const translations = {
 
     /* Group tools (group-tools.js): polls + checklist */
     tabPolls: 'فكّنا من الحيرة',
-    tabChecklist: 'مين بيجيب وش؟',
+    tabChecklist: 'مين بيجيب\u00a0وش؟', // \u00a0: on two lines, «مين» goes alone on the first, never «وش؟» on the last
     deleteLabel: 'احذف',
     addToGattaBtn: 'أضفه للقطّة',
     toolExpenseTitle: 'أضفه للقطّة',
@@ -885,7 +885,7 @@ const translations = {
 
     /* Group tools (group-tools.js): polls + checklist */
     tabPolls: 'Help us decide',
-    tabChecklist: "Who's bringing what?",
+    tabChecklist: "Who's bringing\u00a0what?",
     deleteLabel: 'Delete',
     addToGattaBtn: 'Add to expenses',
     toolExpenseTitle: 'Add to expenses',
