@@ -31,7 +31,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="قطّة: نجمع القطّة سوا، ونقسمها بالعدل. أربعة أسماء وأربعة خيوط تنجمع في شريط واحد، ينقسم على أربعة: قطّة كل واحد 95&nbsp;ر.س.">
+<meta property="og:image:alt" content="قطّة: نجمع القطّة سوا، ونقسمها بالعدل. دلّة نحاس قدّام شريط سدو، صبّت القطّة كلها، 380، في أربعة فناجين بالتساوي: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   /* ---- Design tokens --------------------------------------------------------------------------------
@@ -578,16 +578,47 @@
   .hero.is-film .hero-veil { opacity: 0.94; }
   .hero.is-film :is(.stage-glow, .band-row) { opacity: 0; } /* before the film: no lamp, and the band not yet woven */
   @media (min-width: 900px) {
-    /* the title across the top; the words and the buttons beside the scene, «شباب | بنات» under its cups. The scene is as
-       big as its column, and small enough for all of it to fit the first screen */
-    .hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "pitch scene" ". examples"; align-content: center; column-gap: clamp(32px, 4vw, 64px); row-gap: clamp(8px, 1.6vh, 18px); }
-    .hero-title { max-width: 13.5em; }
+    /* the title across the top; the words and the buttons beside the scene, «شباب | بنات» under its cups. All of it fits
+       the first screen. --fs: the title, a little smaller on a short screen (a laptop's), to leave the scene room. --free:
+       the height left under it (its two lines; the paddings and gaps, 10.4vh; the cups' names and «شباب | بنات», 112px). --bleed: how far the scene may
+       reach past the page's edge, towards the screen's */
+    .hero-inner {
+      --fs: min(clamp(2.375rem, 1.05rem + 5.4vw, 4.75rem), 10.2vh);
+      --gap: clamp(32px, 4vw, 64px);
+      --free: calc(100vh - var(--header-h) - 2.44 * var(--fs) - 10.4vh - 116px);
+      --bleed: max(0px, (100vw - var(--page)) / 2 - 8px);
+      --lede: calc(clamp(8px, 2vh, 28px) + 3.3 * clamp(1.125rem, 1rem + 0.45vw, 1.375rem) + 12px); /* from the top of the words beside the scene to under the lede's two lines */
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "pitch scene" ". examples"; align-content: center; column-gap: var(--gap); row-gap: clamp(8px, 1.6vh, 18px);
+    }
+    .hero-title { max-width: 13.5em; font-size: var(--fs); }
     .hero-side { display: contents; }
     .hero-pitch { grid-area: pitch; align-self: start; padding-top: clamp(8px, 2vh, 28px); }
     .hero-side .examples { grid-area: examples; justify-self: left; } /* the scene is drawn left to right in both languages: its cups are on the left */
-    .hero-scene { display: grid; justify-items: left; margin: 0; }
-    .hero-pour { width: min(100%, calc((100vh - var(--header-h) - 372px) * var(--w) / var(--h))); }
+    .hero-scene { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: left; margin: 0; }
+    /* The scene is as wide as its column and the bleed allow, and may be taller than --free: it rises into the wall beside
+       the title, its foot staying where it is (the negative margin), as long as its band stays under the lede (52.6% of
+       the scene is above the band: --tall); the buttons may sit on the band. In Arabic the title ends above the dallah, so the scene rises beside the
+       title only while the dallah's right edge (98.6% of the scene's width) keeps clear of the title's end (--room: the
+       longest line is 8.41 times the title's size), or while the dallah's top (12.4% down) stays under the title (--under).
+       The cups go towards the screen's edge, as far as the bleed. Only CSS: nothing moves once the page is drawn */
+    .hero-pour {
+      --tall: calc((var(--free) - var(--lede)) / 0.4737 * var(--w) / var(--h));
+      --size: min(100% + var(--bleed), var(--tall));
+      width: var(--size);
+      margin-top: min(var(--free) - var(--size) * var(--h) / var(--w), max(0px, var(--lede) - 0.5263 * var(--size) * var(--h) / var(--w))); /* up into the wall; or, small, down just enough for the band to pass under the lede */
+    }
+    html[dir="rtl"] .hero-pour {
+      --room: calc((100% * 12 / 7 + var(--gap) - 8.41 * var(--fs) - 20px + var(--bleed)) / 0.986);
+      --under: calc((var(--free) + 4px) / 0.876 * var(--w) / var(--h));
+      --size: min(100% + var(--bleed), var(--tall), max(var(--room), var(--under)));
+      margin-inline-end: calc(-1 * var(--bleed)); /* its left, here */
+    }
+    html[dir="rtl"] .hero-side .examples { margin-inline-end: calc(-1 * var(--bleed)); } /* under the first cup */
+    /* the band may run behind the buttons here: the second way in becomes a quiet plate of the night's wall, so it reads */
+    .hero-link { min-height: 56px; padding: 0 26px; border-radius: var(--radius-control); background: rgba(21, 18, 14, 0.88); box-shadow: inset 0 0 0 1px var(--border-strong); text-decoration: none; }
+    @media (hover: hover) { .hero-link:hover { box-shadow: inset 0 0 0 1px var(--text-muted); } }
   }
+  @media (min-width: 900px) and (max-width: 1099px) { .hero-inner { --lede: calc(clamp(8px, 2vh, 28px) + 4.95 * clamp(1.125rem, 1rem + 0.45vw, 1.375rem) + 12px); } } /* a narrow column: the lede may take three lines */
 
   /* ---- The art: a brass dallah and porcelain finjans with real light (tools/art.mjs draws them, from numbers) and
      the coffee in them, which is HTML so it can move. The dallah's window: .dallah-level slides the coffee down as it

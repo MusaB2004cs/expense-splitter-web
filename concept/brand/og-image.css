@@ -1,0 +1,9 @@
+/* og-image.jpg (1200 × 630), the picture a shared link shows: the site's own first screen, drawn by the site itself.
+   To make it again: open index.html at 1200 × 630 (device pixel ratio 1) with the intro and the film already seen this
+   visit (sessionStorage gattaHeroPoured = 1, gattaPoured = 1) and no example names chosen (no gatta_examples in
+   localStorage), add this sheet, wait for the fonts, and save the screen as a JPEG at quality 86.
+   Round 5 replaced og-image.html, which drew round 4.1's picture (the loom on the warp); it is in git's history. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+/* what only works in a browser: the header's buttons, the hero's buttons and «شباب | بنات» */
+.home-header .app-header-actions, .hero-ctas, .hero-side .examples { visibility: hidden; }
