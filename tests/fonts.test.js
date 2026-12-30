@@ -78,11 +78,13 @@ test('404.html declares the same faces as index.html', () => {
   assert.deepEqual(faces(notFound).map((f) => [f.family, f.weight, f.file, hex([...f.declared])]), faces(index).map((f) => [f.family, f.weight, f.file, hex([...f.declared])]));
 });
 
-/* Kufam sets the big headings at 700 only; its 400 is only the ten figures of the big «0» and «404». A heading asking
-   for another weight would get the 700 anyway, and the figure in any other character would fall back to Zain. */
-test('the heading face is asked only for the weights it has: 700, and 400 for the figures', () => {
+/* Kufam sets the big Arabic headings at 800 only (Zain's 800 sets the English ones); its 400 is only the ten figures of
+   the big «0» and «404». A heading asking for another weight would get the 800 anyway, and the figure in any other
+   character would fall back to Zain. */
+test('the heading face is asked only for the weights it has: 800, and 400 for the figures', () => {
   const kufam = faces(index).filter((f) => /^Kufam /.test(f.family));
-  assert.deepEqual([...new Set(kufam.map((f) => f.weight))].sort(), [400, 700]);
+  assert.deepEqual([...new Set(kufam.map((f) => f.weight))].sort(), [400, 800]);
+  assert.ok(faces(index).some((f) => f.family === 'Zain Latin' && f.weight === 800), 'English headings: Zain at 800');
   for (const face of kufam.filter((f) => f.weight === 400)) assert.equal(hex([...face.declared]), hex([0x20, ...'0123456789'].map((c) => (typeof c === 'number' ? c : c.charCodeAt(0)))), face.family);
   const css = [index, notFound, ...sheets].join('\n').replace(/\/\*[^]*?\*\//g, '');
   let checked = 0;
@@ -91,7 +93,7 @@ test('the heading face is asked only for the weights it has: 700, and 400 for th
     if (!weight) continue;
     checked++;
     if (/\.empty-figure/.test(selector)) assert.equal(weight[1], '400', selector.trim());
-    else assert.equal(weight[1], '700', selector.trim());
+    else assert.equal(weight[1], '800', selector.trim());
   }
   assert.ok(checked >= 6, checked + ' rules');
   const figures = [...app.matchAll(/emptyFigure\('([^']*)'\)/g), ...notFound.matchAll(/class="empty-figure"[^>]*>([^<]*)</g)].map((m) => m[1]);
@@ -99,7 +101,7 @@ test('the heading face is asked only for the weights it has: 700, and 400 for th
   for (const figure of figures) assert.match(figure, /^[0-9]+$/, 'the empty figure is digits only');
 });
 
-/* The fonts a first visit preloads: each language its own three files (text 400 and 700, headings 700), nothing of the
+/* The fonts a first visit preloads: each language its own three files (text 400 and 700, headings 800), nothing of the
    other language's, and at most 95 KB in all. The budget is what keeps the phone's first visit at 95 or more. */
 test('a first visit preloads its own language\'s fonts, at most 95 KB', () => {
   const lists = index.match(/\(root\.lang === 'en'\s*\? \[([^\]]+)\]\s*: \[([^\]]+)\]\s*\)/);

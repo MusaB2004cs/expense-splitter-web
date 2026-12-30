@@ -101,10 +101,10 @@
     --shadow-md: 0 1px 2px rgba(var(--shadow-rgb), 0.05), 0 12px 26px -18px rgba(var(--shadow-rgb), 0.3);
     --shadow-lg: 0 2px 6px rgba(var(--shadow-rgb), 0.06), 0 28px 60px -28px rgba(var(--shadow-rgb), 0.42);
 
-    /* Type: two families. Zain for every word and every number (its digits are tabular); Kufam, a square Kufi
-       that sits on the grid, for the big headings only */
+    /* Type: two families. Zain for every word and every number (its digits are tabular); for the big headings, Kufam
+       at 800, a square Kufi with the Sadu's geometry, in Arabic, and Zain at 800 in English (Kufam's Latin is quirky) */
     --font: 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Kufam Arabic', 'Kufam Latin', 'Zain Arabic', 'Zain Latin', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Kufam Arabic', 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
     /* The scale (BRAND_GUIDELINES.md, Type): Zain is small for its size, so the steps start at 14px; the bigger ones grow with the window */
     --fs-xs: 0.875rem;
     --fs-sm: 1rem;
@@ -154,7 +154,7 @@
   }
   :root[lang="en"] { /* the page's own language first: see Fonts */
     --font: 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Kufam Latin', 'Kufam Arabic', 'Zain Latin', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Zain Latin', 'Kufam Arabic', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
   }
   @media (min-width: 900px) { :root { --cols: 12; } }
   /* Night: the black goat-hair tent, the same teal, gold and coral, lit */
@@ -213,24 +213,23 @@
   }
 
   /* ---- Fonts ------------------------------------------------------------------------------------------
-     Zain (400 and 700) and Kufam (700), both SIL Open Font License (licences beside the files), self-hosted: nothing
-     from another host. Each comes in two files. The Arabic ones are Google's text= subsets of the Arabic letters plus
-     the space, the digits and the punctuation, so an Arabic page needs only its Arabic files; Zain's Latin ones are
-     Google's latin subset, Kufam's a text= subset of the ASCII letters. Each unicode-range lists only what its file
-     really has (tests/fonts.test.js reads them). --font puts the page's own language first. Kufam at 400 is only its
-     ten figures, for the big «0» and «404». The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
+     Zain (400, 700, and 800 for English headings) and Kufam (800, Arabic headings), both SIL Open Font License
+     (licences beside the files), self-hosted: nothing from another host. The Arabic files are Google's text= subsets of
+     the Arabic letters plus the space, the digits and the punctuation, so an Arabic page needs only its Arabic files;
+     Zain's Latin ones are Google's latin subset. Each unicode-range lists only what its file really has
+     (tests/fonts.test.js reads them). --font puts the page's own language first. Kufam at 400 is only its ten figures,
+     for the big «0» and «404». The two faces at weight 701 are Zain's bold cut down to the language switch's one word,
      «EN» and «عربي» (.lang-toggle asks for 701), so that word never fetches the other language's whole bold file.
      See fonts/README.txt. */
   @font-face { font-family: 'Zain Arabic'; font-weight: 400; font-display: swap; src: url(fonts/zain-400-arabic.woff2?v=d52dc84b6a) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Arabic'; font-weight: 700; font-display: swap; src: url(fonts/zain-700-arabic.woff2?v=e9c5ccb1a3) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+65A, U+660-66E, U+670-671, U+679, U+67E, U+686, U+688, U+691-692, U+694-695, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6B5-6B7, U+6BA, U+6BE, U+6C0-6C3, U+6C6, U+6CA, U+6CC, U+6CE, U+6D2-6D3, U+6D5, U+6DB, U+6F0-6F9, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 400; font-display: swap; src: url(fonts/zain-400-latin.woff2?v=639db30726) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
   @font-face { font-family: 'Zain Latin'; font-weight: 700; font-display: swap; src: url(fonts/zain-700-latin.woff2?v=ffb9144e4a) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: 'Zain Latin'; font-weight: 800; font-display: swap; src: url(fonts/zain-800-latin.woff2?v=bea4b45eec) format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AB, U+AD-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212; }
   @font-face { font-family: 'Zain Arabic'; font-weight: 701; font-display: swap; src: url(fonts/zain-toggle-arabic.woff2?v=86fa48e559) format('woff2'); unicode-range: U+628, U+631, U+639, U+64A; }
   @font-face { font-family: 'Zain Latin'; font-weight: 701; font-display: swap; src: url(fonts/zain-toggle-latin.woff2?v=2f81af27f5) format('woff2'); unicode-range: U+45, U+4E; }
-  @font-face { font-family: 'Kufam Arabic'; font-weight: 700; font-display: swap; src: url(fonts/kufam-700-arabic.woff2?v=c5671b03b8) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+660-669, U+670, U+67E, U+686, U+6A4, U+6A9, U+6AF, U+6CC, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
-  @font-face { font-family: 'Kufam Latin'; font-weight: 700; font-display: swap; src: url(fonts/kufam-700-latin.woff2?v=0a99fae9a1) format('woff2'); unicode-range: U+20-7E, U+A0, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
+  @font-face { font-family: 'Kufam Arabic'; font-weight: 800; font-display: swap; src: url(fonts/kufam-800-arabic.woff2?v=389b1baedd) format('woff2'); unicode-range: U+20-3F, U+A0, U+AB, U+B7, U+BB, U+D7, U+F7, U+60C, U+61B, U+61F, U+621-63A, U+640-655, U+660-669, U+670, U+67E, U+686, U+6A4, U+6A9, U+6AF, U+6CC, U+200C-200E, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2212; }
   @font-face { font-family: 'Kufam Arabic'; font-weight: 400; font-display: swap; src: url(fonts/kufam-400-figures.woff2?v=dd5a49f260) format('woff2'); unicode-range: U+20, U+30-39; }
-  @font-face { font-family: 'Kufam Latin'; font-weight: 400; font-display: swap; src: url(fonts/kufam-400-figures.woff2?v=dd5a49f260) format('woff2'); unicode-range: U+20, U+30-39; }
 
   /* ---- Base -------------------------------------------------------------------------------------------- */
   *, *::before, *::after { box-sizing: border-box; }
@@ -265,7 +264,7 @@
 
   h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.3; text-wrap: balance; }
   /* The big headings are Kufam: page titles, and the landing page's own */
-  h1, .hero-title, .how-title, .qc-title, .home-tools-head h2 { font-family: var(--font-display); }
+  h1, .hero-title, .how-title, .qc-title, .home-tools-head h2 { font-family: var(--font-display); font-weight: 800; }
   p { margin: 0; }
   dl, dd { margin: 0; }
 
@@ -736,22 +735,22 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=15494349c4', 1], ['quick-calc.css?v=ca174f4db4', 1], ['forgot-password.css?v=c1e21f2b1e', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=9430e34aea', 1], ['scenes.css?v=86bfd4e9c9', 1]].forEach(function (s) {
+    [['styles.css?v=a66a7f47c6', 1], ['quick-calc.css?v=ca174f4db4', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=e6724e7cc2', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
-    /* The page's own fonts: Zain, regular and bold, and Kufam for the big words. Each file of a language has every
+    /* The page's own fonts: Zain, regular and bold, and the headings' face (Kufam in Arabic, Zain's 800 in English). Each file of a language has every
        letter, digit and mark the page needs; the other language's files are never fetched */
     (root.lang === 'en'
-      ? ['fonts/zain-400-latin.woff2?v=639db30726', 'fonts/zain-700-latin.woff2?v=ffb9144e4a', 'fonts/kufam-700-latin.woff2?v=0a99fae9a1']
-      : ['fonts/zain-400-arabic.woff2?v=d52dc84b6a', 'fonts/zain-700-arabic.woff2?v=e9c5ccb1a3', 'fonts/kufam-700-arabic.woff2?v=c5671b03b8']
+      ? ['fonts/zain-400-latin.woff2?v=639db30726', 'fonts/zain-700-latin.woff2?v=ffb9144e4a', 'fonts/zain-800-latin.woff2?v=bea4b45eec']
+      : ['fonts/zain-400-arabic.woff2?v=d52dc84b6a', 'fonts/zain-700-arabic.woff2?v=e9c5ccb1a3', 'fonts/kufam-800-arabic.woff2?v=389b1baedd']
     ).forEach(function (f) { html += '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + f + '">'; });
     if (!start.home) scripts.forEach(function (f) { html += '<link rel="preload" as="script" href="' + f + '">'; });
     document.write(html); /* parser-inserted on purpose: only those can block the first paint when they should */
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=15494349c4"><link rel="stylesheet" href="quick-calc.css?v=ca174f4db4"><link rel="stylesheet" href="forgot-password.css?v=c1e21f2b1e"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=9430e34aea"><link rel="stylesheet" href="scenes.css?v=86bfd4e9c9"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=a66a7f47c6"><link rel="stylesheet" href="quick-calc.css?v=ca174f4db4"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=e6724e7cc2"></noscript>
 </head>
 <body>
 
