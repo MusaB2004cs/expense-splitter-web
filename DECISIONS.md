@@ -1,3 +1,274 @@
+# Decisions, round 4.1: polishing «السدو والقهوة»
+
+Every choice I made on my own while polishing round 4 (30 December 2026): the words, the example's names, the header wordmark, the dallah and its pour, the Sadu grid and the type, each with the reason and what I didn't do. Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new, with its reason. Round 4's decisions follow below, unchanged.
+
+Branch `creative-redesign`, started from `redesign-v4` (`953c134`). That tag stays on GitHub as the way back (`git checkout redesign-v4`). Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **Headings in Kufam, not Reem Kufi** (R14). You approved Zain + Reem Kufi unless I found a clearly better pair, and for the headings I did. Reem Kufi draws «ج ح خ» at the start of a word as a flat stroke, so the hero's first word «نجمع» reads «نبمع» at a glance (and so do «جدة», «جمعة» and «خالصين» in group names). Kufam keeps the square Kufi look that matches the weave and reads at once. Zain stays for every word. Cost: a first Arabic visit preloads 92 KB of fonts, against 85 KB before (94 and 87 KB counting the language switch's «EN», which is how round 4 gave it).
+2. **The hero line is «نجمع القطّة سوا، ونقسمها بالعدل.»** (R1). It keeps your example's rhythm, with «القطّة» in place of «ها», because nothing before it on the first screen says what «ها» means.
+3. **«حصّة» is gone** (R2). Your own amount is «قطّتك», the per-person amount «قطّة كل واحد», a member's own row «قطّته». Balances keep «لك / عليك / له / عليه».
+4. **The example's friends are نور، جود، ريان until the visitor presses «شباب» or «بنات»** (R3), and the first person is «أنت». Pressing the chosen button again brings back the neutral names.
+5. **The new dallah and its pour** (R10, R11). The beak leaves the upper body as a crescent, the body is a pear with a waist, the neck is stepped and the cone lid ends in a crescent. Over each cup the host tips the beak down, and the stream thins as it stops. It pours by itself once a visit (R12).
+6. **The wordmark is 40 px (34 on phones) and a link home on every screen** (R9).
+7. **Tests: 82 before, 89 now**, none removed (R8, R13, R14).
+
+## Words
+
+**R1. The hero line: «نجمع القطّة سوا، ونقسمها بالعدل.»**
+- Choice: «نجمع القطّة سوا، ونقسمها بالعدل.» / "We pool it together and split it fairly."
+- Alternatives: your example «نجمعها سوا، ونقسمها بالعدل.»; «نجمع سوا، ونقسم بالعدل.»; «قطّتنا وحدة، والقسمة عدل.»
+- Why: it has the same rhythm as your example (نجمع … ونقسمها), but it says «القطّة» instead of «ها». On the first screen nothing before the line tells what «ها» stands for, and the brand word is the clearest object there is. Five words, two lines on a phone and on a desktop.
+
+**R2. «حصّة» is gone, and the brand word takes its place.**
+- Your own amount is «قطّتك» («قطّتي هالشهر», «أضفها لقطّتي», «أضفنا قطّتك»). The per-person amount is «قطّة كل واحد»: «قطّة كل واحد 95 ر.س» as the calculator's answer, «قطّة كل واحد: 95 ر.س» as a label. A member's own amount in their row is «قطّته», beside «دفع».
+- In "who paid what" with unequal parts, the weights are counted in qattas, which is how people say it («عليه قطّتين»). The column is «القطّات», the choice «بالتساوي | مو بالتساوي», and the hint «كل واحد عليه قطّة (1)، واكتب 2 للي يدفع الضعف.».
+- Balances keep «لك / عليك / له / عليه»: «قطّتك» there would mean your share, not what you get back.
+- Not done: «القطّة» alone in a member's row (it is also the pot, as in «القطّة لسه فاضية»), or «نصيب» (the same word as «حصّة» in other clothes).
+
+**R3. The example never guesses the reader's gender.**
+- The loom's first row is «أنت», which is written the same for him and her, and it has the longest thread: you paid for the grills, and the three transfers all come to you. The three friends are نور، جود، ريان, names given to boys and girls alike in Saudi Arabia.
+- No verb follows a name in the sentences: «أنت دفعت المشاوي 240، ونور الحلا 80 …، ومحفظة ريان في البيت.», «يعني أنت لك 145، وعلى نور 15 …», «كلها لك أنت: من ريان 95 …». So one text works for all three sets of names.
+- «شباب | بنات» under the loom swaps the three friends for فهد، نواف، سعود or ريم، سارة، نوف. The loom's names roll in (360 ms; instant with reduced motion). It is two toggle buttons in a labelled group («أسماء المثال»). Pressing the one that is down goes back to the neutral names, so the visitor can always undo the choice. The choice is kept in localStorage (`gatta_examples`, every read and write in try/catch). index.html puts the saved names on the loom before the first paint, so they never flicker.
+- The examples inside fields follow the choice too: the name field of «حساب جديد» («نور أحمد», was «سارة أحمد»), who brings an item («جود», was «سعود») and a ledger entry («ريان», was «أبو فهد»).
+- Not done: a third option «الكل» (neither button pressed already means that), or guessing from the browser (it can't know, and shouldn't try).
+
+**R4. Members' rows keep the generic masculine.** «له / عليه», «دفع» and now «قطّته» follow «العضو», as Arabic interfaces do when they don't know a person's gender. Only the examples, which the site writes itself, had to change.
+
+**R5. The emails are unchanged.** They live in the API (`expense-splitter/resources/views/mail/`), which earlier briefs keep read-only. I read both (the reset code and "password changed"). They have no «حصّة» and read short and natural («الرمز صالح 10 دقائق بس.», «إذا مو أنت اللي غيّرتها …»). Nothing needed changing, so the read-only rule never had to bend.
+
+**R6. «قطّة كل واحد» stays on one line.** No-break spaces join its three words. They also join every amount to «ر.س», now including the story's «380 ر.س». This came after the phone split the hero's line as «قطّة كل / واحد».
+
+**R7. Smaller fixes, all in COPY_CHANGES.md.**
+- Buttons are verbs: «انسخ النتيجة», «شارك», «غيّر الإيميل», «سوّ حسابي», «سوّ قرعة».
+- One action has one name: «دخول» on the sign-in tab too.
+- «تخطّي» → «تجاوز» (no gender). «قائمة الأدوات» → «أدوات الطلعة». «حيّاك في قطّة» is the title of «حساب جديد».
+- The page description spoke to one person and to a group in the same sentence; now it speaks to one person.
+- Tanween goes before the alif: «مجانًا», «مثلًا», «تلقائيًا».
+- The steps of "how it works" are «نجمع / نقسم / نصفّي» (pool, split, settle), echoing the hero line. «نسوّي» alone read as "we do".
+
+**R8. Tests.** 82 → 83, none removed. tests/static-copy.test.js does three new things:
+- it fills in the example's neutral names before comparing index.html with app.js;
+- it checks the names the page puts on the loom before the first paint against app.js's;
+- it checks the names' letters against the font files.
+
+tests/story.test.js is unchanged except for a comment. It still checks that the story's numbers are the calculator's and belong to the right people, with «أنت» first now.
+
+**R17. The last read-through.** When everything else was done, I read every Arabic string again on a phone: the 562 in the translations, plus the words index.html and 404.html carry on their own. Three more changes came out of it:
+- «الخيار محسوم.» → «التصويت محسوم من قبل.»: it now says what was decided.
+- The budget card's «كم طلع عليك من قطّاتك هالشهر …» started with a question word but asked nothing. It now begins «شوف كم طلع عليك …».
+- «أي مصروف ينضاف في قطّاتك …» → «… في قروباتك …»: expenses are added in groups, as the English says. «تلقائيًا» is now spelled as elsewhere.
+
+Kept on purpose: «تسجيل الخروج», «دخول» and «حساب جديد» (the account words everyone knows), and the generic masculine in members' rows (R4).
+
+## The header wordmark
+
+**R9. Bigger, and a link home on every screen.**
+- Size: the wordmark is 40 px high from 641 px, with GATTA beside it (was 28 px, GATTA 8.5 px). It is 34 px up to 640 px (was 28), 32 px at 380 px or less (was 24) and 30 px under 360. One custom property (`--brand-h`) drives the word, GATTA (0.31 H) and the gap between them (0.37 H), in the proportions BRAND_GUIDELINES.md already gave. 40 px matches the controls beside it (44 px), so the word and the buttons now sit on one line with the same weight. The header itself stays 60 / 68 px, so nothing under it moves.
+- Link: `<a class="brand" href="/">`, named «قطّة: الصفحة الرئيسية» / "Gatta: home page". The name switches with the language, also on the 404 page. Its box is 44 px high at every size.
+- Where it goes: a member goes to their groups and a guest to the home page, without a page load (Back returns). If you are already there, it scrolls to the top (instantly with reduced motion). Ctrl/Cmd/Shift-click and the middle button still open the browser's own new tab.
+- Focus: the site's ring (2 px, `--focus`) sits 4 px around the word.
+- Hover: the drawing lightens to 78% in 200 ms. The link itself doesn't fade, so the focus ring stays sharp.
+- Not done: a press that shrinks it (the brand rule says the wordmark moves only in the intro), an underline, a colour change on hover.
+- The intro's word still lands exactly on it, because the intro measures the header's word when it flies. Measured frame by frame at 360, 390 and 1280 px, the last frame is within 0.04 px of the header's word.
+
+## The dallah and the pour
+
+**R10. A Gulf dallah drawn from real ones.**
+- I drew five dallahs before this one. The first had the beak leaving the bottom of the belly, like a teapot or a ewer. Photographs of Gulf dallahs on Wikimedia Commons (dallahs in a Saudi majlis, a shop of brass dallahs, a single brass dallah) set it right. On a real dallah the beak leaves the upper body, from the neck down to the middle of the belly, as a wide crescent that rises to about the rim. The body is a tall pear with a gentle waist, and the lid is tall, with a spire.
+- The drawing:
+  - a pear body on a low foot ring, with a gentle waist;
+  - a neck with one step up to a lipped rim;
+  - the beak as a crescent from the neck to the belly, ending in a sharp tip;
+  - a rounded-cone lid with a bead, a bud and a small crescent on top (a dome would read as a mosque with the crescent on it);
+  - the handle, from under the rim to the belly.
+
+  The body and the beak are one outline, so the beak grows out of the body. Same 2 px line, same gold. It is recognisable at 64 px: the beak, the spire and the handle carry it.
+- The finjan is small, without a handle, its lip turned out a little, on a low foot (it was a plain bowl). The same drawing stands beside settled members and on «خالصين».
+
+**R11. The pour, as a host pours.**
+- The dallah turns about its handle, where a hand holds it, not about its base. Over each cup the beak tips down (60°), which is how coffee leaves a dallah's beak. At the old 35° the beak still pointed up while coffee came out of it.
+- The stream passes behind the cup's rim and under the coffee, so the rim stays whole and the stream disappears into the coffee as it rises. As the dallah straightens, the stream thins to 40% and its last drop falls in. The coffee rises steadily from the moment the stream reaches it, a little past its level, and settles back.
+- The dallah lifts off the ground before it is carried over, and is carried a little higher from guest to guest. At the end it is carried back above its place and set down, so it never crosses a cup. The first try swept through the first cup on its way back.
+- It takes about 3.7 s for four cups (3.5 before); the way back gets 30 ms more for every guest. Unchanged: a tap finishes it, «+N» above eight, instant with reduced motion, the cups filling together on weak phones.
+
+**R12. It pours by itself once a visit.**
+- The first answer of a visit pours, when typing has paused and the cups are on screen. After that, a new answer changes the cups in place:
+  - the coffee glides to its new level (the 400 ms transition);
+  - new cups fill from the floor in 340 ms (400 ms at most with eight cups);
+  - only the amounts that changed roll in (300 ms).
+- «صبّ مرة ثانية» pours again.
+- "A visit" is the tab (`gattaPoured` in sessionStorage, in try/catch): a reload doesn't pour again, a new visit does.
+- Not done: once ever (localStorage). Most people would then see the moment once and never again.
+
+## The Sadu grid
+
+**R13. The warp a step stronger, where it lives.**
+- `--warp` went from #e7ddc9 to #dccfb6 on light (1.19 → 1.36:1 against the paper), and from #231d17 to #332a21 on dark (1.12 → 1.33:1).
+- The warp exists only under the landing page and at the top of a group (fading out under the name), so one token does both. Nothing inside the app's cards, lists or dialogs has it, so there it stays invisible.
+- Every colour that writes words over its hairlines keeps 4.5:1 on it; muted text is the closest, at 4.97:1 on light.
+- tests/design-system.test.js now checks both: the warp between 1.3 and 1.5:1 on the ground, and the words on it (85 tests, none removed).
+- Not done: 1.42 or 1.5 on light (#d8cab0, #d3c4a8). There the grid started to read as ruled paper, and muted text would fall to 4.73 and 4.46:1.
+
+## Typography
+
+**R14. Kufam replaces Reem Kufi for the headings; Zain stays for every word.**
+- What I compared, on the site's own strings, at phone size and in the site's colours:
+  - as text faces: Zain, Readex Pro, IBM Plex Sans Arabic and Almarai (with Reem Kufi headings);
+  - as heading faces: Reem Kufi, Kufam (600 and 700), Noto Kufi Arabic, Changa, El Messiri and Lalezar (with Zain).
+- Zain stays: open counters, a calm rhythm at 16–18 px, tabular digits and a matching Latin. Readex Pro is wide and generic, Plex corporate, and Almarai's Latin weak.
+- Reem Kufi goes. Its ج ح خ at the start or in the middle of a word are a flat stroke. So «نجمع», the hero's first word, reads «نبمع» at a glance, and so do «جمعة», «جدة» and «خالصين» in group names. Its final ي turns back under the word («نصفّي»). That is charming for one word but tiring for a sentence, and a group's name is a sentence someone typed.
+- Kufam keeps the square Kufi geometry that matches the weave, but draws every letter the way people read it. It is strong at 700 from 22 to 80 px. Of the others, Noto Kufi is clean but anonymous, Changa reads as tech or sport, El Messiri is warm but calligraphic (off the grid), and Lalezar is a poster face.
+- Cost:
+  - Kufam 700, cut to the letters Saudi Arabic uses (with پ چ ڤ گ ک ی for names), is 23 KB; Reem Kufi's file was 16.5 KB. Kufam's whole Arabic set would be 40 KB, and its variable 400–700 file 63 KB.
+  - The fonts a first Arabic visit preloads go from 85 to 92 KB (87 to 94 KB with the language switch's «EN», the way round 4 counted). English headings go from 20 to 18 KB.
+  - The thin «0» and «404» keep their light weight from a 5.6 KB file of Kufam's ten digits at 400, which only those two pages load.
+- The share image's title is Kufam too (56 px, to stay on two lines).
+- Not done: Kufam at 600 (calmer, but the phone's hierarchy wanted the weight); the variable file (a second weight is not worth 13 KB); Kufam's whole Arabic set.
+- tests/fonts.test.js is new. It reads the woff2 files and checks four things:
+  - every unicode-range is exactly its file's characters;
+  - 404.html declares the same faces;
+  - the heading face is asked only for 700 (and 400 for digits);
+  - a first visit preloads its own language's three files, under 95 KB.
+
+**R15. A scale for Kufam, and no word alone on a last line.**
+- On a phone, the "how it works" title (41.6 px) was larger than the hero (40 px), and Kufam is bigger for its size than Reem Kufi. Kufam's headings now have their own steps:
+  - `--fs-head-lg`, 28–52 px: section titles;
+  - `--fs-head-md`, 26–44 px: page titles, a group's name, the wheel's winner;
+  - `--fs-head-sm`, 22–30 px: step, sign-in and reset titles;
+  - the hero, 36–80 px.
+
+  Zain's figures keep `--fs-2xl` to `--fs-4xl`.
+- On a 360 px phone every title the site writes fits on one line («كيف تشتغل قطّة؟», «حاسبة قطّة السريعة», «هذا القروب مو موجود»), and the hero fits on two («نجمع القطّة سوا، / ونقسمها بالعدل.»).
+- Line breaks:
+  - every heading balances its lines, and every other text uses `text-wrap: pretty` (set on body);
+  - where neither helps, the tool tiles' titles and figures balance;
+  - «مين بيجيب وش؟» / "Who's bringing what?" tie their last two words, so on two lines «مين» goes down alone, never «وش؟».
+
+  A scan of 12 screens at 360, 390 and 1280 px, in Arabic and English, found 29 texts with a word alone on the last line before, and none after.
+- The rounding choices broke «لأقرب 1 ر.س» in two at 360–390 px, because they were three equal thirds. Each choice is now as wide as its words, with the room left shared out, and under 360 px it goes whole to a second row.
+- Body text stays 18 px and secondary text 16 px. 14 px is for labels of a word or two. The sign-up footnote, a sentence, went from 14 to 16 px; «ر.س» beside a group's total went from 11 to 14 px.
+- Line heights are unchanged (1.7 for text, 1.3–1.35 for headings): Kufam's marks clear them.
+
+## Round 4's seven open points, settled
+
+**R16. Each of round 4's "Not sure: your call", decided.**
+1. *Zain + Reem Kufi or H's Ruqʿa:* neither Reem Kufi nor Ruqʿa. Zain stays for every word and **Kufam** sets the headings (R14). It is square like the weave, which Ruqʿa's curves fight, and it reads without a pause, which Reem Kufi's «ج» did not.
+2. *The hero line and the title of "how it works":* «نجمع القطّة سوا، ونقسمها بالعدل.» and «كيف تشتغل قطّة؟» (R1). The steps are «نجمع / نقسم / نصفّي» (R7), which keeps the spirit of the old «نجمع، نحسب، ونسوّي.» where it explains.
+3. *The pour plays by itself:* your call, now built. The first answer of a visit pours, later answers glide in place within 400 ms, and «صبّ مرة ثانية» pours again (R12).
+4. *Eight cups on a phone have no labels:* kept, since it already works better than round 4 described it. Each label is measured and shows whenever it fits under its cup: eight cups of «95» at 360 px are all labelled. The names give way first. Only amounts too wide for their cups (eight cups of «1,250.50», even at 1280 px) give way to one line under the cups. Overlapping or cut figures would read worse than that line, and every amount is in the list right under the scene, which a screen reader reads too.
+5. *The settled member's shake is remembered on the device:* kept, per group and member. A shake on every visit would turn a small celebration into noise. Remembered, it plays once each time someone settles up, and again only after they owe and settle again.
+6. *The wheel's three colours that are not Sadu dyes:* your call, kept. Indigo, sky and cornflower keep twelve slices apart for colour-blind eyes.
+7. *The warp very faint:* your call. It is now a step stronger where it lives, and still faint (R13).
+
+## Found in the self-check, and fixed
+
+- On a phone, the title of "how it works" was larger than the hero (41.6 against 40 px). Kufam's headings got their own steps (R15).
+- «لأقرب 1 ر.س» broke in two at 360–390 px (R15).
+- The sign-up footnote, a full sentence, was 14 px, and «ر.س» beside a group's total 11 px (R15).
+- 29 texts left one word alone on their last line (R15).
+- With the first scale, "Quick Gatta calculator" wrapped at 1280 px (687 px in a 640 px column). Section titles now stop at 52 px.
+- The share image's title ran to three lines in Kufam. It is 56 px now, on two lines.
+- Kufam's Latin file, cut with Latin-1, came to 27.6 KB, more than Google's whole Latin file. It is cut to ASCII now: 18.2 KB.
+- The dallah's first way back swept through the first cup (R11).
+- A pointer over the wordmark faded its focus ring with it. Now only the drawing lightens (R9).
+- With larger text on a phone (a 20 px default size, or WCAG text spacing), the transfer dialog's two buttons were wider than its card, and «Cancel» stuck out of it. v4 did the same. A dialog's footer now wraps when its buttons don't fit: a button to a row, in reading order. At the usual size nothing changes.
+- Three strings in the last read-through (R17).
+
+## How I checked
+
+- **Tests:** all 89 pass (`node --test tests/*.test.js`). There were 82 at the start of the round, and none was removed.
+- **Every screen, every size:** 492 screens (360, 390 and 1280 px × Arabic and English × light and dark; guest and signed in, every tab, tool and dialog). No sideways scrolling, overlap, cut-off text or console error.
+- **Four more ways of looking:** reduced motion, forced colours (Windows high contrast), a 20 px default text size and WCAG text spacing, 164 screens each, at 360 and 1280 px in both languages, in the light theme. Nothing was left moving with reduced motion. Nothing was cut off, except the transfer dialog's «Cancel» with larger text on a phone (fixed, see above). I then checked every dialog again in all three sizes (96, 32 and 32 screens): no issue.
+- **Keyboard only:** 1196 stops with Tab alone, at 360 and 1280 px in both languages.
+  - Every control shows its focus, can be reached and has a name.
+  - Dialogs keep the focus and give it back on Esc. A dialog opened from the phone's menu gives it back to the menu's button, because the menu has closed (as in round 4).
+  - On wide screens only, the order goes back up a column in the same three places as in round 4: the wheel's button to the suggestions field, the last tool card to the calculator tab, and the calculator's last field to the answer's first button. That is the reading order, accepted.
+- **axe:** every screen, dialog and state (57) in four variants (Arabic light and English light at 390 px, Arabic dark and English dark at 1280), 228 runs.
+  - Dark: 0 issues.
+  - Light: the people stepper (− and +) in three calculator states, reported as "partly covered". The test centres the cups on screen, and at 390 px that leaves the stepper half under the sticky header. The calculator is shorter now; in v4 the stepper was fully off screen at that point. The same three states scrolled to the stepper: 0 issues. Focused controls never go under the header (`scroll-padding-top: 80px`).
+  - The dialogs once more on the final code, in the four variants: 40 runs, 0 issues.
+- **The intro:** it still lands on the header's word, within 0.04 px at 360, 390 and 1280 px, measured frame by frame (R9).
+- **The pour, case by case, on the final build:**
+  - the first answer pours by itself 0.69 s after the last key and lasts 3.75 s, and the four cups end at «95»;
+  - a new amount (400) changes them in place, with no second pour: the amounts change at once («100») and the coffee glides over 400 ms;
+  - «صبّ مرة ثانية» pours again, and a tap finishes it at once;
+  - after a reload in the same tab there is no second pour;
+  - reduced motion fills the cups at once;
+  - on weak phones the cups fill together in 0.87 s and the dallah stays put;
+  - eleven people show eight cups, all labelled, and «+3»;
+  - no console error.
+- **Lone last words:** the scan of 12 screens at 360, 390 and 1280 px in both languages, run again after the last read-through, finds none, apart from the intended «مين / بيجيب وش؟».
+- **The words:** I read every Arabic string again on a phone at the end (R17).
+
+## Numbers
+
+Measured on the final build (`48d7cff`; the commits after it change only a comment in the code, the documents and the gallery) on 30 December, with the laptop plugged in for every run (checked before each one). Lighthouse ran v4 (`redesign-v4`) and v4.1 in turn, run by run, on the same laptop, server and settings. The frame visits are v4.1's; v4's are round 4's final visits, earlier the same day. Frame visits ran in a window that holds the whole page.
+
+**Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop.
+
+|  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+|---|---|---|---|---|---|---|
+| Phone, first visit, the intro plays: v4 | 96 | 0.9 s | 2.8 s | 0 ms | 0.000 | 270 KB |
+| Phone, first visit, the intro plays: v4.1 | 96 | 0.9 s | 2.8 s | 0 ms | 0.000 | 281 KB |
+| Phone, intro already seen: v4 | 100 | 0.9 s | 1.7 s | 0 ms | 0.000 | 270 KB |
+| Phone, intro already seen: v4.1 | 100 | 0.9 s | 1.7 s | 0 ms | 0.000 | 281 KB |
+| Desktop, first visit, the intro plays: v4 | 100 | 0.2 s | 0.6 s | 0 ms | 0.000 | 270 KB |
+| Desktop, first visit, the intro plays: v4.1 | 100 | 0.2 s | 0.6 s | 0 ms | 0.000 | 281 KB |
+| Desktop, intro already seen: v4 | 100 | 0.2 s | 0.4 s | 0 ms | 0.000 | 270 KB |
+| Desktop, intro already seen: v4.1 | 100 | 0.2 s | 0.4 s | 0 ms | 0.000 | 281 KB |
+
+Scores, run by run: Phone, first visit, the intro plays: v4 96, 96, 96, 96, 96; Phone, first visit, the intro plays: v4.1 96, 96, 96, 96, 96; Phone, intro already seen: v4 100, 100, 100, 100, 100; Phone, intro already seen: v4.1 100, 100, 100, 100, 100; Desktop, first visit, the intro plays: v4 100, 100, 100; Desktop, first visit, the intro plays: v4.1 100, 100, 100; Desktop, intro already seen: v4 100, 100, 100; Desktop, intro already seen: v4.1 100, 100, 100.
+
+Accessibility / best practices / SEO (medians): Phone, first visit, the intro plays: v4 100/79/100; Phone, first visit, the intro plays: v4.1 100/79/100; Phone, intro already seen: v4 100/79/100; Phone, intro already seen: v4.1 100/79/100; Desktop, first visit, the intro plays: v4 100/79/100; Desktop, first visit, the intro plays: v4.1 100/79/100; Desktop, intro already seen: v4 100/79/100; Desktop, intro already seen: v4.1 100/79/100.
+
+**Frames a second** (Chrome's frame report, middle of 3 visits; first visit / later visit)
+
+| Frames a second | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: v4.1 | 59 / 60 | 59 / 60 | 58 / 60 | 59 / 60 |
+| The intro: v4 | 59 / 60 | 59 / 60 | 58 / 60 | 59 / 60 |
+| The loom: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The loom: v4 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: v4 | 59 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: v4 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v4 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Into the tools: v4.1 | 60 / 60 | 60 / 60 | – | – |
+| Into the tools: v4 | 60 / 60 | 60 / 60 | – | – |
+| The pour: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The pour: v4 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: v4 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling (all 6 visits): v4.1 | none | none | none | none |
+| Long tasks while scrolling (all 6 visits): v4 | none | none | none | none |
+
+On the laptop the page reaches its end before the tools reach the top, so «Into the tools» has nothing to scroll there (v4 and v4.1 alike): –. Long tasks outside the scrolling: while the page loads under the intro, at 4× and 6× (up to 0.17 s at 4×, 0.25 s at 6×; v4: 0.16 and 0.24 s), and one of 0.5 s during the loom in one first visit at 4×, with no frame dropped (the loom runs on the compositor); six more visits at 4×, three of them first visits, had none. None during the pour.
+
+Dropped frames in the pour, all 6 visits: phone 1× 0 of 1345, phone 4× 2 of 1165, laptop 1× 1 of 1347, laptop 4× 3 of 1347.
+
+| Phone, processor slowed 6× (2 visits each, both shown) | Full version | Flat version (weak phones) |
+|---|---|---|
+| The intro | 59–60 / 60 | 58–59 / 60 |
+| The loom | 59–60 / 60 | 60 / 60 |
+| The pour | 59–60 / 60 | 60 / 60 |
+| Top to bottom, fast | 60 / 60 | 60 / 60 |
+
+Processor check before the visits: 138 to 169 ms (about 150 ms is normal speed).
+
+## Not sure: your call
+
+1. **Kufam rather than Reem Kufi** (R14). It is the one place I went past what you approved, because Reem Kufi's «ج» misreads the hero's first word. Going back is a small change (the font files, the `@font-face` lines in index.html and 404.html, the font test), and the heading sizes would need a step up again, as Reem Kufi is smaller for its size.
+2. **«نجمع القطّة سوا» rather than your «نجمعها سوا»** (R1). Yours is lighter; mine names the thing on a screen where nothing else has yet.
+3. **The neutral names نور، جود، ريان** (R3). All three are given to boys and girls in Saudi Arabia, but some readers hear ريان as a boy's name and جود as a girl's; together they balance. Other neutral sets would be «وعد، هتّان، سلام» (less common) or two names and «أنت» only.
+4. **«قطّته» beside «دفع» in a member's row** (R2, R4): the generic masculine of «العضو», as for «له / عليه». A form that doesn't gender at all («دفع 240 · قطّة 95») reads like a receipt rather than a sentence.
+5. **The pour by itself once a visit (a tab)** (R12), not once ever: a returning visitor sees it again on their next visit, never twice in one.
+6. **The warp at 1.36:1 in light, 1.33:1 in dark** (R13): visible on a normal screen now, still faint. One more step reads as ruled paper.
+7. **The wordmark at 40 px, 34 on phones** (R9): as tall as the buttons beside it. It could go one step bigger on desktop (44 px) if you want it to lead more; the header would then need to grow.
+
 # Decisions, round 4: direction G + H «السدو والقهوة»
 
 Every choice I made on my own while replacing L with **G «السدو الحديث»** and **H's pour**, straight on the real site (29 and 30 December 2026), with the reason and what I didn't do, so you can check them in one place. Weaving is gathering the money, pouring is sharing it fairly. What left L is in [REDUCTION.md](REDUCTION.md); how to go back to L or to v2 is in [RESTORE.md](RESTORE.md). Round 3's decisions follow below, unchanged.

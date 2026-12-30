@@ -2,6 +2,33 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 4.1: polishing «السدو والقهوة» (tag `redesign-v4.1`)
+
+Started from the tag `redesign-v4`. The same direction, polished: the words, the example's names, the header wordmark, the dallah and its pour, the Sadu grid and the type. Choices are in [DECISIONS.md](DECISIONS.md) (round 4.1), every changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v4 beside v4.1 in [concept/final-v4.1/](concept/final-v4.1/index.html).
+
+**Added**
+- **«شباب | بنات»** under the loom: the example's friends are نور، جود، ريان until the visitor picks boys' or girls' names; the choice is remembered on the device and changes only the examples (the loom, the story, the examples inside fields). The first person of the example is «أنت».
+- **tests/fonts.test.js**: it reads the font files and checks every `unicode-range`, the faces of the 404 page, the weights asked of the heading face and a 95 KB budget for a first visit.
+
+**Changed**
+- **Words**, in everyday Saudi Arabic: the hero's line «نجمع القطّة سوا، ونقسمها بالعدل.»; «حصّة» replaced by «قطّتك» and «قطّة كل واحد» everywhere; buttons as verbs; "how it works" in three steps «نجمع / نقسم / نصفّي». English follows the meaning.
+- **The header wordmark** is bigger (40 px, 34 on phones) and a link home on every screen, named «قطّة: الصفحة الرئيسية», with the focus ring and a light hover; the intro still lands on it exactly.
+- **A new dallah**, drawn from real Gulf dallahs (a crescent beak from the upper body, a pear body with a waist, a stepped neck, a cone lid with a crescent), and finjans with a turned-out lip on a foot.
+- **The pour**: the host holds the dallah by its handle and tips the beak down over each cup; the stream thins as it stops; the coffee rises and settles. It pours by itself once a visit; later answers glide in place within 400 ms; «صبّ مرة ثانية» pours again.
+- **Headings in Kufam** instead of Reem Kufi, with their own sizes; Zain stays for every word. A first Arabic visit loads 92 KB of fonts (85 before).
+- **The Sadu grid** a step stronger on the landing page and the top of a group (1.36:1 light, 1.33:1 dark); every word over it keeps 4.5:1.
+- **The share image**, redrawn with the new line, names and type.
+
+**Fixed along the way**
+- On phones the title of "how it works" was larger than the hero.
+- «لأقرب 1 ر.س» broke in two on phones; each rounding choice is now as wide as its words.
+- 29 texts left one word alone on their last line; none do now.
+- The sign-up footnote went from 14 to 16 px, and «ر.س» beside a group's total from 11 to 14 px.
+- A pointer over the wordmark faded its focus ring; only the drawing lightens now.
+- With larger text on a phone, the transfer dialog's «Cancel» stuck out of its card (as in v4); a dialog's two buttons now take a row each when they don't fit side by side.
+
+Tests: 82 → 89, none removed.
+
 ## Round 4: direction G + H «السدو والقهوة» (tag `redesign-v4`)
 
 Started from the tag `redesign-v3` (L). G «السدو الحديث» is the identity and H's coffee shares the money out: weaving is gathering it, pouring is sharing it fairly. Applied straight to the real site, on every screen. Choices are in [DECISIONS.md](DECISIONS.md), what left with L in [REDUCTION.md](REDUCTION.md), how to go back to L or to v2 in [RESTORE.md](RESTORE.md), and every screen before and after in [concept/final-v4/](concept/final-v4/index.html).
