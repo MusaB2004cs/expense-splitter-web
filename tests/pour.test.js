@@ -111,3 +111,33 @@ test('the pour lasts 3.5 to 4.5 s, a little longer with more cups, and its parts
   p.cups.forEach((c, i) => { if (i) assert.ok(c.at > p.cups[i - 1].at); });
   near(p.cups[4].at + p.each + p.back, p.total, 1e-6, 'the last cup ends where the way back starts:');
 });
+
+/* The page draws what pour.js would: the window's two levels in the CSS, and the home page's whole scene */
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { execFileSync } = require('node:child_process');
+const root = path.join(__dirname, '..');
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+function pourJs() {
+  const sandbox = { document: { addEventListener() {} }, sessionStorage: { getItem: () => null, setItem() {} } };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, 'pour-core.js'), 'utf8') + '\n' + fs.readFileSync(path.join(root, 'pour.js'), 'utf8'), sandbox);
+  return sandbox.Gatta.pour;
+}
+
+test('the CSS starts the dallah full and leaves only the dregs once poured, at the levels pour.js uses', () => {
+  const { levels } = pourJs();
+  const rule = (selector) => { const m = page.match(new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\{ transform: translateY\\(([\\d.]+%)\\)')); assert.ok(m, selector); return m[1]; };
+  assert.equal(rule('  .dallah-level'), levels.full);
+  assert.equal(rule('  .pour.is-poured .dallah-level'), levels.empty);
+  assert.ok(parseFloat(levels.empty) > 85 && parseFloat(levels.empty) < 95, `nearly empty: ${levels.empty}`);
+});
+
+test('the home page\'s scene in index.html is the one tools/hero-scene.mjs draws from pour.js', () => {
+  const block = execFileSync(process.execPath, [path.join(root, 'tools', 'hero-scene.mjs')], { encoding: 'utf8' }).trim();
+  const a = page.indexOf('<!-- hero scene: begin'), b = page.indexOf('<!-- hero scene: end -->') + '<!-- hero scene: end -->'.length;
+  assert.ok(a > 0 && b > a, 'the markers');
+  assert.equal(page.slice(a, b), block, 'run node tools/hero-scene.mjs --write');
+});

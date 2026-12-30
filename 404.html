@@ -58,6 +58,7 @@
     --control-h-sm: 44px;
     --page: 1200px;
     --pad: clamp(20px, 5vw, 56px);
+    --header-h: 64px; /* the sticky header: 76px from 641px up, as on the site */
     --t-micro: 120ms;
     --t-ui: 200ms;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -162,8 +163,9 @@
   }
   .app-header-inner {
     max-width: var(--page);
+    min-height: var(--header-h);
     margin: 0 auto;
-    padding: var(--space-3) var(--pad);
+    padding: 0 var(--pad);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -189,7 +191,7 @@
   }
   html[lang="ar"] .lang-toggle [data-lang="ar"], html[lang="en"] .lang-toggle [data-lang="en"] { display: none; }
   .art { position: absolute; }
-  .brand { --brand-h: 40px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
+  .brand { --brand-h: 48px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
   .brand svg { display: block; flex-shrink: 0; }
   .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
   .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
@@ -213,13 +215,13 @@
     .lang-toggle:hover { background: var(--surface-hover); }
     a.brand:hover svg { opacity: 0.78; }
   }
+  @media (min-width: 641px) { :root { --header-h: 76px; } }
   @media (max-width: 640px) {
     main.lost { padding-inline: var(--space-4); }
-    .brand { --brand-h: 34px; }
-    .brand .brand-latin { display: none; } /* as in the site's header */
+    .app-header-inner { padding-inline: var(--space-4); gap: var(--space-2); }
+    .brand { --brand-h: 38px; }
   }
-  @media (max-width: 380px) { .brand { --brand-h: 32px; } }
-  @media (max-width: 359px) { .brand { --brand-h: 30px; } }
+  @media (max-width: 359px) { .brand { --brand-h: 34px; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -236,7 +238,6 @@
     <div class="app-header-brand">
       <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-ar="قطّة: الصفحة الرئيسية" data-en="Gatta: home page">
         <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
-        <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
       </a>
     </div>
     <div class="app-header-actions">

@@ -79,6 +79,14 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   }
 }
 
+/* The home page's stage (the hero, and the header and the intro over it) is dark in both themes: the night theme's
+   colours, so everything checked above for the night holds there too */
+test('the stage wears the night theme\'s colours', () => {
+  const stage = tokensOf('.hero, html.home-stage .home-header, html.home-stage .intro');
+  assert.ok(Object.keys(stage).length >= 10, Object.keys(stage).length + ' tokens');
+  for (const [name, value] of Object.entries(stage)) assert.equal(value, dark[name], name);
+});
+
 /* The warp under the landing page and the top of a group: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name}: the warp is a step off the ground, 1.3 to 1.5:1`, () => {

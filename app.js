@@ -146,7 +146,7 @@ const translations = {
 
     closeLabel: 'إغلاق',
     toggleThemeLabel: 'تبديل الوضع الليلي',
-    phName: '{nameA} أحمد',
+    phName: '{hintA} أحمد',
     phGroupName: 'رحلة جدة',
     phGroupDesc: 'السكن والأكل والبنزين',
     phExpenseDesc: 'عشاء الخميس',
@@ -447,7 +447,7 @@ const translations = {
     ledgerModalTitle: 'ذمّة جديدة',
     ledgerDirectionLabel: 'وش نوعها؟',
     ledgerPersonLabel: 'الاسم',
-    phLedgerPerson: '{nameC}',
+    phLedgerPerson: '{hintC}',
     phLedgerNote: 'سلفة عشاء الخميس',
     errLedgerPersonRequired: 'اكتب الاسم.',
     confirmDeleteLedger: 'أكيد تبي تحذف ذمّة {name}؟',
@@ -498,7 +498,7 @@ const translations = {
     localPollHint: 'صوّتوا من نفس الجوال: كل واحد يضغط خياره ويعطيه اللي بعده.',
     undoVoteBtn: 'تراجع عن آخر صوت',
     itemWhoLabel: 'مين بيجيبه؟ (اختياري)',
-    phItemWho: '{nameB}',
+    phItemWho: '{hintB}',
     markDoneBtn: 'جاهز',
     undoDoneBtn: 'رجّعه',
     itemDoneYou: 'جبته',
@@ -593,8 +593,7 @@ const translations = {
     act3Title: 'نصفّي',
     act3Text: 'ثلاث تحويلات بس، كلها لك أنت: من {nameC} 95، ومن {nameB} 35، ومن {nameA} 15. وبعدها؟ خالصين.',
     heroTitle: 'نجمع القطّة سوا، ونقسمها بالعدل.',
-    heroSumText: 'أنت دفعت 240\u00a0ر.س، و{nameA} 80، و{nameB} 60، و{nameC} ولا ريال. المجموع 380، يعني قطّة\u00a0كل\u00a0واحد 95\u00a0ر.س.',
-    heroSumPaid: 'اللي دفعه كل واحد.',
+    heroPot: 'القطّة',
     heroSumShare: '380 على أربعة: قطّة\u00a0كل\u00a0واحد 95\u00a0ر.س.',
     howTitle: 'كيف تشتغل قطّة؟',
     introSkip: 'تجاوز',
@@ -727,7 +726,7 @@ const translations = {
 
     closeLabel: 'Close',
     toggleThemeLabel: 'Toggle dark mode',
-    phName: '{nameA} Ahmed',
+    phName: '{hintA} Ahmed',
     phGroupName: 'Trip to Jeddah',
     phGroupDesc: 'Stay, food and fuel',
     phExpenseDesc: 'Thursday dinner',
@@ -1013,7 +1012,7 @@ const translations = {
     ledgerModalTitle: 'New entry',
     ledgerDirectionLabel: 'Type',
     ledgerPersonLabel: 'Name',
-    phLedgerPerson: '{nameC}',
+    phLedgerPerson: '{hintC}',
     phLedgerNote: 'Thursday dinner',
     errLedgerPersonRequired: 'Write the name.',
     confirmDeleteLedger: 'Delete the entry for {name}?',
@@ -1060,7 +1059,7 @@ const translations = {
     localPollHint: 'Vote on one phone: tap your pick, then pass it on.',
     undoVoteBtn: 'Undo last vote',
     itemWhoLabel: "Who's bringing it? (optional)",
-    phItemWho: '{nameB}',
+    phItemWho: '{hintB}',
     markDoneBtn: 'Done',
     undoDoneBtn: 'Undo',
     itemDoneYou: 'You got it',
@@ -1155,8 +1154,7 @@ const translations = {
     act3Title: 'We settle',
     act3Text: 'Just three transfers. You get 95 from {nameC}, 35 from {nameB} and 15 from {nameA}. And then? All settled.',
     heroTitle: 'We pool it together and split it fairly.',
-    heroSumText: 'You paid 240\u00a0SAR, {nameA} 80, {nameB} 60 and {nameC} nothing. 380 in all, so 95\u00a0SAR each.',
-    heroSumPaid: 'What each one paid.',
+    heroPot: 'The pot',
     heroSumShare: '380 split four ways: 95\u00a0SAR each.',
     howTitle: 'How does it work?',
     introSkip: 'Skip',
@@ -1172,12 +1170,18 @@ const translations = {
   },
 };
 
-/* The example's names (the home page's loom and story, and the examples in a few fields: {nameA}, {nameB}, {nameC} in
-   the translations). The site never guesses who is reading, so the first person is «أنت», written the same for him and
-   her, and until the visitor picks «شباب» or «بنات» the friends have names given to boys and girls alike. Examples
-   only: never a real person's name. index.html swaps the loom's names before the first paint with the same lists
-   (tests/static-copy.test.js keeps them the same). */
+/* The example's people (the cups on the home page and its story: {nameA}, {nameB}, {nameC} in the translations). The
+   site never guesses who is reading: the first person is «أنت», written the same for him and her, and until the visitor
+   picks «شباب» or «بنات» the others have no names at all, «الثاني، الثالث، الرابع» (in English B, C and D: ordinals
+   don't read as names there). Examples only: never a real person's name. index.html puts the chosen names under the cups
+   before the first paint, from the same lists (tests/static-copy.test.js keeps them the same). */
 const EXAMPLE_NAMES = {
+  ar: { mixed: ['الثاني', 'الثالث', 'الرابع'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
+  en: { mixed: ['B', 'C', 'D'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
+};
+/* The examples inside fields ({hintA}, {hintB}, {hintC}: a name to type, a person to owe) need real names: names given
+   to boys and girls alike, until «شباب» or «بنات» picks the same names as the cups */
+const HINT_NAMES = {
   ar: { mixed: ['نور', 'جود', 'ريان'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
   en: { mixed: ['Noor', 'Jood', 'Rayan'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
 };
@@ -1651,9 +1655,10 @@ const $ = (id) => document.getElementById(id);
 function t(key, vars) {
   const dict = translations[state.lang] || translations.ar;
   let str = dict[key] ?? translations.ar[key] ?? key;
-  if (str.includes('{name') && /\{name[ABC]\}/.test(str)) { // the example's names, as «شباب | بنات» has them
-    const names = (EXAMPLE_NAMES[state.lang] || EXAMPLE_NAMES.ar)[state.examples] || EXAMPLE_NAMES.ar.mixed;
-    str = str.replace(/\{name([ABC])\}/g, (match, x) => names['ABC'.indexOf(x)]);
+  if (/\{(?:name|hint)[ABC]\}/.test(str)) { // the example's people, and the names in fields, as «شباب | بنات» has them
+    const pick = (lists) => (lists[state.lang] || lists.ar)[state.examples] || lists.ar.mixed;
+    const names = pick(EXAMPLE_NAMES), hints = pick(HINT_NAMES);
+    str = str.replace(/\{(name|hint)([ABC])\}/g, (match, kind, x) => (kind === 'name' ? names : hints)['ABC'.indexOf(x)]);
   }
   if (vars) str = str.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
   return str;
@@ -2361,11 +2366,14 @@ function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   syncThemeColor(theme);
 }
-/* The mobile browser bar follows the app's theme, not only the system one (colours = --bg) */
-function syncThemeColor(theme) {
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#15120e' : '#f6f0e4'; });
+/* The mobile browser bar follows the app's theme, not only the system one (colours = --bg). Over the home page's stage
+   (html.home-stage, hero.js) it is the stage's, which is the night theme's */
+function syncThemeColor(theme = document.documentElement.getAttribute('data-theme')) {
+  const night = theme === 'dark' || document.documentElement.classList.contains('home-stage');
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = night ? '#15120e' : '#f6f0e4'; });
 }
-syncThemeColor(document.documentElement.getAttribute('data-theme'));
+syncThemeColor();
+window.Gatta.themeColor = () => syncThemeColor();
 
 document.querySelectorAll('.lang-toggle').forEach((el) =>
   el.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar')));
@@ -2379,14 +2387,14 @@ document.querySelectorAll('.theme-toggle').forEach((el) =>
     document.startViewTransition(flipTheme).ready.catch(() => {}); // a skipped crossfade is harmless
   }));
 
-/* «شباب | بنات» (under the home page's loom): which names the examples use. Two toggle buttons; pressing the one that is
-   down again goes back to the names given to boys and girls alike. Only examples change, never anyone's real name.
-   The loom's names roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
+/* «شباب | بنات» (under the home page's cups): which names the examples use. Two toggle buttons; pressing the one that is
+   down again goes back to no names at all («الثاني، الثالث، الرابع»). Only examples change, never anyone's real name.
+   The names under the cups roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
 function setExamples(set) {
   state.examples = set;
   if (set === 'mixed') storage.remove(STORAGE_KEYS.examples); else storage.set(STORAGE_KEYS.examples, set);
   document.querySelectorAll('[data-examples]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.examples === set)));
-  const names = [...document.querySelectorAll('.loom-name > span')];
+  const names = [...document.querySelectorAll('.hero-pour .pour-label b > span')];
   const before = names.map((n) => n.textContent);
   translateWithin(document.body);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

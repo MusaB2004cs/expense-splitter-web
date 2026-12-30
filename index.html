@@ -142,6 +142,11 @@
     --control-h-sm: 44px;
     --page: 1200px;
     --pad: clamp(20px, 5vw, 56px);
+    --header-h: 64px; /* the sticky header: 76px from 641px up */
+    /* Grain: a fine, still noise drawn once (an SVG filter), laid over a ground like the tooth of paper or the fibre of
+       wool. Light specks for the dark stage, warm dark ones for paper. A few percent at most: felt, not seen */
+    --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.9 0.13 0 0 0 -0.035'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.17 0 0 0 0 0.09 0.11 0 0 0 -0.03'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
 
     /* Motion: four durations (nothing outside the three signature moments lasts longer than --t-arc), three curves */
     --t-micro: 120ms;
@@ -157,6 +162,7 @@
     --font-display: 'Zain Latin', 'Kufam Arabic', 'Zain Arabic', 'Segoe UI', system-ui, sans-serif;
   }
   @media (min-width: 900px) { :root { --cols: 12; } }
+  @media (min-width: 641px) { :root { --header-h: 76px; } }
   /* Night: the black goat-hair tent, the same teal, gold and coral, lit */
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -239,7 +245,7 @@
     scrollbar-gutter: stable; /* the intro and dialogs lock scrolling; the page keeps its width either way */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 80px; /* jump links and focus land below the sticky header */
+    scroll-padding-top: calc(var(--header-h) + 16px); /* jump links and focus land below the sticky header (WCAG 2.4.11) */
   }
 
   body {
@@ -373,8 +379,9 @@
   }
   .app-header-inner {
     max-width: var(--page);
+    min-height: var(--header-h);
     margin: 0 auto;
-    padding: var(--space-3) var(--pad);
+    padding: 0 var(--pad);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -441,11 +448,12 @@
     .menu { display: block; }
   }
 
-  /* ---- Brand: the wordmark and the Latin name, drawn from the sprite at the top of <body>. In the header it is a
-     link to the home page, as tall as the controls beside it (BRAND_GUIDELINES.md, Logo: GATTA 0.31 H tall, 0.37 H
-     away); the intro's word lands on it, whatever its size. It never moves: a pointer over it only lightens it ---------- */
+  /* ---- Brand: the wordmark (and, on the sign-in card, the Latin name), drawn from the sprite at the top of <body>.
+     In the header it is the word alone, a link to the home page: 48px tall, 38px on phones (BRAND_GUIDELINES.md, Logo:
+     GATTA 0.31 H tall, 0.37 H away, where it is shown); the intro's word lands on it, whatever its size. It never moves: a
+     pointer over it only lightens it --------------------------------------------------------------------------- */
   .art { position: absolute; }
-  .brand { --brand-h: 40px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
+  .brand { --brand-h: 48px; display: inline-flex; align-items: flex-end; gap: calc(var(--brand-h) * 0.37); min-width: 0; color: var(--wordmark); }
   .brand svg { display: block; flex-shrink: 0; }
   .brand-word { height: var(--brand-h); aspect-ratio: 1706 / 872; fill: currentColor; }
   .brand-latin { height: calc(var(--brand-h) * 0.31); aspect-ratio: 4052 / 641; fill: var(--text-muted); }
@@ -469,109 +477,110 @@
   .view-home { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--bg); }
   .home-wrap { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--pad) var(--space-8); }
 
-  /* ---- Hero: the loom, one of the three signature moments. What each one paid is a thread; the threads are woven
-     into one band, the pot, and the band is cut into four equal pieces, the fair shares (hero.js). Its finished
-     state is here, so without the script, or with reduced motion, the loom simply reads that way. ------------ */
+  /* ---- Hero «المجلس»: one of the three signature moments. A night majlis, dark in both themes: the Sadu band hangs on
+     the wall, and in front of it the brass dallah holds the whole pot and pours it into a finjan for each of four
+     friends, all to the same level (hero.js, pour.js). The scene is drawn poured (index.html, tools/hero-scene.mjs), so
+     without the script, or with reduced motion, it simply reads that way. The stage keeps its own colours, which the
+     header takes while the hero is under it, and the intro plays on (html.home-stage, set before the first paint and
+     kept by hero.js). They are the night theme's (tests/design-system.test.js checks them the same way). ---------- */
+  .hero, html.home-stage .home-header, html.home-stage .intro {
+    color-scheme: dark;
+    --bg: #15120e;
+    --surface: #1d1914;
+    --surface-2: #26201a;
+    --surface-hover: #2e271f;
+    --text: #f3ebdd;
+    --text-muted: #b9ad99;
+    --text-faint: #a89d8a;
+    --border: #322b23;
+    --border-strong: #4a4034;
+    --field-border: #85796a;
+    --shadow-rgb: 0, 0, 0;
+    --warp: #332a21;
+    --accent: #46cdb7;
+    --accent-solid: #46cdb7;
+    --accent-text: #5fd6c1;
+    --accent-soft: #14302a;
+    --on-accent: #0e1a17;
+    --wordmark: #4fcbb3;
+    --gold: #e2b45c;
+    --coffee: #c99b46;
+    --gold-text: #e9bb5c;
+    --focus: #f3ebdd;
+  }
   .hero {
-    --header: 68px;
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    align-content: center;
-    row-gap: clamp(22px, 4vh, 44px);
-    max-width: var(--page);
-    min-height: calc(100vh - var(--header));
-    min-height: calc(100svh - var(--header));
-    margin: 0 auto;
-    padding: clamp(16px, 3vh, 36px) var(--pad) clamp(44px, 8vh, 88px);
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    overflow: clip;
+    background: var(--bg);
+    color: var(--text);
   }
-  .hero > :not(.warp) { grid-column: 1 / -1; min-width: 0; }
-  .hero-title { font-size: var(--fs-display); font-weight: 700; line-height: 1.32; text-wrap: balance; }
-  @media (min-width: 900px) { .hero > .hero-title { grid-column: 1 / span 10; } }
-
-  .loom { margin: 0; }
-  .loom-stage {
-    --rowh: clamp(46px, 6.6vh, 64px);
-    --th: clamp(14px, 1.5vw, 20px);
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain-light); } /* grain on the wall, the band and the floor */
+  .hero-inner {
     position: relative;
     display: grid;
-    grid-template-columns: [name] minmax(3.4em, auto) [track] minmax(0, 1fr) [n] minmax(2.4ch, auto);
-    grid-template-rows: repeat(4, var(--rowh));
-    align-items: center;
-    column-gap: clamp(12px, 2vw, 28px);
-    padding: 6px 0;
-    border-block: var(--line) solid var(--text);
-    pointer-events: none;
+    grid-template-areas: "title" "scene" "side";
+    align-content: space-between;
+    gap: clamp(14px, 2.4vh, 28px);
+    width: 100%;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: clamp(18px, 3.2vh, 40px) var(--pad) clamp(22px, 4vh, 52px);
   }
-  .loom-name { grid-column: name; overflow: hidden; padding-block: 0.15em; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; line-height: 1.3; color: var(--text-muted); white-space: nowrap; } /* it clips its name, which rolls in when «شباب | بنات» changes it (app.js) */
-  .loom-name > span { display: block; }
-  .loom-n { grid-column: n; display: grid; justify-items: end; padding-block: 0.12em; overflow: hidden; font-size: var(--fs-figure); font-weight: 700; line-height: 1; }
-  .loom-n > span { grid-area: 1 / 1; }
-  .loom-share { color: var(--accent-text); }
-  /* the pot: one figure for the one band, in the column of figures, at the height of the band */
-  .loom-total { grid-row: 1 / -1; grid-column: n; align-self: center; justify-self: end; padding-block: 0.12em; overflow: hidden; font-size: calc(var(--fs-figure) * 1.3); font-weight: 700; line-height: 1; color: var(--gold-text); }
-  .loom-total > b { display: block; font-weight: inherit; }
-  .loom-tracks { position: relative; grid-column: track; grid-row: 1 / -1; align-self: stretch; }
-  .loom-guide { position: absolute; inset-inline: 0; top: calc(var(--rowh) * var(--r) + var(--rowh) / 2); height: 1px; background: var(--border); }
-  .loom-thread, .loom-piece { position: absolute; inset-inline-start: 0; top: calc(var(--rowh) * var(--r) + (var(--rowh) - var(--th)) / 2); height: var(--th); border-radius: var(--radius-xs); }
-  .loom-thread { width: calc(var(--p) / 380 * 100%); opacity: 0; }
-  .loom-piece { display: flex; width: 25%; overflow: hidden; }
-  .loom-piece b { display: block; height: 100%; }
-  .loom .t1 { --c: var(--thread-1); }
-  .loom .t2 { --c: var(--thread-2); }
-  .loom .t3 { --c: var(--thread-3); }
-  /* the weave: where the warp crosses over a thread, two rows of ticks half a step apart (hero.js lines them up) */
-  .loom-thread, .loom-piece b {
-    background-color: var(--c);
-    background-image: linear-gradient(to right, var(--tick) 2px, transparent 2px), linear-gradient(to right, transparent 6px, var(--tick) 6px, var(--tick) 8px, transparent 8px);
-    background-size: 12px 50%, 12px 50%;
-    background-repeat: repeat-x;
-    background-position: var(--bx, 0) 0, var(--bx, 0) 100%;
-  }
-  .loom-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 10px; }
-  .loom-note { display: grid; overflow: hidden; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 700; }
-  /* «شباب | بنات»: two quiet toggle buttons after their label; the one that is down is teal and underlined with the one line */
-  .examples { display: flex; align-items: center; font-size: var(--fs-sm); color: var(--text-muted); }
-  .examples-label { margin-inline-end: 2px; }
+  .hero-title { grid-area: title; position: relative; z-index: 4; font-size: clamp(2.375rem, 1.05rem + 5.4vw, 4.75rem); line-height: 1.22; color: var(--text); text-wrap: balance; }
+  html[lang="en"] .hero-title { line-height: 1.02; letter-spacing: -0.012em; }
+  .hero-side { grid-area: side; display: grid; justify-items: start; gap: clamp(14px, 2.2vh, 22px); }
+  .hero-pitch, .hero-side .examples { position: relative; z-index: 4; }
+  .hero-pitch { display: grid; justify-items: start; gap: clamp(14px, 2.2vh, 22px); }
+  .hero-lede { max-width: 32ch; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.65; color: var(--text-muted); text-wrap: pretty; }
+  .hero-scene { grid-area: scene; position: relative; margin: 0 calc(var(--pad) * -0.5); }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+  .hero-ctas .btn { min-height: 56px; padding-inline: 34px; font-size: var(--fs-lg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 14px 30px -16px rgba(70, 205, 183, 0.75); }
+  .hero-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: var(--border-strong); }
+  @media (hover: hover) { .hero-link:hover { text-decoration-color: currentColor; } }
+  html.home-stage .home-header .btn-ghost { border-color: var(--border-strong); } /* on the stage, the outline steps back */
+  /* the scene: the stage around pour.js's cups and dallah, in the scene's own units (see tools/hero-scene.mjs) */
+  .hero-pour .pour-scene { width: 100%; }
+  .stage-glow { left: 22%; width: 104%; top: -62%; height: 176%; border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 170, 80, 0.3), rgba(226, 170, 80, 0.11) 48%, rgba(226, 170, 80, 0)); } /* the lamp's warmth on the wall, behind the dallah */
+  .stage-band { left: -100vw; right: -100vw; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 18px 26px -14px rgba(0, 0, 0, 0.8); }
+  .band-row { position: absolute; left: 0; width: 100%; display: block; }
+  .band-drape { position: absolute; inset: 0; background: linear-gradient(rgba(255, 238, 205, 0.16), rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0.38)); } /* the band's roundness, over all four strips */
+  .stage-floor { left: -100vw; right: -100vw; top: 95.79%; height: 400%; background: linear-gradient(#1f1812, #120e0b 16%, #0d0b08 50%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
+  .stage-shade { left: -100vw; right: -100vw; top: -160%; height: 560%; background: radial-gradient(30% 22% at 50% 37%, rgba(10, 8, 6, 0) 25%, rgba(10, 8, 6, 0.45) 68%, rgba(10, 8, 6, 0.82)); } /* the room beyond the lamp, in shadow */
+  .hero-pour .pour-scene > :is(.pour-shadow, .pour-cup, .pour-stream, .pour-drip, .pour-dallah), .hero-pour .pour-labels { z-index: 2; }
+  .hero-pour .pour-floor { display: none; } /* the stage has its own */
+  .hero-pour .pour-cup::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)); }
+  .hero-pour .pour-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); }
+  .hero-pour .pour-labels { position: relative; height: 3.4em; margin-top: 8px; }
+  .hero-pour .pour-label { line-height: 1.35; }
+  .hero-pour .pour-label b { font-size: var(--fs-sm); font-weight: 400; color: var(--text-muted); }
+  .hero-pour .pour-label > span { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-weight: 700; color: var(--gold-text); }
+  .hero-pour .pour-label b > span { display: block; } /* it rolls in when «شباب | بنات» changes it (app.js) */
+  .pour-label.hero-pot > span { opacity: 1; } /* the pot is in the dallah from the start */
+  /* «شباب | بنات»: which names the example's people have (app.js); neither pressed, none at all */
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text-muted); }
   .examples-label::after { content: ':'; }
-  .examples-btn { position: relative; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
-  .examples-btn + .examples-btn::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 1.1em; margin-top: -0.55em; background: var(--border-strong); }
-  .examples-btn[aria-pressed="true"] { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: 7px; }
+  .examples-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .examples-btn { min-width: 64px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-xs); background: none; color: var(--text-muted); font: inherit; font-weight: 700; cursor: pointer; }
+  .examples-btn[aria-pressed="true"] { background: var(--surface-2); color: var(--accent-text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
   @media (hover: hover) { .examples-btn:hover { color: var(--text); } .examples-btn[aria-pressed="true"]:hover { color: var(--accent-text); } }
-  .loom-note > span { grid-area: 1 / 1; }
-  .loom-note-b { color: var(--accent-text); }
-  /* The figures and the words under them roll, never fade (DESIGN_SYSTEM.md, Motion, rule 6): the old one goes up out
-     of its line while the new one comes up into it, at full strength all the way. --roll: 0 in its line, 1 waiting
-     under it, -1 gone over it; out of sight, it is also transparent, once it has rolled away (--after). */
-  .loom-n > span, .loom-total > b, .loom-note > span {
-    transform: translateY(calc(var(--roll, 0) * 115%));
-    opacity: var(--seen, 1);
-    transition: transform var(--t-scene) var(--ease-out), opacity 0s linear var(--after, 0s);
-  }
-  .loom-paid, .loom-total > b, .loom-note-a { --roll: -1; --seen: 0; --after: var(--t-scene); } /* the loom finished */
-  /* before the weave (hero.js): what each one paid, a thread each */
-  .loom[data-stage] .loom-thread { opacity: 1; }
-  .loom[data-stage] .loom-piece { opacity: 0; }
-  .loom[data-stage] .loom-paid, .loom[data-stage] .loom-note-a { --roll: 0; --seen: 1; --after: 0s; }
-  .loom[data-stage] .loom-share, .loom[data-stage] .loom-total > b, .loom[data-stage] .loom-note-b { --roll: 1; --seen: 0; --after: var(--t-scene); }
-  /* woven into one band: the pot */
-  .loom[data-stage="pot"] .loom-paid { --roll: -1; --seen: 0; --after: var(--t-scene); }
-  .loom[data-stage="pot"] .loom-total > b { --roll: 0; --seen: 1; --after: 0s; }
-  .loom.is-cut .loom-share, .loom.is-cut .loom-note-b { transition-delay: 520ms; } /* the shares come as the pieces land */
-  html.is-lite .loom-thread, html.is-lite .loom-piece { transition: opacity var(--t-scene) ease; } /* weak phones: the loom just crossfades (hero.js) */
-
-  .hero-foot { display: grid; gap: 20px; }
+  .hero-veil { position: absolute; inset: 0; z-index: 3; background: #0a0806; opacity: 0; pointer-events: none; } /* the lights come up (hero.js) */
+  .hero.is-film .hero-veil { opacity: 0.94; }
+  .hero.is-film :is(.stage-glow, .band-row) { opacity: 0; } /* before the film: no lamp, and the band not yet woven */
   @media (min-width: 900px) {
-    .hero-foot { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 0; }
-    .hero-lede { grid-column: 1 / span 6; padding-inline-end: 24px; }
-    .hero-ctas { grid-column: 8 / span 5; justify-content: flex-end; }
+    /* the title across the top; the words and the buttons beside the scene, «شباب | بنات» under its cups. The scene is as
+       big as its column, and small enough for all of it to fit the first screen */
+    .hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "pitch scene" ". examples"; align-content: center; column-gap: clamp(32px, 4vw, 64px); row-gap: clamp(8px, 1.6vh, 18px); }
+    .hero-title { max-width: 13.5em; }
+    .hero-side { display: contents; }
+    .hero-pitch { grid-area: pitch; align-self: start; padding-top: clamp(8px, 2vh, 28px); }
+    .hero-side .examples { grid-area: examples; justify-self: left; } /* the scene is drawn left to right in both languages: its cups are on the left */
+    .hero-scene { display: grid; justify-items: left; margin: 0; }
+    .hero-pour { width: min(100%, calc((100vh - var(--header-h) - 372px) * var(--w) / var(--h))); }
   }
-  .hero-lede { max-width: 44ch; font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem); line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
-  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
-  .hero-ctas .btn { min-height: 54px; padding-inline: 30px; font-size: var(--fs-lg); }
-  .hero-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: 7px; }
-  @media (max-width: 767px) { .hero { --header: 60px; } }
 
   /* ---- The art: a brass dallah and porcelain finjans with real light (tools/art.mjs draws them, from numbers) and
      the coffee in them, which is HTML so it can move. The dallah's window: .dallah-level slides the coffee down as it
@@ -582,7 +591,8 @@
   .dallah > svg, .finjan-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .dallah-window { position: absolute; left: 45%; top: 74.513%; width: 26%; height: 16.46%; border-radius: 50%; overflow: hidden; }
   .dallah-level, .dallah-tilt { position: absolute; inset: 0; }
-  .dallah-level { transition: transform var(--t-scene) var(--ease-out); }
+  .dallah-level { transform: translateY(16.40%); transition: transform var(--t-scene) var(--ease-out); } /* full (pour.js: Gatta.pour.levels) */
+  .pour.is-poured .dallah-level { transform: translateY(90.67%); } /* and poured out, once poured: only the dregs */
   .dallah-tilt { transform-origin: 50% 0; }
   .dallah-liquid { position: absolute; left: -100%; top: 0; width: 300%; height: 300%; background: linear-gradient(#f4d488, #d9a246 1.2%, #b0731f 5%, #7f4c12 14%, #4a2a07 32%); }
   .dallah-liquid::before { content: ''; position: absolute; left: 36%; width: 20%; top: 0.5%; height: 1.4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, 0.9), rgba(255, 244, 210, 0)); } /* the light on its surface */
@@ -603,6 +613,7 @@
   .pour-drip { width: calc(3.6 / var(--w) * 100%); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(circle at 36% 34%, #f6d48a, #c18530 58%, #7d4a10); opacity: 0; }
   .pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
   .pour-dallah > .dallah { position: absolute; inset: 0; }
+  .pour.is-poured .finjan-coffee { opacity: 1; transform: none; } /* a scene drawn already poured (the home page's), until pour.js takes it */
   .pour.is-pouring :is(.finjan-coffee, .dallah-level) { transition: none; } /* the pour's own animations run them: a transition would outrank them */
   /* under each cup: its name, and its share, which rolls up into its line (pour.js); a hidden row measures nothing */
   .pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); direction: ltr; font-variant-numeric: tabular-nums; }
@@ -610,8 +621,8 @@
   .pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; padding-inline: 0.25em; overflow: hidden; line-height: 1.5; white-space: nowrap; }
   .pour-label > * { unicode-bidi: plaintext; }
   .pour-label b { max-width: 7em; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
-  .pour-label span { font-weight: 700; color: var(--accent-text); opacity: 0; }
-  .pour.is-pouring .pour-label span, .pour.is-poured .pour-label span { opacity: 1; }
+  .pour-label > span { font-weight: 700; color: var(--accent-text); opacity: 0; }
+  .pour.is-pouring .pour-label > span, .pour.is-poured .pour-label > span { opacity: 1; }
   .pour-label.is-pointed b { color: var(--text); font-weight: 700; }
   .pour.is-tight .pour-labels { display: none; } /* too many to label: the words under the cups say it */
   .pour.is-unnamed .pour-label b { display: none; } /* names too wide for their cups: the shares alone */
@@ -628,7 +639,6 @@
   html.intro-out .intro { pointer-events: none; }
   html.intro-lock, html.intro-lock body { overflow: hidden; }
   .intro-bg { position: absolute; inset: 0; background: var(--bg); }
-  .intro .warp { z-index: 0; }
   .intro-word { position: absolute; left: 50%; top: 46%; width: min(64vw, 500px); aspect-ratio: 1706 / 872; translate: -50% -50%; }
   .intro-mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wordmark); overflow: visible; }
   /* seven rows over the word: each is covered in wool until the shuttle passes and leaves its thread */
@@ -637,12 +647,13 @@
   .intro-cover { position: absolute; inset: -1px 0; background: var(--bg); }
   .intro-weft { position: absolute; inset-inline: 0; top: 50%; height: var(--line); margin-top: -1px; border-radius: var(--radius-xs); background: var(--accent); transform: scaleX(0); }
   .intro-skip { position: absolute; inset-inline-end: var(--pad); bottom: max(24px, env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
-  html.intro-on .home-header .app-header-inner, html.intro-on .hero > :not(.warp) { animation: intro-hide 5.5s linear both; }
+  html.intro-on :is(.home-header .app-header-inner, .hero-title, .hero-pitch, .hero-side .examples) { animation: intro-hide 5.5s linear both; }
   @keyframes intro-hide { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  html.intro-on.intro-landing .home-header .app-header-inner, html.intro-on.intro-landing .hero > :not(.warp) { animation: riseIn var(--t-arc) var(--ease-out) both; }
+  html.intro-on.intro-landing :is(.home-header .app-header-inner, .hero-title, .hero-pitch, .hero-side .examples) { animation: riseIn var(--t-arc) var(--ease-out) both; }
   html.intro-on.intro-landing .home-header .app-header-inner { animation-name: fadeIn; }
-  html.intro-on.intro-landing .hero > .loom { animation-delay: 90ms; }
-  html.intro-on.intro-landing .hero > .hero-foot { animation-delay: 180ms; }
+  html.intro-on.intro-landing .hero-title { animation-delay: 320ms; } /* once the word has flown past it */
+  html.intro-on.intro-landing :is(.hero-pitch, .hero-side .examples) { animation-delay: 440ms; }
+  html.intro-on .home-header .brand-word { visibility: hidden; } /* the intro's word lands on it, and takes its place as the intro goes */
 
   /* ---- Startup (the script below) ----------------------------------------------------------------------
      intro-on        a first visit this session: the intro covers the page while it gets ready underneath
@@ -661,16 +672,14 @@
   /* Touch screens: bigger targets */
   @media (pointer: coarse) { :root { --control-h: 48px; --control-h-sm: 44px; } }
   @media (max-width: 640px) {
-    .app-header-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); }
-    .app-header .brand-latin { display: none; } /* the controls need the room */
-    .app-header .brand { --brand-h: 34px; }
+    .app-header-inner { padding-inline: var(--space-4); gap: var(--space-2); }
+    .app-header .brand { --brand-h: 38px; }
   }
-  @media (max-width: 380px) { .app-header .brand { --brand-h: 32px; } }
   @media (max-width: 359px) { /* 44px controls and the name only fit with tighter spacing */
     .app-header-inner { padding-inline: var(--space-3); gap: 6px; }
     .app-header-actions { gap: 2px; }
     .lang-toggle { padding: 0 6px; }
-    .app-header .brand { --brand-h: 30px; }
+    .app-header .brand { --brand-h: 34px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -721,6 +730,10 @@
     }, 5600);
     if (!styled) root.classList.add('styles-pending');
     if (!home) root.classList.add('boot-css');
+    if (home) { // the first screen is the hero's stage: the header and the browser's bar take its colours (hero.js keeps them in step)
+      root.classList.add('home-stage');
+      [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = '#15120e'; });
+    }
 
     window.gattaStartup = {
       first: first, home: home, blocking: styled,
@@ -749,9 +762,10 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
-      'motion.js?v=8a70949ccb', 'hero.js?v=4501ad0cf4', // small: the first screen's moment, the loom
-      'app.js?v=67f02cbf59',
-      'quick-calc-core.js?v=6902639a15', 'pour-core.js?v=c443f1fd82', 'pour.js?v=bd38999a91', 'quick-calc.js?v=e951bc6391', // the calculator: its maths, its coffee (how much, then the picture), its form
+      'motion.js?v=8a70949ccb',
+      'app.js?v=41c81d5648',
+      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=843597d619', // the coffee (how much, then the picture), and the first screen's film, which pours it
+      'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=e951bc6391', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=f51375eac4' // they use app.js (and the last two the wheel)
     ];
     start.app = function () { // called at the end of <body>
@@ -780,7 +794,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=a66a7f47c6', 1], ['quick-calc.css?v=ca174f4db4', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=82c335a9f3', 1]].forEach(function (s) {
+    [['styles.css?v=a66a7f47c6', 1], ['quick-calc.css?v=ca174f4db4', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=691e9a9a0c', 1], ['scenes.css?v=78c725811c', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -795,7 +809,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=a66a7f47c6"><link rel="stylesheet" href="quick-calc.css?v=ca174f4db4"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=82c335a9f3"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=a66a7f47c6"><link rel="stylesheet" href="quick-calc.css?v=ca174f4db4"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=691e9a9a0c"><link rel="stylesheet" href="scenes.css?v=78c725811c"></noscript>
 </head>
 <body>
 
@@ -862,7 +876,6 @@
      whatever happens. -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-bg"></div>
-  <div class="warp"></div>
   <div class="intro-word">
     <svg class="intro-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg>
     <div class="intro-rows"><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span></div>
@@ -930,9 +943,8 @@
     }
 
     var WEAVE = 'cubic-bezier(0.45, 0, 0.25, 1)', IO = 'cubic-bezier(0.65, 0, 0.35, 1)';
-    var word = intro.querySelector('.intro-word'), warp = intro.querySelector('.warp');
+    var word = intro.querySelector('.intro-word');
     try { // anything that fails here: the page at once, not after the failsafe
-      warp.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease', fill: 'both' });
       /* The shuttle crosses each row in turn and leaves its thread: the wool that covered the row goes with it. The first
          pass goes right to left, as Arabic is written, the next comes back. All of it HTML boxes moved by transform,
          so the compositor weaves while the page gets ready underneath */
@@ -961,7 +973,8 @@
       removeEventListener('pointerdown', onTap, true);
       word.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + (target.width / w.width).toFixed(4) + ')' }], { duration: 700, easing: IO, fill: 'forwards' });
       intro.querySelector('.intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: 'linear', fill: 'forwards' });
-      warp.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 380, easing: 'linear', fill: 'forwards' });
+      intro.querySelector('.intro-skip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards' });
+      window.dispatchEvent(new CustomEvent('gatta:intro-landing')); // the hero's film starts under the word (hero.js)
       later(function () { root.classList.add('intro-out'); }, 260); // the wool is fading: taps go to the page
       later(function () { settle('played'); }, 740);
     }
@@ -985,7 +998,6 @@
         <div class="app-header-brand">
           <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-i18n-aria-label="brandHome" data-en="Gatta: home page">
             <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
-            <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
           </a>
         </div>
         <div class="app-header-actions">
@@ -1017,47 +1029,34 @@
 
     <main class="home-main">
       <div id="home-hub">
-      <!-- The first screen, on the warp: what each one paid is a thread; the threads are woven into one band, the pot,
-           and the band is cut into four equal pieces (hero.js). The finished loom is drawn here, so it reads without any script. -->
+      <!-- The first screen: a night majlis. The Sadu band hangs on the wall; the brass dallah holds the whole pot, 380,
+           and pours it into four finjans, each to the same level: 95 apiece (hero.js plays it with pour.js). The scene is
+           drawn poured, so it reads without any script; the script after it sets the start when the film will play. -->
       <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="warp" aria-hidden="true"></div>
-        <h1 class="hero-title" id="hero-title" data-i18n="heroTitle" data-en="We pool it together and split it fairly.">نجمع القطّة سوا، ونقسمها بالعدل.</h1>
-        <figure class="loom" id="hero-loom">
-          <figcaption class="sr-only" data-i18n="heroSumText" data-en="You paid 240&nbsp;SAR, Noor 80, Jood 60 and Rayan nothing. 380 in all, so 95&nbsp;SAR each.">أنت دفعت 240&nbsp;ر.س، ونور 80، وجود 60، وريان ولا ريال. المجموع 380، يعني قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</figcaption>
-          <div class="loom-stage" aria-hidden="true">
-            <span class="loom-name" style="grid-row:1"><span data-i18n="heroName1" data-en="You">أنت</span></span><span class="loom-n" style="grid-row:1"><span class="loom-paid">240</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:2"><span data-i18n="heroName2" data-en="Noor">نور</span></span><span class="loom-n" style="grid-row:2"><span class="loom-paid">80</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:3"><span data-i18n="heroName3" data-en="Jood">جود</span></span><span class="loom-n" style="grid-row:3"><span class="loom-paid">60</span><span class="loom-share">95</span></span>
-            <span class="loom-name" style="grid-row:4"><span data-i18n="heroName4" data-en="Rayan">ريان</span></span><span class="loom-n" style="grid-row:4"><span class="loom-paid">0</span><span class="loom-share">95</span></span>
-            <span class="loom-total"><b>380</b></span>
-            <div class="loom-tracks">
-              <i class="loom-guide" style="--r:0"></i><i class="loom-guide" style="--r:1"></i><i class="loom-guide" style="--r:2"></i><i class="loom-guide" style="--r:3"></i>
-              <i class="loom-thread t1" style="--r:0;--p:240;--at:0"></i>
-              <i class="loom-thread t2" style="--r:1;--p:80;--at:240"></i>
-              <i class="loom-thread t3" style="--r:2;--p:60;--at:320"></i>
-              <i class="loom-piece" style="--r:0"><b class="t1" style="flex:1"></b></i>
-              <i class="loom-piece" style="--r:1"><b class="t1" style="flex:1"></b></i>
-              <i class="loom-piece" style="--r:2"><b class="t1" style="flex:50"></b><b class="t2" style="flex:45"></b></i>
-              <i class="loom-piece" style="--r:3"><b class="t2" style="flex:35"></b><b class="t3" style="flex:60"></b></i>
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-title" data-i18n="heroTitle" data-en="We pool it together and split it fairly.">نجمع القطّة سوا، ونقسمها بالعدل.</h1>
+          <figure class="hero-scene" id="hero-scene">
+          <!-- hero scene: begin (made by tools/hero-scene.mjs from pour.js: change it there, then node tools/hero-scene.mjs --write) -->
+          <div class="pour hero-pour is-poured" id="hero-pour" style="--w:479;--h:285" aria-hidden="true"><div class="pour-scene" style="--w:479;--h:285"><i class="stage-glow"></i><span class="stage-band" style="top:52.632%;height:24.561%"><svg class="band-row" viewBox="0 0 20000 24" preserveAspectRatio="xMidYMin slice" style="top:0.000%;height:27.273%" focusable="false"><rect y="0" width="20000" height="24" fill="url(#g-weave)"/><rect y="0" width="20000" height="24" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 24 20000 20" preserveAspectRatio="xMidYMin slice" style="top:27.273%;height:22.727%" focusable="false"><rect y="24" width="20000" height="20" fill="url(#g-weave)"/><rect y="24" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 44 20000 20" preserveAspectRatio="xMidYMin slice" style="top:50.000%;height:22.727%" focusable="false"><rect y="44" width="20000" height="20" fill="url(#g-weave)"/><rect y="44" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 64 20000 24" preserveAspectRatio="xMidYMin slice" style="top:72.727%;height:27.273%" focusable="false"><rect y="64" width="20000" height="24" fill="url(#g-weave)"/><rect y="64" width="20000" height="24" fill="url(#g-ribs)"/></svg><i class="band-drape"></i></span><i class="stage-floor"></i><i class="stage-shade"></i><i class="pour-floor" style="top:95.789%"></i><i class="pour-shadow" style="left:66.116%;top:93.684%;width:27.266%;height:4.211%"></i><span class="pour-cup" data-i="0" style="left:42.589%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="1" style="left:28.810%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="2" style="left:15.031%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="3" style="left:1.253%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><i class="pour-stream" style="top:73.535%;height:12.553%"></i><i class="pour-drip" style="top:73.535%"></i><span class="pour-dallah" style="left:53.595%;top:12.421%;width:45.094%;height:85.642%;transform-origin:93.500% 48.673%"><span class="dallah"><svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/></svg><i class="dallah-window"><i class="dallah-level"><i class="dallah-tilt"><i class="dallah-liquid"></i></i></i></i><svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah-glass"/></svg></span></span></div><div class="pour-labels has-names" style="--w:479"><span class="pour-label hero-pot" style="left:79.750%"><b><span data-i18n="heroPot" data-en="The pot">القطّة</span></b><span>380</span></span><span class="pour-label" data-i="0" style="left:48.434%"><b><span data-i18n="heroName1" data-en="You">أنت</span></b><span>95</span></span><span class="pour-label" data-i="1" style="left:34.656%"><b><span data-i18n="heroName2" data-en="B">الثاني</span></b><span>95</span></span><span class="pour-label" data-i="2" style="left:20.877%"><b><span data-i18n="heroName3" data-en="C">الثالث</span></b><span>95</span></span><span class="pour-label" data-i="3" style="left:7.098%"><b><span data-i18n="heroName4" data-en="D">الرابع</span></b><span>95</span></span></div></div>
+          <!-- hero scene: end -->
+            <figcaption class="sr-only" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</figcaption>
+          </figure>
+          <div class="hero-side">
+            <div class="hero-pitch">
+            <p class="hero-lede" data-i18n="heroLede" data-en="Type who paid what, and we'll work out everyone's share and who pays whom.">اكتب مين دفع وكم، ونحسب لك قطّة&nbsp;كل&nbsp;واحد ومين يحوّل لمين.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبها الحين</a>
+              <a class="hero-link" href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
             </div>
-          </div>
-          <div class="loom-foot">
-            <p class="loom-note" aria-hidden="true"><span class="loom-note-a" data-i18n="heroSumPaid" data-en="What each one paid.">اللي دفعه كل واحد.</span><span class="loom-note-b" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</span></p>
-            <!-- «شباب | بنات»: which names the example uses (app.js). Neither pressed: names given to boys and girls alike -->
+            </div>
+            <!-- «شباب | بنات»: which names the example uses (app.js). Neither pressed: no names, only «الثاني، الثالث، الرابع» -->
             <div class="examples" role="group" aria-labelledby="examples-label">
               <span class="examples-label" id="examples-label" data-i18n="examplesLabel" data-en="Example names">أسماء المثال</span>
-              <button type="button" class="examples-btn" data-examples="boys" aria-pressed="false" data-i18n="examplesBoys" data-en="Guys">شباب</button>
-              <button type="button" class="examples-btn" data-examples="girls" aria-pressed="false" data-i18n="examplesGirls" data-en="Girls">بنات</button>
+              <span class="examples-seg"><button type="button" class="examples-btn" data-examples="boys" aria-pressed="false" data-i18n="examplesBoys" data-en="Guys">شباب</button><button type="button" class="examples-btn" data-examples="girls" aria-pressed="false" data-i18n="examplesGirls" data-en="Girls">بنات</button></span>
             </div>
           </div>
-        </figure>
-        <div class="hero-foot">
-          <p class="hero-lede" data-i18n="heroLede" data-en="Type who paid what, and we'll work out everyone's share and who pays whom.">اكتب مين دفع وكم، ونحسب لك قطّة&nbsp;كل&nbsp;واحد ومين يحوّل لمين.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبها الحين</a>
-            <a class="hero-link" href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
-          </div>
         </div>
+        <i class="hero-veil" aria-hidden="true"></i>
       </section>
       <script>
         /* In English the first screen is translated before it is painted; app.js does the rest of the page.
@@ -1065,20 +1064,25 @@
         if (document.documentElement.lang === 'en') document.querySelectorAll('[data-en]').forEach(function (el) {
           if (el.hasAttribute('data-i18n-aria-label')) el.setAttribute('aria-label', el.getAttribute('data-en')); else el.textContent = el.getAttribute('data-en');
         });
-        /* «شباب | بنات», as the visitor left it: the loom's names before the first paint (app.js has the same lists and does the rest) */
+        /* «شباب | بنات», as the visitor left it: the names under the cups before the first paint (app.js has the same lists and does the rest) */
         (function (names) {
           var set = null, list, i;
-          try { set = localStorage.getItem('gatta_examples'); } catch (e) { /* no storage: the mixed names */ }
+          try { set = localStorage.getItem('gatta_examples'); } catch (e) { /* no storage: no names */ }
           if (set !== 'boys' && set !== 'girls') return;
           list = names[document.documentElement.lang === 'en' ? 'en' : 'ar'][set];
-          for (i = 0; i < 3; i++) document.querySelector('[data-i18n="heroName' + (i + 2) + '"]').textContent = list[i];
+          for (i = 0; i < 3; i++) document.querySelector('#hero-pour [data-i18n="heroName' + (i + 2) + '"]').textContent = list[i];
           document.querySelector('[data-examples="' + set + '"]').setAttribute('aria-pressed', 'true');
         })({ ar: { boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] }, en: { boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] } });
-        /* The loom starts from what each one paid (hero.js weaves it); if hero.js never comes, the loom is simply finished */
-        (function (loom) {
-          loom.setAttribute('data-stage', 'paid');
-          setTimeout(function () { if (!loom.hasAttribute('data-woven')) loom.removeAttribute('data-stage'); }, 9000);
-        })(document.getElementById('hero-loom'));
+        /* The film, once a visit (hero.js): the lights down, the dallah full and the cups empty. With reduced motion, or
+           poured already this visit, the scene as it is drawn. If hero.js never comes, the scene is simply finished */
+        (function (hero, pour) {
+          var film = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+          try { if (sessionStorage.getItem('gattaHeroPoured') === '1') film = false; } catch (e) { /* storage off: it plays */ }
+          if (!film) return;
+          hero.classList.add('is-film');
+          pour.classList.remove('is-poured');
+          setTimeout(function () { if (!hero.hasAttribute('data-film')) { hero.classList.remove('is-film'); pour.classList.add('is-poured'); } }, 9000);
+        })(document.getElementById('hero'), document.getElementById('hero-pour'));
       </script>
 
       <!-- How it works: three steps on the same warp, each under a line of the one weight. The words say all of it -->
@@ -1086,9 +1090,9 @@
         <div class="warp" aria-hidden="true"></div>
         <h2 class="how-title" id="how-title" data-i18n="howTitle">كيف تشتغل قطّة؟</h2>
         <ol class="how-steps">
-          <li><h3 data-i18n="act1Title">نجمع</h3><p data-i18n="act1Text">أنت دفعت المشاوي 240، ونور الحلا 80، وجود العصيرات 60، ومحفظة ريان في البيت. كله ينجمع في القطّة: 380&nbsp;ر.س.</p></li>
-          <li><h3 data-i18n="act2Title">نقسم</h3><p data-i18n="act2Text">نقسمها على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س. يعني أنت لك 145، وعلى نور 15، وعلى جود 35، وعلى ريان 95.</p></li>
-          <li><h3 data-i18n="act3Title">نصفّي</h3><p data-i18n="act3Text">ثلاث تحويلات بس، كلها لك أنت: من ريان 95، ومن جود 35، ومن نور 15. وبعدها؟ خالصين.</p></li>
+          <li><h3 data-i18n="act1Title">نجمع</h3><p data-i18n="act1Text">أنت دفعت المشاوي 240، والثاني الحلا 80، والثالث العصيرات 60، ومحفظة الرابع في البيت. كله ينجمع في القطّة: 380&nbsp;ر.س.</p></li>
+          <li><h3 data-i18n="act2Title">نقسم</h3><p data-i18n="act2Text">نقسمها على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س. يعني أنت لك 145، وعلى الثاني 15، وعلى الثالث 35، وعلى الرابع 95.</p></li>
+          <li><h3 data-i18n="act3Title">نصفّي</h3><p data-i18n="act3Text">ثلاث تحويلات بس، كلها لك أنت: من الرابع 95، ومن الثالث 35، ومن الثاني 15. وبعدها؟ خالصين.</p></li>
         </ol>
       </section>
 
@@ -1260,7 +1264,6 @@
         <div class="app-header-brand">
           <a class="brand" href="/" aria-label="قطّة: الصفحة الرئيسية" data-i18n-aria-label="brandHome">
             <svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg>
-            <svg class="brand-latin" aria-hidden="true" focusable="false"><use href="#g-gatta"/></svg>
           </a>
         </div>
 

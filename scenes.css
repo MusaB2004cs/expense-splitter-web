@@ -31,9 +31,9 @@
    once): it keeps its cups one size whatever the number of guests, until the column is full, at the start edge with
    the words under it ---- */
 .qc-pour { display: grid; justify-items: start; gap: var(--space-1); }
-.pour { --u: 0.82; display: grid; justify-items: start; width: 100%; }
-@media (min-width: 900px) { .pour { --u: 0.96; } }
-.pour .pour-scene, .pour .pour-labels { width: min(100%, calc(var(--w) * var(--u) * 1px)); }
+.qc-pour .pour { --u: 0.82; display: grid; justify-items: start; width: 100%; }
+@media (min-width: 900px) { .qc-pour .pour { --u: 0.96; } }
+.qc-pour .pour-scene, .qc-pour .pour-labels { width: min(100%, calc(var(--w) * var(--u) * 1px)); }
 .pour-again { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .pour-again:hover { text-decoration: underline; text-underline-offset: 6px; } }
 

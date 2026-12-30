@@ -15,10 +15,11 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const source = app.slice(app.indexOf('const translations = {') + 'const translations = '.length, app.indexOf('\n};', app.indexOf('const translations = {')) + 2);
 const translations = new Function('return ' + source)();
-/* The example's names ({nameA}, {nameB}, {nameC}): the page is written with the names given to boys and girls alike */
-const namesAt = app.indexOf('const EXAMPLE_NAMES = {');
-const names = new Function('return ' + app.slice(namesAt + 'const EXAMPLE_NAMES = '.length, app.indexOf('\n};', namesAt) + 2))();
-const withNames = (text, lang) => (typeof text === 'string' ? text.replace(/\{name([ABC])\}/g, (_, x) => names[lang].mixed['ABC'.indexOf(x)]) : text);
+/* The example's people ({nameA}, {nameB}, {nameC}) and the names in fields ({hintA}, {hintB}, {hintC}): the page is
+   written with the default ones, before «شباب | بنات» picks any */
+const list = (name) => { const at = app.indexOf(`const ${name} = {`); return new Function('return ' + app.slice(at + `const ${name} = `.length, app.indexOf('\n};', at) + 2))(); };
+const names = list('EXAMPLE_NAMES'), hints = list('HINT_NAMES');
+const withNames = (text, lang) => (typeof text === 'string' ? text.replace(/\{(name|hint)([ABC])\}/g, (_, kind, x) => (kind === 'name' ? names : hints)[lang].mixed['ABC'.indexOf(x)]) : text);
 
 const plain = (s) => s.replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 const tags = [...html.matchAll(/<[a-z][^<>]*\sdata-(?:i18n|en)[^<>]*>([^<]*)/g)].map(([whole, text]) => {
@@ -79,7 +80,7 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
   test(`every character of the ${lang} text is in its own font files`, () => {
     const files = faces.filter((f) => f.family === 'Zain ' + own);
     assert.ok(files.length >= 1, files.length + ' files');
-    const examples = Object.fromEntries(Object.entries(names[lang]).map(([set, list]) => ['names.' + set, list.join(' ')]));
+    const examples = Object.fromEntries([...Object.entries(names[lang]).map(([set, people]) => ['names.' + set, people.join(' ')]), ...Object.entries(hints[lang]).map(([set, people]) => ['hints.' + set, people.join(' ')])]);
     for (const [key, text] of Object.entries({ ...translations[lang], ...examples })) {
       if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
       for (const char of String(text).replace(/\{\w+\}/g, '')) {

@@ -1,93 +1,118 @@
 /*
- * قطّة / Gatta — the loom, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
+ * قطّة / Gatta: the home page's first screen, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
  *
- * What each one paid is a thread: your 240, a friend's 80, another's 60, and nothing from the third (their names follow
- * «شباب | بنات», app.js). The threads are woven into one band, the pot of 380, and the band is cut into four equal
- * pieces that go back to the four: 95 each, a piece of your thread for everyone, with the two friends' threads in the
- * last two. About 3.3 s, once a visit, when the intro has landed (or at once when it has already played this session),
- * and only while the loom is on screen. Reduced motion, or a phone on the flat version: the threads simply fade into
- * the pieces.
+ * A night majlis. As the intro's word flies to the header, the lights come up on the stage and the Sadu band is woven
+ * onto the wall: its four strips come in from either side in turn, as the shuttle goes back and forth. Then the brass
+ * dallah, holding the whole pot (380), lifts and pours it into four finjans, each to the same level: 95 apiece (pour.js
+ * plays that part, from the same scene). About 5 s, once a visit. A tap finishes it at once, and so does scrolling it
+ * away or leaving the tab. Reduced motion, or poured already this visit: the scene as index.html draws it. Weak phones
+ * (html.is-lite): the lights come up, no weaving, and the pour's own flat version.
  *
- * The finished loom is drawn by index.html, so without this file it simply reads that way. The inline script after
- * it sets data-stage="paid" (what each one paid) as it is parsed, and takes it off again if this file never arrives.
+ * index.html draws the scene poured, and its script after the hero sets the start (.is-film: the lights down, the
+ * dallah full, the cups empty) when the film is going to play; it finishes the scene by itself if this file never comes.
+ * While the stage is under the sticky header, the header and the browser's bar take the stage's colours
+ * (html.home-stage, which index.html sets before the first paint).
+ *
  * DINNER is the dinner the words on the page tell (tests/story.test.js keeps them in step).
  */
 (function () {
   'use strict';
-  const DINNER = [240, 80, 60, 0]; // what each paid, in the order of heroName1–4
+  const DINNER = [240, 80, 60, 0]; // what each paid, in the order of heroName1–4: 380 in all, 95 each
   if (typeof module === 'object' && module.exports) module.exports = { DINNER };
   if (typeof document === 'undefined') return;
 
   const root = document.documentElement;
-  const loom = document.getElementById('hero-loom');
+  const hero = document.getElementById('hero');
+  const host = document.getElementById('hero-pour');
   const Gatta = (window.Gatta = window.Gatta || {});
-  if (!loom) return;
-  const motion = Gatta.motion || { reduced: () => false, lite: () => false, inView: (el, fn) => fn(), watch() {} };
-  loom.setAttribute('data-woven', ''); // taken over: the inline fallback leaves it alone
+  if (!hero || !host || !Gatta.pour) return;
+  const motion = Gatta.motion || { reduced: () => false, lite: () => false, watch() {} };
 
-  const tracks = loom.querySelector('.loom-tracks');
-  const threads = [...loom.querySelectorAll('.loom-thread')];
-  const pieces = [...loom.querySelectorAll('.loom-piece')];
-  const guides = [...loom.querySelectorAll('.loom-guide')];
-  const POT = DINNER.reduce((a, b) => a + b, 0);
-  const IO = 'cubic-bezier(0.65, 0, 0.35, 1)', EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
-  const num = (el, name) => Number(el.style.getPropertyValue(name)) || 0;
-
-  let done = false;
-  function finish() { // the loom as index.html draws it
-    done = true;
-    loom.removeAttribute('data-stage');
+  /* ---- The header on the stage: while the hero still reaches below the header's bottom edge ---- */
+  function onStage(on) {
+    if (root.classList.contains('home-stage') === on) return;
+    root.classList.toggle('home-stage', on);
+    if (Gatta.themeColor) Gatta.themeColor();
+  }
+  let seen = true; // is any of the hero on screen
+  if (typeof IntersectionObserver === 'function') {
+    let under = null;
+    const watch = () => {
+      if (under) under.disconnect();
+      const header = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 64;
+      under = new IntersectionObserver((entries) => onStage(entries[entries.length - 1].isIntersecting), { rootMargin: `-${header}px 0px 0px 0px` });
+      under.observe(hero);
+    };
+    watch();
+    if (window.matchMedia) matchMedia('(min-width: 641px)').addEventListener('change', watch); // the header's height changes there
+    new IntersectionObserver((entries) => {
+      seen = entries[entries.length - 1].isIntersecting;
+      if (!seen) finish(); // scrolled away (or the home page put away): simply its end
+    }).observe(hero);
   }
 
-  function run() {
+  /* ---- The film ---- */
+  const pour = Gatta.pour(host, { once: 'gattaHeroPoured', film: true, kind: 'hero', fixedLabels: true });
+  const film = hero.classList.contains('is-film');
+  hero.setAttribute('data-film', film ? 'waiting' : 'none'); // taken over: index.html's fallback leaves it alone
+  pour.show({ key: 'hero', cups: 4, names: null, labels: null, levels: [1, 1, 1, 1] }); // the film's start, or its end if poured this visit
+  if (!film) pour.finish();
+
+  const veil = hero.querySelector('.hero-veil');
+  const glow = hero.querySelector('.stage-glow');
+  const strips = [...hero.querySelectorAll('.band-row')];
+  const LIGHTS = 'cubic-bezier(0.45, 0, 0.25, 1)', WEAVE = 'cubic-bezier(0.3, 0.6, 0.2, 1)'; // WEAVE: a thread drawn through, slowing as it comes taut
+  let anims = [], timers = [], started = false, done = !film;
+
+  /** The scene as index.html draws it, whatever was playing */
+  function finish() {
     if (done) return;
-    if (!tracks.animate || motion.reduced() || motion.lite()) { finish(); return; } // the CSS cross-fades
     done = true;
-    motion.watch(3300);
-    const W = tracks.clientWidth, row = guides[1].offsetTop - guides[0].offsetTop;
-    const sign = getComputedStyle(tracks).direction === 'rtl' ? -1 : 1;
-    // the weave lines up across the joins: each length of thread starts its ticks where it sits in the band
-    const phase = (from, len) => `${(-(sign < 0 ? W - from - len : from)).toFixed(1)}px`;
-    threads.forEach((t) => t.style.setProperty('--bx', phase(num(t, '--at') / POT * W, num(t, '--p') / POT * W)));
-    pieces.forEach((p, j) => {
-      let at = j * W / 4;
-      p.querySelectorAll('b').forEach((b) => { const len = b.getBoundingClientRect().width; b.style.setProperty('--bx', phase(at, len)); at += len; });
-    });
+    anims.forEach((a) => a.cancel());
+    timers.forEach(clearTimeout);
+    anims = [];
+    timers = [];
+    hero.classList.remove('is-film');
+    hero.setAttribute('data-film', 'done');
+    if (pour.state !== 'poured') pour.finish();
+  }
 
-    // 1. each thread goes to the middle of the loom and lines up after the one before: one band, the pot
-    const joins = threads.map((t, i) => {
-      const dx = sign * (num(t, '--at') / POT) * W, dy = (1.5 - i) * row;
-      return t.animate([{ transform: 'none' }, { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }], { duration: 900, delay: 120 + i * 110, easing: IO, fill: 'forwards' });
-    });
-    setTimeout(() => loom.setAttribute('data-stage', 'pot'), 420);
-
-    // 2. the band is cut into four equal pieces, and each goes back to its row; the shares come when they land
-    setTimeout(() => {
-      loom.classList.add('is-cut');
-      finish();
-      joins.forEach((a) => a.cancel()); // hidden by the CSS from here
-      pieces.forEach((p, j) => {
-        const dx = sign * j * W / 4, dy = (1.5 - j) * row, cut = sign * (j - 1.5) * 7;
-        p.animate([
-          { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` },
-          { transform: `translate(${(dx + cut).toFixed(1)}px, ${dy.toFixed(1)}px)`, offset: 0.22 },
-          { transform: 'none' },
-        ], { duration: 1050, delay: 60 + j * 90, easing: EXPO, fill: 'backwards' });
+  function play() {
+    if (done || started) return;
+    started = true;
+    if (document.hidden || !seen || !veil.animate || motion.reduced()) { finish(); return; }
+    hero.setAttribute('data-film', 'playing');
+    hero.classList.remove('is-film'); // the end is in the CSS: everything below plays towards it
+    const lite = motion.lite();
+    // the lights come up: the room first, then the lamp's warmth on the wall behind the dallah
+    anims.push(veil.animate([{ opacity: 0.94 }, { opacity: 0 }], { duration: lite ? 600 : 850, delay: 120, easing: LIGHTS, fill: 'backwards' }));
+    if (!lite) {
+      motion.watch(2000);
+      anims.push(glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, delay: 260, easing: 'ease-out', fill: 'backwards' }));
+      // the band: each strip comes in from a side, the first from the right (as Arabic is written), the next from the left
+      strips.forEach((strip, i) => {
+        const from = (i % 2 ? -1 : 1) * 30;
+        anims.push(strip.animate([
+          { transform: `translateX(${from}vw)`, opacity: 0 },
+          { opacity: 1, offset: 0.4 },
+          { transform: 'translateX(0)', opacity: 1 },
+        ], { duration: 1150, delay: 480 + i * 120, easing: WEAVE, fill: 'backwards' }));
       });
-      setTimeout(() => loom.classList.remove('is-cut'), 1500);
-    }, 1900);
+    }
+    // the host takes the dallah as the band settles; pour.js plays the rest (and finishes it on a tap or off screen)
+    timers.push(setTimeout(() => { if (!done) pour.play(); }, lite ? 450 : 1350));
+    timers.push(setTimeout(() => { done = true; hero.setAttribute('data-film', 'done'); }, lite ? 1600 : 2200)); // the stage is lit: the rest is the pour's
   }
 
-  /* When: after the intro, with the loom on screen, a moment after it settles */
-  function arm() {
-    motion.inView(loom, () => setTimeout(motion.reduced() || motion.lite() ? finish : run, motion.reduced() ? 700 : 260), 0.5);
+  /* When: as the intro's word flies to the header (or as the intro ends, skipped or not), or at once without it */
+  if (film) {
+    if (root.classList.contains('intro-on')) {
+      window.addEventListener('gatta:intro-landing', play, { once: true });
+      window.addEventListener('gatta:intro-settled', play, { once: true });
+    } else timers.push(setTimeout(play, 120));
   }
-  if (!loom.hasAttribute('data-stage')) done = true; // the inline fallback already finished it
-  else if (root.classList.contains('intro-settled')) arm();
-  else window.addEventListener('gatta:intro-settled', arm, { once: true });
+  hero.addEventListener('pointerdown', () => { if (!done) finish(); else if (pour.state === 'pouring') pour.finish(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !root.classList.contains('intro-on')) finish(); });
 
-  /* A tab that wasn't looked at while it loaded: nothing to watch, so the loom is simply finished */
-  document.addEventListener('visibilitychange', () => { if (document.hidden && !done && !root.classList.contains('intro-on')) finish(); });
-
-  Gatta.hero = { run, finish };
+  Gatta.hero = { play, finish };
 })();
