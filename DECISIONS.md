@@ -1,3 +1,197 @@
+# Decisions, round 4: direction G + H «السدو والقهوة»
+
+Every choice I made on my own while replacing L with **G «السدو الحديث»** and **H's pour**, straight on the real site (29 and 30 December 2026), with the reason and what I didn't do, so you can check them in one place. Weaving is gathering the money, pouring is sharing it fairly. What left L is in [REDUCTION.md](REDUCTION.md); how to go back to L or to v2 is in [RESTORE.md](RESTORE.md). Round 3's decisions follow below, unchanged.
+
+Branch `creative-redesign`. Before anything changed: the tag and the branch `backup-before-G` at `fc03933` (= L, `redesign-v3`), pushed to GitHub and checked with `git ls-remote`; `backup-before-L` and `redesign-v2` untouched.
+
+## Check these first
+
+1. **Two typefaces: Zain for every word, Reem Kufi for big headings** (G3). I did not keep H's Ruqʿa: its calligraphic curves fight the square geometry of the weave. Fonts now weigh 154 KB in all (L had 69 KB); a first visit to an Arabic page loads 87 KB of them, and Lighthouse scores the phone's first visit 96 where L scored 97.
+2. **The pour plays by itself** when an answer first appears and typing has paused for 0.65 s, once the cups are on screen (G10). «صبّ مرة ثانية» pours again; a tap finishes it at once. After that, new answers refill the cups in place without pouring again.
+3. **Two lines of copy changed** (G21): the hero «ننسجها سوا، ونقسمها بالعدل.» / "We weave it together, and split it fairly.", and the title of "how it works" «كيف تشتغل قطّة؟» / "How does it work?". New: «صبّ مرة ثانية» / "Pour again".
+4. **A settled member's finjan shakes once each time they become square**, remembered on the device (G12), not once a session: otherwise it would shake again on every visit.
+5. **The wheel's twelve colours** (G16): teal, cream, gold, madder red, sky, coral, charcoal, blush, sea green, indigo, sage, cornflower. Indigo, sky and cornflower are not Sadu dyes: twelve slices need more hues than the five Sadu ones to stay apart for colour-blind eyes.
+6. **Tests: 82 before, 82 now** (G22). None removed; three changed because what they checked changed.
+
+## The base
+
+**G1. Backup first.** Tag and branch `backup-before-G` at `fc03933`, both pushed and checked with `git ls-remote`. [RESTORE.md](RESTORE.md) has the commands to go back to L or to v2, committed on their own (`3e753c7`) before any change to the design.
+
+**G2. A name: «السدو والقهوة»** (the Sadu and the coffee). It appears only in code comments and these documents.
+
+**G3. Two typefaces.**
+- Choice: **Zain** (400 and 700, self-hosted, an Arabic and a Latin file for each weight) for every word, and **Reem Kufi** (variable 400 to 700, two files) for big headings only: the hero, page titles, section and step titles, «خالصين.», the empty figures and the wheel's winner.
+- Why Zain: a clean, open, contemporary Arabic with a matching Latin and tabular digits (checked: every digit has the same advance), comfortable from 14 px labels to large figures. Why Reem Kufi: a modern Kufi, square like the weave, so the big headings and the Sadu speak one geometry.
+- Not done: H's Ruqʿa (lovely in a coffee scene, but its curves fight the weave, and the brief allows it only for big headings anyway); one family only (Zain's 700 is too soft for display sizes beside the woven band).
+- Zain has two weights: everything is written as 400 or 700 (500, 600 and 800 would only show the nearest of the two). Zain is drawn small on its body, so the type scale moved one step up: body text is 18 px.
+- Each `unicode-range` declares only what its file holds (checked against each file's character map), so an Arabic page never downloads a Latin file for a stray character. Nothing comes from Google or another host. The language switch's one word has its own two small cuts of Zain's bold (G31).
+
+**G4. The palette.** Wool-cream paper `#F6F0E4` and charcoal `#1F1A14`; the brand teal `#0B6E5F` for shares, numbers and what you press; gold only for the dallah's line (`#A2752B`), the coffee (`#D6A54E`) and a pot's total (`#7A4E0A` as text); coral for "owes" (`#B23F27`, its thread `#D65A3A`); the Sadu dyes (madder red `#9A3626`, black `#2A2420`, cream `#EFE3C8`) only in the band, the warp and the wheel. Dark mode is a goat-hair tent: `#15120E`, with mint `#46CDB7`. Every text pair keeps 4.5:1 and every mark 3:1 in both themes; the test checks them.
+
+**G5. No teal field anywhere.** K's teal field (the home's first screen, the top of a group) is gone. Teal is an accent on paper everywhere; the change from L is visible on every screen at first glance.
+
+**G6. The warp.** One faint hairline at every column edge (6 columns on phones, 12 from 900 px), `#E7DDC9` on `#F6F0E4`: 1.2:1 on purpose, texture that never reads as lines to look at. Two homes: under the landing page (the hero, then "how it works", where a mask fades it out before the calculator) and at the top of a group, fading out under the name. Inside the app it is gone. The hero and the calculator sit on the same columns.
+
+**G7. One hand.** One 2 px line with round caps and joins for the dallah, the finjans, the stream, the ground under the cups, the rules and the wheel's rings; 2 px corners on the threads; small square corners elsewhere (4 px controls, 6 to 8 px cards and dialogs, from L's 8 and 12). Threads carry small ticks where the warp crosses them, so they read as woven rather than as bars.
+
+## The three signature moments
+
+**G8. The intro (G): the weave.**
+- On the warp, «قطّة» lies under seven rows of wool. A shuttle crosses each row in turn, 120 ms apart and 400 ms each, right to left first as Arabic is written, then back, and leaves a teal thread where the wool was. At 1.42 s the word flies to the wordmark in the header (0.7 s) and the page rises in under it. 2.2 s in all.
+- Kept from L, because it works: once a session; skipped by a tap anywhere, Esc, Enter, Space or Tab (the tap's click is caught, Tab goes on into the page); the 5.4 s script failsafe and the 5.5 s CSS failsafe; the page at once if its animations fail; the first script settles everything at 5.6 s if the intro's own script never runs. Reduced motion: the still word for 0.9 s, then a 320 ms fade.
+- The rows are HTML boxes moved by `transform`, so the compositor weaves even while the page loads underneath. It loads nothing.
+- Not done: a gold weft. Gold is money, and the name is not money.
+
+**G9. The loom (G), the home's first screen.** «ننسجها سوا، ونقسمها بالعدل.» Four names; what each paid is a thread (Reem 240 in teal, Nawaf 80 in gold, Sara 60 in madder red, Fahad nothing). The threads slide into one band, the pot of 380 in gold, and the band is cut into four equal pieces that go back to the four: 95 each in teal, a piece of Reem's thread for everyone and Nawaf's and Sara's in the last two. About 3.3 s, once a visit, after the intro has landed, only while on screen. The finished loom is in `index.html`, so it reads the same without the script. Reduced motion: what each paid, then the finished pieces, without travel. Weak phones: a crossfade.
+
+**G10. The pour (H), under the calculator's answer.**
+- A dallah, one gold line, pours one finjan a person, the first on the right as coffee is served (in both languages), and moves from cup to cup; every cup ends at the same level when the split is equal, with its share under it (with names in «مين دفع كم»). With different shares each cup holds its own share. A finjan is never filled to the brim: two thirds is full.
+- Length: 3.5 s for four cups or more, less for two or three (H's prototype took about 5 s). Up to 8 cups, then «+N». Labels are measured under the cups: names too wide (English names in «مين دفع كم» on a phone) give way and the shares stay; when the shares can't fit either (8 cups on a phone) they are left to the words under the scene.
+- When: the first time an answer appears, once typing has paused for 650 ms and at least 60% of the scene is on screen. «صبّ مرة ثانية» pours again. A tap on the scene finishes it at once. A resize or a hidden tab finishes it. Later answers refill the cups in place: pouring again on every keystroke would be noise.
+- The coffee rises by a sliding window (the cup's box moves down while the coffee inside moves up), so only `transform` animates and the curved bottom of the coffee keeps its shape. My first version scaled the coffee, which squashed its curve past the cup's outline at low levels.
+- Reduced motion: the cups are simply full. Weak phones: the cups fill together and the dallah stays where it is.
+- It is a picture (`aria-hidden`): the words under it say everything, and the button «صبّ مرة ثانية» is a real button with a name.
+
+## One home for each idea
+
+**G11. «خالصين» (G + H).** When every balance is truly zero (to the halala, as before), the band's pieces, one a member (2 to 8), close up into one whole Sadu band (560 ms), then the empty finjans on them shake once together (560 ms): about 1.3 s, every part under 600 ms. Once a group (`gatta_stamped`, kept from L); after that, and with reduced motion, the band is simply there. A group without expenses gets the empty state, not «خالصين».
+
+**G12. The settled member's finjan (H).** Beside each member who is square, a still finjan; the first time they are square, it gives the «بس، كفاية» shake (560 ms, after 280 ms). Remembered on the device per group and member (`gatta_shook`, at most 400 entries), and forgotten when they owe again, so it shakes again the next time they settle. L shook it once a visit, which meant every visit.
+
+**G13. Balances: a thread a balance (G).** Two short lists, «لهم» and «عليهم». Each row: the name, the amount (teal if they get it back, coral if they owe it) and a thread whose length is the balance against the largest one (at most 320 px, at least 8). Whoever is square is listed under them with the finjan; who pays whom follows in short lines. No columns, no double rules, no totals: the brief asked for clear, calm rows.
+
+**G14. The calculator's who-paid-what** uses the same rows as a group's balances, so a person reads one language in both places.
+
+**G15. Calm inside the app.** Dashboard, groups, tools, dialogs and sign-in: plain paper, teal accents. The six gold rules L put under figures are gone; the dashboard's net figure stands alone. The sign-in card's head is separated from the form by one 2 px line instead of the parapet.
+
+**G16. The wheel (G).**
+- Rim: a band of madder red with cream weft in two staggered rows, like a Sadu edge, between two 2 px ink rings. Hub: paper with a teal dot. Pointer: an ink wedge. Winner card: the name in Reem Kufi over a short woven thread in the winner's colour.
+- Twelve colours, three tiers (deep, mid, pale), never the same tier side by side, the last and the first included: words at least 6.0:1 in light and 5.4:1 in dark (paper on the deep tier, ink on the others). Dark mode has its own twelve.
+- Kept: the fair pick (`crypto.getRandomValues`, the winner drawn before the spin), «لفّها مرة ثانية» and «استبعد هذا ولفّ», Space and Enter, the announcement, labels never upside down, the result at once with reduced motion, the 3.8 s spin (the spin is the tool).
+
+**G17. Nothing here, not found, not loaded.** Typography: «0» and «404» in Reem Kufi's lightest weight (Zain has no thin weight), words with «جرّب مرة ثانية», a running 2 px line. The gold rule under «404» is gone.
+
+**G18. `404.html`** is rebuilt from the new tokens, faces and rules; its test checks the copies.
+
+**G19. The share image** (`og-image.jpg`) was still round 1's table and box, which L never replaced. It is now the stacked wordmark, the hero's line and the finished loom on the warp, 58 KB, made from the site's own `index.html` by `concept/brand/og-image.html`. Its alt text says what it shows.
+
+## Details
+
+**G20. "How it works"** is typography on the fading warp: the title and three steps, «نجمع»، «نحسب»، «نسوّي», each under a 2 px rule. L's bars on a gold line are gone: the loom just above already tells the same dinner as a picture, and one motif a screen is enough.
+
+**G21. Words.** The hero's line is new because the picture is new: «ننسجها سوا، ونقسمها بالعدل.» ("We weave it together, and split it fairly.") says what the loom shows. The old line «نجمع، نحسب، ونسوّي.» was the title of "how it works"; that section is now titled with the question the hero's link asks, «كيف تشتغل قطّة؟», so the link and its destination say the same thing. «صبّ مرة ثانية» is an imperative, as every button is. Removed: «غيرهم» (the cards' «+N»), «المجموع» and «ولا أحد.» (the score sheet's), in both languages.
+
+**G22. Tests.** 82 before, 82 now, all passing. Changed: the font tests (Zain per language; "two typefaces at most", by family name), the contrast pairs (the teal field's pairs gone; the dallah's gold and the two balance threads added as marks at 3:1), and `tests/story.test.js`, which now reads the loom's dinner from `hero.js` instead of the deleted `story.js`. No functional test was removed.
+
+**G23. Files.** Deleted: `story.js`, `cards.js`, the two Alexandria files. Added: `pour.js`, the six Zain and Reem Kufi files with their licences, and the two small cuts of Zain's bold for the language switch (G31). Rewritten: `hero.js` (the loom), `scenes.css`. The API, the database, sign-in, the sums and how anything is fetched or saved are unchanged; the balances tab still also asks the existing `GET /groups/{id}/simplify` for the who-pays-whom lines, as in L.
+
+**G24. Sound.** None, anywhere, as before.
+
+## Found in the self-check, and fixed
+
+**G25. The cups' outline animated its colour.** A `stroke` transition on the finjan, when the cup of the person being typed turns teal, failed the design-system test (only `transform` and `opacity` animate). The colour now changes at once.
+
+**G26. Drawings shifted inside their boxes.** An outer `viewBox` around a `<use>` of a symbol that has its own `viewBox` moved the dallah and the finjans off their marks. The outer boxes now have none.
+
+**G27. The pour on a wide screen** sat in the middle of its column, away from the words it illustrates, and small. It now starts where the words start, and is a little larger from 900 px.
+
+**G28. The warp ran on into the calculator.** It now fades out under "how it works", so the calculator and everything after it are plain paper.
+
+**G29. The share image and three documents still showed older directions** (the share image round 1's table, the launch checklist's 404 and speed notes round 2's). Replaced.
+
+**G30. The pour seemed to drop frames.** The first frame report read the pour at 47 to 51 frames a second while the loom held 60. Two causes, one of them real. The stream was four animations of one property on one element (one per cup), which Chrome can't hand to the compositor; it is now one animation over the whole pour (`8da605c`). The other was my measuring: Chrome headless opens an 800 × 600 window, and the phone page (1081 × 2402 pixels) lay mostly outside it, so the cups' changes never reached the screen, the display skipped those frames as having nothing new, and the report counted them as dropped. With a window that holds the whole page, the pour reads 60 at full speed and with the processor slowed 4×; over six visits a setting it dropped 0 to 3 of about 1,270 frames, no more often than the build before the last changes did. Every frame number below was measured that way, L's as well.
+
+**G31. The first visit fetched the other language's fonts.** Lighthouse scored the phone's first visit 95 on every run, at the edge: one slow run read 94. The first visit downloaded fonts it did not need before the page showed. The calculator asked for the other language's regular file at once, for names typed in the other language; it now asks when the calculator is first touched or focused, or 4 s after the intro has landed, once the loom has finished (`95294ba`, `44cf436`, and the 4 s in the self-check). And the language switch's one word, «EN» on an Arabic page and «عربي» on an English one, pulled the other language's whole bold file (21 or 34 KB) for two to four letters. That word now comes from two small cuts of Zain's bold, 2.5 and 4.4 KB, declared at weight 701, a weight only the switch asks for. They keep the bold file's hinting and layout, and the switch is drawn the same to the pixel: 0 pixels differ in 24 screenshots (1×, 2× and 2.625×, both languages, both themes, home and app). Without the hinting the cuts were 0.6 and 1.8 KB, but Windows drew the edges a little differently. Result, on the final build: 95, 96, 96, 96, 96 over five runs (the middle one 96; the first visit of a cold browser is the slowest), the largest paint 2.8 s instead of 2.9 s, 270 KB instead of 287 (simulated, as Lighthouse reports them). Not done: putting the fonts inside the page (the fonts stay files on this site, which the tests check), and leaving the hero visible under the intro, which scores 100 only because Lighthouse cannot see that the intro covers it: a visitor would see the same page.
+
+**G32. A pale winner was hard to see on the wheel.** When the wheel stops, the other slices step back to the paper field; a cream, sky or blush winner was then close to that field in light mode (the card under the wheel named it, but the wheel itself said little). The drawn slice is now outlined in the one 2 px ink line, the same as the rings and the hub, fading in with the rest (360 ms), and hidden while the wheel turns. Checked with pale and deep winners, light and dark, at 390 and 1280 px.
+
+**G33. The calculator's answer shouted its currency.** «95.00 ر.س» was set with «ر.س» as large and as teal as the number, the only figure on the site that did so: the dashboard, a group's total and its balances all let the currency step back. The answer now does the same: the number in teal, the currency at half its size, regular, in the muted ink (the faded teal would fail AA). The digits still roll to the new amount, and screen readers still hear the whole amount once.
+
+**G34. The cups' labels never came back.** Once the cups were too crowded for labels (8 cups on a phone), going back to fewer people left them hidden until the page was reloaded: the check measured the hidden row, where everything is 0 wide. It now measures the labels drawn in full each time. And the labels give way in two steps instead of one: in «مين دفع كم» on a phone the English names were too wide, which hid the shares as well; now the names give way and the shares stay under the cups.
+
+**G35. A lone «لـ» at the end of a line.** In the settle dialog, «بنسجّل تحويل 76.00 ر.س من عبدالله لـ ريم الحربي…» could break after «لـ», which then reads like a stray letter. «لـ» and «الـ» are now tied to the word after them with a no-break space (the settle sentence, the calculator's transfers, the weights hint).
+
+**G36. Faint figures in the middle of the loom.** Lighthouse scored accessibility 97 instead of 100 on seven of its eight visits with the intro already seen. It checks the page as soon as the page has loaded, which is while the loom plays, and each time it caught the pot's total half faded, nearly invisible (contrast 1.0 against the 3:1 large text needs). The loom's figures and notes crossfaded, so for about 1.6 s of its 3.3 s some of its text was faint: axe's contrast check, run again and again through the loom, failed at 11 to 13 moments in each of four variants. They now roll instead, as the calculator's figures already did: the old one goes up out of its line while the new one comes up into it, at full strength the whole way, and the line clips it; out of sight it is also transparent. The cups' shares come up into their lines the same way. With reduced motion they still crossfade in place, so nothing travels. Result: no failing moment in the loom or the pour (73 to 79 checks a loom, 58 to 60 a pour, four variants), and the finished loom and cups are the same to the pixel as before: as they are, with reduced motion and in the flat version (24 comparisons). Lighthouse now scores accessibility 100 on all 16 runs (phone and desktop, first and later visits). A new rule in DESIGN_SYSTEM.md says it for every moment: words and figures roll, never fade.
+
+**G37. «خالصين» had words fading in.** «خالصين.» and its line rose in (600 ms, with a fade) while the band closed, a third movement in a moment the brief describes as the band and the cups, and faint words for a moment, which the new rule rules out. They are simply there now; the band closing and the cups shaking are the whole moment. Checked as it plays, at 390 and 1280 px: no failing moment.
+
+## How I checked
+
+- **Tests:** all 82 pass (`node --test tests/*.test.js`).
+- **Every screen, every size:** 492 screens on the final build (360, 390 and 1280 px × Arabic and English × light and dark; guest and signed in, every tab, tool and dialog): no sideways scrolling, overlap, cut-off text or console error. The same 492 again with reduced motion: nothing left moving on any screen, no issue. And with forced colours (Windows high contrast): the same 492, no issue.
+- **Keyboard only:** 1104 stops with Tab alone at 390 and 1280 px in both languages. Every control shows its focus, can be reached and has a name; dialogs keep the focus and give it back on Esc (a dialog opened from the phone's header menu gives it back to the menu's button, as the menu has closed). Three places where the order goes back up a column on wide screens: the wheel's button to the suggestions field and the last tool card to the calculator tab (both as in rounds 2 and 3), and the calculator's last field to the answer's first button («صبّ مرة ثانية», or «ابدأ من جديد» before there is an answer), because on wide screens the answer stands beside the form. Reading order, accepted. Walked again on the final build: the same.
+- **axe:** every screen, dialog and state (57) in four variants (Arabic light at 390 px, English dark at 1280, Arabic dark at 1280, English light at 390), 228 runs on the final build, including the home page while the loom plays, the calculator mid-pour and a settled group: 0 issues. And its contrast check run again and again through the loom, the pour and «خالصين» as they play, in four and two variants: no failing moment (G36, G37).
+- **The intro, case by case:** plays and lands on the header wordmark at 2.2 s on a phone (2.26 s with the processor slowed 4×); once a session; skipped by Esc, Enter, Space, Tab and a tap (nothing under the tap is pressed, and Tab goes on to the first control); reduced motion (the still word, gone at 1.27 s); the flat version (2.19 s); animations broken on purpose (the page at once); the intro's script removed (the page at 5.6 s); scripts off (the finished page, no layer).
+- **The pour, case by case:** waits while you type and pours 0.65 s after the last key; all four cups at the same level with 95 under each; «صبّ مرة ثانية» pours again; a new amount refills the cups in place (100 each) without pouring again; a tap mid-pour finishes it; reduced motion shows the full cups at once; the flat version fills the cups together; 11 people at 360, 390 and 1280 px show 8 cups and «+3»; who-paid-what 240 / 80 / 60 / 0 gives four cups with names at 95 each; different shares 1 : 1 : 2 give 100 / 100 / 200. No console errors.
+- **The labels under the cups:** 11 people, then 4 again, at 360 and 390 px: the labels come back; «مين دفع كم» with five people: Arabic names and shares under the cups, English shares alone (the names are too wide), both at 360 and 390 px.
+- **The way back:** the commands of [RESTORE.md](RESTORE.md), tried in a throwaway copy of the repository on the final build: the revert to L and the revert to v2 both end with no difference from their backup (`git diff --stat` prints nothing).
+
+## Numbers
+
+Measured on the final build (`6e39718`; the commits after it change only documents and the gallery) on 30 December, with the laptop plugged in for every run (checked before each one; a run during which the charger went in or out would have been done again). L (`redesign-v3`) was measured earlier the same night, on the same laptop, server and settings. Frame visits ran in a window that holds the whole page (G30).
+
+**Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop.
+
+|  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+|---|---|---|---|---|---|---|
+| Phone, first visit, the intro plays: L | 97 | 1.1 s | 2.6 s | 0 ms | 0.000 | 249 KB |
+| Phone, first visit, the intro plays: G + H | 96 | 0.9 s | 2.8 s | 0 ms | 0.000 | 270 KB |
+| Phone, intro already seen: L | 100 | 1.1 s | 1.7 s | 0 ms | 0.000 | 249 KB |
+| Phone, intro already seen: G + H | 100 | 0.9 s | 1.7 s | 0 ms | 0.000 | 270 KB |
+| Desktop, first visit, the intro plays: L | 100 | 0.3 s | 0.6 s | 0 ms | 0.000 | 249 KB |
+| Desktop, first visit, the intro plays: G + H | 100 | 0.2 s | 0.6 s | 0 ms | 0.000 | 270 KB |
+| Desktop, intro already seen: L | 100 | 0.3 s | 0.4 s | 0 ms | 0.000 | 249 KB |
+| Desktop, intro already seen: G + H | 100 | 0.2 s | 0.4 s | 0 ms | 0.000 | 270 KB |
+
+Scores, run by run: Phone, first visit, the intro plays: L 97, 97, 97, 97, 97; Phone, first visit, the intro plays: G + H 95, 96, 96, 96, 96; Phone, intro already seen: L 100, 100, 100, 100, 100; Phone, intro already seen: G + H 100, 100, 100, 100, 100; Desktop, first visit, the intro plays: L 100, 100, 100; Desktop, first visit, the intro plays: G + H 100, 100, 100; Desktop, intro already seen: L 100, 100, 100; Desktop, intro already seen: G + H 100, 100, 100.
+
+Accessibility / best practices / SEO (medians): Phone, first visit, the intro plays: L 100/79/100; Phone, first visit, the intro plays: G + H 100/79/100; Phone, intro already seen: L 100/79/100; Phone, intro already seen: G + H 100/79/100; Desktop, first visit, the intro plays: L 100/79/100; Desktop, first visit, the intro plays: G + H 100/79/100; Desktop, intro already seen: L 100/79/100; Desktop, intro already seen: G + H 100/79/100.
+
+**Frames a second** (Chrome's frame report, middle of 3 visits; first visit / later visit)
+
+| Frames a second | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: G + H | 59 / 60 | 59 / 60 | 58 / 60 | 59 / 60 |
+| The intro: L | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The loom (L: the hero sum): G + H | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The loom (L: the hero sum): L | 60 / 59 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: G + H | 59 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: L | 59 / 60 | 60 / 60 | 59 / 60 | 59 / 60 |
+| Through «how it works»: G + H | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: L | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: G + H | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: L | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Into the tools: G + H | 60 / 60 | 60 / 60 | – | – |
+| Into the tools: L | 60 / 60 | 60 / 60 | – | – |
+| The pour (G + H only): G + H | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: G + H | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: L | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling (all 6 visits): G + H | none | none | none | none |
+| Long tasks while scrolling (all 6 visits): L | none | none | none | none |
+
+On the laptop the page reaches its end before the tools reach the top, so «Into the tools» has nothing to scroll there (L and G + H alike): –. Long tasks outside the scrolling: only while the page loads under the intro, at 4× and 6× (up to 0.16 s at 4×, 0.24 s at 6×), and one of 63 ms as the intro lands in one flat visit at 6×; none during the loom or the pour.
+
+Dropped frames in the pour, all 6 visits (about 1,270 frames wanted in each setting): phone 1× 2, phone 4× 0, laptop 1× 1, laptop 4× 3. The pour alone, 10 visits a build on the laptop at 4×: 4 dropped frames on the build before the figures rolled, 1 on the final build, so the few drops are noise rather than the change.
+
+| Phone, processor slowed 6× (2 visits each, both shown) | Full version | Flat version (weak phones) |
+|---|---|---|
+| The intro | 59 / 60 | 58–59 / 60 |
+| The loom | 58–60 / 60 | 60 / 60 |
+| The pour | 60 / 59–60 | 60 / 60 |
+| Top to bottom, fast | 60 / 59–60 | 59–60 / 60 |
+
+Processor check before the visits: 137 to 168 ms (about 150 ms is normal speed).
+
+## Not sure: your call
+
+1. **Zain and Reem Kufi rather than H's Ruqʿa** (G3). Reem Kufi's square letters match the weave; a Ruqʿa heading would bring H's warmth back but fight the grid. The two faces also cost 154 KB in all against L's 69 KB (a first visit to an Arabic page loads 87 KB of them): the phone's first visit scores 96, where L scored 97.
+2. **The new hero line and the new title of "how it works"** (G21): «ننسجها سوا، ونقسمها بالعدل.» and «كيف تشتغل قطّة؟». If you'd rather keep «نجمع، نحسب، ونسوّي.» somewhere, it fits as the title of "how it works" again.
+3. **The pour plays by itself** the first time an answer appears (G10). It could instead wait for «صبّ» to be pressed; I chose the moment the answer appears because that is when the cups mean something, and it never repeats on its own.
+4. **Eight cups on a phone have no labels under them** (G10): at 360 px the amounts would overlap, so they are left to the words under the scene («كل واحد يدفع …»). The cups still show the equal level.
+5. **The settled member's shake is remembered on the device** (G12), per group and member, and comes back each time they settle again. Once a session would be simpler but would shake on every visit.
+6. **The wheel's twelve colours include three that are not Sadu dyes** (indigo, sky, cornflower; G16), so that twelve slices stay apart for colour-blind eyes. A pale winner (sky, cream, blush) is outlined in ink so it still stands out from the slices that step back (G32).
+7. **The warp is very faint on purpose** (G6, 1.2:1 in light and 1.1:1 in dark): on some screens it may not show at all. That is the brief's "never wallpaper"; one step darker would make it a visible grid.
+
 # Decisions, round 3: direction L
 
 Every choice I made on my own while building direction **L «الخلاصة»** straight into the real site (29 December 2026), with the reason and what I didn't do, so you can check them in one place. L takes the ideas you liked from C, F, G, H, I, J and K and gives each one a single home. What it took away is in [REDUCTION.md](REDUCTION.md); how to go back is in [RESTORE.md](RESTORE.md). Round 2's decisions follow below, unchanged.
