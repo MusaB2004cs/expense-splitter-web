@@ -2345,6 +2345,7 @@ function setLang(lang) {
   if (!translations[lang] || lang === state.lang) return;
   state.lang = lang;
   storage.set(STORAGE_KEYS.lang, lang);
+  if (window.Gatta.hero) window.Gatta.hero.finish(); // the first screen's film runs one way: the page is about to turn round
   offScreenLater();
   applyStaticTranslations();
   if (!state.currentUser) return;
@@ -2376,14 +2377,23 @@ function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   syncThemeColor(theme);
 }
-/* The mobile browser bar follows the app's theme, not only the system one (colours = --bg). Over the home page's stage
-   (html.home-stage, hero.js) it is the stage's, which is the night theme's */
+/* The mobile browser bar follows the app's theme, not only the system one (colours = --bg), on every page, the first
+   screen's included: it follows the theme too */
 function syncThemeColor(theme = document.documentElement.getAttribute('data-theme')) {
-  const night = theme === 'dark' || document.documentElement.classList.contains('home-stage');
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = night ? '#15120e' : '#f6f0e4'; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = theme === 'dark' ? '#15120e' : '#f6f0e4'; });
 }
 syncThemeColor();
 window.Gatta.themeColor = () => syncThemeColor();
+/* No theme chosen on the site: the system's, changing with it at once (index.html's first script does the same until
+   this file is here) */
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const followSystem = (e) => {
+  if (storage.get(STORAGE_KEYS.theme)) return;
+  state.theme = e.matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  syncThemeColor(state.theme);
+};
+if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystem); else if (systemTheme.addListener) systemTheme.addListener(followSystem);
 
 document.querySelectorAll('.lang-toggle').forEach((el) =>
   el.addEventListener('click', () => setLang(state.lang === 'ar' ? 'en' : 'ar')));
@@ -2397,14 +2407,14 @@ document.querySelectorAll('.theme-toggle').forEach((el) =>
     document.startViewTransition(flipTheme).ready.catch(() => {}); // a skipped crossfade is harmless
   }));
 
-/* «شباب | بنات» (under the home page's cups): which names the examples use. Two toggle buttons; pressing the one that is
+/* «شباب | بنات» (under the home page's scene): which names the examples use. Two toggle buttons; pressing the one that is
    down again goes back to no names at all («الثاني، الثالث، الرابع»). Only examples change, never anyone's real name.
-   The names under the cups roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
+   The names over the band's pieces roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
 function setExamples(set) {
   state.examples = set;
   if (set === 'mixed') storage.remove(STORAGE_KEYS.examples); else storage.set(STORAGE_KEYS.examples, set);
   document.querySelectorAll('[data-examples]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.examples === set)));
-  const names = [...document.querySelectorAll('.hero-pour .pour-label b > span')];
+  const names = [...document.querySelectorAll('#hero-loom .loom-who [data-i18n]')];
   const before = names.map((n) => n.textContent);
   translateWithin(document.body);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

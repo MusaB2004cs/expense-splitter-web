@@ -79,46 +79,65 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   }
 }
 
-/* The home page's stage (the hero, and the header and the intro over it) and «خالصين» in the app (.on-stage) are dark
-   in both themes: the night theme's colours, so everything checked above for the night holds there too */
-test('the stage wears the night theme\'s colours', () => {
-  const stage = tokensOf('.hero, html.home-stage .home-header, html.home-stage .intro, .on-stage');
-  assert.ok(Object.keys(stage).length >= 10, Object.keys(stage).length + ' tokens');
-  for (const [name, value] of Object.entries(stage)) assert.equal(value, dark[name], name);
+/* The home page has no stage of its own since round 5.1: the hero, the intro over it and the header wear the page's
+   theme, daylight or night, like everything else. No block but the two themes' own gives a colour token a value */
+test('the hero, the intro and the header have no colours of their own: they wear the page\'s theme', () => {
+  const colours = new Set(Object.keys(light).filter((name) => /^#[0-9a-f]{6}$/i.test(light[name])));
+  assert.ok(colours.size >= 20, colours.size + ' colour tokens');
+  let blocks = 0;
+  for (const [, selector, body] of inline.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = selector.trim();
+    if (sel === ':root' || sel === ':root[data-theme="dark"]') continue;
+    blocks++;
+    for (const [, name] of body.matchAll(/(--[\w-]+)\s*:/g)) assert.ok(!colours.has(name), `${sel} sets ${name}`);
+  }
+  assert.ok(blocks > 100, blocks + ' blocks');
+  assert.doesNotMatch(html + read('app.js'), /home-stage/, 'no night stage on the home page');
 });
 
-/* While the stage is under the header, the page's own scrollbar is the night's too: the wall and a control's edge. The
-   page's only: inner scrollers (a dialog's) keep the browser's */
-test('the stage\'s scrollbar: the wall\'s colour and a control\'s edge, at least 3:1', () => {
-  const rule = inline.match(/html\.home-stage\s*\{\s*scrollbar-color:\s*(#[0-9a-f]{6})\s+(#[0-9a-f]{6});\s*\}/i);
-  assert.ok(rule, 'html.home-stage { scrollbar-color: <thumb> <track>; }');
-  assert.equal(rule[2], dark['--bg'], 'the track is the stage\'s --bg');
-  assert.equal(rule[1], dark['--field-border'], 'the thumb is the stage\'s --field-border');
-  assert.ok(contrast(dark, '--field-border', '--bg') >= 3);
-  assert.match(inline, /html\.home-stage body\s*\{\s*scrollbar-color:\s*auto;\s*\}/, 'not passed on to inner scrollers');
-  assert.match(inline, /html\.home-stage\.intro-lock\s*\{\s*background:\s*#[0-9a-f]{6};\s*\}/i, 'while the intro holds the page, its strip is the wall\'s, not the paper\'s');
+/* The browser draws its own parts (the scrollbar, a field's insides) in the theme's scheme: light by day, dark by night,
+   and nothing paints the page's scrollbar a colour of its own (round 5's was the night's, on the stage) */
+test('the browser\'s own parts follow the theme: its colour scheme, and no scrollbar colour of the page\'s', () => {
+  assert.match(inline, /\n {2}:root \{[^}]*color-scheme: light;/, 'by day');
+  assert.match(inline, /\n {2}:root\[data-theme="dark"\] \{[^}]*color-scheme: dark;/, 'by night');
+  for (const [file, text] of [['index.html', inline], ...Object.entries(css)]) assert.doesNotMatch(text, /scrollbar-color/, file);
 });
 
-/* The intro's lit wall: the wool that covers the word's rows is one flat colour, so it must be the wall's own colour
-   there (the hero's lamp, 10% over the night), or it would show as it shrinks */
-test('the intro\'s wool is the lit wall\'s own colour: the lamp, 10% over the night', () => {
-  const wall = inline.match(/html\.home-stage \.intro-bg\s*\{\s*background:[^;]*,\s*(#[0-9a-f]{6});\s*\}/i);
-  const wool = inline.match(/html\.home-stage \.intro-cover\s*\{\s*background:\s*(#[0-9a-f]{6});\s*\}/i);
-  const lamp = inline.match(/\.stage-glow\s*\{[^}]*rgba\((\d+), (\d+), (\d+), [\d.]+\)/);
-  assert.ok(wall && wool && lamp, 'the wall, the wool and the hero\'s lamp');
-  assert.equal(wool[1], wall[1]);
-  const night = colour(dark, '--bg').map((c) => c * 255);
-  const lit = night.map((c, i) => Math.round(c + 0.1 * (+lamp[i + 1] - c)));
-  assert.equal(wall[1].toLowerCase(), '#' + lit.map((c) => c.toString(16).padStart(2, '0')).join(''));
+/* The intro is woven on the hero's own ground, so the two are one film: one rule draws both grounds, by day and by
+   night, each the first screen under the header, and the intro's paper under it is the page's own */
+test('the intro is woven on the hero\'s own ground: one rule draws both, by day and by night', () => {
+  assert.match(inline, /\n {2}\.hero::before, \.intro-ground \{/, 'by day');
+  assert.match(inline, /\n {2}:root\[data-theme="dark"\] \.hero::before, :root\[data-theme="dark"\] \.intro-ground \{/, 'by night');
+  assert.match(inline, /\.hero, \.intro \{ --first: calc\(100svh - var\(--header-h\)\); \}/, 'both sized to the first screen under the header');
+  assert.match(inline, /\.intro-ground \{ top: var\(--header-h\); \}/, 'the intro\'s starts under the header, as the hero\'s does');
+  assert.match(inline, /\.intro-back \{[^}]*background: var\(--bg\);/, 'and lies on the page\'s own paper');
 });
 
-/* On a desktop the words beside the hero's scene start under its band, so they work out its size too, from the same
-   proportions as the scene itself (#hero-pour's --w and --h, which tools/hero-scene.mjs writes) */
-test('the words beside the hero\'s scene use the scene\'s own proportions', () => {
-  const scene = html.match(/id="hero-pour" style="--w:(\d+);--h:(\d+)"/);
-  const pitch = inline.match(/\.hero-pitch\s*\{[^}]*--w:\s*(\d+);\s*--h:\s*(\d+);/);
-  assert.ok(scene && pitch, 'both proportions');
-  assert.deepEqual([pitch[1], pitch[2]], [scene[1], scene[2]]);
+/* The hero's band is 380 and every thread is as long as its share of it, so length is money; the whole band is four
+   tiles of the cloth and each piece one. Cut, the pieces part by --gap, and the outer two end on the page's text edges
+   (under the title and the buttons), whatever the screen: --m is the text edge and one and a half gaps */
+test('the hero\'s band is 380, every thread its share of it, and its four pieces end on the page\'s text edges', () => {
+  const { DINNER } = require('../hero.js');
+  const pot = DINNER.reduce((a, b) => a + b, 0);
+  assert.equal(pot, 380);
+  const shares = [...html.matchAll(/<i class="yarn yarn-\d" style="--p:([\d.]+)"><\/i>/g)].map((m) => +m[1]);
+  assert.deepEqual(shares, DINNER.filter(Boolean).map((paid) => +(paid / pot).toFixed(5)));
+  assert.match(html, /<span class="woven loom-whole"><svg viewBox="0 0 380 24"/, 'the whole band');
+  assert.deepEqual([...html.matchAll(/<span class="woven loom-piece" style="--j:(\d)"><svg viewBox="0 0 95 24"/g)].map((m) => m[1]), ['0', '1', '2', '3'], 'four pieces of 95');
+  const m = inline.match(/\.loom \{[^}]*--m: ([^;]+);/);
+  assert.equal(m && m[1], 'calc(max(var(--pad), (100% - var(--page)) / 2 + var(--pad)) + 1.5 * var(--gap))');
+  assert.match(inline, /\.loom-piece \{ inset-inline-start: calc\(var\(--m\) \+ \(100% - 2 \* var\(--m\)\) \* var\(--j\) \/ 4 \+ \(var\(--j\) - 1\.5\) \* var\(--gap\)\); width: calc\(\(100% - 2 \* var\(--m\)\) \/ 4\); \}/);
+  assert.match(inline, /\.hero-head, \.hero-side \{[^}]*max-width: var\(--page\); margin: 0 auto; padding-inline: var\(--pad\);/, 'the text edges');
+  /* worked through for a phone, a tablet and two desktops: the first piece starts and the last ends on the text edge */
+  for (const w of [360, 390, 768, 1280, 1920]) {
+    const pad = Math.min(56, Math.max(20, 0.05 * w)), gap = Math.min(22, Math.max(10, 0.016 * w));
+    const edge = Math.max(pad, (w - 1200) / 2 + pad), inset = edge + 1.5 * gap, piece = (w - 2 * inset) / 4;
+    const start = (j) => inset + (w - 2 * inset) * j / 4 + (j - 1.5) * gap;
+    assert.ok(Math.abs(start(0) - edge) < 1e-9 && Math.abs(start(3) + piece - (w - edge)) < 1e-9, w + ' px');
+  }
+  assert.match(inline, /--page: 1200px;/);
+  assert.match(inline, /--pad: clamp\(20px, 5vw, 56px\);/);
+  assert.match(inline, /--gap: clamp\(10px, 1\.6vw, 22px\);/);
 });
 
 /* The warp, the empty track a thread is spun along: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */

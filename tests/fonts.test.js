@@ -92,13 +92,18 @@ test('the heading face is asked only for the weights it has: 800, and 400 for th
     const weight = body.match(/font-weight: (\w+)/);
     if (!weight) continue;
     checked++;
-    if (/\.empty-figure/.test(selector)) assert.equal(weight[1], '400', selector.trim());
+    if (/\.empty-figure|\.loom-(?:tag b|fig|pot b)/.test(selector)) assert.equal(weight[1], '400', selector.trim()); // figures: the 400 file has the digits only
     else assert.equal(weight[1], '800', selector.trim());
   }
   assert.ok(checked >= 6, checked + ' rules');
   const figures = [...app.matchAll(/emptyFigure\('([^']*)'\)/g), ...notFound.matchAll(/class="empty-figure"[^>]*>([^<]*)</g)].map((m) => m[1]);
   assert.ok(figures.length >= 2, figures.join(' ')); // «404», in app.js and in 404.html (an empty state has a finjan)
   for (const figure of figures) assert.match(figure, /^[0-9]+$/, 'the empty figure is digits only');
+  /* the hero's figures (what each paid, the pot, the pieces) are digits only too, in both languages */
+  const scene = index.slice(index.indexOf('<!-- hero scene: begin'), index.indexOf('<!-- hero scene: end'));
+  const hero = [...scene.matchAll(/<b>([^<]*)<\/b>/g), ...scene.matchAll(/class="loom-fig"[^>]*><span>([^<]*)</g)].map((m) => m[1]);
+  assert.equal(hero.length, 9, hero.join(' '));
+  for (const figure of hero) assert.match(figure, /^[0-9]+$/, 'the hero\'s figures are digits only');
 });
 
 /* Bold is 700. The browser's own "bolder" asks for 900 inside bold text, a weight no file has: the digits then came from

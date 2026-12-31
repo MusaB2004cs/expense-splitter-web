@@ -88,6 +88,16 @@
     --sadu-cream: #efe3c8;
     --tick: rgba(246, 240, 228, 0.5); /* where the warp crosses a woven thread: the wheel winner's */
 
+    /* The hero's threads: what each one paid, dyed teal, gold and madder red. Woven together they are the band (#g-band),
+       with goat-hair black and cream at its edges. --sheen: the light on the wool, daylight here; --loom: the intro's warp */
+    --yarn-1: #0b6e5f;
+    --yarn-2: #c8902c;
+    --yarn-3: #9e3524;
+    --weave-dark: #231c15;
+    --weave-light: #efe3c8;
+    --sheen: 255, 255, 255;
+    --loom: #c1b29b;
+
     --field-bg: #fffcf5;
     --field-bg-focus: #ffffff;
     --focus: #1f1a14;
@@ -198,6 +208,14 @@
     --sadu-cream: #e6d8bb;
     --tick: rgba(21, 18, 14, 0.42);
 
+    --yarn-1: #2db29c;
+    --yarn-2: #e0ae4e;
+    --yarn-3: #d8634c;
+    --weave-dark: #0d0a07;
+    --weave-light: #e9dcc0;
+    --sheen: 255, 231, 189; /* the lamp's */
+    --loom: #4b3f2e;
+
     --field-bg: #1a1611;
     --field-bg-focus: #15120e;
     --focus: #f3ebdd;
@@ -237,12 +255,6 @@
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px); /* jump links and focus land below the sticky header (WCAG 2.4.11) */
   }
-  /* On the home page's stage (html.home-stage: the intro, then the hero while it is under the header) the page's own
-     scrollbar is the night's: the wall's colour and a control's edge (the stage's --bg and --field-border), not a white
-     strip down the side of the night. The dialogs' and lists' scrollbars keep the browser's */
-  html.home-stage { scrollbar-color: #85796a #15120e; }
-  html.home-stage body { scrollbar-color: auto; }
-  html.home-stage.intro-lock { background: #201b14; } /* while the intro holds the page still there is no scrollbar, only its strip, which shows the page's canvas: the colour of the intro's wall at its edge, grain and all */
 
   body {
     margin: 0;
@@ -471,235 +483,198 @@
   .view-home { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--bg); }
   .home-wrap { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--pad) var(--space-8); }
 
-  /* ---- Hero «المجلس»: one of the three signature moments. A night majlis, dark in both themes: the Sadu band hangs on
-     the wall, and in front of it the brass dallah holds the whole pot and pours it into a finjan for each of four
-     friends, all to the same level (hero.js, pour.js). The scene is drawn poured (index.html, tools/hero-scene.mjs), so
-     without the script, or with reduced motion, it simply reads that way. The stage keeps its own colours, which the
-     header takes while the hero is under it, and the intro plays on (html.home-stage, set before the first paint and
-     kept by hero.js). They are the night theme's (tests/design-system.test.js checks them the same way). «خالصين»
-     inside the app is a corner of the same majlis (.on-stage, scenes.css). -------------------------------------- */
-  .hero, html.home-stage .home-header, html.home-stage .intro, .on-stage {
-    color-scheme: dark;
-    --bg: #15120e;
-    --surface: #1d1914;
-    --surface-2: #26201a;
-    --surface-hover: #2e271f;
-    --text: #f3ebdd;
-    --text-muted: #b9ad99;
-    --text-faint: #a89d8a;
-    --border: #322b23;
-    --border-strong: #4a4034;
-    --field-border: #85796a;
-    --shadow-rgb: 0, 0, 0;
-    --warp: #332a21;
-    --accent: #46cdb7;
-    --accent-solid: #46cdb7;
-    --accent-text: #5fd6c1;
-    --accent-soft: #14302a;
-    --on-accent: #0e1a17;
-    --wordmark: #4fcbb3;
-    --gold: #e2b45c;
-    --coffee: #c99b46;
-    --gold-text: #e9bb5c;
-    --owe: #ff8d73;
-    --owe-soft: #3a231c;
-    --positive: #5fd6c1;
-    --positive-soft: #14302a;
-    --focus: #f3ebdd;
-  }
+  /* ---- Hero «الشريط»: one of the three signature moments. What each one paid is a woollen thread as long as their share
+     of the pot: 240, 80, 60, and nothing from the fourth. The threads are pulled in from beyond the screen's edge, a name
+     and a figure riding at each tip; they lie end to end on one line, 380, the band's whole width, and the shuttle crosses
+     the screen weaving them into one band. Then three snips, and the band parts into four equal pieces: a name over each,
+     95 under it (the script after the hero plays it; hero.js keeps the dinner's numbers). The scene is drawn cut, so
+     without the film, or with reduced motion, it simply reads that way. It follows the theme: daylight from a window on
+     paper, or the lamp at night. The intro is woven on the same ground, so the two are one film. ------------------- */
+  .hero, .intro { --first: calc(100svh - var(--header-h)); } /* the first screen, under the header */
   .hero {
     position: relative;
     isolation: isolate;
     display: grid;
+    grid-template-rows: auto 1fr auto;
     min-height: calc(100vh - var(--header-h));
-    min-height: calc(100svh - var(--header-h));
+    min-height: var(--first);
     overflow: clip;
     background: var(--bg);
     color: var(--text);
   }
-  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain-light); } /* grain on the wall, the band and the floor */
-  .hero-inner {
-    position: relative;
-    display: grid;
-    grid-template-areas: "title" "scene" "side";
-    align-content: space-between;
-    gap: clamp(14px, 2.4vh, 28px);
-    width: 100%;
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: clamp(18px, 3.2vh, 40px) var(--pad) clamp(22px, 4vh, 52px);
+  /* The ground, the same under the intro (.intro-ground), sized to the first screen so the light falls in the same place
+     under both. By day two bars of window light cross the paper, warm in the top corner, in shade in the far one; by
+     night the lamp lights the band and the edges fall into shadow. Grain over both. The light fades into the paper at
+     the foot, so a hero taller than the screen never shows where it ends */
+  .hero::before, .intro-ground {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    inset-inline: 0;
+    height: var(--first);
+    pointer-events: none;
+    background-image: var(--grain-dark), linear-gradient(transparent 72%, var(--bg)),
+      linear-gradient(118deg, rgba(255, 253, 247, 0) 30%, rgba(255, 253, 247, 0.62) 38%, rgba(255, 253, 247, 0.62) 44%, rgba(255, 253, 247, 0) 52%, rgba(255, 253, 247, 0) 56%, rgba(255, 253, 247, 0.5) 62%, rgba(255, 253, 247, 0.5) 66%, rgba(255, 253, 247, 0) 73%),
+      radial-gradient(90% 70% at 92% -6%, rgba(255, 251, 240, 0.9), rgba(255, 251, 240, 0) 66%),
+      radial-gradient(120% 70% at 0% 100%, rgba(120, 88, 44, 0.12), rgba(120, 88, 44, 0) 62%);
+    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   }
-  .hero-title { grid-area: title; position: relative; z-index: 4; font-size: clamp(2.375rem, 1.05rem + 5.4vw, 4.75rem); line-height: 1.22; color: var(--text); text-wrap: balance; }
+  :root[data-theme="dark"] .hero::before, :root[data-theme="dark"] .intro-ground {
+    background-image: var(--grain-light), linear-gradient(transparent 72%, var(--bg)),
+      radial-gradient(62% 46% at 50% 60%, rgba(232, 172, 76, 0.2), rgba(232, 172, 76, 0.06) 52%, rgba(232, 172, 76, 0) 78%),
+      radial-gradient(140% 100% at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.5));
+    background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%;
+  }
+  .hero-head, .hero-side { width: 100%; max-width: var(--page); margin: 0 auto; padding-inline: var(--pad); }
+  .hero-head { padding-top: clamp(18px, 3.2vh, 40px); }
+  .hero-title { max-width: 13.5em; font-size: clamp(2.375rem, 1.05rem + 5.4vw, 4.75rem); line-height: 1.22; color: var(--text); text-wrap: balance; }
   html[lang="en"] .hero-title { line-height: 1.02; letter-spacing: -0.012em; }
-  .hero-side { grid-area: side; display: grid; justify-items: start; gap: clamp(14px, 2.2vh, 22px); }
-  .hero-pitch, .hero-side .examples { position: relative; z-index: 4; }
-  .hero-pitch { display: grid; justify-items: start; gap: clamp(14px, 2.2vh, 22px); }
+  .hero-scene { position: relative; align-self: center; margin: clamp(6px, 1.5vh, 20px) 0; }
+  .hero-side { display: grid; justify-items: start; gap: clamp(14px, 2.2vh, 22px); padding-bottom: clamp(22px, 4vh, 52px); }
   .hero-lede { max-width: 32ch; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.65; color: var(--text-muted); text-wrap: pretty; }
-  .hero-scene { grid-area: scene; position: relative; margin: 0 calc(var(--pad) * -0.5); }
   .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
-  .hero-ctas .btn { min-height: 56px; padding-inline: 34px; font-size: var(--fs-lg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 14px 30px -16px rgba(70, 205, 183, 0.75); }
+  .hero-ctas .btn { min-height: 56px; padding-inline: 34px; font-size: var(--fs-lg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 14px 26px -16px var(--accent); }
   .hero-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; text-decoration-color: var(--border-strong); }
   @media (hover: hover) { .hero-link:hover { text-decoration-color: currentColor; } }
-  html.home-stage .home-header .btn-ghost { border-color: var(--border-strong); } /* on the stage, the outline steps back */
-  /* the scene: the stage around pour.js's cups and dallah, in the scene's own units (see tools/hero-scene.mjs) */
-  .hero-pour .pour-scene { width: 100%; }
-  .hero-pour { transform-origin: 76% 46%; } /* the dallah: the hero's film moves the camera in on it (hero.js) */
-  .stage-glow { left: 18%; width: 112%; top: -62%; height: 176%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 172, 76, 0.4), rgba(232, 172, 76, 0.14) 50%, rgba(232, 172, 76, 0)); } /* the lamp's warmth on the wall, behind the dallah */
-  .stage-band { left: -100vw; right: -100vw; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 18px 26px -14px rgba(0, 0, 0, 0.8); }
-  .band-row { position: absolute; left: 0; width: 100%; display: block; }
-  .band-drape { position: absolute; inset: 0; background: linear-gradient(rgba(255, 238, 205, 0.16), rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0.38)); } /* the band's roundness, over all four strips */
-  .stage-floor { left: -100vw; right: -100vw; top: 95.79%; height: 400%; background: linear-gradient(#1f1812, #120e0b 16%, #0d0b08 50%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
-  /* the room beyond the lamp, in shadow: a pool of light on the dallah (76% of the scene's width; the box reaches 100vw
-     past the scene on either side, hence the -52vw) and 45% of the way down, so the band is bright behind it and goes
-     dark towards the screen's edges and the words. Its width is in vw (the scene is about 95% of a phone's width and
-     40–48% of a desktop's): a radial gradient's size may not mix % and px */
-  .stage-shade { left: -100vw; right: -100vw; top: -160%; height: 560%; background: radial-gradient(115vw 16.5% at calc(76% - 52vw) 36.6%, rgba(10, 8, 6, 0) 24%, rgba(10, 8, 6, 0.5) 64%, rgba(10, 8, 6, 0.86)); }
-  @media (min-width: 900px) { .stage-shade { background: radial-gradient(46vw 16.5% at calc(76% - 52vw) 36.6%, rgba(10, 8, 6, 0) 24%, rgba(10, 8, 6, 0.5) 64%, rgba(10, 8, 6, 0.86)); } }
-  .hero-pour .pour-scene > :is(.pour-shadow, .pour-cup, .pour-stream, .pour-drip, .pour-dallah), .hero-pour .pour-labels { z-index: 2; }
-  .hero-pour .pour-floor { display: none; } /* the stage has its own */
-  .hero-pour .pour-cup::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)); }
-  .hero-pour .pour-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); }
-  .hero-pour .pour-labels { position: relative; height: 3.4em; margin-top: 8px; }
-  .hero-pour .pour-label { line-height: 1.35; }
-  .hero-pour .pour-label b { font-size: var(--fs-sm); font-weight: 400; color: var(--text-muted); }
-  .hero-pour .pour-label > span { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-weight: 700; color: var(--gold-text); }
-  .hero-pour .pour-label b > span { display: block; } /* it rolls in when «شباب | بنات» changes it (app.js) */
-  .pour-label.hero-pot > span { opacity: 1; } /* the pot is in the dallah from the start */
+  /* the words under the scene: on a wide screen in one row, the lede, the buttons, then «شباب | بنات» at the far end */
+  @media (min-width: 1000px) {
+    .hero-side { grid-template-columns: auto 1fr auto; align-items: center; column-gap: clamp(32px, 4vw, 56px); }
+    .hero-side .examples { justify-self: end; }
+  }
   /* «شباب | بنات»: which names the example's people have (app.js); neither pressed, none at all */
   .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--text-muted); }
   .examples-label::after { content: ':'; }
   .examples-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--border-strong); }
   .examples-btn { min-width: 64px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-xs); background: none; color: var(--text-muted); font: inherit; font-weight: 700; cursor: pointer; }
-  .examples-btn[aria-pressed="true"] { background: var(--surface-2); color: var(--accent-text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+  .examples-btn[aria-pressed="true"] { background: var(--surface-2); color: var(--accent-text); }
   @media (hover: hover) { .examples-btn:hover { color: var(--text); } .examples-btn[aria-pressed="true"]:hover { color: var(--accent-text); } }
-  .hero-veil { position: absolute; inset: 0; z-index: 3; background: #0a0806; opacity: 0; pointer-events: none; } /* the lights come up (hero.js) */
-  .hero.is-film .hero-veil { opacity: 0.94; }
-  .hero.is-film :is(.stage-glow, .band-row) { opacity: 0; } /* before the film: no lamp, and the band not yet woven */
-  @media (min-width: 900px) {
-    /* The title across the top. Under it the stage: the scene on one side, rising into the wall beside the title; on the
-       other the words and the buttons, under the band (never on it), level with the cups; «شباب | بنات» under the cups.
-       All of it fits the first screen. --fs: the title, a little smaller on a short screen (a laptop's), to leave the
-       scene room. --free: the height left under it (its two lines; the paddings and gaps, 10.4vh; the cups' names and
-       «شباب | بنات», 116px). --bleed: how far the scene may reach past the page's edge, towards the screen's. --k: the
-       scene's column over the words' (7fr to 5fr; even on a narrow page, so the two buttons keep to one line).
-       --clear: from the band down to the words */
-    .hero-inner {
-      --fs: min(clamp(2.375rem, 1.05rem + 5.4vw, 4.75rem), 10.2vh);
-      --gap: clamp(32px, 4vw, 64px);
-      --free: calc(100vh - var(--header-h) - 2.44 * var(--fs) - 10.4vh - 116px);
-      --bleed: max(0px, (100vw - var(--page)) / 2 - 8px);
-      --k: 1.4;
-      --clear: clamp(16px, 2.8vh, 32px);
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "pitch scene" "pitch examples"; align-content: center; column-gap: var(--gap); row-gap: clamp(8px, 1.6vh, 18px);
-    }
-    .hero-title { max-width: 13.5em; font-size: var(--fs); }
-    .hero-side { display: contents; }
-    .hero-side .examples { grid-area: examples; justify-self: left; } /* the scene is drawn left to right in both languages: its cups are on the left */
-    .hero-scene { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: left; margin: 0; }
-    /* The scene is as wide as its column and the bleed allow, and may be taller than --free: it rises into the wall beside
-       the title, its foot staying where it is (the negative margin, --rise), as long as its band stays under the title
-       (52.6% of the scene is above the band: --tall). In Arabic the title ends above the dallah, so the scene rises beside
-       the title only while the dallah's right edge (98.6% of the scene's width) keeps clear of the title's end (--room:
-       the longest line is 8.41 times the title's size), or while the dallah's top (12.4% down) stays under the title
-       (--under). The cups go towards the screen's edge, as far as the bleed. The words beside it start under the band
-       (77.2% of the scene's height), so they work out the same size: --col is the scene's column in each one's own terms
-       (a percentage is of one's own column). Only CSS: nothing moves once the page is drawn */
-    .hero-pour { --col: 100%; }
-    .hero-pitch { --col: calc(100% * var(--k)); --w: 479; --h: 285; } /* the scene's proportions, as #hero-pour has them (tests/design-system.test.js) */
-    .hero-pour, .hero-pitch {
-      --tall: calc((var(--free) - 4px) / 0.4737 * var(--w) / var(--h));
-      --size: min(var(--col) + var(--bleed), var(--tall));
-      --rise: min(0px, var(--free) - var(--size) * var(--h) / var(--w));
-    }
-    html[dir="rtl"] :is(.hero-pour, .hero-pitch) {
-      --room: calc((var(--col) * (1 + 1 / var(--k)) + var(--gap) - 8.41 * var(--fs) - 20px + var(--bleed)) / 0.986);
-      --under: calc((var(--free) + 4px) / 0.876 * var(--w) / var(--h));
-      --size: min(var(--col) + var(--bleed), var(--tall), max(var(--room), var(--under)));
-    }
-    .hero-pour { width: var(--size); margin-top: var(--rise); }
-    html[dir="rtl"] .hero-pour { margin-inline-end: calc(-1 * var(--bleed)); } /* its left, here */
-    .hero-pitch { grid-area: pitch; align-self: start; margin-top: calc(var(--rise) + 0.7719 * var(--size) * var(--h) / var(--w) + var(--clear)); }
-    html[dir="rtl"] .hero-side .examples { margin-inline-end: calc(-1 * var(--bleed)); } /* under the first cup */
+
+  /* The scene, as wide as the screen. The band is 380 and every thread is its share of it, so length is money. --m keeps
+     the band in from the screen's edges so that, once its pieces part (--gap), the outer two end on the page's text edges,
+     under the title and the buttons. --lane: the threads' spacing; --yh, --bh: a thread's and the band's thickness;
+     --top: where the band lies */
+  .loom {
+    --lane: 27px;
+    --yh: 18px;
+    --bh: 34px;
+    --gap: clamp(10px, 1.6vw, 22px);
+    --m: calc(max(var(--pad), (100% - var(--page)) / 2 + var(--pad)) + 1.5 * var(--gap));
+    --fig: clamp(1.75rem, 1.15rem + 2.4vw, 3.3rem);
+    --top: calc(2.4 * var(--lane) + 12px);
+    --cast: 74, 52, 26; /* the shadows the wool and the cloth cast on the paper */
+    position: relative;
+    height: calc(var(--top) + var(--bh) + 1.3 * var(--fig) + 26px);
   }
-  @media (min-width: 900px) and (max-width: 1099px) { .hero-inner { --k: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hero-ctas { column-gap: 18px; } }
+  :root[data-theme="dark"] .loom { --cast: 0, 0, 0; }
+  @media (min-width: 641px) { .loom { --lane: 36px; --yh: 25px; --bh: 50px; } }
+  @media (min-width: 1000px) { .loom { --lane: 40px; --yh: 27px; --bh: 56px; } }
+  .loom-yarns, .loom-yarns-in { position: absolute; inset: 0; }
+  .loom-yarns { overflow: hidden; }
+  .loom-lane { position: absolute; inset-inline: 0; top: calc(var(--top) + var(--bh) / 2 + (var(--i) - 2) * var(--lane)); height: var(--lane); }
+  /* a woollen thread: the wool's plies (--wool) over the light across it, over its dye; the hairs at its edges (--wool-halo)
+     are its dye, a little lighter, through a mask. --p: its share of the band */
+  .yarn {
+    position: absolute;
+    top: calc((var(--lane) - var(--yh)) / 2);
+    inset-inline-start: var(--m);
+    width: calc((100% - 2 * var(--m)) * var(--p));
+    height: var(--yh);
+    border-radius: calc(var(--yh) / 2);
+    background: var(--wool) repeat-x 0 0 / auto 100%, linear-gradient(rgba(var(--sheen), 0.26), rgba(var(--sheen), 0) 42%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.34)), var(--yarn);
+    box-shadow: 0 calc(var(--yh) * 0.34) calc(var(--yh) * 0.44) calc(var(--yh) * -0.2) rgba(var(--cast), 0.44);
+  }
+  .yarn::after { content: ''; position: absolute; inset: calc(var(--yh) * -0.1333) 0; background: linear-gradient(rgba(var(--sheen), 0.3), rgba(var(--sheen), 0.3)), var(--yarn); -webkit-mask: var(--wool-halo) repeat-x 0 0 / auto 100%; mask: var(--wool-halo) repeat-x 0 0 / auto 100%; }
+  .yarn-1 { --yarn: var(--yarn-1); }
+  .yarn-2 { --yarn: var(--yarn-2); }
+  .yarn-3 { --yarn: var(--yarn-3); }
+  html.is-lite .yarn::after { display: none; }
+  .loom-tag { position: absolute; top: 50%; translate: 0 -50%; inset-inline-start: calc(var(--m) + (100% - 2 * var(--m)) * var(--p) + 10px); display: inline-flex; overflow: hidden; padding-block: 0.1em; white-space: nowrap; font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.25rem); font-weight: 700; line-height: 1.3; color: var(--text-muted); }
+  .loom-tag > span { display: inline-flex; align-items: baseline; gap: 0.4em; }
+  .loom-tag b { font-family: var(--font-display); font-size: 1.3em; font-weight: 400; line-height: 1; color: var(--text); }
+  html[lang="en"] :is(.loom-tag b, .loom-fig, .loom-pot b) { font-family: var(--font); font-weight: 700; }
+  /* the band's line: the band itself, in a window the shuttle slides open (hero's film), then its four pieces */
+  .loom-line { position: absolute; inset-inline: 0; top: var(--top); height: var(--bh); }
+  .loom-band { position: absolute; inset: -24px 0; overflow: hidden; }
+  .loom-band-in { position: absolute; inset: 24px 0; }
+  .woven { position: absolute; top: 0; height: var(--bh); isolation: isolate; }
+  .woven svg { display: block; width: 100%; height: 100%; border-radius: 2px; }
+  .woven::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 2px; box-shadow: 0 calc(var(--bh) * 0.36) calc(var(--bh) * 0.44) calc(var(--bh) * -0.22) rgba(var(--cast), 0.5); }
+  .loom-whole { inset-inline: var(--m); }
+  .loom-piece { inset-inline-start: calc(var(--m) + (100% - 2 * var(--m)) * var(--j) / 4 + (var(--j) - 1.5) * var(--gap)); width: calc((100% - 2 * var(--m)) / 4); }
+  /* the cloth's dyes (#g-band): the threads' own, with goat-hair black and cream at the edges */
+  .dye-t { fill: var(--yarn-1); }
+  .dye-g { fill: var(--yarn-2); }
+  .dye-r { fill: var(--yarn-3); }
+  .dye-k { fill: var(--weave-dark); }
+  .dye-w { fill: var(--weave-light); }
+  /* over each piece its person, under it their share; over the band, while it is whole, the pot */
+  .loom-who, .loom-fig { position: absolute; inset-inline-start: calc(var(--m) + (100% - 2 * var(--m)) * (var(--j) + 0.5) / 4 + (var(--j) - 1.5) * var(--gap)); translate: -50% 0; overflow: hidden; white-space: nowrap; text-align: center; }
+  html[dir="rtl"] :is(.loom-who, .loom-fig, .loom-pot) { translate: 50% 0; }
+  .loom-who { bottom: calc(100% + 6px); padding-block: 0.1em; font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.25rem); font-weight: 700; line-height: 1.3; color: var(--text-muted); }
+  .loom-fig { top: calc(100% + 6px); padding-block: 0.05em; font-family: var(--font-display); font-size: var(--fig); font-weight: 400; line-height: 1.12; color: var(--accent-text); }
+  :is(.loom-who, .loom-fig, .loom-pot) > span { display: block; }
+  .loom-pot { position: absolute; bottom: calc(100% + 4px); inset-inline-start: 50%; translate: -50% 0; overflow: hidden; padding-block: 0.05em; }
+  .loom-pot > span { display: flex; align-items: baseline; gap: 0.45em; }
+  .loom-pot small { font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.25rem); font-weight: 700; color: var(--text-muted); }
+  .loom-pot b { font-family: var(--font-display); font-size: calc(var(--fig) * 1.05); font-weight: 400; line-height: 1.1; color: var(--gold-text); }
+  /* the light on the shuttle as it crosses, and the scissors' three cuts */
+  .loom-glint, .loom-snip { position: absolute; border-radius: 2px; background: rgba(var(--sheen), 0.95); }
+  .loom-glint { top: calc(var(--bh) * -0.3); height: calc(var(--bh) * 1.6); width: 3px; inset-inline-start: var(--m); box-shadow: 0 0 14px 3px rgba(var(--sheen), 0.45); }
+  .loom-snip { top: calc(var(--bh) * -0.45); height: calc(var(--bh) * 1.9); width: 2px; inset-inline-start: calc(var(--m) + (100% - 2 * var(--m)) * var(--j) / 4 - 1px); box-shadow: 0 0 8px 1px rgba(var(--sheen), 0.7); }
+  html.is-lite :is(.loom-glint, .loom-snip) { display: none; }
+  /* As drawn: cut. The threads, the whole band, the pot and the light are only seen in the film */
+  .loom-yarns, .loom-band, .loom-pot, .loom-glint, .loom-snip { opacity: 0; }
+  /* The film (.is-film): every part that moves has its own layer from the first frame. Under the intro, for its still
+     opening frame (.film-warm), all of them are drawn at once, the threads and the band too, so every texture and shape
+     is ready before anything moves (the script after the hero) */
+  .hero.is-film :is(.loom-yarns, .loom-yarns-in, .loom-lane, .loom-tag > span, .loom-band, .loom-band-in, .loom-whole, .loom-piece, .loom-who > span, .loom-fig > span, .loom-pot, .loom-pot > span, .loom-glint, .loom-snip) { will-change: transform, opacity; }
+  .hero.film-warm :is(.loom-yarns, .loom-band, .loom-pot, .loom-glint, .loom-snip) { opacity: 1; }
 
-  /* ---- The art: a brass dallah and porcelain finjans with real light (tools/art.mjs draws them, from numbers) and
-     the coffee in them, which is HTML so it can move. The dallah's window: .dallah-level slides the coffee down as it
-     empties (pour-core.js says how far, from the belly's real volume) and .dallah-tilt turns it back as the dallah
-     tips, a little late, so its surface stays level and sloshes. In a finjan the coffee is an ellipse that rises and
-     widens with the cup. pour.js moves all of it; at rest each is simply its finished picture. ---------------- */
-  .dallah, .finjan-art { position: relative; display: block; width: 100%; height: 100%; }
-  .dallah > svg, .finjan-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .dallah-window { position: absolute; left: 45%; top: 74.513%; width: 26%; height: 16.46%; border-radius: 50%; overflow: hidden; }
-  .dallah-level, .dallah-tilt { position: absolute; inset: 0; }
-  .dallah-level { transform: translateY(16.40%); transition: transform var(--t-scene) var(--ease-out); } /* full (pour.js: Gatta.pour.levels) */
-  .pour.is-poured .dallah-level { transform: translateY(90.67%); } /* and poured out, once poured: only the dregs */
-  .dallah-tilt { transform-origin: 50% 0; }
-  .dallah-liquid { position: absolute; left: -100%; top: 0; width: 300%; height: 300%; background: linear-gradient(#f4d488, #d9a246 1.2%, #b0731f 5%, #7f4c12 14%, #4a2a07 32%); }
-  .dallah-liquid::before { content: ''; position: absolute; left: 36%; width: 20%; top: 0.5%; height: 1.4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, 0.9), rgba(255, 244, 210, 0)); } /* the light on its surface */
-  .finjan-mouth { position: absolute; left: 9.0625%; top: 10.37%; width: 81.875%; height: 23.7%; border-radius: 50%; overflow: hidden; }
-  .finjan-coffee { position: absolute; left: 8.02%; top: 31.25%; width: 83.97%; height: 78.125%; border-radius: 50%; opacity: 0; background: radial-gradient(40% 24% at 38% 34%, rgba(255, 241, 204, 0.6), rgba(255, 241, 204, 0) 70%), linear-gradient(90deg, #6f410d, #c58b2e 34%, #d6a246 46%, #a86d1e 66%, #683b0c); transition: transform var(--t-scene) var(--ease-out), opacity var(--t-ui) ease; }
-  .finjan-ripple { position: absolute; inset: 16% 20%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.8), inset 0 0 0 1px rgba(90, 50, 8, 0.25); opacity: 0; }
-  .finjan-steam { position: absolute; left: 26%; bottom: 84%; width: 48%; height: 120%; opacity: 0; background: radial-gradient(34% 46% at 46% 62%, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0) 72%), radial-gradient(26% 34% at 60% 30%, rgba(255, 250, 238, 0.4), rgba(255, 250, 238, 0) 72%); pointer-events: none; }
+  /* wool: begin (made by tools/hero-scene.mjs: change it there, then node tools/hero-scene.mjs --write) */
+  :root {
+    --wool: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='24'%3E%3Cdefs%3E%3ClinearGradient id='c'%3E%3Cstop stop-opacity='0.3'/%3E%3Cstop offset='.16' stop-opacity='0.07'/%3E%3Cstop offset='.42' stop-color='%23fff' stop-opacity='0.26'/%3E%3Cstop offset='.64' stop-color='%23fff' stop-opacity='0.11'/%3E%3Cstop offset='.88' stop-opacity='0.09'/%3E%3Cstop offset='1' stop-opacity='0.27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h39v24H0z' opacity='0.2'/%3E%3Cg fill='url(%23c)'%3E%3Cellipse cx='-6.5' cy='12' rx='7.3' ry='19.7' transform='rotate(34 -6.5 12)'/%3E%3Cellipse cx='6.5' cy='12' rx='7.3' ry='19.7' transform='rotate(34 6.5 12)'/%3E%3Cellipse cx='19.5' cy='12' rx='7.3' ry='19.7' transform='rotate(34 19.5 12)'/%3E%3Cellipse cx='32.5' cy='12' rx='7.3' ry='19.7' transform='rotate(34 32.5 12)'/%3E%3Cellipse cx='45.5' cy='12' rx='7.3' ry='19.7' transform='rotate(34 45.5 12)'/%3E%3C/g%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M33.5 7.4Q36 3.2 38.2-1.1M16.5 23.3Q17.6 20.9 19 18.7M23.3 18Q25.6 13.5 26.7 8.6M11.9 21.4Q13.9 18.7 15 15.5M18.9 11Q21.7 7.7 24.5 4.3M24.4 19.6Q26.4 13.4 29.7 7.8M25.6 7.5Q26.9 4.8 27.9 2M2 6.2Q3.2 4.3 5.1 3M30.1 26.3Q32.1 21.1 34.5 16.1M3.9 13.3Q6.8 9.9 8.9 5.8M3.5 8.1Q5.1 4 6.7 M1 9.1Q3.4 4.9 5.6 .6M31.1 5.6Q32.7 2.7 33.4-.6M10.6 19.6Q14.7 15.9 17.9 11.2M30.9 27.3Q32.2 23.3 34.3 19.8M-.4 15.8Q1 13.9 2.4 11.9M38.6 15.8Q40 13.9 41.4 11.9M18.3 8.7Q18.7 6.8 19.6 5.2M23.1 7.4Q25.3 4 27.7 .7M-1.1 28.1Q2.3 23.9 5.7 19.8M37.9 28.1Q41.3 23.9 44.7 19.8M16.4 22.5Q18 17.9 19.9 13.3M29.7 10.6Q32.1 8 33.5 4.8M8.3 24.8Q11.4 19.8 14.8 14.9M4.3 6.4Q5.5 2.7 7.6-.5M36.6 20.9Q38.9 17.6 39.9 13.8M-2.4 20.9Q-.1 17.6 .9 13.8M8.1 20.6Q10.1 18 11.9 15.1M8.9 25.7Q10.5 23.9 11 21.6M7.8 14.9Q10.6 9.4 12.2 3.4M-1.5 12.6Q2 7.7 6.1 3.2M37.5 12.6Q41 7.7 45.1 3.2M15.8 10.2Q17.3 8.5 19.2 7.2M13.7 11.1Q15.9 7.5 17.7 3.6M4.9 8.4Q7.1 5.8 8.7 2.8' stroke='%23fff' stroke-opacity='0.12' stroke-width='0.3'/%3E%3Cpath d='M2.7 20.5Q4.6 17.4 6.3 14.1M28.3 6.7Q31.7 1.5 34-4.2M25 19.6Q25.9 17.8 26.8 16M26.1 23Q28.4 18.2 30.2 13.2M27.7 14.4Q30 12.2 32 9.7M34.4 6.2Q36.3 3.3 38.6 .7M10.2 11.9Q11.7 10.3 13.1 8.6M32.8 20Q36.3 15.2 39.2 10.1M-6.2 20Q-2.7 15.2 .2 10.1M 5.3Q1.5 3 2.1 .3M25.8 9.4Q28.2 6.4 30.9 3.8M6.6 15.1Q10 9.7 14.1 4.8M32.8 24.1Q35.2 22.3 37 19.9M6.9 6.7Q10.5 2.8 14.4-.9M5.7 20.7Q7.6 16.1 10 11.8M17.6 8.2Q18.7 6.2 19.2 4M25 21.3Q26.1 19.4 27.8 17.9' stroke='%23fff' stroke-opacity='0.24' stroke-width='0.36'/%3E%3Cpath d='M8.2 21.4Q11.2 17.6 14.2 13.6M1.1 14.6Q2.4 11.6 4.3 8.9M19.4 7.2Q22.2 3.9 24.8 .5M21.1 16.9Q23.6 12.6 26.7 8.7M2 20.6Q4 16.1 5.4 11.4M4.5 21.1Q9.5 16.9 13.6 11.9M3.6 25.2Q5.6 20.5 7.9 15.8M10.4 13.3Q13.9 8.2 17.7 3.2M20 21.2Q22 20.3 23.1 18.5M.7 16.5Q1.7 14.2 3.2 12.1M16.3 26.6Q19.5 22 23.4 18M37.4 3.1Q38.2 .7 39.9-1.2M-1.6 3.1Q-.8 .7 .9-1.2M21.2 29.9Q23.5 23.7 26.1 17.6M8.4 4.1Q11.5 1 14.1-2.5M25.8 15.5Q28.4 12 30.6 8.2M6.5 12.3Q8.2 9.9 9.8 7.5M31 12.4Q33.3 10.8 35 8.6M31.3 10Q34.1 7.9 36.2 5.1M13.7 26.7Q18.1 23 22.1 18.9M3 28.4Q7 23.4 10 17.6M9.6 11.2Q11.2 5.7 13.6 .6M1.4 14.9Q2.2 12.9 3.8 11.4M11 23.7Q12.8 21.9 13.5 19.5M18.5 8.6Q21.5 4.9 23.9 .7M3.3 17.9Q4.8 15.6 6.6 13.7M14.3 12.5Q17.7 10 20.4 6.9M31.4 2.8Q32.9 1 34.6-.6M31.3 23.7Q35.1 18.9 37.9 13.5' stroke='%23000' stroke-opacity='0.1' stroke-width='0.3'/%3E%3Cpath d='M6.7 22.6Q8 20.6 8.8 18.3M5 15.5Q8.3 13 11 9.7M34.5 23Q37.6 20.3 39.9 16.8M-4.5 23Q-1.4 20.3 .9 16.8M21.4 11.9Q25.9 7.6 30.2 3.2M5.9 24Q10.1 19 13.3 13.4M-1 12.1Q.6 7.3 3.4 3M38 12.1Q39.6 7.3 42.4 3M18.6 12.7Q19.6 9.3 21 6.1M30.6 15.6Q32.9 9.9 35.4 4.3M30.8 9.2Q31.4 7.6 32.5 6.1M31.6 24.5Q35.2 20.3 39.1 16.3M-7.4 24.5Q-3.8 20.3 .1 16.3M15.5 24.6Q16.8 20.5 19 16.8M19.9 22.5Q21.3 21 21.7 19.1M23.6 5.9Q26.3 3.2 28.9 .4M3.2 4.1Q5.1 .7 5.8-3.1M10.9 25.3Q15.8 21.2 20.2 16.6' stroke='%23000' stroke-opacity='0.2' stroke-width='0.36'/%3E%3C/g%3E%3C/svg%3E");
+    --wool-halo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='30.4'%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M30.1 25.8Q30.4 26.7 29.3 26.8M8.9 26.3Q9.2 28.3 10.9 28.5M11.2 26.3Q11.6 28.2 10.7 28.4M4.8 4.2Q5.3 2.4 4.3 2.2M.3 25.6Q-.1 27 .3 27.1M39.3 25.6Q38.9 27 39.3 27.1M4.3 26.1Q4.6 27 3.6 27.1M27.4 4.8Q28 4.2 30 4.1M15.7 4.3Q16.3 3.9 16.9 3.8M3.9 25.8Q3.2 27.5 3.3 27.7M9.9 25.5Q10.1 26.4 9.4 26.5M1.5 26.2Q1 27.8 -.2 27.9M40.5 26.2Q40 27.8 38.8 27.9M37 26.1Q36.6 28 39.2 28.2M-2 26.1Q-2.4 28 .2 28.2M8.9 4.7Q8.7 3.1 6.7 3M30.2 25.7Q29.8 26.7 29.6 26.8M23.6 26.1Q23.2 27.4 24.8 27.5M2.5 4.4Q2.5 3.2 3.1 3.1M17 4.3Q17.4 2.9 17 2.7M26.9 4.2Q27.2 3.8 28.5 3.8M12.1 4.5Q11.8 3.9 13.6 3.9M8.1 25.9Q8.1 26.9 9.4 27M15.2 4.7Q15.1 4.2 15.3 4.1M28.2 4.4Q28.9 2.8 29 2.6M3.7 4.4Q4.1 4.1 4.6 4.1M1.9 4.5Q2.5 1.9 2.1 1.7' stroke-opacity='.5' stroke-width='.22'/%3E%3Cpath d='M38.4 4.8Q38.7 4.1 38 4M31.4 25.8Q31.3 26.5 33 26.6M10.9 25.7Q10.6 26.3 10.9 26.4M3.1 4.8Q2.3 3.3 2.5 3.2M11.1 25.8Q12.2 27.6 13.5 27.8M12.7 4.2Q12.5 2.3 13.1 2.1M.2 26.1Q.4 27.5 -.3 27.7M39.2 26.1Q39.4 27.5 38.7 27.7M8.1 4.6Q8.1 3 5.8 2.9M8.8 25.9Q8.5 26.9 10.6 27M7.9 26.3Q8 28.3 9.5 28.5M29.9 4.4Q30.2 3.1 30.3 3M14.1 4.5Q14.8 4.2 14.9 4.2M25.2 25.9Q25.3 26.2 25.6 26.2M.2 4.2Q-.2 2.2 -1 2M39.2 4.2Q38.8 2.2 38 2M34.3 26Q35.2 26.4 36.1 26.5M23 4.2Q23.4 1.5 23.7 1.2M27 4.2Q27.2 3 27.4 2.9M5.3 26.1Q5 27.4 5.5 27.6M24.5 4.4Q25 3.7 24.1 3.6M24.4 4.6Q23.7 3.4 24.6 3.3M24.3 4.1Q25.1 3.1 24.4 3M30.5 26Q30.9 27.2 30.5 27.3' stroke-opacity='.8' stroke-width='.3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* wool: end */
 
-  /* ---- The pour (pour.js): the dallah pours a finjan for each person, every one to its share. The scene is drawn in
-     its own units (--w × --h), its pieces placed in % of it; cups stand on the floor, the dallah at their right ---- */
-  .pour-scene { position: relative; aspect-ratio: var(--w) / var(--h); direction: ltr; touch-action: manipulation; }
-  .pour-scene > * { position: absolute; display: block; }
-  .pour-floor { left: -3%; right: -3%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 14%, var(--border-strong) 86%, transparent); }
-  .pour-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.34), rgba(var(--shadow-rgb), 0)); }
-  .pour-cup::before { content: ''; position: absolute; left: 12%; right: 12%; top: 86%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.3), rgba(var(--shadow-rgb), 0)); } /* where the finjan touches the floor */
-  .pour-cup.is-pointed::after { content: ''; position: absolute; left: 24%; right: 24%; top: 108%; height: var(--line); border-radius: 1px; background: var(--accent); } /* the person being typed */
-  .pour-stream { width: calc(3.4 / var(--w) * 100%); translate: -50% 0; transform-origin: 50% 0; border-radius: 2px; background: linear-gradient(90deg, #8a5414, #f0c46a 42%, #c18530 70%, #7d4a10); opacity: 0; }
-  .pour-drip { width: calc(3.6 / var(--w) * 100%); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(circle at 36% 34%, #f6d48a, #c18530 58%, #7d4a10); opacity: 0; }
-  .pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
-  .pour-dallah > .dallah { position: absolute; inset: 0; }
-  .pour.is-poured .finjan-coffee { opacity: 1; transform: none; } /* a scene drawn already poured (the home page's), until pour.js takes it */
-  .pour.is-pouring :is(.finjan-coffee, .dallah-level) { transition: none; } /* the pour's own animations run them: a transition would outrank them */
-  /* under each cup: its name, and its share, which rolls up into its line (pour.js); a hidden row measures nothing */
-  .pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); direction: ltr; font-variant-numeric: tabular-nums; }
-  .pour-labels.has-names { height: 3.1em; }
-  .pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; padding-inline: 0.25em; overflow: hidden; line-height: 1.5; white-space: nowrap; }
-  .pour-label > * { unicode-bidi: plaintext; }
-  .pour-label b { max-width: 7em; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
-  .pour-label > span { font-weight: 700; color: var(--accent-text); opacity: 0; }
-  .pour.is-pouring .pour-label > span, .pour.is-poured .pour-label > span { opacity: 1; }
-  .pour-label.is-pointed b { color: var(--text); font-weight: 700; }
-  .pour.is-tight .pour-labels { display: none; } /* too many to label: the words under the cups say it */
-  .pour.is-unnamed .pour-label b { display: none; } /* names too wide for their cups: the shares alone */
-  .pour.is-unnamed .pour-labels.has-names { height: 1.6em; }
-  html.is-lite :is(.pour-stream, .pour-drip, .finjan-steam) { display: none; } /* weak phones: the cups fill together, no stream */
-
-  /* ---- The intro: on the night wall, a shuttle weaves «قطّة» in, row by row, back and forth, then the word goes to its
-     place in the header (the script just after <body>). It is drawn only when that script runs, and it ends by
-     itself at 5.5 s whatever happens: hidden, and out of reach of every tap, before its animation is over, so a
-     faded layer can never keep catching taps. What it lands on waits under it with the same safety net. -------- */
+  /* ---- The intro: on the hero's own ground, an empty loom, its warp, and on it the faint drawing of «قطّة», still for a
+     moment while the page gets ready; then the shuttle weaves the word in, row by row, back and forth, each pass leaving
+     a thread of one of the hero's three dyes, and the word goes to its place in the header as the hero's threads come in
+     under it. The script after the hero plays the intro and the hero's film as one. It is drawn only when the script
+     before the first paint asks for it, and it ends by itself at 5.5 s whatever happens: hidden, and out of reach of every
+     tap, before its animation is over, so a faded layer can never keep catching taps. What it lands on waits under it
+     with the same safety net. ------------------------------------------------------------------------------------- */
   .intro { display: none; }
   html.intro-on .intro { position: fixed; inset: 0; z-index: 2147483000; display: block; cursor: pointer; animation: intro-failsafe 5.5s linear forwards; }
   @keyframes intro-failsafe { 0%, 95% { opacity: 1; visibility: visible; } 97%, 100% { opacity: 0; visibility: hidden; } }
   html.intro-out .intro { pointer-events: none; }
   html.intro-lock, html.intro-lock body { overflow: hidden; }
-  .intro-bg { position: absolute; inset: 0; background: var(--bg); }
-  /* On the home page's night (html.home-stage) the wall is lit: the lamp's warmth (10% over the night's --bg), even over
-     the whole word, so the wool over its rows, in that one colour, is the wall's colour however far it has shrunk; then
-     the light falls away into the shadow at the edges, where the grain shows. --lit: how far the light stays even (the
-     rows reach 0.61 of the word's width from its middle) */
-  html.home-stage .intro { --lit: min(40vw, 320px); }
-  html.home-stage .intro-bg { background: radial-gradient(circle at 50% 46%, rgba(10, 8, 6, 0) var(--lit), rgba(10, 8, 6, 0.05) calc(var(--lit) + 70px), rgba(10, 8, 6, 0.16) calc(var(--lit) + 150px), rgba(10, 8, 6, 0.32) calc(var(--lit) + 240px), rgba(10, 8, 6, 0.5) calc(var(--lit) + 340px), rgba(10, 8, 6, 0.85) 95vmax), #2a2114; } /* the shadow comes in gently: no ring where the light ends */
-  html.home-stage .intro-bg::before { content: ''; position: absolute; inset: 0; background: var(--grain-light); -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent var(--lit), rgba(0, 0, 0, 0.2) calc(var(--lit) + 100px), rgba(0, 0, 0, 0.6) calc(var(--lit) + 220px), #000 calc(var(--lit) + 340px)); mask-image: radial-gradient(circle at 50% 46%, transparent var(--lit), rgba(0, 0, 0, 0.2) calc(var(--lit) + 100px), rgba(0, 0, 0, 0.6) calc(var(--lit) + 220px), #000 calc(var(--lit) + 340px)); }
-  html.home-stage .intro-cover { background: #2a2114; } /* the lit wall's own colour */
+  .intro-back { position: absolute; inset: 0; isolation: isolate; background: var(--bg); } /* the ground and the warp lie on it */
+  .intro-ground { top: var(--header-h); }
+  /* the warp: fine threads on the loom, fading at their two ends */
+  .intro-warp { position: absolute; left: 50%; top: 46%; width: min(78vw, 600px); height: min(48vw, 380px); translate: -50% -50%; display: flex; justify-content: space-between; }
+  .intro-warp i { width: 1px; background: linear-gradient(transparent, var(--loom) 22%, var(--loom) 78%, transparent); }
   .intro-word { position: absolute; left: 50%; top: 46%; width: min(64vw, 500px); aspect-ratio: 1706 / 872; translate: -50% -50%; }
-  .intro-mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wordmark); overflow: visible; }
-  /* seven rows over the word: each is covered in wool until the shuttle passes and leaves its thread */
-  .intro-rows { position: absolute; inset: -6% -4%; display: grid; grid-template-rows: repeat(7, 1fr); }
-  .intro-row { position: relative; }
-  .intro-cover { position: absolute; inset: -1px 0; background: var(--bg); }
-  .intro-weft { position: absolute; inset-inline: 0; top: 50%; height: var(--line); margin-top: -1px; border-radius: var(--radius-xs); background: var(--accent); transform: scaleX(0); }
+  /* the word, whole: faint on the empty loom (the weaver's drawing), then the woven word once the last row is in */
+  .intro-mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wordmark); overflow: visible; opacity: 0.08; }
+  /* seven rows, each a window onto the word: it slides in from one side as its inside slides the other way, so the word
+     stays where it is and is uncovered pass by pass, the first from the right as Arabic is written (--s: the side) */
+  .intro-rows, .intro-wefts { position: absolute; inset: -8% -4%; }
+  .intro-row { position: absolute; left: 0; top: calc(var(--i) * 100% / 7); width: 100%; height: calc(100% / 7 + 0.5px); overflow: hidden; transform: translateX(calc(var(--s) * 100%)); }
+  .intro-in { position: absolute; left: 0; top: calc(var(--i) * -100%); width: 100%; height: 700%; transform: translateX(calc(var(--s) * -100%)); }
+  .intro-in svg { position: absolute; left: 3.7037%; top: 6.8966%; width: 92.5926%; height: 86.2069%; fill: var(--wordmark); overflow: visible; }
+  /* the shuttle's thread through each row, in the threads' three dyes */
+  .intro-weft { position: absolute; left: 0; top: calc((var(--i) + 0.5) * 100% / 7 - 1.5px); width: 100%; height: 3px; border-radius: 2px; background: linear-gradient(rgba(var(--sheen), 0.45), rgba(0, 0, 0, 0.15)), var(--yarn); transform: scaleX(0); }
+  .intro-weft:nth-child(3n + 1) { --yarn: var(--yarn-1); }
+  .intro-weft:nth-child(3n + 2) { --yarn: var(--yarn-2); }
+  .intro-weft:nth-child(3n) { --yarn: var(--yarn-3); }
+  .intro-film :is(.intro-row, .intro-in, .intro-weft, .intro-word) { will-change: transform; }
   .intro-skip { position: absolute; inset-inline-end: var(--pad); bottom: max(24px, env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
-  html.intro-on :is(.home-header .app-header-inner, .hero-title, .hero-pitch, .hero-side .examples) { animation: intro-hide 5.5s linear both; }
+  /* What the intro lands on waits under it, out of sight: the film raises it as the word flies (or the failsafe does) */
+  html.intro-on :is(.home-header .app-header-actions, .hero-title, .hero-side > *) { animation: intro-hide 5.5s linear both; }
   @keyframes intro-hide { 0%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  html.intro-on.intro-landing .home-header .app-header-inner { animation: fadeIn var(--t-arc) var(--ease-out) both; }
-  html.intro-on.intro-landing :is(.hero-title, .hero-pitch, .hero-side .examples) { animation: none; } /* the word's flight raises them (fly(), below), and they finish rising after the intro has gone; skipped, they are simply there as the layer fades */
+  html.intro-on.intro-landing :is(.home-header .app-header-actions, .hero-title, .hero-side > *) { animation: none; } /* the word is flying, or the intro was skipped: the film raises them (or they are simply there as the layer fades) */
   html.intro-on .home-header .brand-word { visibility: hidden; } /* the intro's word lands on it, and takes its place as the intro goes */
 
   /* ---- Startup (the script below) ----------------------------------------------------------------------
@@ -736,7 +711,8 @@
       transition-duration: 0.001ms !important;
     }
     html.intro-on .intro { animation: intro-failsafe 5.5s linear forwards !important; }
-    .intro-cover, .intro-weft { display: none; } /* the calm intro: the word, still, then a fade */
+    .intro-rows, .intro-wefts { display: none; } /* the calm intro: the word, still, then a fade */
+    .intro-mark { opacity: 1; }
     .btn:not(:disabled):hover { transform: none !important; }
     .loader::after { animation: none !important; width: 100%; transform: none; } /* the calm loader: the whole line, still */
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -759,6 +735,12 @@
 
     root.setAttribute('data-theme', saved('localStorage', 'gatta_theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     if (saved('localStorage', 'gatta_lang') === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+    /* No theme chosen on the site: it follows the system's, and changes with it at once, whatever is playing (app.js does the same) */
+    if (window.matchMedia) {
+      var system = matchMedia('(prefers-color-scheme: dark)');
+      var follow = function (e) { if (saved('localStorage', 'gatta_theme')) return; root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); if (window.Gatta && Gatta.themeColor) Gatta.themeColor(); };
+      if (system.addEventListener) system.addEventListener('change', follow); else if (system.addListener) system.addListener(follow);
+    }
     if (member) root.classList.add('boot-app');
     if (tool) root.classList.add('boot-tool');
     if (first) { root.classList.add('intro-on'); try { sessionStorage.setItem('gattaIntroSeen', '1'); } catch (e) { /* private mode: it may play again */ } }
@@ -775,10 +757,6 @@
     }, 5600);
     if (!styled) root.classList.add('styles-pending');
     if (!home) root.classList.add('boot-css');
-    if (home) { // the first screen is the hero's stage: the header and the browser's bar take its colours (hero.js keeps them in step)
-      root.classList.add('home-stage');
-      [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = '#15120e'; });
-    }
 
     window.gattaStartup = {
       first: first, home: home, blocking: styled,
@@ -809,12 +787,13 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=28f43f195a',
-      'app.js?v=1b4ad3b526',
-      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=4ee9d546d1', // the coffee (how much, then the picture), and the first screen's film, which pours it
+      'app.js?v=0c4d8c1e29',
+      'hero.js?v=ce2d43b994', // the first screen's film is in index.html; this keeps its numbers and plays «كيف تشتغل قطّة؟»
+      'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', // the coffee: the calculator's dallah (how much, then the picture)
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b721674657' // they use app.js (and the last two the wheel)
     ];
-    var below = /^(quick-calc-core|quick-calc|forgot-password|wheel|group-tools|hub)\./; // what is below the first screen, or behind a button
+    var below = /^(pour-core|pour|quick-calc-core|quick-calc|forgot-password|wheel|group-tools|hub)\./; // what is below the first screen, or behind a button
     start.app = function () { // called at the end of <body>
       if (!start.home) { document.write(scripts.map(function (f) { return '<script src="' + f + '" defer><\/script>'; }).join('')); return; }
       /* A button pressed before the scripts have run stays down, and is pressed again as soon as they have: app.js, and
@@ -871,7 +850,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=e5fe813fb7', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=b38a88024c', 1], ['scenes.css?v=2c30dba67d', 1]].forEach(function (s) {
+    [['styles.css?v=e5fe813fb7', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=b38a88024c', 1], ['scenes.css?v=03c0e4f48a', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -886,16 +865,19 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=e5fe813fb7"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=b38a88024c"><link rel="stylesheet" href="scenes.css?v=2c30dba67d"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=e5fe813fb7"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=b38a88024c"><link rel="stylesheet" href="scenes.css?v=03c0e4f48a"></noscript>
 </head>
 <body>
 
-<!-- Shared drawings, drawn once and reused with <use>: the wordmark and its Latin name (unchanged), the dallah and the
-     finjan, the Sadu band (only in «خالصين»), and the icons. All drawn with the same 2px line, round at its ends and
+<!-- Shared drawings, drawn once and reused with <use> or as a fill: the hero's cloth (#g-band, its weave written by
+     tools/hero-scene.mjs), the wordmark and its Latin name (unchanged), the dallah (only the calculator pours it) and
+     the finjan, the Sadu band of «خالصين», and the icons. All drawn with the same 2px line, round at its ends and
      joins, by the same hand. Decorative everywhere: the words beside them carry the meaning. -->
 <svg class="art" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <!-- The Sadu band: one whole tooth a tile, so a band of whole tiles ends on whole teeth -->
+  <!-- hero weave: begin (made by tools/hero-scene.mjs: change it there, then node tools/hero-scene.mjs --write) -->
+  <pattern id="g-band" width="76" height="22" patternUnits="userSpaceOnUse" patternTransform="scale(1.25 1.09091)"><path class="dye-t" d="M0 0h76v22H0z"/><path class="dye-k" d="M0 0h76v1h-76zM0 2h3v1h-3zM4 2h3v1h-3zM8 2h3v1h-3zM12 2h3v1h-3zM16 2h3v1h-3zM20 2h3v1h-3zM24 2h3v1h-3zM28 2h3v1h-3zM32 2h3v1h-3zM36 2h3v1h-3zM40 2h3v1h-3zM44 2h3v1h-3zM48 2h3v1h-3zM52 2h3v1h-3zM56 2h3v1h-3zM60 2h3v1h-3zM64 2h3v1h-3zM68 2h3v1h-3zM72 2h3v1h-3zM1 3h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM25 3h1v1h-1zM29 3h1v1h-1zM33 3h1v1h-1zM37 3h1v1h-1zM41 3h1v1h-1zM45 3h1v1h-1zM49 3h1v1h-1zM53 3h1v1h-1zM57 3h1v1h-1zM61 3h1v1h-1zM65 3h1v1h-1zM69 3h1v1h-1zM73 3h1v1h-1zM18 8h2v1h-2zM56 8h2v1h-2zM16 9h2v1h-2zM20 9h2v1h-2zM54 9h2v1h-2zM58 9h2v1h-2zM14 10h2v1h-2zM22 10h2v1h-2zM52 10h2v1h-2zM60 10h2v1h-2zM14 11h2v1h-2zM22 11h2v1h-2zM52 11h2v1h-2zM60 11h2v1h-2zM16 12h2v1h-2zM20 12h2v1h-2zM54 12h2v1h-2zM58 12h2v1h-2zM18 13h2v1h-2zM56 13h2v1h-2zM1 18h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM33 18h1v1h-1zM37 18h1v1h-1zM41 18h1v1h-1zM45 18h1v1h-1zM49 18h1v1h-1zM53 18h1v1h-1zM57 18h1v1h-1zM61 18h1v1h-1zM65 18h1v1h-1zM69 18h1v1h-1zM73 18h1v1h-1zM0 19h3v1h-3zM4 19h3v1h-3zM8 19h3v1h-3zM12 19h3v1h-3zM16 19h3v1h-3zM20 19h3v1h-3zM24 19h3v1h-3zM28 19h3v1h-3zM32 19h3v1h-3zM36 19h3v1h-3zM40 19h3v1h-3zM44 19h3v1h-3zM48 19h3v1h-3zM52 19h3v1h-3zM56 19h3v1h-3zM60 19h3v1h-3zM64 19h3v1h-3zM68 19h3v1h-3zM72 19h3v1h-3zM0 21h76v1h-76z"/><path class="dye-w" d="M0 1h76v1h-76zM3 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM23 2h1v1h-1zM27 2h1v1h-1zM31 2h1v1h-1zM35 2h1v1h-1zM39 2h1v1h-1zM43 2h1v1h-1zM47 2h1v1h-1zM51 2h1v1h-1zM55 2h1v1h-1zM59 2h1v1h-1zM63 2h1v1h-1zM67 2h1v1h-1zM71 2h1v1h-1zM75 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h3v1h-3zM10 3h3v1h-3zM14 3h3v1h-3zM18 3h3v1h-3zM22 3h3v1h-3zM26 3h3v1h-3zM30 3h3v1h-3zM34 3h3v1h-3zM38 3h3v1h-3zM42 3h3v1h-3zM46 3h3v1h-3zM50 3h3v1h-3zM54 3h3v1h-3zM58 3h3v1h-3zM62 3h3v1h-3zM66 3h3v1h-3zM70 3h3v1h-3zM74 3h2v1h-2zM18 6h2v1h-2zM56 6h2v1h-2zM16 7h1v1h-1zM21 7h1v1h-1zM54 7h1v1h-1zM59 7h1v1h-1zM14 8h1v1h-1zM23 8h1v1h-1zM52 8h1v1h-1zM61 8h1v1h-1zM12 9h1v1h-1zM25 9h1v1h-1zM50 9h1v1h-1zM63 9h1v1h-1zM10 10h1v1h-1zM18 10h2v1h-2zM27 10h1v1h-1zM48 10h1v1h-1zM56 10h2v1h-2zM65 10h1v1h-1zM10 11h1v1h-1zM18 11h2v1h-2zM27 11h1v1h-1zM48 11h1v1h-1zM56 11h2v1h-2zM65 11h1v1h-1zM12 12h1v1h-1zM25 12h1v1h-1zM50 12h1v1h-1zM63 12h1v1h-1zM14 13h1v1h-1zM23 13h1v1h-1zM52 13h1v1h-1zM61 13h1v1h-1zM16 14h1v1h-1zM21 14h1v1h-1zM54 14h1v1h-1zM59 14h1v1h-1zM18 15h2v1h-2zM56 15h2v1h-2zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h3v1h-3zM10 18h3v1h-3zM14 18h3v1h-3zM18 18h3v1h-3zM22 18h3v1h-3zM26 18h3v1h-3zM30 18h3v1h-3zM34 18h3v1h-3zM38 18h3v1h-3zM42 18h3v1h-3zM46 18h3v1h-3zM50 18h3v1h-3zM54 18h3v1h-3zM58 18h3v1h-3zM62 18h3v1h-3zM66 18h3v1h-3zM70 18h3v1h-3zM74 18h2v1h-2zM3 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM35 19h1v1h-1zM39 19h1v1h-1zM43 19h1v1h-1zM47 19h1v1h-1zM51 19h1v1h-1zM55 19h1v1h-1zM59 19h1v1h-1zM63 19h1v1h-1zM67 19h1v1h-1zM71 19h1v1h-1zM75 19h1v1h-1zM0 20h76v1h-76z"/><path class="dye-g" d="M0 4h76v1h-76zM18 7h2v1h-2zM56 7h2v1h-2zM16 8h2v1h-2zM20 8h2v1h-2zM54 8h2v1h-2zM58 8h2v1h-2zM14 9h2v1h-2zM22 9h2v1h-2zM52 9h2v1h-2zM60 9h2v1h-2zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h2v1h-2zM24 10h2v1h-2zM30 10h1v1h-1zM33 10h1v1h-1zM36 10h1v1h-1zM39 10h1v1h-1zM42 10h1v1h-1zM45 10h1v1h-1zM50 10h2v1h-2zM62 10h2v1h-2zM66 10h1v1h-1zM69 10h1v1h-1zM72 10h1v1h-1zM75 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h2v1h-2zM24 11h2v1h-2zM30 11h1v1h-1zM33 11h1v1h-1zM36 11h1v1h-1zM39 11h1v1h-1zM42 11h1v1h-1zM45 11h1v1h-1zM50 11h2v1h-2zM62 11h2v1h-2zM66 11h1v1h-1zM69 11h1v1h-1zM72 11h1v1h-1zM75 11h1v1h-1zM14 12h2v1h-2zM22 12h2v1h-2zM52 12h2v1h-2zM60 12h2v1h-2zM16 13h2v1h-2zM20 13h2v1h-2zM54 13h2v1h-2zM58 13h2v1h-2zM18 14h2v1h-2zM56 14h2v1h-2zM0 17h76v1h-76z"/><path class="dye-r" d="M18 9h2v1h-2zM56 9h2v1h-2zM16 10h2v1h-2zM20 10h2v1h-2zM54 10h2v1h-2zM58 10h2v1h-2zM16 11h2v1h-2zM20 11h2v1h-2zM54 11h2v1h-2zM58 11h2v1h-2zM18 12h2v1h-2zM56 12h2v1h-2z"/></pattern><linearGradient id="g-band-rib" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".38" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-opacity=".1"/><stop offset="1" stop-opacity=".4"/></linearGradient><pattern id="g-band-ribs" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="scale(1.25 1.09091)"><rect x=".07" y=".05" width=".86" height=".9" rx=".43" fill="url(#g-band-rib)"/></pattern><linearGradient id="g-band-drape" x2="0" y2="1"><stop stop-color="#fff6e0" stop-opacity=".22"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-opacity=".05"/><stop offset="1" stop-opacity=".34"/></linearGradient>
+  <!-- hero weave: end -->
   </defs>
   <symbol id="g-word" viewBox="30 -860 1706 872"><path d="M352-181l51 75q-20 24-58 43q-39 20-104 20q-100 0-152-50q-52-49-52-132q0-65 28-107q28-41 78-68q50-27 116-47l95-29v150l-85 24q-42 12-57 27q-16 16-16 39q0 22 17 32q17 11 46 11q28 0 53-12q24-12 24-30l-9 64v-315q0-63 85-63q23 0 44 3q21 3 31 6v309q0 34 13 47q13 13 30 13h17v171h-24q-70 0-117-44q-48-43-54-137zM547 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM223-619q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM397-620q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM891-532q-45 0-68-30q-24-30-24-78q0-39 14-60q14-21 44-21q11 0 18 2q6 2 13 7q-3 16-4 28q-2 13-2 32q0 23 7 33q6 10 16 10q9 0 14-6q5-6 4-18l-2-58q8-4 20-7q11-2 24-2q17 0 27 3l6 51q2 10 6 16q4 6 13 6q13 0 17-9q4-9 4-27q0-21-5-42q-5-20-10-34q5-4 16-8q10-3 22-3q32 0 46 26q14 27 14 71q0 50-24 77q-25 27-65 26q-31-1-49-16q-18-14-22-38l6 6q0 24-18 43q-19 20-58 20zM1263 0q-57 0-96-22q-39-22-58-62q-20-39-21-91l87-68q0 30 15 45q14 16 35 21q20 6 38 6h4v171zM1267 0v-171q10 16 15 37q5 21 5 48q0 27-5 49q-5 22-15 37zM863-160q87 0 127-18q40-18 40-49q0-31-23-50q-23-19-61-19q-22 0-46 7q-25 8-48 26q-24 18-45 47q-21 29-37 73l-182 9l45-100l95-56q34-82 94-124q59-42 143-42q58 0 108 26q50 26 81 77q31 51 31 126q0 112-83 169q-83 58-275 58q-38 0-74 0q-37 0-73 0q-37 0-74 0q-37 0-75 0v-171h141l60 11q31 0 64 0q33 0 67 0zM619-89l-14-581q11-2 33-5q21-3 43-3q41 0 64 18q23 18 22 53l-6 490zM1308 0h-57v-171h79q57 0 108-7q51-7 85-16q34-9 40-14q3-17 5-40q1-23 1-47l25 51q-22 7-45 9q-24 2-47 2q-91 0-148-43q-57-42-57-135q0-64 30-112q29-47 76-73q47-26 100-26q79 0 128 43q49 44 72 117q23 74 23 165q0 100-23 155q-24 55-71 78q-64 33-150 48q-86 16-174 16zM1517-374q14 0 29-1q14-1 28-4q-7-49-27-75q-20-26-51-26q-25 0-42 18q-18 18-18 42q0 25 22 35q22 11 59 11zM1416-696q-34 0-55-21q-21-20-21-55q0-35 21-56q21-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21zM1590-697q-35 0-55-21q-21-20-21-55q0-35 21-56q20-20 55-20q35 0 56 20q20 21 20 56q0 35-20 55q-21 21-56 21z"/></symbol>
   <symbol id="g-gatta" viewBox="40 -624 4052 641"><path d="M603-299v208q0 28-10 42q-11 15-35 28q-27 15-78 27q-51 11-102 11q-96 0-172-34q-77-33-121-104q-45-70-45-181q0-106 45-178q45-71 122-108q76-36 169-36q62 0 108 13q45 13 70 36q24 23 24 53q0 22-11 39q-12 18-28 27q-25-16-63-30q-38-14-89-14q-55 0-98 23q-44 24-68 68q-24 45-24 106q0 66 24 110q23 44 65 65q41 22 94 22q25 0 46-5q20-5 31-10v-117h-117q-6-10-11-26q-5-15-5-33q0-31 15-46q14-14 38-14h168q27 0 43 15q15 15 15 43zM1253-480h-6q-10 32-23 71q-14 39-28 81q-14 43-27 85l-18 90q-6 19-11 40q-6 21-12 41q-6 20-11 38q-5 18-10 34q-11 3-25 7q-14 3-33 3q-42 0-64-15q-22-15-22-44q0-12 4-25q3-13 8-30q9-33 26-83q16-50 36-109q19-58 40-115q20-57 38-105q17-48 28-75q14-9 45-17q30-7 60-7q43 0 77 12q34 13 43 40q19 53 42 122q22 70 45 146q23 76 45 147q21 72 37 129q-11 12-32 21q-21 8-50 8q-41 0-58-15q-17-15-26-45l-32-112l-17-85q-12-45-25-87q-13-42-24-80q-11-37-20-66zM1084-135l59-118h234l20 118h-313zM2040-484l-1-122h309q6 9 11 25q5 16 5 34q0 32-14 47q-15 16-40 16h-270zM2181-606l1 122h-309q-7-9-11-25q-5-16-5-34q0-33 15-48q14-15 38-15h271zM2032-511h153v510q-10 3-30 6q-20 2-41 2q-45 0-63-16q-19-16-19-56v-446zM2868-484l-1-122h309q6 9 11 25q5 16 5 34q0 32-14 47q-15 16-40 16h-270zM3009-606l1 122h-309q-7-9-11-25q-5-16-5-34q0-33 15-48q14-15 38-15h271zM2860-511h153v510q-10 3-30 6q-20 2-41 2q-45 0-63-16q-19-16-19-56v-446zM3808-480h-6q-10 32-23 71q-14 39-28 81q-14 43-27 85l-18 90q-6 19-11 40q-6 21-12 41q-6 20-11 38q-5 18-10 34q-11 3-25 7q-14 3-33 3q-42 0-64-15q-22-15-22-44q0-12 4-25q3-13 8-30q9-33 26-83q16-50 36-109q19-58 40-115q20-57 38-105q17-48 28-75q14-9 45-17q30-7 60-7q43 0 77 12q34 13 43 40q19 53 42 122q22 70 45 146q23 76 45 147q21 72 37 129q-11 12-32 21q-21 8-50 8q-41 0-58-15q-17-15-26-45l-32-112l-17-85q-12-45-25-87q-13-42-24-80q-11-37-20-66zM3639-135l59-118h234l20 118h-313z"/></symbol>
@@ -946,124 +928,19 @@
   <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M4 13.5h16M8 6.57l8 13.86M16 6.57l-8 13.86"/><path d="M10.5 3h3L12 5.5z"/></symbol>
 </svg>
 
-<!-- The intro: a first visit of the session only (the first script in <head> sets html.intro-on). On the night wall of
-     the first screen, a shuttle weaves «قطّة» in, row by row, back and forth, and the word goes to its place in the
-     header. A tap, Esc or Enter skips it; with reduced motion it is a still word that fades. The CSS ends it at 5.5 s
-     whatever happens. -->
+<!-- The intro: once a session, the first screen's opening (the script after the hero plays it with the hero's film). On
+     the hero's ground, an empty loom holds still for a moment; then the shuttle weaves «قطّة» in, row by row, back and
+     forth, and the word goes to its place in the header. A tap, Esc or Enter skips it; with reduced motion it is a still
+     word that fades. The CSS ends it at 5.5 s whatever happens. -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-bg"></div>
+  <div class="intro-back"><div class="intro-ground"></div><div class="intro-warp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="intro-word">
     <svg class="intro-mark" viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg>
-    <div class="intro-rows"><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span><span class="intro-row"><i class="intro-cover"></i><i class="intro-weft"></i></span></div>
+    <div class="intro-rows"><span class="intro-row" style="--i:0;--s:1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:1;--s:-1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:2;--s:1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:3;--s:-1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:4;--s:1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:5;--s:-1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span><span class="intro-row" style="--i:6;--s:1"><span class="intro-in"><svg viewBox="0 0 1706 872" focusable="false"><use href="#g-word"/></svg></span></span></div>
+    <div class="intro-wefts"><i class="intro-weft" style="--i:0"></i><i class="intro-weft" style="--i:1"></i><i class="intro-weft" style="--i:2"></i><i class="intro-weft" style="--i:3"></i><i class="intro-weft" style="--i:4"></i><i class="intro-weft" style="--i:5"></i><i class="intro-weft" style="--i:6"></i></div>
   </div>
   <button class="intro-skip" type="button" tabindex="-1" data-i18n="introSkip" data-en="Skip">تجاوز</button>
 </div>
-<script>
-  (function () {
-    var root = document.documentElement, intro = document.getElementById('intro');
-    var timers = [], over = false, leaving = false;
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-    /* The end, however it came: the page is the page */
-    function settle(how) {
-      if (over) return;
-      over = true;
-      timers.forEach(clearTimeout);
-      removeEventListener('keydown', onKey, true);
-      removeEventListener('pointerdown', onTap, true);
-      root.classList.remove('intro-on', 'intro-landing', 'intro-out', 'intro-lock');
-      root.classList.add('intro-settled');
-      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      var e;
-      try { e = new CustomEvent('gatta:intro-settled', { detail: how }); } catch (x) { e = document.createEvent('Event'); e.initEvent('gatta:intro-settled', false, false); }
-      window.dispatchEvent(e);
-    }
-    if (!root.classList.contains('intro-on')) { if (intro) intro.parentNode.removeChild(intro); return; }
-    later(function () { settle('failed'); }, 5400); // stuck: the page, now (the CSS hides the layer at 5.5 s in any case)
-    if (!intro || !intro.animate) { settle('none'); return; }
-    root.classList.add('intro-lock');
-
-    /* The layer goes, and taps reach the page from this moment */
-    function leave(ms, how) {
-      if (leaving) return;
-      leaving = true;
-      root.classList.add('intro-out', 'intro-landing');
-      removeEventListener('keydown', onKey, true);
-      removeEventListener('pointerdown', onTap, true);
-      try { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'linear', fill: 'forwards' }); } catch (x) { settle(how); return; }
-      later(function () { settle(how); }, ms + 20);
-    }
-    function skip() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      later(function () { settle('failed'); }, 1000);
-      leave(200, 'skipped');
-    }
-    function onKey(e) {
-      if (e.key === 'Tab') { skip(); return; } // the focus goes on into the page, which rises in as the layer fades
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); }
-    }
-    /* The tap that skips doesn't also press what is under it: the click it makes is caught on its way down */
-    function onTap(e) {
-      e.preventDefault();
-      var eat = function (c) { c.preventDefault(); c.stopPropagation(); removeEventListener('click', eat, true); };
-      addEventListener('click', eat, true);
-      setTimeout(function () { removeEventListener('click', eat, true); }, 800);
-      skip();
-    }
-    addEventListener('keydown', onKey, true);
-    addEventListener('pointerdown', onTap, true); // anywhere: the layer covers the page
-
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { // the calm one: the word, still (the CSS takes the rows away), then a fade
-      later(function () { leave(320, 'calm'); }, 900);
-      return;
-    }
-
-    var WEAVE = 'cubic-bezier(0.45, 0, 0.25, 1)', IO = 'cubic-bezier(0.65, 0, 0.35, 1)';
-    var word = intro.querySelector('.intro-word');
-    try { // anything that fails here: the page at once, not after the failsafe
-      /* The shuttle crosses each row in turn and leaves its thread: the wool that covered the row goes with it. The first
-         pass goes right to left, as Arabic is written, the next comes back. All of it HTML boxes moved by transform,
-         so the compositor weaves while the page gets ready underneath */
-      [].forEach.call(intro.querySelectorAll('.intro-row'), function (row, i) {
-        var leftward = i % 2 === 0, d = 400, delay = 180 + i * 120;
-        var cover = row.querySelector('.intro-cover'), weft = row.querySelector('.intro-weft');
-        cover.style.transformOrigin = leftward ? 'left center' : 'right center';
-        weft.style.transformOrigin = leftward ? 'right center' : 'left center';
-        cover.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: d, delay: delay, easing: WEAVE, fill: 'both' });
-        weft.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: d, delay: delay, easing: WEAVE, fill: 'both' });
-        weft.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: delay + d + 60, easing: 'ease', fill: 'forwards' });
-      });
-    } catch (x) { settle('failed'); return; }
-
-    /* Woven: the word goes to the wordmark in the header, and the page rises in under it, on the same night */
-    later(function () { try { fly(); } catch (x) { settle('failed'); } }, 1420);
-    function fly() {
-      var list = document.querySelectorAll('.app-header .brand-word'), target = null, i, b;
-      for (i = 0; i < list.length && !target; i++) { b = list[i].getBoundingClientRect(); if (b.width > 0 && b.bottom > 0) target = b; }
-      if (!target) { leave(360, 'played'); return; }
-      var w = word.getBoundingClientRect();
-      var dx = target.left + target.width / 2 - (w.left + w.width / 2), dy = target.top + target.height / 2 - (w.top + w.height / 2);
-      leaving = true;
-      root.classList.add('intro-landing');
-      removeEventListener('keydown', onKey, true);
-      removeEventListener('pointerdown', onTap, true);
-      word.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + (target.width / w.width).toFixed(4) + ')' }], { duration: 700, easing: IO, fill: 'forwards' });
-      /* The page rises in under it: the title once the word has cleared its lines (about 480 ms into the flight on a phone,
-         505 ms on a laptop), then the lede, the buttons and the names. Script animations, so they run to their end after
-         the intro's classes have gone (at 740 ms); a tap on the hero finishes them with its film (hero.js) */
-      var RISE = [{ opacity: 0, transform: 'translateY(0.4em)' }, { opacity: 1, transform: 'none' }];
-      [['.hero-title', 520], ['.hero-pitch', 620], ['.hero-side .examples', 620]].forEach(function (t) {
-        var el = document.querySelector(t[0]);
-        if (el) el.animate(RISE, { id: 'gatta-rise', duration: 600, delay: t[1], easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
-      });
-      intro.querySelector('.intro-bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 260, easing: 'linear', fill: 'forwards' });
-      intro.querySelector('.intro-skip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'linear', fill: 'forwards' });
-      window.dispatchEvent(new CustomEvent('gatta:intro-landing')); // the hero's film starts under the word (hero.js)
-      later(function () { root.classList.add('intro-out'); }, 260); // the wool is fading: taps go to the page
-      later(function () { settle('played'); }, 740);
-    }
-  })();
-</script>
 
 <!-- Only seen if a signed-in page, or a tool's own address, takes a moment to get ready -->
 <div class="boot" role="status"><svg class="brand-word" aria-hidden="true" focusable="false"><use href="#g-word"/></svg><span class="loader" aria-hidden="true"></span></div>
@@ -1113,34 +990,32 @@
 
     <main class="home-main">
       <div id="home-hub">
-      <!-- The first screen: a night majlis. The Sadu band hangs on the wall; the brass dallah holds the whole pot, 380,
-           and pours it into four finjans, each to the same level: 95 apiece (hero.js plays it with pour.js). The scene is
-           drawn poured, so it reads without any script; the script after it sets the start when the film will play. -->
+      <!-- The first screen: «الشريط». What each one paid is a woollen thread as long as their share of the pot; the three are
+           woven into one band of 380, and the band is cut into four equal pieces, 95 each (the film is the second script
+           after it; tools/hero-scene.mjs draws the scene from hero.js's numbers). It is drawn cut, so it reads without any
+           script. -->
       <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
+        <div class="hero-head">
           <h1 class="hero-title" id="hero-title" data-i18n="heroTitle" data-en="We pool it together and split it fairly.">نجمع القطّة سوا، ونقسمها بالعدل.</h1>
-          <figure class="hero-scene" id="hero-scene">
-          <!-- hero scene: begin (made by tools/hero-scene.mjs from pour.js: change it there, then node tools/hero-scene.mjs --write) -->
-          <div class="pour hero-pour is-poured" id="hero-pour" style="--w:479;--h:285" aria-hidden="true"><div class="pour-scene" style="--w:479;--h:285"><i class="stage-glow"></i><span class="stage-band" style="top:52.632%;height:24.561%"><svg class="band-row" viewBox="0 0 20000 24" preserveAspectRatio="xMidYMin slice" style="top:0.000%;height:27.273%" focusable="false"><rect y="0" width="20000" height="24" fill="url(#g-weave)"/><rect y="0" width="20000" height="24" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 24 20000 20" preserveAspectRatio="xMidYMin slice" style="top:27.273%;height:22.727%" focusable="false"><rect y="24" width="20000" height="20" fill="url(#g-weave)"/><rect y="24" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 44 20000 20" preserveAspectRatio="xMidYMin slice" style="top:50.000%;height:22.727%" focusable="false"><rect y="44" width="20000" height="20" fill="url(#g-weave)"/><rect y="44" width="20000" height="20" fill="url(#g-ribs)"/></svg><svg class="band-row" viewBox="0 64 20000 24" preserveAspectRatio="xMidYMin slice" style="top:72.727%;height:27.273%" focusable="false"><rect y="64" width="20000" height="24" fill="url(#g-weave)"/><rect y="64" width="20000" height="24" fill="url(#g-ribs)"/></svg><i class="band-drape"></i></span><i class="stage-floor"></i><i class="stage-shade"></i><i class="pour-floor" style="top:95.789%"></i><i class="pour-shadow" style="left:66.116%;top:93.684%;width:27.266%;height:4.211%"></i><span class="pour-cup" data-i="0" style="left:42.589%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="1" style="left:28.810%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="2" style="left:15.031%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><span class="pour-cup" data-i="3" style="left:1.253%;top:80.377%;width:11.691%;height:16.579%"><span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg><i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span></span><i class="pour-stream" style="top:73.535%;height:12.553%"></i><i class="pour-drip" style="top:73.535%"></i><span class="pour-dallah" style="left:53.595%;top:12.421%;width:45.094%;height:85.642%;transform-origin:93.500% 48.673%"><span class="dallah"><svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/></svg><i class="dallah-window"><i class="dallah-level"><i class="dallah-tilt"><i class="dallah-liquid"></i></i></i></i><svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah-glass"/></svg></span></span></div><div class="pour-labels has-names" style="--w:479"><span class="pour-label hero-pot" style="left:79.750%"><b><span data-i18n="heroPot" data-en="The pot">القطّة</span></b><span>380</span></span><span class="pour-label" data-i="0" style="left:48.434%"><b><span data-i18n="heroName1" data-en="You">أنت</span></b><span>95</span></span><span class="pour-label" data-i="1" style="left:34.656%"><b><span data-i18n="heroName2" data-en="B">الثاني</span></b><span>95</span></span><span class="pour-label" data-i="2" style="left:20.877%"><b><span data-i18n="heroName3" data-en="C">الثالث</span></b><span>95</span></span><span class="pour-label" data-i="3" style="left:7.098%"><b><span data-i18n="heroName4" data-en="D">الرابع</span></b><span>95</span></span></div></div>
+        </div>
+        <figure class="hero-scene" id="hero-scene">
+          <!-- hero scene: begin (made by tools/hero-scene.mjs from hero.js's DINNER: change it there, then node tools/hero-scene.mjs --write) -->
+          <div class="loom" id="hero-loom" aria-hidden="true"><div class="loom-yarns"><div class="loom-yarns-in"><div class="loom-lane" style="--i:0"><i class="yarn yarn-1" style="--p:0.63158"></i><span class="loom-tag" style="--p:0.63158"><span><span data-i18n="heroName1" data-en="You">أنت</span><b>240</b></span></span></div><div class="loom-lane" style="--i:1"><i class="yarn yarn-2" style="--p:0.21053"></i><span class="loom-tag" style="--p:0.21053"><span><span data-i18n="heroName2" data-en="B">الثاني</span><b>80</b></span></span></div><div class="loom-lane" style="--i:2"><i class="yarn yarn-3" style="--p:0.15789"></i><span class="loom-tag" style="--p:0.15789"><span><span data-i18n="heroName3" data-en="C">الثالث</span><b>60</b></span></span></div><div class="loom-lane" style="--i:3"><span class="loom-tag" style="--p:0"><span><span data-i18n="heroName4" data-en="D">الرابع</span><b>0</b></span></span></div></div></div><div class="loom-line"><span class="loom-pot"><span><small><span data-i18n="heroPot" data-en="The pot">القطّة</span></small><b>380</b></span></span><div class="loom-band"><div class="loom-band-in"><span class="woven loom-whole"><svg viewBox="0 0 380 24" preserveAspectRatio="none" focusable="false"><rect width="380" height="24" fill="url(#g-band)"/><rect width="380" height="24" fill="url(#g-band-ribs)"/><rect width="380" height="24" fill="url(#g-band-drape)"/></svg></span></div></div><span class="woven loom-piece" style="--j:0"><svg viewBox="0 0 95 24" preserveAspectRatio="none" focusable="false"><rect width="95" height="24" fill="url(#g-band)"/><rect width="95" height="24" fill="url(#g-band-ribs)"/><rect width="95" height="24" fill="url(#g-band-drape)"/></svg></span><span class="woven loom-piece" style="--j:1"><svg viewBox="0 0 95 24" preserveAspectRatio="none" focusable="false"><rect width="95" height="24" fill="url(#g-band)"/><rect width="95" height="24" fill="url(#g-band-ribs)"/><rect width="95" height="24" fill="url(#g-band-drape)"/></svg></span><span class="woven loom-piece" style="--j:2"><svg viewBox="0 0 95 24" preserveAspectRatio="none" focusable="false"><rect width="95" height="24" fill="url(#g-band)"/><rect width="95" height="24" fill="url(#g-band-ribs)"/><rect width="95" height="24" fill="url(#g-band-drape)"/></svg></span><span class="woven loom-piece" style="--j:3"><svg viewBox="0 0 95 24" preserveAspectRatio="none" focusable="false"><rect width="95" height="24" fill="url(#g-band)"/><rect width="95" height="24" fill="url(#g-band-ribs)"/><rect width="95" height="24" fill="url(#g-band-drape)"/></svg></span><span class="loom-who" style="--j:0"><span><span data-i18n="heroName1" data-en="You">أنت</span></span></span><span class="loom-who" style="--j:1"><span><span data-i18n="heroName2" data-en="B">الثاني</span></span></span><span class="loom-who" style="--j:2"><span><span data-i18n="heroName3" data-en="C">الثالث</span></span></span><span class="loom-who" style="--j:3"><span><span data-i18n="heroName4" data-en="D">الرابع</span></span></span><span class="loom-fig" style="--j:0"><span>95</span></span><span class="loom-fig" style="--j:1"><span>95</span></span><span class="loom-fig" style="--j:2"><span>95</span></span><span class="loom-fig" style="--j:3"><span>95</span></span><i class="loom-glint"></i><i class="loom-snip" style="--j:1"></i><i class="loom-snip" style="--j:2"></i><i class="loom-snip" style="--j:3"></i></div></div>
           <!-- hero scene: end -->
-            <figcaption class="sr-only" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</figcaption>
-          </figure>
-          <div class="hero-side">
-            <div class="hero-pitch">
-            <p class="hero-lede" data-i18n="heroLede" data-en="Type who paid what, and we'll work out everyone's share and who pays whom.">اكتب مين دفع وكم، ونحسب لك قطّة&nbsp;كل&nbsp;واحد ومين يحوّل لمين.</p>
-            <div class="hero-ctas">
-              <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبها الحين</a>
-              <a class="hero-link" href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
-            </div>
-            </div>
-            <!-- «شباب | بنات»: which names the example uses (app.js). Neither pressed: no names, only «الثاني، الثالث، الرابع» -->
-            <div class="examples" role="group" aria-labelledby="examples-label">
-              <span class="examples-label" id="examples-label" data-i18n="examplesLabel" data-en="Example names">أسماء المثال</span>
-              <span class="examples-seg"><button type="button" class="examples-btn" data-examples="boys" aria-pressed="false" data-i18n="examplesBoys" data-en="Guys">شباب</button><button type="button" class="examples-btn" data-examples="girls" aria-pressed="false" data-i18n="examplesGirls" data-en="Girls">بنات</button></span>
-            </div>
+          <figcaption class="sr-only" data-i18n="heroSumShare" data-en="380 split four ways: 95&nbsp;SAR each.">380 على أربعة: قطّة&nbsp;كل&nbsp;واحد 95&nbsp;ر.س.</figcaption>
+        </figure>
+        <div class="hero-side">
+          <p class="hero-lede" data-i18n="heroLede" data-en="Type who paid what, and we'll work out everyone's share and who pays whom.">اكتب مين دفع وكم، ونحسب لك قطّة&nbsp;كل&nbsp;واحد ومين يحوّل لمين.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#quick-calc" data-i18n="qcJumpCta" data-en="Split it now">احسبها الحين</a>
+            <a class="hero-link" href="#how" data-i18n="heroCue" data-en="How does it work?">كيف تشتغل قطّة؟</a>
+          </div>
+          <!-- «شباب | بنات»: which names the example uses (app.js). Neither pressed: no names, only «الثاني، الثالث، الرابع» -->
+          <div class="examples" role="group" aria-labelledby="examples-label">
+            <span class="examples-label" id="examples-label" data-i18n="examplesLabel" data-en="Example names">أسماء المثال</span>
+            <span class="examples-seg"><button type="button" class="examples-btn" data-examples="boys" aria-pressed="false" data-i18n="examplesBoys" data-en="Guys">شباب</button><button type="button" class="examples-btn" data-examples="girls" aria-pressed="false" data-i18n="examplesGirls" data-en="Girls">بنات</button></span>
           </div>
         </div>
-        <i class="hero-veil" aria-hidden="true"></i>
       </section>
       <script>
         /* In English the first screen is translated before it is painted; app.js does the rest of the page.
@@ -1148,25 +1023,261 @@
         if (document.documentElement.lang === 'en') document.querySelectorAll('[data-en]').forEach(function (el) {
           if (el.hasAttribute('data-i18n-aria-label')) el.setAttribute('aria-label', el.getAttribute('data-en')); else el.textContent = el.getAttribute('data-en');
         });
-        /* «شباب | بنات», as the visitor left it: the names under the cups before the first paint (app.js has the same lists and does the rest) */
+        /* «شباب | بنات», as the visitor left it: the names in the scene before the first paint (app.js has the same lists and does the rest) */
         (function (names) {
           var set = null, list, i;
           try { set = localStorage.getItem('gatta_examples'); } catch (e) { /* no storage: no names */ }
           if (set !== 'boys' && set !== 'girls') return;
           list = names[document.documentElement.lang === 'en' ? 'en' : 'ar'][set];
-          for (i = 0; i < 3; i++) document.querySelector('#hero-pour [data-i18n="heroName' + (i + 2) + '"]').textContent = list[i];
+          for (i = 0; i < 3; i++) [].forEach.call(document.querySelectorAll('#hero-loom [data-i18n="heroName' + (i + 2) + '"]'), function (el) { el.textContent = list[i]; });
           document.querySelector('[data-examples="' + set + '"]').setAttribute('aria-pressed', 'true');
         })({ ar: { boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] }, en: { boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] } });
-        /* The film, once a visit (hero.js): the lights down, the dallah full and the cups empty. With reduced motion, or
-           poured already this visit, the scene as it is drawn. If hero.js never comes, the scene is simply finished */
-        (function (hero, pour) {
-          var film = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-          try { if (sessionStorage.getItem('gattaHeroPoured') === '1') film = false; } catch (e) { /* storage off: it plays */ }
-          if (!film) return;
-          hero.classList.add('is-film');
-          pour.classList.remove('is-poured');
-          setTimeout(function () { if (!hero.hasAttribute('data-film')) { hero.classList.remove('is-film'); pour.classList.add('is-poured'); } }, 9000);
-        })(document.getElementById('hero'), document.getElementById('hero-pour'));
+      </script>
+      <script>
+        /* The opening film (DESIGN_SYSTEM.md, Motion): the intro and the hero's film, made here as one timeline, so that
+           nothing is created, laid out or decoded once it moves.
+           - The first page of a session (html.intro-on): the empty loom holds still while the first frames are drawn and
+             every layer of both is made and painted (until the frames come steadily, 300 ms at most); then the shuttle
+             weaves «قطّة», the word flies to the header, and on the home page the hero's threads come in under it.
+           - The home page later in the session: the hero's film alone, at once, if it hasn't played yet (gattaHeroWoven).
+           - Reduced motion: the calm intro (the word, still, then a fade) and the hero as it is drawn.
+           A tap, Esc, Enter or Tab skips the intro (the hero's film then starts as it fades); a tap on the hero, scrolling
+           it away, leaving the tab or a change of the window's width finishes the film. hero.js and app.js reach it as
+           window.gattaFilm. Everything here moves by transform and opacity, on the compositor. */
+        (function () {
+          var root = document.documentElement, intro = document.getElementById('intro'), hero = document.getElementById('hero');
+          var start = window.gattaStartup || {}, calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+          var playIntro = root.classList.contains('intro-on'), woven = false, pace = null;
+          try { woven = sessionStorage.getItem('gattaHeroWoven') === '1'; pace = sessionStorage.getItem('gatta_pace'); } catch (e) { /* storage off: it plays */ }
+          var film = !!start.home && !calm && !woven && !!(hero && hero.animate);
+          var mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8; // weak phones get the flat version, as motion.js decides it
+          if (pace === 'lite' || (navigator.connection && navigator.connection.saveData) || mem <= 2 || cores <= 2 || (mem <= 4 && cores <= 4)) root.classList.add('is-lite');
+          var lite = root.classList.contains('is-lite');
+          var heroAnims = [], landing = [], introTimers = [], heroTimers = [];
+          var over = !playIntro, leaving = false, done = !film, began = false, H = 0, width = innerWidth;
+          var WEAVE = 'cubic-bezier(0.45, 0, 0.25, 1)', IO = 'cubic-bezier(0.65, 0, 0.35, 1)', OUT = 'cubic-bezier(0.16, 1, 0.3, 1)', IN = 'cubic-bezier(0.6, 0, 0.75, 0.2)';
+          var FLY = 1300; // the woven word holds a beat, then flies; the hero's threads come in 150 ms later
+          function emit(name, detail) { var e; try { e = new CustomEvent(name, { detail: detail }); } catch (x) { e = document.createEvent('CustomEvent'); e.initCustomEvent(name, false, false, detail); } window.dispatchEvent(e); }
+          function play(list, el, frames, opts) { var a = el.animate(frames, opts); if (list) list.push(a); return a; }
+          function each(sel, fn) { [].forEach.call(hero.querySelectorAll(sel), fn); }
+
+          /* ---- The intro's end, however it came: the page is the page ---- */
+          function settle(how) {
+            if (over) return;
+            over = true;
+            introTimers.forEach(clearTimeout);
+            removeEventListener('keydown', onKey, true);
+            removeEventListener('pointerdown', onTap, true);
+            root.classList.remove('intro-on', 'intro-landing', 'intro-out', 'intro-lock');
+            root.classList.add('intro-settled');
+            if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+            emit('gatta:intro-settled', how);
+          }
+          function later(fn, ms) { introTimers.push(setTimeout(fn, ms)); }
+          /* The layer fades, and taps reach the page from this moment */
+          function leave(ms, how) {
+            if (leaving) return;
+            leaving = true;
+            root.classList.add('intro-out', 'intro-landing');
+            removeEventListener('keydown', onKey, true);
+            removeEventListener('pointerdown', onTap, true);
+            try { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'linear', fill: 'forwards' }); } catch (x) { settle(how); return; }
+            later(function () { settle(how); }, ms + 20);
+          }
+          function skip() {
+            if (leaving) return;
+            if (!began) go();
+            introTimers.forEach(clearTimeout);
+            introTimers = [];
+            landing.forEach(function (a) { a.finish(); }); // the header and the words are there as the layer fades
+            if (heroAnims.length && document.timeline) { var t = document.timeline.currentTime + 200 - H; heroAnims.forEach(function (a) { a.startTime = t; }); } // and the threads come in as it goes
+            later(function () { settle('failed'); }, 1000);
+            leave(200, 'skipped');
+          }
+          function onKey(e) {
+            if (e.key === 'Tab') { skip(); return; } // the focus goes on into the page
+            if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); }
+          }
+          /* The tap that skips doesn't also press what is under it: the click it makes is caught on its way down */
+          function onTap(e) {
+            e.preventDefault();
+            var eat = function (c) { c.preventDefault(); c.stopPropagation(); removeEventListener('click', eat, true); };
+            addEventListener('click', eat, true);
+            setTimeout(function () { removeEventListener('click', eat, true); }, 800);
+            skip();
+          }
+
+          /* ---- The intro, from the first moment of motion (go) ---- */
+          function weaveIntro() {
+            var word = intro.querySelector('.intro-word');
+            [].forEach.call(intro.querySelectorAll('.intro-row'), function (row, i) {
+              var s = i % 2 ? -1 : 1, o = { duration: 400, delay: i * 120, easing: WEAVE, fill: 'both' }, weft = intro.querySelectorAll('.intro-weft')[i];
+              row.animate([{ transform: 'translateX(' + s * 100 + '%)' }, { transform: 'none' }], o);
+              row.firstChild.animate([{ transform: 'translateX(' + -s * 100 + '%)' }, { transform: 'none' }], o);
+              weft.style.transformOrigin = s > 0 ? 'right center' : 'left center';
+              weft.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], o);
+              weft.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: i * 120 + 440, easing: 'ease', fill: 'forwards' });
+            });
+            // woven: the word, whole, in one piece for its flight
+            intro.querySelector('.intro-mark').animate([{ opacity: 0.08 }, { opacity: 1 }], { duration: 1, delay: 1140, fill: 'forwards' });
+            intro.querySelector('.intro-rows').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: 1140, fill: 'forwards' });
+            intro.querySelector('.intro-wefts').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: FLY - 100, fill: 'forwards' });
+            intro.querySelector('.intro-skip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: FLY, fill: 'forwards' });
+            intro.querySelector('.intro-back').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: FLY + 260, easing: 'linear', fill: 'forwards' });
+            // what it lands on rises in under it: the header's buttons as it flies, the title once the word has cleared its
+            // lines, then the words under the scene (the loader waits for these, by their id, before what is below)
+            var RISE = [{ opacity: 0, transform: 'translateY(0.4em)' }, { opacity: 1, transform: 'none' }];
+            [].forEach.call(document.querySelectorAll('.home-header .app-header-actions'), function (el) { play(landing, el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: FLY, easing: OUT, fill: 'backwards' }); });
+            if (hero) {
+              play(landing, hero.querySelector('.hero-title'), RISE, { id: 'gatta-rise', duration: 600, delay: FLY + 520, easing: OUT, fill: 'backwards' });
+              each('.hero-side > *', function (el) { play(landing, el, RISE, { id: 'gatta-rise', duration: 600, delay: FLY + 620, easing: OUT, fill: 'backwards' }); });
+            }
+            // the flight, to the wordmark in the header (whichever page is under it), measured as it starts
+            later(function () {
+              var list = document.querySelectorAll('.app-header .brand-word'), target = null, i, b;
+              for (i = 0; i < list.length && !target; i++) { b = list[i].getBoundingClientRect(); if (b.width > 0 && b.bottom > 0) target = b; }
+              leaving = true;
+              root.classList.add('intro-landing');
+              removeEventListener('keydown', onKey, true);
+              removeEventListener('pointerdown', onTap, true);
+              emit('gatta:intro-landing');
+              if (!target) { word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); return; }
+              var w = word.getBoundingClientRect();
+              var dx = target.left + target.width / 2 - (w.left + w.width / 2), dy = target.top + target.height / 2 - (w.top + w.height / 2);
+              word.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + (target.width / w.width).toFixed(4) + ')' }], { duration: 700, easing: IO, fill: 'forwards' });
+            }, FLY);
+            later(function () { root.classList.add('intro-out'); }, FLY + 260); // the loom is fading: taps go to the page
+            later(function () { settle('played'); }, FLY + 740);
+          }
+
+          /* ---- The hero's film, from H ms after the first moment of motion ---- */
+          function weaveHero() {
+            var A = function (el, frames, opts) { opts.delay = (opts.delay || 0) + H; return play(heroAnims, el, frames, opts); };
+            var loom = document.getElementById('hero-loom'), end = root.dir === 'rtl' ? -1 : 1;
+            var W = loom.getBoundingClientRect().width, band = loom.querySelector('.loom-whole').getBoundingClientRect().width, u = band / 380;
+            var pieces = loom.querySelectorAll('.loom-piece'), gap = Math.abs(pieces[1].getBoundingClientRect().left - pieces[0].getBoundingClientRect().left) - band / 4;
+            var lane = parseFloat(getComputedStyle(loom).getPropertyValue('--lane')) || 27;
+            var T = function (x, y) { return 'translate(' + (x || 0).toFixed(1) + 'px, ' + (y || 0).toFixed(1) + 'px)'; };
+            var ROLL_IN = [{ transform: 'translateY(115%)' }, { transform: 'none' }], ROLL_OUT = [{ transform: 'none' }, { transform: 'translateY(-115%)' }];
+            var lanes = loom.querySelectorAll('.loom-lane'), paid = [], before = 0;
+            [].forEach.call(lanes, function (l) { paid.push(l.querySelector('.yarn') ? parseFloat(l.querySelector('.yarn').style.getPropertyValue('--p')) * 380 : 0); });
+            /* Beat 1: each thread is pulled in from beyond the screen's edge, its name and figure riding at its tip: it
+               peeks in, gives a little, runs, and comes taut. The fourth paid nothing: only their name comes */
+            var b1 = 60, PULL = 'cubic-bezier(0.5, 0, 0.15, 1)';
+            [].forEach.call(lanes, function (l, i) {
+              var tag = l.querySelector('.loom-tag'), d = b1 + i * 140;
+              if (!paid[i]) { A(tag.firstChild, ROLL_IN, { duration: 560, delay: b1 + 3 * 140, easing: OUT, fill: 'backwards' }); return; }
+              var out = l.getBoundingClientRect(), t = tag.getBoundingClientRect(), far = end > 0 ? t.right - out.left : out.right - t.left; // from the screen's start edge to the end of the tag
+              var w = far + 24;
+              A(l, lite ? [{ transform: T(-end * w) }, { transform: T(0) }] : [
+                { transform: T(-end * w), offset: 0 },
+                { transform: T(-end * (w - 22)), offset: 0.16, easing: 'ease-in-out' },
+                { transform: T(-end * (w - 12)), offset: 0.27, easing: PULL },
+                { transform: T(end * 7), offset: 0.79, easing: 'ease-in-out' },
+                { transform: T(-end * 2), offset: 0.9, easing: 'ease-in-out' },
+                { transform: T(0), offset: 1 }
+              ], { duration: 940, delay: d, easing: lite ? OUT : 'linear', fill: 'backwards' });
+            });
+            /* Beat 2: the names and figures go, and the three threads come down onto one line, end to end: 240, 80, 60, the
+               band's whole width */
+            var b2 = 1700;
+            [].forEach.call(lanes, function (l, i) {
+              A(l.querySelector('.loom-tag').firstChild, ROLL_OUT, { duration: 380, delay: b2 - 60 + i * 30, easing: IN, fill: 'forwards' });
+              if (!paid[i]) return;
+              var dy = (2 - i) * lane - lane / 2, dx = end * before * u;
+              before += paid[i];
+              A(l, [
+                { transform: T(0, 0) },
+                { transform: T(0, -6), offset: 0.16, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
+                { transform: T(dx * 0.3, dy * 0.86), offset: 0.6, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+                { transform: T(dx, dy) }
+              ], { duration: 780, delay: b2 + i * 80, fill: 'forwards' });
+            });
+            /* The shuttle crosses the screen: the band's window slides open from the start edge as the threads' window
+               slides shut, both with the same curve, so the band is woven where the threads were. A light rides the
+               shuttle, the cloth is beaten in, and the pot shows over it */
+            var weave = b2 + 960, WV = 760, EW = 'cubic-bezier(0.45, 0, 0.3, 1)', cut = weave + WV + 450 + 290;
+            var yarns = loom.querySelector('.loom-yarns'), bandBox = loom.querySelector('.loom-band');
+            A(yarns, [{ opacity: 1 }, { opacity: 1 }], { duration: cut, fill: 'backwards' });
+            A(bandBox, [{ opacity: 1 }, { opacity: 1 }], { duration: cut, fill: 'backwards' });
+            A(bandBox, [{ transform: T(-end * W) }, { transform: T(0) }], { duration: WV, delay: weave, easing: EW, fill: 'both' });
+            A(bandBox.firstChild, [{ transform: T(end * W) }, { transform: T(0) }], { duration: WV, delay: weave, easing: EW, fill: 'both' });
+            A(yarns, [{ transform: T(0) }, { transform: T(end * W) }], { duration: WV, delay: weave, easing: EW, fill: 'forwards' });
+            A(yarns.firstChild, [{ transform: T(0) }, { transform: T(-end * W) }], { duration: WV, delay: weave, easing: EW, fill: 'forwards' });
+            if (!lite) {
+              A(loom.querySelector('.loom-glint'), [{ transform: T(0), opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.88 }, { transform: T(end * band), opacity: 0 }], { duration: WV, delay: weave, easing: EW });
+              A(loom.querySelector('.loom-whole'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.9)', offset: 0.35 }, { transform: 'scaleY(1.03)', offset: 0.7 }, { transform: 'scaleY(1)' }], { duration: 340, delay: weave + WV - 80, easing: 'ease-in-out' });
+            }
+            var pot = loom.querySelector('.loom-pot');
+            A(pot, [{ opacity: 1 }, { opacity: 1 }], { duration: 1500, delay: weave + 200 });
+            A(pot.firstChild, [{ transform: 'translateY(115%)', easing: OUT }, { transform: 'none', offset: 0.36 }, { transform: 'none', offset: 0.8, easing: IN }, { transform: 'translateY(-115%)' }], { duration: 1500, delay: weave + 200 }); // eased per step: an easing on the whole would cut the hold short
+            /* Beat 3: snip, snip, snip, and the four pieces part a little, each the same cloth: a name over each, 95 under it */
+            var b3 = weave + WV + 450;
+            if (!lite) each('.loom-snip', function (s, i) { A(s, [{ opacity: 0, transform: 'scaleY(0.2)' }, { opacity: 1, transform: 'scaleY(1)', offset: 0.35 }, { opacity: 0, transform: 'scaleY(1.1)' }], { duration: 300, delay: b3 + i * 90, easing: 'ease-out' }); });
+            [].forEach.call(pieces, function (p, j) {
+              var g = (j - 1.5) * gap;
+              A(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: cut, fill: 'backwards' });
+              A(p, [{ transform: T(-end * g) }, { transform: T(end * g * 0.12), offset: 0.62 }, { transform: T(0) }], { duration: 700, delay: cut, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)', fill: 'backwards' });
+            });
+            each('.loom-who > span', function (s, j) { A(s, ROLL_IN, { duration: 600, delay: cut + 240 + j * 70, easing: OUT, fill: 'backwards' }); });
+            each('.loom-fig > span', function (s, j) { A(s, ROLL_IN, { duration: 620, delay: cut + 320 + j * 70, easing: OUT, fill: 'backwards' }); });
+            heroTimers.push(setTimeout(function () { if (!done) { done = true; hero.classList.remove('is-film'); hero.setAttribute('data-film', 'done'); } }, H + cut + 320 + 3 * 70 + 720));
+          }
+
+          /* ---- The first moment of motion ---- */
+          function go() {
+            if (began) return;
+            began = true;
+            hero && hero.classList.remove('film-warm'); // the still frame is over: from here, the film's own first frames
+            try {
+              if (playIntro && !over && !calm) weaveIntro();
+              if (film) {
+                try { sessionStorage.setItem('gattaHeroWoven', '1'); } catch (e) { /* storage off: it plays again next time */ }
+                hero.setAttribute('data-film', 'playing');
+                H = playIntro && !over ? FLY + 150 : 0;
+                weaveHero();
+              }
+            } catch (x) { finish(); settle('failed'); }
+          }
+          /* The film's end, at once: the hero as it is drawn */
+          function finish() {
+            if (done) return;
+            done = true;
+            heroAnims.forEach(function (a) { a.cancel(); });
+            heroTimers.forEach(clearTimeout);
+            landing.forEach(function (a) { a.finish(); });
+            hero.classList.remove('is-film', 'film-warm');
+            hero.setAttribute('data-film', 'done');
+          }
+
+          if (!playIntro && intro && intro.parentNode) intro.parentNode.removeChild(intro);
+          if (film) {
+            hero.classList.add('is-film');
+            hero.setAttribute('data-film', 'waiting');
+            hero.addEventListener('pointerdown', function () { if (over || leaving) finish(); });
+            if (typeof IntersectionObserver === 'function') new IntersectionObserver(function (entries) { if (!entries[entries.length - 1].isIntersecting) finish(); }).observe(hero); // scrolled away: simply its end
+            addEventListener('resize', function () { if (Math.abs(innerWidth - width) > 1) finish(); });
+          }
+          document.addEventListener('visibilitychange', function () { if (document.hidden) { finish(); if (!over) settle('hidden'); } });
+          window.gattaFilm = { finish: finish, skip: skip, playing: function () { return began && !done; } };
+
+          if (playIntro) {
+            later(function () { settle('failed'); }, 5400); // stuck: the page, now (the CSS hides the layer at 5.5 s in any case)
+            if (!intro || !intro.animate) { settle('none'); go(); return; }
+            root.classList.add('intro-lock');
+            addEventListener('keydown', onKey, true);
+            addEventListener('pointerdown', onTap, true); // anywhere: the layer covers the page
+            if (calm) { later(function () { leave(320, 'calm'); }, 900); return; }
+            intro.classList.add('intro-film');
+            if (film) hero.classList.add('film-warm');
+            /* The still opening frame: motion waits until the frames come steadily (two in a row under 25 ms apart: every
+               layer is made and painted and the graphics card is ready), and 300 ms at most */
+            var last = 0, n = 0;
+            var tick = function (now) { if (began) return; if (n++ > 1 && now - last < 25) { go(); return; } last = now; requestAnimationFrame(tick); };
+            requestAnimationFrame(tick);
+            setTimeout(go, 300);
+          } else go();
+        })();
       </script>
 
       <!-- How it works: the hero's example in three steps, each a sheet with its own figures, drawn with the hero's

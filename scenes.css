@@ -127,3 +127,50 @@ html.is-lite .settled.is-weaving .band-row { animation-name: settled-light; } /*
 @media (prefers-reduced-motion: reduce) {
   .finjan.is-shaking, .settled.is-weaving :is(.settled-glow, .band-row, .settled-cup, .settled-cup svg, .settled-word > span, .settled-desc > span) { animation: none; }
 }
+
+/* ---- The art (round 5; only the calculator draws it since round 5.1, so it lives here, not in index.html): a brass dallah and porcelain finjans with real light (tools/art.mjs draws them, from numbers) and
+   the coffee in them, which is HTML so it can move. The dallah's window: .dallah-level slides the coffee down as it
+   empties (pour-core.js says how far, from the belly's real volume) and .dallah-tilt turns it back as the dallah
+   tips, a little late, so its surface stays level and sloshes. In a finjan the coffee is an ellipse that rises and
+   widens with the cup. pour.js moves all of it; at rest each is simply its finished picture. ---------------- */
+.dallah, .finjan-art { position: relative; display: block; width: 100%; height: 100%; }
+.dallah > svg, .finjan-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dallah-window { position: absolute; left: 45%; top: 74.513%; width: 26%; height: 16.46%; border-radius: 50%; overflow: hidden; }
+.dallah-level, .dallah-tilt { position: absolute; inset: 0; }
+.dallah-level { transform: translateY(16.40%); transition: transform var(--t-scene) var(--ease-out); } /* full (pour.js: Gatta.pour.levels) */
+.pour.is-poured .dallah-level { transform: translateY(90.67%); } /* and poured out, once poured: only the dregs */
+.dallah-tilt { transform-origin: 50% 0; }
+.dallah-liquid { position: absolute; left: -100%; top: 0; width: 300%; height: 300%; background: linear-gradient(#f4d488, #d9a246 1.2%, #b0731f 5%, #7f4c12 14%, #4a2a07 32%); }
+.dallah-liquid::before { content: ''; position: absolute; left: 36%; width: 20%; top: 0.5%; height: 1.4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, 0.9), rgba(255, 244, 210, 0)); } /* the light on its surface */
+.finjan-mouth { position: absolute; left: 9.0625%; top: 10.37%; width: 81.875%; height: 23.7%; border-radius: 50%; overflow: hidden; }
+.finjan-coffee { position: absolute; left: 8.02%; top: 31.25%; width: 83.97%; height: 78.125%; border-radius: 50%; opacity: 0; background: radial-gradient(40% 24% at 38% 34%, rgba(255, 241, 204, 0.6), rgba(255, 241, 204, 0) 70%), linear-gradient(90deg, #6f410d, #c58b2e 34%, #d6a246 46%, #a86d1e 66%, #683b0c); transition: transform var(--t-scene) var(--ease-out), opacity var(--t-ui) ease; }
+.finjan-ripple { position: absolute; inset: 16% 20%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.8), inset 0 0 0 1px rgba(90, 50, 8, 0.25); opacity: 0; }
+.finjan-steam { position: absolute; left: 26%; bottom: 84%; width: 48%; height: 120%; opacity: 0; background: radial-gradient(34% 46% at 46% 62%, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0) 72%), radial-gradient(26% 34% at 60% 30%, rgba(255, 250, 238, 0.4), rgba(255, 250, 238, 0) 72%); pointer-events: none; }
+
+/* ---- The pour (pour.js): the dallah pours a finjan for each person, every one to its share. The scene is drawn in
+   its own units (--w × --h), its pieces placed in % of it; cups stand on the floor, the dallah at their right ---- */
+.pour-scene { position: relative; aspect-ratio: var(--w) / var(--h); direction: ltr; touch-action: manipulation; }
+.pour-scene > * { position: absolute; display: block; }
+.pour-floor { left: -3%; right: -3%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 14%, var(--border-strong) 86%, transparent); }
+.pour-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.34), rgba(var(--shadow-rgb), 0)); }
+.pour-cup::before { content: ''; position: absolute; left: 12%; right: 12%; top: 86%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.3), rgba(var(--shadow-rgb), 0)); } /* where the finjan touches the floor */
+.pour-cup.is-pointed::after { content: ''; position: absolute; left: 24%; right: 24%; top: 108%; height: var(--line); border-radius: 1px; background: var(--accent); } /* the person being typed */
+.pour-stream { width: calc(3.4 / var(--w) * 100%); translate: -50% 0; transform-origin: 50% 0; border-radius: 2px; background: linear-gradient(90deg, #8a5414, #f0c46a 42%, #c18530 70%, #7d4a10); opacity: 0; }
+.pour-drip { width: calc(3.6 / var(--w) * 100%); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(circle at 36% 34%, #f6d48a, #c18530 58%, #7d4a10); opacity: 0; }
+.pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
+.pour-dallah > .dallah { position: absolute; inset: 0; }
+.pour.is-poured .finjan-coffee { opacity: 1; transform: none; } /* a scene drawn already poured (the home page's), until pour.js takes it */
+.pour.is-pouring :is(.finjan-coffee, .dallah-level) { transition: none; } /* the pour's own animations run them: a transition would outrank them */
+/* under each cup: its name, and its share, which rolls up into its line (pour.js); a hidden row measures nothing */
+.pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); direction: ltr; font-variant-numeric: tabular-nums; }
+.pour-labels.has-names { height: 3.1em; }
+.pour-label { position: absolute; top: 0; display: grid; justify-items: center; translate: -50% 0; padding-inline: 0.25em; overflow: hidden; line-height: 1.5; white-space: nowrap; }
+.pour-label > * { unicode-bidi: plaintext; }
+.pour-label b { max-width: 7em; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
+.pour-label > span { font-weight: 700; color: var(--accent-text); opacity: 0; }
+.pour.is-pouring .pour-label > span, .pour.is-poured .pour-label > span { opacity: 1; }
+.pour-label.is-pointed b { color: var(--text); font-weight: 700; }
+.pour.is-tight .pour-labels { display: none; } /* too many to label: the words under the cups say it */
+.pour.is-unnamed .pour-label b { display: none; } /* names too wide for their cups: the shares alone */
+.pour.is-unnamed .pour-labels.has-names { height: 1.6em; }
+html.is-lite :is(.pour-stream, .pour-drip, .finjan-steam) { display: none; } /* weak phones: the cups fill together, no stream */

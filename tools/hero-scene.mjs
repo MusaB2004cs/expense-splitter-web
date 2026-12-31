@@ -1,69 +1,172 @@
-// قطّة / Gatta: the home page's scene, drawn into index.html so it is there at the first paint, without any script.
+// قطّة / Gatta: the home page's first screen, drawn into index.html so it is there at the first paint, without any script.
 //
-//   node tools/hero-scene.mjs            prints the block
-//   node tools/hero-scene.mjs --write    puts it in index.html, between <!-- hero scene: begin --> and <!-- hero scene: end -->
+//   node tools/hero-scene.mjs            prints the three blocks
+//   node tools/hero-scene.mjs --write    puts them in index.html, each between its own begin and end markers
 //
-// The scene is pour.js's own (Gatta.pour.markup(4, 'hero')), so the film plays on exactly what is drawn, with the stage
-// around it: a warm light on the wall, the Sadu band hanging there (four strips, which hero.js weaves in), the floor
-// and the shade at the edges. It is drawn poured (.is-poured): four full cups and an empty dallah, the answer; index.html's
-// script turns it back to the start when the film is going to play. The names under the cups are the page's copies
-// (data-i18n, data-en, as app.js has them: tests/static-copy.test.js), and so is the pot under the dallah.
-// tests/pour.test.js checks that the block in index.html is what this prints.
+// «الشريط» (round 5.1): what each one paid is a woollen thread as long as their share of the pot (DINNER, in hero.js), the
+// three threads are woven into one band of 380, and the band is cut into four equal pieces, 95 each. Three blocks:
+//   - hero scene  the scene's markup (index.html's script after it plays it): the threads with a name and a figure at
+//                 their tips, the band and its pot, the four pieces with a name over each and 95 under it. It is drawn
+//                 cut, the answer, so it reads that way without the film. The names are the page's copies (data-i18n,
+//                 data-en, as app.js has them: tests/static-copy.test.js), and so is the pot.
+//   - hero weave  the band's cloth for the sprite: one tile of 76 x 22 woven cells, exactly a quarter of the band (95 of
+//                 its 380 units), so a cut always falls between two tiles and the four pieces are the same cloth. The
+//                 dyes are classes (index.html gives them the theme's colours): the threads' own teal, gold and red,
+//                 with goat-hair black and cream for the edges. #g-band-ribs shades every woven cell, #g-band-drape
+//                 rounds the band.
+//   - wool        the threads' wool, as two small tiles in the stylesheet: --wool, the plies twisted at an angle and
+//                 their fibres, shading only (the dye is the thread's own colour under it), and --wool-halo, the stray
+//                 hairs along a thread's two edges, a mask the dye shows through.
+// tests/pour.test.js checks that the blocks in index.html are what this prints.
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const { DINNER } = createRequire(import.meta.url)(path.join(root, 'hero.js'));
 
-/* pour.js, as a page would run it */
-const sandbox = { document: { addEventListener() {} }, sessionStorage: { getItem: () => null, setItem() {} } };
-sandbox.window = sandbox; // window is the global object, as in a page (pour-core.js puts itself on globalThis)
-vm.createContext(sandbox);
-vm.runInContext(`${read('pour-core.js')}\n${read('pour.js')}`, sandbox);
-const { pour } = sandbox.Gatta;
-
-/* The names, from app.js: the page is written in Arabic with the default names, and carries its English (data-en) */
+/* ---- The words, from app.js: the page is written in Arabic with the default names, and carries its English (data-en) ---- */
 const app = read('app.js');
 const tr = new Function('return ' + app.slice(app.indexOf('const translations = {') + 'const translations = '.length, app.indexOf('\n};', app.indexOf('const translations = {')) + 2))();
 const namesAt = app.indexOf('const EXAMPLE_NAMES = {');
 const names = new Function('return ' + app.slice(namesAt + 'const EXAMPLE_NAMES = '.length, app.indexOf('\n};', namesAt) + 2))();
 const fill = (text, lang) => text.replace(/\{name([ABC])\}/g, (_, x) => names[lang].mixed['ABC'.indexOf(x)]);
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const name = (i) => { const key = 'heroName' + (i + 1); return `<b><span data-i18n="${key}" data-en="${attr(fill(tr.en[key], 'en'))}">${fill(tr.ar[key], 'ar')}</span></b>`; };
+const word = (key) => `<span data-i18n="${key}" data-en="${attr(fill(tr.en[key], 'en'))}">${fill(tr.ar[key], 'ar')}</span>`;
 
-let html = pour.markup(4, 'hero');
-/* The stage, under the cups: in the scene's own units, so the band always hangs at the same height behind the dallah */
-const H = Number(html.match(/--h:(\d+)/)[1]);
-const pct = (u) => `${(u / H * 100).toFixed(3)}%`;
-const BAND = [150, 70]; // top and height, in the scene's units: a majlis's Sadu runs along the wall at the height of the cushions, just above the cups
-const strips = [[0, 6], [6, 11], [11, 16], [16, 22]]; // rows of ribs (each 4 units of the 88 in a tile)
-const strip = ([a, b]) => `<svg class="band-row" viewBox="0 ${a * 4} 20000 ${(b - a) * 4}" preserveAspectRatio="xMidYMin slice" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%" focusable="false"><rect y="${a * 4}" width="20000" height="${(b - a) * 4}" fill="url(#g-weave)"/><rect y="${a * 4}" width="20000" height="${(b - a) * 4}" fill="url(#g-ribs)"/></svg>`;
-const stage = `<i class="stage-glow"></i>`
-  + `<span class="stage-band" style="top:${pct(BAND[0])};height:${pct(BAND[1])}">${strips.map(strip).join('')}<i class="band-drape"></i></span>`
-  + `<i class="stage-floor"></i><i class="stage-shade"></i>`;
-html = html.replace(/(<div class="pour-scene"[^>]*>)/, `$1${stage}`);
-/* Under the cups, the names and the shares; under the dallah, the pot */
-const share = '95', pot = '380';
-let i = 0;
-html = html.replace(/<span class="pour-label" data-i="(\d)" style="([^"]*)"><\/span>/g, (_, n, style) => `<span class="pour-label" data-i="${n}" style="${style}">${name(i++)}<span>${share}</span></span>`);
-const rest = html.match(/class="pour-dallah" style="left:([\d.]+)%;[^"]*width:([\d.]+)%/);
-const potAt = (Number(rest[1]) + Number(rest[2]) * ((112 + 4) / 200)).toFixed(3); // the dallah's axis, where its base is
-html = html.replace(/(<div class="pour-labels"[^>]*>)/, `$1<span class="pour-label hero-pot" style="left:${potAt}%"><b><span data-i18n="heroPot" data-en="${attr(tr.en.heroPot)}">${tr.ar.heroPot}</span></b><span>${pot}</span></span>`);
-html = html.replace('<div class="pour-labels"', '<div class="pour-labels has-names"');
-
-const block = `<!-- hero scene: begin (made by tools/hero-scene.mjs from pour.js: change it there, then node tools/hero-scene.mjs --write) -->
-          <div class="pour hero-pour is-poured" id="hero-pour" style="--w:${html.match(/--w:(\d+)/)[1]};--h:${H}" aria-hidden="true">${html}</div>
+/* ---- The scene ---- */
+const pot = DINNER.reduce((a, b) => a + b, 0), share = pot / DINNER.length;
+const fr = (x) => +x.toFixed(5);
+const cloth = (w) => `<svg viewBox="0 0 ${w} 24" preserveAspectRatio="none" focusable="false"><rect width="${w}" height="24" fill="url(#g-band)"/><rect width="${w}" height="24" fill="url(#g-band-ribs)"/><rect width="${w}" height="24" fill="url(#g-band-drape)"/></svg>`;
+const lanes = DINNER.map((paid, i) => `<div class="loom-lane" style="--i:${i}">`
+  + (paid ? `<i class="yarn yarn-${i + 1}" style="--p:${fr(paid / pot)}"></i>` : '')
+  + `<span class="loom-tag" style="--p:${fr(paid / pot)}"><span>${word('heroName' + (i + 1))}<b>${paid}</b></span></span></div>`).join('');
+const quarters = (make) => DINNER.map((_, j) => make(j)).join('');
+const scene = `<div class="loom" id="hero-loom" aria-hidden="true">`
+  + `<div class="loom-yarns"><div class="loom-yarns-in">${lanes}</div></div>`
+  + `<div class="loom-line">`
+  + `<span class="loom-pot"><span><small>${word('heroPot')}</small><b>${pot}</b></span></span>`
+  + `<div class="loom-band"><div class="loom-band-in"><span class="woven loom-whole">${cloth(pot)}</span></div></div>`
+  + quarters((j) => `<span class="woven loom-piece" style="--j:${j}">${cloth(share)}</span>`)
+  + quarters((j) => `<span class="loom-who" style="--j:${j}"><span>${word('heroName' + (j + 1))}</span></span>`)
+  + quarters((j) => `<span class="loom-fig" style="--j:${j}"><span>${share}</span></span>`)
+  + `<i class="loom-glint"></i>` + [1, 2, 3].map((j) => `<i class="loom-snip" style="--j:${j}"></i>`).join('')
+  + `</div></div>`;
+const sceneBlock = `<!-- hero scene: begin (made by tools/hero-scene.mjs from hero.js's DINNER: change it there, then node tools/hero-scene.mjs --write) -->
+          ${scene}
           <!-- hero scene: end -->`;
 
-if (process.argv.includes('--write')) {
-  const file = path.join(root, 'index.html');
-  const page = fs.readFileSync(file, 'utf8');
-  const a = page.indexOf('<!-- hero scene: begin'), b = page.indexOf('<!-- hero scene: end -->');
-  if (a < 0 || b < a) throw new Error('index.html has no hero scene: begin / hero scene: end block');
-  fs.writeFileSync(file, page.slice(0, a) + block.trimStart() + page.slice(b + '<!-- hero scene: end -->'.length));
-  console.log(`index.html: the hero scene written (${block.length} characters)`);
-} else process.stdout.write(block + '\n');
+/* ---- The band's cloth: 76 x 22 cells to a tile (95 x 24 of the band's units: a quarter, two eyes) ---- */
+const ROWS = 22, COLS = 76;
+function dye(c, r) {
+  const R = r >= ROWS / 2 ? ROWS - 1 - r : r; // the band is the same from either edge
+  if (R === 0) return 'k';                      // a black selvedge
+  if (R === 1) return 'w';                      // cream
+  const m = c % 4;
+  if (R === 2) return m === 3 ? 'w' : 'k';      // the teeth («الضروس»), two rows: a black tooth every four cells, pointing in
+  if (R === 3) return m === 1 ? 'k' : 'w';
+  if (R === 4) return 'g';                      // a gold line
+  // the field: a teal ground with two big eyes («العين») to a tile, on a chain of teal and gold grains
+  const y = r - (ROWS - 1) / 2, x = c - (c < COLS / 2 ? 18.5 : 56.5);
+  const d = Math.abs(x) / 11 + Math.abs(y) / 5.6;
+  if (d <= 0.14) return 'w';
+  if (d <= 0.36) return 'r';
+  if (d <= 0.5) return 'k';
+  if (d <= 0.7) return 'g';
+  if (d <= 0.8) return 't';
+  if (d <= 0.92) return 'w';
+  if (Math.abs(y) <= 0.5) return c % 3 === 0 ? 'g' : 't';
+  return 't';
+}
+const runs = {};
+for (let r = 0; r < ROWS; r++) {
+  for (let c = 0; c < COLS;) {
+    const k = dye(c, r);
+    let e = c;
+    while (e + 1 < COLS && dye(e + 1, r) === k) e++;
+    if (k !== 't') (runs[k] = runs[k] || []).push(`M${c} ${r}h${e - c + 1}v1h-${e - c + 1}z`); // the teal is the ground under them all
+    c = e + 1;
+  }
+}
+const cell = `scale(${+(share / COLS).toFixed(4)} ${+(24 / ROWS).toFixed(5)})`;
+const weave = `<pattern id="g-band" width="${COLS}" height="${ROWS}" patternUnits="userSpaceOnUse" patternTransform="${cell}"><path class="dye-t" d="M0 0h${COLS}v${ROWS}H0z"/>`
+  + ['k', 'w', 'g', 'r'].map((k) => `<path class="dye-${k}" d="${runs[k].join('')}"/>`).join('') + '</pattern>'
+  + `<linearGradient id="g-band-rib" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".24"/><stop offset=".38" stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-opacity=".1"/><stop offset="1" stop-opacity=".4"/></linearGradient>`
+  + `<pattern id="g-band-ribs" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="${cell}"><rect x=".07" y=".05" width=".86" height=".9" rx=".43" fill="url(#g-band-rib)"/></pattern>`
+  + `<linearGradient id="g-band-drape" x2="0" y2="1"><stop stop-color="#fff6e0" stop-opacity=".22"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-opacity=".05"/><stop offset="1" stop-opacity=".34"/></linearGradient>`;
+const weaveBlock = `<!-- hero weave: begin (made by tools/hero-scene.mjs: change it there, then node tools/hero-scene.mjs --write) -->
+  ${weave}
+  <!-- hero weave: end -->`;
 
+/* ---- The wool ---- */
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const n1 = (n) => (+n).toFixed(1).replace(/^(-?)0\./, '$1.').replace(/\.0$/, '');
+const pt = (x, y) => `${n1(x)} ${n1(y)}`.replace(/ -/g, '-');
+/* The plies: three to a tile of 39 x 24, twisted at 56°, each lit across its width (a dark groove between them), and
+   fibres along the twist, light and dark, faint and clear. A fibre that crosses the tile's edge is drawn on both sides */
+function ply({ H = 24, C = 13, N = 3, slant = 56, seed = 9, fibres = 90, groove = 0.2, hi = 0.26, lo = 0.3 } = {}) {
+  const W = C * N, r = rng(seed), a = (slant * Math.PI) / 180;
+  const lit = `<linearGradient id="c"><stop stop-opacity="${lo}"/><stop offset=".16" stop-opacity="${+(lo * 0.25).toFixed(2)}"/><stop offset=".42" stop-color="#fff" stop-opacity="${hi}"/><stop offset=".64" stop-color="#fff" stop-opacity="${+(hi * 0.42).toFixed(2)}"/><stop offset=".88" stop-opacity="${+(lo * 0.3).toFixed(2)}"/><stop offset="1" stop-opacity="${+(lo * 0.9).toFixed(2)}"/></linearGradient>`;
+  let plies = '';
+  for (let i = -1; i <= N; i++) { const cx = n1(i * C + C / 2); plies += `<ellipse cx="${cx}" cy="${H / 2}" rx="${n1(C * 0.56)}" ry="${n1(H * 0.82)}" transform="rotate(${90 - slant} ${cx} ${H / 2})"/>`; }
+  const groups = { lf: [], lc: [], df: [], dc: [] };
+  for (let k = 0; k < fibres; k++) {
+    const cx = r() * W, cy = r() * H, len = H * (0.14 + r() * 0.42), ang = a + (r() - 0.5) * 0.5, dx = Math.cos(ang), dy = -Math.sin(ang), bend = (r() - 0.5) * 1.4;
+    const x1 = cx - dx * len / 2, y1 = cy - dy * len / 2, x2 = cx + dx * len / 2, y2 = cy + dy * len / 2;
+    const mx = (x1 + x2) / 2 - bend * dy, my = (y1 + y2) / 2 + bend * dx;
+    const key = (r() < 0.55 ? 'l' : 'd') + (r() < 0.45 ? 'c' : 'f');
+    const offs = [0];
+    if (Math.min(x1, x2, mx) < 0) offs.push(W);
+    if (Math.max(x1, x2, mx) > W) offs.push(-W);
+    for (const o of offs) groups[key].push(`M${pt(x1 + o, y1)}Q${pt(mx + o, my)} ${pt(x2 + o, y2)}`);
+  }
+  const look = { lf: ['#fff', 0.12, 0.3], lc: ['#fff', 0.24, 0.36], df: ['#000', 0.1, 0.3], dc: ['#000', 0.2, 0.36] };
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${lit}</defs><path d="M0 0h${W}v${H}H0z" opacity="${groove}"/><g fill="url(#c)">${plies}</g>`
+    + `<g fill="none" stroke-linecap="round">${Object.entries(groups).map(([k, d]) => `<path d="${d.join('')}" stroke="${look[k][0]}" stroke-opacity="${look[k][1]}" stroke-width="${look[k][2]}"/>`).join('')}</g></svg>`;
+}
+/* The halo: short curled hairs leaving the thread's two edges, in a tile 3.2 units taller than the thread on each side */
+function halo({ H = 24, W = 39, pad = 3.2, n = 46, seed = 5 } = {}) {
+  const r = rng(seed), groups = { a: [], b: [] };
+  for (let k = 0; k < n; k++) {
+    const top = r() < 0.5, x = r() * W, len = 0.8 + r() * 2.6, out = (0.2 + r() * 0.8) * (top ? -1 : 1), lean = (r() - 0.35) * 2.2;
+    const y0 = top ? pad + 0.9 + r() * 0.8 : pad + H - 0.9 - r() * 0.8;
+    const x2 = x + lean * len, y2 = y0 + out * len, cx = x + lean * len * 0.15 + (r() - 0.5) * 1.6, cy = y0 + out * len * 0.9;
+    const key = r() < 0.5 ? 'a' : 'b';
+    const offs = [0];
+    if (Math.min(x, x2, cx) < 0) offs.push(W);
+    if (Math.max(x, x2, cx) > W) offs.push(-W);
+    for (const o of offs) groups[key].push(`M${pt(x + o, y0)}Q${pt(cx + o, cy)} ${pt(x2 + o, y2)}`);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${n1(H + 2 * pad)}"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="${groups.a.join('')}" stroke-opacity=".5" stroke-width=".22"/><path d="${groups.b.join('')}" stroke-opacity=".8" stroke-width=".3"/></g></svg>`;
+}
+const url = (svg) => `url("data:image/svg+xml,${svg.replace(/"/g, "'").replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
+const woolBlock = `/* wool: begin (made by tools/hero-scene.mjs: change it there, then node tools/hero-scene.mjs --write) */
+  :root {
+    --wool: ${url(ply())};
+    --wool-halo: ${url(halo())};
+  }
+  /* wool: end */`;
+
+const blocks = [
+  ['<!-- hero scene: begin', '<!-- hero scene: end -->', sceneBlock],
+  ['<!-- hero weave: begin', '<!-- hero weave: end -->', weaveBlock],
+  ['/* wool: begin', '/* wool: end */', woolBlock],
+];
+export { blocks };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--write')) {
+    const file = path.join(root, 'index.html');
+    let page = fs.readFileSync(file, 'utf8');
+    for (const [from, to, block] of blocks) {
+      const a = page.indexOf(from), b = page.indexOf(to);
+      if (a < 0 || b < a) throw new Error(`index.html has no ${from} … ${to} block`);
+      page = page.slice(0, a) + block.trimStart() + page.slice(b + to.length);
+      console.log(`index.html: ${from.replace(/^\W+/, '').replace(/: begin$/, '')} written (${block.length} characters)`);
+    }
+    fs.writeFileSync(file, page);
+  } else process.stdout.write(blocks.map((b) => b[2]).join('\n') + '\n');
+}

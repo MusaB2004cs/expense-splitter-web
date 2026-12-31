@@ -129,15 +129,20 @@ function pourJs() {
 
 test('the CSS starts the dallah full and leaves only the dregs once poured, at the levels pour.js uses', () => {
   const { levels } = pourJs();
-  const rule = (selector) => { const m = page.match(new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\{ transform: translateY\\(([\\d.]+%)\\)')); assert.ok(m, selector); return m[1]; };
-  assert.equal(rule('  .dallah-level'), levels.full);
-  assert.equal(rule('  .pour.is-poured .dallah-level'), levels.empty);
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8'); // the calculator's coffee: only it draws the dallah since round 5.1
+  const rule = (selector) => { const m = scenes.match(new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\{ transform: translateY\\(([\\d.]+%)\\)')); assert.ok(m, selector); return m[1]; };
+  assert.equal(rule('\n.dallah-level'), levels.full);
+  assert.equal(rule('\n.pour.is-poured .dallah-level'), levels.empty);
   assert.ok(parseFloat(levels.empty) > 85 && parseFloat(levels.empty) < 95, `nearly empty: ${levels.empty}`);
 });
 
-test('the home page\'s scene in index.html is the one tools/hero-scene.mjs draws from pour.js', () => {
-  const block = execFileSync(process.execPath, [path.join(root, 'tools', 'hero-scene.mjs')], { encoding: 'utf8' }).trim();
-  const a = page.indexOf('<!-- hero scene: begin'), b = page.indexOf('<!-- hero scene: end -->') + '<!-- hero scene: end -->'.length;
-  assert.ok(a > 0 && b > a, 'the markers');
-  assert.equal(page.slice(a, b), block, 'run node tools/hero-scene.mjs --write');
+test('the home page\'s scene in index.html is the one tools/hero-scene.mjs draws from hero.js', () => {
+  const out = execFileSync(process.execPath, [path.join(root, 'tools', 'hero-scene.mjs')], { encoding: 'utf8' });
+  const marks = [['<!-- hero scene: begin', '<!-- hero scene: end -->'], ['<!-- hero weave: begin', '<!-- hero weave: end -->'], ['/* wool: begin', '/* wool: end */']];
+  for (const [from, to] of marks) { // the scene, the cloth's weave (in the sprite) and the wool (in the CSS)
+    const block = out.slice(out.indexOf(from), out.indexOf(to) + to.length), a = page.indexOf(from), b = page.indexOf(to) + to.length;
+    assert.ok(out.indexOf(from) >= 0 && block.length > 200, 'the tool prints ' + from);
+    assert.ok(a > 0 && b > a, 'index.html has ' + from);
+    assert.equal(page.slice(a, b), block, 'run node tools/hero-scene.mjs --write');
+  }
 });

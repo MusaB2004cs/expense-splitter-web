@@ -36,15 +36,16 @@ test('every stylesheet is on the list, once, and in the same order without JavaS
 test('on the home page, the scripts for below the first screen come once it is complete', () => {
   const below = new RegExp(between('var below = /', '/;').slice('var below = /'.length));
   const later = scripts.filter((f) => below.test(f));
-  assert.deepEqual(later, ['quick-calc-core.js', 'quick-calc.js', 'forgot-password.js', 'wheel.js', 'group-tools.js', 'hub.js']);
-  assert.deepEqual(scripts.slice(0, scripts.length - later.length), ['motion.js', 'app.js', 'pour-core.js', 'pour.js', 'hero.js'], 'the first screen\'s come first');
+  assert.deepEqual(later, ['pour-core.js', 'pour.js', 'quick-calc-core.js', 'quick-calc.js', 'forgot-password.js', 'wheel.js', 'group-tools.js', 'hub.js']); // the coffee is the calculator's (below the first screen) since round 5.1
+  assert.deepEqual(scripts.slice(0, scripts.length - later.length), ['motion.js', 'app.js', 'hero.js'], 'the first screen\'s come first');
   const loader = between('start.app = function', 'start.sheet = function');
   assert.match(loader, /if \(!start\.home\) \{ document\.write\(scripts\.map/, 'signed-in pages and tools: every script at once');
   assert.match(loader, /a\.id === 'gatta-rise'/, 'after the intro, once its words have risen');
   assert.match(loader, /addEventListener\('gatta:intro-settled', risen/);
   assert.match(loader, /if \(asked \|\| !root\.classList\.contains\('intro-on'\)\) rest\(\);/, 'without the intro, at once');
   assert.match(loader, /reach = \['pointerdown', 'keydown', 'wheel', 'touchstart'\]/, 'sooner if the visitor reaches for the page');
-  assert.match(html, /el\.animate\(RISE, \{ id: 'gatta-rise'/, 'the words that rise (fly()) are the ones it waits for');
+  assert.match(html, /\.hero-title'\), RISE, \{ id: 'gatta-rise'/, 'the words that rise as the word lands are the ones it waits for: the title');
+  assert.match(html, /each\('\.hero-side > \*', function \(el\) \{ play\(landing, el, RISE, \{ id: 'gatta-rise'/, 'and the words under the scene');
 });
 
 test('nothing else on the page loads a script or a stylesheet', () => {
