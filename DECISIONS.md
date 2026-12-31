@@ -254,6 +254,8 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
 
 ## How I checked
 
+Every check below was run again on the final build (`362c779`), after the last change, with the same results.
+
 - **Tests:** all 110 pass (`node --test tests/*.test.js`). There were 89 at the start of the round, and none was removed.
 - **Every screen, every size:** 820 screens (360, 390, 768, 1280 and 1440 px × Arabic and English × light and dark; guest and signed in, every tab, tool and dialog). No sideways scrolling, overlap, cut-off text or console error. After the tool cards' fix (above), the 328 phone screens again: the same.
 - **Four more ways of looking:** reduced motion, forced colours (Windows high contrast), a 20 px default text size and WCAG text spacing. 164 screens each, at 360 and 1280 px in both languages, in the light theme. Nothing was left moving with reduced motion, and nothing was cut off.
