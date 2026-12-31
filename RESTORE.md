@@ -4,13 +4,14 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 
 | Design | Saved as | Commit |
 | --- | --- | --- |
+| **v5 «المجلس»** (round 5, the current design) | tag `redesign-v5`, the tip of branch `creative-redesign` | see below |
 | **v4.1 «السدو والقهوة», polished** (round 4.1, the design before v5) | tag `backup-before-v5`, branch `backup-before-v5`, tag `redesign-v4.1` | `b8ed462` |
 | G + H «السدو والقهوة» as first built (round 4) | tag `redesign-v4` | `953c134` |
 | **L «الخلاصة»** (round 3, the design before G + H) | tag `backup-before-G`, branch `backup-before-G`, tag `redesign-v3` | `fc03933` |
 | **v2** (round 2, made silent in round 3) plus the round-3 prototypes | tag `backup-before-L`, branch `backup-before-L` | `efbf30c` |
 | v2 exactly as published in round 2, still with sound | tag `redesign-v2` | `43b12c3` |
 
-`main` was never touched (`3c51dec`), so there is nothing to restore there. The current design, v5, is on `creative-redesign` and is tagged `redesign-v5` when it is finished.
+`main` was never touched (`3c51dec`), so there is nothing to restore there. The current design, v5, is the tip of `creative-redesign`, tagged `redesign-v5`. Its row names no commit because a commit can't contain its own id: `git rev-parse "redesign-v5^{commit}"` prints it.
 
 A branch and a tag share each backup name, so the commands write `refs/tags/…` wherever git could otherwise warn that the name is ambiguous.
 
