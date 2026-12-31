@@ -1,11 +1,11 @@
 /* ==========================================================================
    قطّة / Gatta — the moments that move (direction G + H «السدو والقهوة», see DESIGN_SYSTEM.md, Motion)
-   Three signature moments: the intro, the hero's film (index.html, hero.js) and the pour (pour.js, styled in
-   index.html). Inside the app, «خالصين» is the one earned moment. Everything else is quick and quiet, --t-arc (600 ms) at most: the
+   Three signature moments: the intro and the hero's film (index.html), and the calculator's pour (pour.js, styled
+   here). Inside the app, «خالصين» is the one earned moment. Everything else is quick and quiet, --t-arc (600 ms) at most: the
    finjan's shake. Transform and opacity only; every resting state is the finished picture, so a skipped or
    unsupported animation leaves nothing half-drawn.
    One hand drew all of it: every line is --line (2 px) with round ends and joins, every solid thread has
-   --radius-xs corners. The dallah and the coffee are the only gold; the finjans are ink.
+   --radius-xs corners. The dallah and the coffee are the only brass; the threads and the cloth wear the theme's dyes.
    ========================================================================== */
 
 /* ---- Numbers that roll (motion.js: reel, dial, odometer) ---- */
@@ -18,7 +18,7 @@
 .dial { display: inline-block; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 
 /* ---- How it works: the hero's example in three steps, each a sheet of paper with its own figures, drawn with the
-   hero's objects: what each one paid as a thread of wool, the four cups poured to the same level, the transfers. The
+   hero's objects: what each one paid as a thread of wool, the band cut into four pieces, the transfers. The
    sum of each step is at its foot, over a hairline. On a wide screen the three sheets line up row by row (subgrid).
    The threads are spun out as the steps come into view, 600 ms (hero.js: .is-waiting until then); the words and the
    figures are simply there ---- */
@@ -39,20 +39,24 @@
 .how-foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); box-shadow: inset 0 1px 0 var(--border-strong); font-weight: 700; color: var(--text); }
 .how-foot b { font-size: var(--fs-2xl); line-height: 1.1; color: var(--gold-text); white-space: nowrap; }
 .how-foot .amt-cur { font-weight: 400; color: var(--text-muted); opacity: 1; }
-/* 1. what each one paid: a thread of wool as long as their share of the biggest; the wallet left at home, none */
+/* 1. what each one paid: a thread of wool in the hero's dye for them, as long as their share of the biggest; the wallet
+   left at home, none. Each thread is its own length at rest, so its wool is never squeezed; it is only scaled as it is
+   spun out */
 .how-paid { display: grid; gap: var(--space-3); }
-.how-paid li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 2.6em; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); }
+.how-paid li { --yarn: var(--yarn-1); display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 2.6em; align-items: center; gap: var(--space-3); font-size: var(--fs-sm); color: var(--text-muted); }
+.how-paid li:nth-child(2) { --yarn: var(--yarn-2); }
+.how-paid li:nth-child(3) { --yarn: var(--yarn-3); }
 .how-paid b { justify-self: end; font-size: var(--fs-md); color: var(--text); }
 .how-thread { position: relative; height: 10px; }
 .how-thread::before { content: ''; position: absolute; inset: 4px 0; border-radius: 1px; background: var(--warp); } /* the empty warp it is spun along */
-.how-thread::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: repeating-linear-gradient(-62deg, rgba(255, 246, 222, 0.34) 0 1.5px, rgba(255, 246, 222, 0) 1.5px 4.5px), var(--coffee); box-shadow: inset 0 -2px 0 rgba(90, 56, 12, 0.28); transform: scaleX(var(--k)); transition: transform 600ms var(--ease-out) calc(var(--i) * 70ms); } /* spun wool: the twist catches the light */
+.how-thread::after { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: calc(var(--k) * 100%); border-radius: 5px; background: var(--wool) repeat-x 0 0 / auto 100%, linear-gradient(rgba(var(--sheen), 0.26), rgba(var(--sheen), 0) 42%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.3)), var(--yarn); box-shadow: 0 3px 4px -2px rgba(var(--shadow-rgb), 0.4); transition: transform 600ms var(--ease-out) calc(var(--i) * 70ms); } /* the hero's wool: its plies over the light, over its dye */
 html[dir="rtl"] .how-thread::after { transform-origin: 100% 50%; }
 html[dir="ltr"] .how-thread::after { transform-origin: 0 50%; }
 .how.is-waiting .how-thread::after { transform: scaleX(0); }
-/* 2. the four cups, poured to the same level */
-.how-cups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); text-align: center; }
-.how-cups li { display: grid; justify-items: center; gap: var(--space-2); min-width: 0; font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
-.how-cup { width: min(60px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 6px 5px rgba(var(--shadow-rgb), 0.18)); }
+/* 2. the band cut into four: a piece of the hero's cloth each, the same length, parted a little */
+.how-pieces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); text-align: center; }
+.how-pieces li { display: grid; justify-items: center; gap: var(--space-2); min-width: 0; font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+.how-piece { display: block; width: 100%; height: auto; aspect-ratio: 95 / 40; border-radius: 2px; box-shadow: 0 7px 8px -6px rgba(var(--shadow-rgb), 0.5); } /* drawn as deep as the hero's pieces on a phone */
 /* 3. the transfers, all of them to you */
 .how-moves { display: grid; gap: var(--space-3); }
 .how-moves li { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); font-weight: 600; color: var(--text); }

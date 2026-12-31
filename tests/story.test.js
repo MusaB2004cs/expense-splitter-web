@@ -1,7 +1,7 @@
 'use strict';
 /*
  * The home page tells one dinner in three acts («كيف تشتغل قطّة؟»). Its words are written by hand and its figures (what
- * each one paid, the four cups, the transfers) are typed into index.html, so these checks keep both telling the
+ * each one paid, the band's four pieces, the transfers) are typed into index.html, so these checks keep both telling the
  * calculator's story, in both languages: the words leave the numbers to the figures, and the figures are the
  * calculator's results, each with the right person.
  * Run with:  node --test tests/*.test.js
@@ -50,7 +50,8 @@ for (const lang of ['ar', 'en']) {
     const most = Math.max(...DINNER);
     [...figure('how-paid').matchAll(/--k:([\d.]+)/g)].forEach((m, i) => assert.ok(Math.abs(Number(m[1]) - DINNER[i] / most) < 0.001, 'thread ' + i));
     assert.deepEqual(amounts(foots[0]), [riyals(bill.totalHalalas)], 'the pot');
-    assert.ok(bill.people.every((p) => p.shareHalalas === bill.people[0].shareHalalas), 'the four cups at one level');
+    assert.ok(bill.people.every((p) => p.shareHalalas === bill.people[0].shareHalalas), 'the four pieces the same length');
+    assert.equal((figure('how-pieces').match(/<svg class="how-piece" viewBox="0 0 95 24"[^>]*><rect width="95" height="24" fill="url\(#g-band\)"/g) || []).length, 4, 'each piece a quarter of the hero\'s band (95 of 380), the same cloth');
     assert.deepEqual(amounts(foots[1]), [riyals(bill.people[0].shareHalalas)], 'each one\'s share');
     assert.deepEqual(amounts(figure('how-moves')), bill.transfers.map((x) => riyals(x.amountHalalas)), 'the transfers');
   });
@@ -60,7 +61,7 @@ for (const lang of ['ar', 'en']) {
     const rising = (list) => list.every((at, i) => at >= 0 && (!i || at > list[i - 1]));
     assert.ok(rising(order(t.act1Text, [0, 1, 2, 3])), 'act 1 names everyone in the order of DINNER');
     assert.deepEqual(people(figure('how-paid')), [0, 1, 2, 3], 'a thread each, in the order of DINNER');
-    assert.deepEqual(people(figure('how-cups')), [0, 1, 2, 3], 'a cup each');
+    assert.deepEqual(people(figure('how-pieces')), [0, 1, 2, 3], 'a piece each');
     // Act 3's figure: each transfer as who pays, then who is paid, in the calculator's order (all of them to «أنت»)
     assert.deepEqual(people(figure('how-moves')), bill.transfers.flatMap((x) => [x.from, x.to]), 'act 3 follows the transfers');
   });

@@ -146,3 +146,12 @@ test('the home page\'s scene in index.html is the one tools/hero-scene.mjs draws
     assert.equal(page.slice(a, b), block, 'run node tools/hero-scene.mjs --write');
   }
 });
+
+/* The dallah and the finjan in index.html's sprite are the ones tools/art.mjs draws (round 5.1 took the old band out of
+   both, and the How cups' coffee out of the page) */
+test('the coffee\'s drawings in index.html are the ones tools/art.mjs draws', () => {
+  const out = execFileSync(process.execPath, [path.join(root, 'tools', 'art.mjs')], { encoding: 'utf8' }).trim();
+  const a = page.indexOf('<!-- art: begin'), b = page.indexOf('<!-- art: end -->') + '<!-- art: end -->'.length;
+  assert.ok(a > 0 && b > a, 'the markers');
+  assert.equal(page.slice(a, b), out, 'run node tools/art.mjs --write');
+});
