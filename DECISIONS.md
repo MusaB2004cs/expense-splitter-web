@@ -1,3 +1,338 @@
+# Decisions, round 5.1: «الشريط», the woven band
+
+Every choice I made on my own in round 5.1 (31 December 2026 to 1 January 2027), with the reason and what I didn't do. Your feedback on round 5 was that you didn't like the dallah in the first screen, and that the light theme was broken in the hero. One string changed, the share image's description ([COPY_CHANGES.md](COPY_CHANGES.md)). Round 5's decisions follow below, unchanged.
+
+Branch `creative-redesign`, started from `redesign-v5` (`d3104a3`; the branch was at `2acc1ba`, one RESTORE.md fix later). That commit is saved as `backup-before-v5.1`, a tag and a branch on GitHub, and [RESTORE.md](RESTORE.md) has the commands to go back. Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **The first screen is «الشريط», and the dallah has left it** (W1–W4). What each one paid is a thread of wool as long as their part: 240, 80, 60, and nothing for the fourth. The three threads are pulled in from beyond the screen's edge and come down onto one line, end to end. They are woven into one band of 380, and the band is cut into four pieces of 95, with a name over each. I built three heroes on the threads, and this is the one where the fair split is seen rather than read.
+2. **Everything follows the theme** (W5, W6). In the light theme the hero, the intro, the header, the cards, «خالصين», the sign-in card and the calculator's scene are on warm paper, with the hero and the intro in window light. In the dark theme they are all the lamp-lit night. Nothing of round 5's night is left in the light theme: a scan of all 412 light-theme screenshots (360, 390, 768 and 1280 px, Arabic and English) found no dark panel. Changing the theme, with the toggle or the system's setting, changes everything in the same frame, the film included.
+3. **One band in the whole site** (W8). The hero's cloth is a teal field with eyes of gold, madder red and cream, and goat-hair black and cream at the edges. It is now also the stage cards' trim, «خالصين»'s band and the sign-in card's band. Round 5's red band is gone.
+4. **The dallah pours only in the calculator, exactly as in v5** (W9). «خالصين» keeps its empty finjans, because the brief took the dallah and the cups out of the first screen and the intro only. One thing is new: the first pour of a page starts on a still picture, about 0.1 s later in a brand-new browser, because without it that pour lost its first tenth of a second there (W14). And the coffee's drawings, which the first screen no longer has, are drawn once out of sight after the film, so the first scroll doesn't stall on them (W15).
+5. **The jump at the start of a first visit is gone** (W11, W12). It had two causes:
+   - the film started before the browser had shown its first picture;
+   - most of the film's moving parts ran on the page's thread instead of the graphics card.
+
+   In a brand-new browser, the intro and the film now run at 60 frames a second from their first frame of motion. That holds with the processor at full speed and slowed four times.
+6. **The 404 is an empty loom with one loose thread** (W10). The second step of «كيف تشتغل قطّة؟» shows four pieces of the hero's cloth instead of four cups.
+7. **Tests: 110 before, 117 now**, none removed. Four of round 5's, which checked the stage's night colours, were rewritten for the new hero. The seven new ones check:
+   - that nothing wears the night by day;
+   - that the sign-in card's band is the hero's cloth;
+   - that the coffee's drawings are the ones `tools/art.mjs` draws;
+   - that the intro's still frame waits for the first picture;
+   - that the film's moving parts stay on the compositor;
+   - that the first pour starts on a picture on the screen;
+   - that the coffee's drawings are drawn once, out of sight, before the first scroll reaches them.
+
+## The hero
+
+**W1. Three heroes on the threads, built and compared. B «الشريط» is on the site.**
+
+The brief asked to go back to round 4's threads (240, 80, 60 and 0, woven into one band of 380 and cut into four of 95), made with round 5's craft. I built three heroes as pages, with the same wool, cloth and type: A and B with their films, C as a still. I looked at each at 390 × 844 and 1280 × 800 in both themes.
+
+- **A «النول».** Four rows like a loom's. Each row has a name, the field its thread lies in, and a figure. The threads are pulled out of their names, gathered into one line, woven and cut, and each piece goes back to its row with 95.
+- **B «الشريط», built.** The threads come in from beyond the screen's edge with their names and figures at their tips, lie down end to end on one line, and are woven into one band as wide as the page. Then the band is cut into four.
+- **C «الهدب».** The band hangs short, like a rod. From it hang four tassels of the same length, each with a strand of every thread's dye, over 95 and a name.
+
+| | A «النول» | B «الشريط» | C «الهدب» |
+|---|---|---|---|
+| First five seconds | Neat, but it reads as a table filling in. | A film: the threads run in, the shuttle crosses, the scissors cut. | Calm. The tassels hang still. |
+| The fair split | Clear, row by row. | Seen at once: one band, four equal pieces. | The tassels are equal, but the 240, 80 and 60 are hard to see in them. |
+| Scale | Each piece is a quarter of a row, so it is small. | The band is as wide as the page, and each piece is a quarter of it. | Tall: on a phone the tassels push the words below the screen. |
+| Type | The names and figures crowd each row. | The title has the top to itself, and each piece carries one name and one figure. | The title competes with the tassels' height. |
+| Risk | It looks like a form. | It needs the film to tell the gathering. Still, it shows the answer. | The weakest story. |
+
+- **Why B:** it is the only one where both the gathering and the fair split are the picture. Three unequal threads become one band, and the band becomes four equal pieces. It also gives the type the most room: big Kufam over a scene as wide as the page.
+- **Taken from A:** the beat where each thread peeks out, gives a little, runs and snaps taut. Here the thread is pulled in from the screen's edge.
+
+**W2. The craft: real wool, daylight and depth, and motion with weight.**
+
+- **Wool:** each thread is its dye under a texture of twisted plies and their fibres. It has stray hairs along both edges, a light across it, and a soft shadow on the paper.
+  - The texture is two small tiles, `--wool` and `--wool-halo`, made by `tools/hero-scene.mjs`.
+  - The light is `--sheen`: daylight by day, the lamp's warmth at night.
+- **The cloth:** one tile of 76 × 22 woven cells is exactly a quarter of the band (95 of its 380 units). So every cut falls between two tiles, and the four pieces are the same cloth. Each cell is a rounded rib, and a drape shades the band's edges.
+- **Light:** by day two bars of window light cross the paper, warm in the top corner and in shade in the far one. By night the lamp lights the band and the edges fall into shadow. The same ground lies under the intro, so the light falls in the same place under both.
+- **Motion with weight:**
+  - each thread peeks in, gives a little, runs, overshoots and comes taut;
+  - the three lift a little, then come down onto the line;
+  - the shuttle's window slides shut over the threads as the band's opens behind it, with a light riding the shuttle;
+  - the cloth is beaten in, a quick squash and settle;
+  - three snips, and the pieces part with a little overshoot;
+  - the names and the 95s roll into their lines.
+- **Type:** the title is Kufam 800, from 38 px on a phone to 76 px on a desktop. The figures are Kufam 400, a file of its digits only. That file isn't preloaded, because the intro covers its arrival.
+
+**W3. The band's four pieces end on the page's text edges.** The band spans the page's text column, less one and a half gaps on each side (`--m`). So the first piece's outer edge lines up with the start of the title, and the last piece's with the end of its line. That holds at every width from 360 to 1920 px, and a test checks 360, 390, 768, 1280 and 1920. The band is 34 px tall on a phone, 50 px from 641 px wide and 56 px from 1000 px.
+
+**W4. The intro and the hero are one film.**
+- The intro weaves «قطّة» on an empty loom on the hero's own ground. First the warp (`--loom`) with the word faint on it, as the weaver's drawing. Then the shuttle weaves seven rows, back and forth, and each pass leaves a thread in one of the hero's three dyes.
+- The word flies to the header, and 150 ms later the hero's threads start coming in under it.
+- One script plays both, as one timeline.
+
+## Light and dark
+
+**W5. Both themes everywhere.** Round 5's rule (the night for the figures, in both themes) is gone. Every block takes the theme's own tokens, and `tests/design-system.test.js` checks two things:
+- no rule outside the two theme blocks sets a colour token;
+- the night's colours (its paper, its surfaces, its text) appear only in rules for the dark theme.
+
+What each theme looks like:
+- **By day:** warm paper and the window light, the threads in daylight with soft warm shadows (`--cast`), and cream stage cards with a corner of light.
+- **At night:** the lamp and the wall in shadow, with the same cards dark.
+- **What has both:** the stage cards (your balance, a group's top, the transfer you confirm), «خالصين», the sign-in card, the header, the intro and the calculator's scene.
+- **The sign-in dialog's close button** was night cream, so it was invisible by day. It now takes the theme's text colour.
+
+**W6. A change of theme is instant, and the first picture is never in the wrong one.**
+- The script before the first paint picks the theme: the saved choice, or else the system's.
+- With no saved choice, the site follows the system's setting live. Both the early script and `app.js` listen for it.
+- Everything is drawn from tokens, nothing from script. A change mid-film changes the threads, the cloth and the ground in the same frame, and the film plays on.
+  - I flipped the system's setting mid-weave, mid-threads, mid-band and at the end.
+  - I pressed the toggle mid-film: its crossfade (a View Transition) plays over the moving film.
+- The browser's bar (`theme-color`) follows too.
+
+**W7. Contrast, checked against the pixels.** Over the hero's ground and the scenes' light, a pair of tokens doesn't prove anything. So every text on every screen was measured against the pixels behind its letters, in both themes. Each screen got a second picture with all text made transparent, and the worst 5% of the pixels behind each text decided. The results are under How I checked.
+
+## One band, one dallah
+
+**W8. One band in the whole site: the hero's cloth.** Round 5 had two: the red Sadu band on the wall, and its strips in the app.
+- The hero's teal cloth is now the stage cards' trim, «خالصين»'s band and the sign-in card's band.
+- The sign-in card shows it whole: a group's money before it is shared out.
+- The wheel's rim keeps the Sadu red and cream, its own tokens.
+- **The other way:** keep the red band in the app. I chose one cloth so that the app tells the same story as the first screen.
+
+**W9. The dallah stays in the calculator only, unchanged.**
+- Its drawings, its pour, the level falling cup by cup, the tilt, «صبّ مرة ثانية», the skip, reduced motion and the flat version are all round 5's. A test keeps the drawings equal to the ones `tools/art.mjs` draws.
+- Its styles moved from the first screen's stylesheet to `scenes.css`, and its scripts now load after the first screen, with the calculator's.
+- «خالصين» keeps its empty finjans.
+
+**W10. The pages that echoed the majlis.**
+- **404:** an empty loom, its warp between two beams, with one loose thread of teal wool hanging from it, over «404» and «القطّة فاضية…». It was the dallah tipped over an empty finjan.
+- **«كيف تشتغل قطّة؟»:** the first step's threads are in the hero's dyes and wool. The second step shows four pieces of the hero's cloth with a name over each, instead of four cups.
+- **The share image:** the new hero by day, 1200 × 630: the title, and the band cut into four with the names and 95. Its description now says so.
+
+## The first visit
+
+**W11. The film waits for the browser's first picture.**
+- **What happened:** in a brand-new browser, the first picture takes a few hundred ms to reach the screen, because the graphics card's programs are compiled first. Animation frames tick all along. The still opening frame counted those frames, so the intro started about 150 ms after the page opened, and it was a quarter of a second in when it was first seen. That was the jump.
+- **Now:** the still frame waits for the browser's own report that the first picture is on the screen (paint timing). Then it waits for two steady frames, 300 ms at most after that picture.
+  - A browser without paint timing counts at once, as before.
+  - The layer still settles by 5.4 s in any case.
+- **Cost:** on a cold visit, motion starts about 0.35 s later. The still frame (the empty loom with the faint word) shows for 87 to 101 ms of that at full speed. With the processor slowed four times, the 300 ms limit itself runs late, because the page's thread is busy loading: the still frame showed for 281 to 340 ms, over 300 in 3 of 6 visits. Nothing moves meanwhile.
+
+**W12. The film runs on the graphics card.**
+- **What happened:** Chrome hands only one running animation of a property per element to the compositor. Three kinds of part had two:
+  - each thread (pulled in, then down onto the line);
+  - the fourth name (rolled in, then out);
+  - the rising title and words (their opacity animation was made while the CSS failsafe's own still ran).
+
+  So 17 of the film's 88 animations ran on the page's thread, and any busy moment there dropped their frames. The calculator's scripts arrive mid-film, for one. On cold visits with the processor slowed four times, that cost 34 frames a second over the first half second of one visit, and 47 after the intro on another.
+- **Now:**
+  - each part's moves are one animation, made by `chain()`: the same keyframes, timings and easings, held still between the moves;
+  - the rises are made as the word takes off, with the class that ends the failsafe's animation.
+
+  75 of 79 animations now run on the compositor. The other four change nothing on screen. The films are pixel-identical to before, and a test keeps it so.
+
+**W13. The hero-only film has no still frame.** Later in a session, the intro has already been seen, so the browser is warm, and the film starts at once.
+
+**W14. The calculator's first pour starts on a picture on the screen.**
+- **What happened:** at rest the coffee, the stream and its drop, the ripples and the steam are clear, so a brand-new browser has never drawn them. As the pour began, the graphics card compiled its programs to draw them, and the screen waited 90 to 190 ms for its next frame (half a second in one visit with the processor slowed four times). In v5 the hero's dallah had paid for that on the first screen. Now the dallah is first drawn in the calculator, so the first pour paid for it there. Later visits in the same browser never did.
+- **Now:** the first pour of a page draws those parts once, out of sight: a thousandth of their colour, each on its own layer. Then it pours when the frames come steadily again, the intro's rule, 300 ms at most. The picture meanwhile is the one before it, to the pixel, in both themes.
+- **Cost:** the first pour starts about 0.1 s later in a brand-new browser, two or three frames later otherwise. Replays, reduced motion and the flat version are as before. A new answer typed meanwhile is what pours, once.
+- **The other way:** keep a small dallah somewhere on the first screen, as v5 did. That is what the brief took out.
+
+**W15. The coffee's drawings are drawn once before the first scroll reaches them.**
+- **What happened:** since this round the first screen draws no coffee. The finjan first appears in the last step of «كيف تشتغل قطّة؟», and the dallah's scene in the calculator just below. In a brand-new browser, the graphics card compiled 21 to 27 programs for them as the first scroll brought them into view. Through «كيف تشتغل قطّة؟» the screen waited 88 to 298 ms for a frame (v5: 23 to 32), and in a fast scroll down to the calculator, 0.14 to 0.57 s. Later visits in the same browser never did.
+- **Now:** the first time the page has been still for 300 ms after the film, a copy of the finjan and of the calculator's scene is drawn once over the page, at rest as the first scroll will meet them, at a thousandth of its colour, on a layer of its own. It goes when the frames come steadily again, 600 ms at most. It never starts during the intro or the film, nor while the visitor scrolls, taps or types. The copy is hidden from screen readers and the keyboard, and the screen with it is the screen without it, to the pixel, in both themes. Through «كيف تشتغل قطّة؟», a first visit now waits 24 to 29 ms at most in 10 of 12 visits, and 47 and 62 ms in two on the phone (v5: 23 to 32).
+- **Cost:** one burst of the graphics card's work, about 0.3 s on this laptop, while nothing moves. A scroll that begins during it waits for its end. What shows only while it pours (the coffee in the cups, the stream, the steam) is left to the pour's own warm-up (W14): drawn in the copy as well, it made the burst 0.4 to 0.47 s instead of 0.3.
+- **Tried and dropped:** the copy a shape at a time, one every other frame, pausing whenever the visitor moved. Each step was short (77 ms at most), but a scroll paused it and met the drawings still undrawn: 0.48 to 0.53 s. And it took 2.5 s to finish instead of a third of a second.
+- **The other way:** keep a small finjan and dallah on the first screen, as v5 did. That is what the brief took out.
+
+## Round 5's open points, settled
+
+The brief asked me to use my recommended option for each.
+
+1. **A night first screen in the light theme:** gone. The brief asked for everything to follow the theme (W5).
+2. **The scene a little bigger in English on short laptops:** no longer applies. The dallah has left the hero, and the band is the same size in both languages.
+3. **«ما ضبطت هالمرة»:** kept, because it is the white dialect.
+4. **"You, B, C, D" in English:** kept.
+5. **"Pays" over the calculator's cups in English:** kept.
+6. **7% of dregs in the dallah:** kept.
+7. **The woven trim on the stage cards:** kept, now in the hero's cloth (W8).
+8. **«قطّته» over the calculator's cups, and names over the hero's pieces:** kept.
+9. **A brand-new browser's first visit:** fixed without turning the drawings into pictures, which round 5 had proposed (W11, W12, W14, W15). The threads and the cloth stay drawings, sharp at every size, and nothing more is downloaded.
+
+## Found in the self-check, and fixed
+
+- **The pot's label** («القطّة 380») rolled out before its hold had ended. One easing over the whole animation warped its keyframes' times, so it is now eased step by step.
+- **«خالصين» by day** showed an edge at the foot of its scene. The side shading belongs to the night only, and by day the floor's shade fades out.
+- **The band's strips** in «خالصين» and the sign-in card lost their positions with the old hero's styles. Restored.
+- **The 404 test** read a token's comment as a definition. The comment was reworded.
+- **The share image's words** ran off its edge at 1200 × 630. The capture now leaves out the words beside the scene.
+- **Round 5's names in the code:** the sign-in card's band holder was still called `.auth-majlis`, and three comments still described the night stage. The class is now `.auth-cloth` and the comments say light by day, the lamp at night. Nothing changed on screen: the sign-in card, shot again in its four versions, is pixel-identical.
+- **The share image's recipe** (`concept/brand/og-image.css`) still named round 5's session keys. It now gives v5.1's, and following it gives the committed picture exactly.
+- **The cold start and the compositor:** W11 and W12. **The first pour:** W14. **The first scroll:** W15.
+
+## How I checked
+
+Every check below ran on `a05fcc8`. Three later commits touch the site, and none of them changes what any screen looks like:
+
+- `b6ee9e0` (W14) changes how the calculator's first pour starts;
+- `5d18a8f` (W15) draws the coffee's drawings once, out of sight, after the film;
+- `d1ba792` draws that copy at rest instead of poured.
+
+On `d1ba792`, the last commit to touch the site, I ran the tests again, the two warm-up checks below, and every frame, cold-start and first-visit Lighthouse figure in the numbers. The commits after it change only the documents and the gallery.
+
+- **Tests:** all 117 pass (`node --test tests/*.test.js`). There were 110 at the start of the round, and none was removed.
+- **Every screen, both themes:** 824 screenshots: every screen (52 on a phone, 51 on a desktop, which has no menu) in Arabic and English, light and dark, at 390 × 844, 1280 × 800, 360 × 640 and 768 × 1024. Guest and signed in, every tab, tool, dialog and state. None failed, none scrolled sideways, and there was no console error.
+- **No night left by day:** I scanned the 412 light-theme screenshots for a dark panel (any 32 px square that is 95% near black). The scan found none, apart from the page under a dialog's dimmed backdrop and the empty dallah's glass window. The same scan flags 29 of v5's 52 light phone screens.
+- **Contrast against the pixels:** every text on every screen, in the four versions and at the four sizes: 19,874 texts, and none under AA (4.5:1, or 3:1 for large text).
+- **Changing the theme:**
+  - I flipped the system's setting mid-weave, mid-threads, mid-band and at the end, and pressed the toggle mid-film. Every time, everything changed in the same frame, the browser's bar too, and the film played on.
+  - The first picture is always in the right theme, because the theme is set before the first paint.
+- **Keyboard only:** 1196 stops with Tab alone, at 390 and 1280 px in both languages.
+  - Every control shows its focus, can be reached and has a name.
+  - Dialogs keep the focus and give it back on Esc. A dialog opened from the phone's menu gives it back to the menu's button, because the menu has closed (as in rounds 4.1 and 5).
+  - On wide screens the order goes back up a column in the same three places as in round 5, which is the reading order: the wheel's button to the suggestions field, the last tool card to the calculator's tabs, and «ابدأ من جديد» to the answer's first link or button.
+- **The intro's keys:**
+  - Tab, Esc, Enter, Space or a tap at 0.5 s and at 1.2 s skips it at once. Tab lands on the wordmark, and nothing under the intro is pressed.
+  - Once the word has taken off, the keys are left to the page and the intro ends by itself.
+  - The film ends on the four pieces with no animation left running.
+- **Reduced motion:** the words and the cut band are there at once, there is no film, and the intro's still word has faded by 2 s.
+- **The landing:** the word lands on the header's wordmark within 0.05 px at 358, 360, 390, 1280 and 1920 px, in Arabic and English.
+- **axe:** every screen, dialog and state in eight versions (each language in each theme, at 390 and at 1280 px): 480 runs, 0 issues.
+- **The first pour's warm-up** (W14), in a brand-new browser, in both themes, on the final commit:
+  - the picture while it warms is the one before it, to the pixel;
+  - it warms once and pours once, and the cups end full, with nothing of the warm-up left;
+  - «صبّ مرة ثانية» pours without warming again;
+  - reduced motion goes straight to the full cups, and never warms;
+  - the flat version warms, then fills the cups together;
+  - a new answer typed while it warms is what pours, once.
+- **The coffee's drawings before the first scroll** (W15), in a brand-new browser, on the final commit:
+  - the copy goes in 0.3 s after the film ends (302 to 316 ms), in both themes, and never while the film plays; with reduced motion, where there is no film, it goes in at about 1.65 s;
+  - it is drawn once, and gone 332 to 366 ms later;
+  - it holds the calculator's scene and the finjan, fixed, at a thousandth, hidden from screen readers and inert;
+  - the screen with the copy in place is the screen without it, to the pixel, in both themes, and nothing is written to the console;
+  - a fast scroll down to the calculator after it, at the laptop's size, waited 63 to 64 ms at most, with 13 programs left to compile (6 to 10 at the phone's). Without the copy, that scroll compiled 40 and waited 0.19 to 0.57 s.
+- **The words:** I compared the 1104 strings of the translations, the text every screen shows, and every label and description in `index.html` and `404.html` with v5. Only the share image's description changed. Its new text was read again.
+- **No sound and no other host:** there is no audio file and no audio code. The fonts are the site's own, and nothing in the pages asks another host for anything except the app's own API.
+
+## Numbers
+
+Measured on 31 December 2026 and 1 January 2027 on this laptop, with the charger in. Every visit checked the power first, and a visit during which it changed would have been done again. v5 (`d3104a3`) and v5.1 ran in turn, each from an export of its own commit on a local server.
+
+- **Which code:** the frames and the brand-new browsers are the final commit, `d1ba792`. Lighthouse compared v5 with `a05fcc8`, the commit before the two warm-ups (W14 and W15), which change nothing on any screen. The final commit's first visits were measured again, and are given under the table.
+- **A first visit:** a brand-new browser profile and an empty cache, and the intro plays. **From a link:** the same, but the visit starts on another site's page, as when someone follows a shared link. **Intro already seen:** later in the same session.
+- **The frame visits** ran in a 2000 × 2500 px window, so the whole emulated screen is drawn. They count with Chrome's own frame report and the display compositor's log.
+
+**Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop.
+
+|  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+|---|---|---|---|---|---|---|
+| Phone, first visit, the intro plays: v5 | 96 | 1.1 s | 2.6 s | 0 ms | 0.000 | 304 KB |
+| Phone, first visit, the intro plays: v5.1 | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 243 KB |
+| Phone, first visit from a link, the intro plays: v5 | 96 | 1.1 s | 2.6 s | 0 ms | 0.000 | 304 KB |
+| Phone, first visit from a link, the intro plays: v5.1 | 99 | 1.2 s | 2.0 s | 2 ms | 0.000 | 243 KB |
+| Phone, intro already seen: v5 | 100 | 1.1 s | 1.8 s | 0 ms | 0.000 | 304 KB |
+| Phone, intro already seen: v5.1 | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 315 KB |
+| Desktop, first visit, the intro plays: v5 | 99 | 0.3 s | 0.6 s | 0 ms | 0.000 | 304 KB |
+| Desktop, first visit, the intro plays: v5.1 | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 243 KB |
+| Desktop, first visit from a link, the intro plays: v5 | 99 | 0.3 s | 0.6 s | 0 ms | 0.000 | 304 KB |
+| Desktop, first visit from a link, the intro plays: v5.1 | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 243 KB |
+| Desktop, intro already seen: v5 | 100 | 0.3 s | 0.4 s | 0 ms | 0.000 | 304 KB |
+| Desktop, intro already seen: v5.1 | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 315 KB |
+
+Scores, run by run: Phone, first visit, the intro plays: v5 96, 96, 96, 96, 96; Phone, first visit, the intro plays: v5.1 99, 99, 99, 99, 99; Phone, first visit from a link, the intro plays: v5 96, 96, 92, 96, 96; Phone, first visit from a link, the intro plays: v5.1 99, 99, 99, 99, 99; Phone, intro already seen: v5 100, 100, 100, 100, 100; Phone, intro already seen: v5.1 99, 99, 99, 99, 99; Desktop, first visit, the intro plays: v5 99, 99, 99; Desktop, first visit, the intro plays: v5.1 100, 100, 100; Desktop, first visit from a link, the intro plays: v5 99, 99, 99; Desktop, first visit from a link, the intro plays: v5.1 100, 100, 100; Desktop, intro already seen: v5 100, 100, 100; Desktop, intro already seen: v5.1 100, 100, 100.
+
+On the final commit (`d1ba792`), first visits measured again: phone 99, 99, 99, 99, 99 (first paint 1.2 s, largest paint 2.0 s, layout shift 0.000); desktop 100, 100, 100.
+
+Accessibility / best practices / SEO (medians): Phone, first visit, the intro plays: v5 100/79/100; Phone, first visit, the intro plays: v5.1 100/79/100; Phone, first visit from a link, the intro plays: v5 100/79/100; Phone, first visit from a link, the intro plays: v5.1 100/79/100; Phone, intro already seen: v5 100/79/100; Phone, intro already seen: v5.1 100/79/100; Desktop, first visit, the intro plays: v5 100/79/100; Desktop, first visit, the intro plays: v5.1 100/79/100; Desktop, first visit from a link, the intro plays: v5 100/79/100; Desktop, first visit from a link, the intro plays: v5.1 100/79/100; Desktop, intro already seen: v5 100/79/100; Desktop, intro already seen: v5.1 100/79/100.
+
+**A brand-new browser each time** (a fresh profile and an empty cache; 3, 3, 3, 3 visits for the four columns), counted from the first frame of motion. "Dropped" is a frame the screen wanted and didn't get.
+
+| A first visit, v5.1 | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The first 500 ms of motion | 60 (0 of 90 dropped) | 60 (0 of 90 dropped) | 60 (0 of 90 dropped) | 60 (0 of 90 dropped) |
+| From the first frame of motion to the intro's end | 60 (0 of 369 dropped) | 60 (1 of 367 dropped) | 60 (0 of 370 dropped) | 60 (0 of 368 dropped) |
+| From the intro's end to the film's end, 2.6 s later | 60 (1 of 405 dropped) | 60 (0 of 405 dropped) | 60 (0 of 405 dropped) | 60 (0 of 405 dropped) |
+| Longest wait between two frames, first 500 ms | 17–21 ms | 22–27 ms | 17 ms | 17 ms |
+| The still frame on the screen before motion | 87–101 ms | 281–306 ms | 87–99 ms | 293–340 ms |
+
+**A later visit in the same browser, processor slowed 4×** (3 and 3 visits, each after a first one), counted the same way. Chrome's frame report below counts from the moment the intro starts, before its first picture.
+
+| A later visit, v5.1, 4× | Phone | Laptop |
+|---|---|---|
+| The first 500 ms of motion | 60 (0 of 90 dropped) | 60 (0 of 90 dropped) |
+| From the first frame of motion to the intro's end | 60 (0 of 370 dropped) | 60 (0 of 352 dropped) |
+| From the first picture, the still frame included | 54–55 (37 of 419 dropped) | 54–56 (33 of 393 dropped) |
+
+**Frames a second** (Chrome's frame report, the middle of the visits: 3 of each for v5.1, 2 for v5, round 5's final ones; a first visit in a fresh browser / a later visit)
+
+| Frames a second | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: v5.1 | 51 / 59 | 48 / 54 | 53 / 60 | 49 / 55 |
+| The intro: v5 | 41 / 60 | 41 / 57 | 43 / 60 | 43 / 58 |
+| The hero's film: v5.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The hero's film: v5 | 59 / 60 | 58 / 60 | 59 / 60 | 59 / 60 |
+| Scrolling to «how it works»: v5.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: v5 | 60 / 60 | 60 / 60 | 54 / 54 | 54 / 54 |
+| Through «how it works»: v5.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v5.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Into the tools: v5.1 | 60 / 60 | 60 / 60 | – | – |
+| Into the tools: v5 | 60 / 60 | 60 / 60 | – | – |
+| The pour: v5.1 | 59 / 60 | 59 / 60 | 59 / 59 | 59 / 60 |
+| The pour: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling (all visits): v5.1 | none | none | none | none |
+| Long tasks while scrolling (all visits): v5 | none | none | none | none |
+
+**The screen itself**: the longest wait between two frames, from the compositor's own log (all visits; first visit / later visit).
+
+| Longest wait | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: v5.1 | 356–405 ms / 27–67 ms | 268–287 ms / 50–66 ms | 253–285 ms / 27–67 ms | 256–296 ms / 50 ms |
+| The intro: v5 | 532–536 ms / 28–67 ms | 515–587 ms / 28–93 ms | 440–548 ms / 27–60 ms | 518–587 ms / 27–34 ms |
+| The hero's film: v5.1 | 207–332 ms / 366–368 ms | 267–350 ms / 350–354 ms | 268–370 ms / 365–370 ms | 267–350 ms / 350–355 ms |
+| The hero's film: v5 | 109–124 ms / 21–27 ms | 116–135 ms / 18 ms | 88–93 ms / 25–30 ms | 100–108 ms / 17 ms |
+| Scrolling to «how it works»: v5.1 | 24–58 ms / 24–26 ms | 24 ms / 24–51 ms | 24–33 ms / 23–58 ms | 23–33 ms / 33–34 ms |
+| Scrolling to «how it works»: v5 | 33–34 ms / 23–24 ms | 33–34 ms / 33 ms | 34 ms / 24–66 ms | 50 ms / 33 ms |
+| Through «how it works»: v5.1 | 24–62 ms / 24–29 ms | 24–47 ms / 24 ms | 24 ms / 24 ms | 24 ms / 24–29 ms |
+| Through «how it works»: v5 | 24–28 ms / 24 ms | 24–25 ms / 24 ms | 23–28 ms / 24 ms | 24–32 ms / 24 ms |
+| The pour: v5.1 | 18–21 ms / 21–27 ms | 17 ms / 17–26 ms | 17–51 ms / 25–61 ms | 17 ms / 22–48 ms |
+| The pour: v5 | 20–27 ms / 19 ms | 19–26 ms / 25–28 ms | 25–28 ms / 19–23 ms | 27–32 ms / 25–28 ms |
+
+| Phone, processor slowed 6× (2 visits each) | v5.1, full version | v5.1, flat version | v5.1, flat version: frames on the screen | v5, full | v5, flat |
+|---|---|---|---|---|---|
+| The intro | 46–47 / 48–50 | 44–46 / 46–47 | 45–49 / 52–53 | 43 / 54–57 | 42 / 55 |
+| The hero's film | 60 / 60 | 60 / 59–60 | 45–46 / 44–45 | 58 / 60 | 58 / 60 |
+| The pour | 59 / 60 | 59 / 60 | 55 / 55–56 | 5 / 60 | 2–5 / 5 |
+
+Visits that ended on the flat version: full speed and 4×, 0 of 24; slowed 6×, 0 of 4; with the flat version forced from the start, 4 of 4.
+
+Processor check before the visits: 140 to 217 ms (about 150 ms is normal speed).
+
+**What the numbers say**
+
+- **Lighthouse on a phone's first visit: 99, against v5's 96.** The largest paint comes at 2.0 s instead of 2.6 s. v5's largest element was the title, which shows only once the intro has landed; v5.1's is the hero itself, on the screen from the first picture.
+- **With the intro already seen, 99 against 100.** `index.html` is 5 KB bigger compressed (48 against 43 KB), because the threads, the cloth and the wool's two tiles are drawn in it.
+- **"Downloaded" is not less code.** A first visit records 243 KB because the scripts for below the first screen (74 KB compressed) arrive once the intro's words have risen, after Lighthouse stops recording. With them, v5.1 downloads 315 KB on `a05fcc8`, against v5's 304, and the final commit's two warm-ups add 2 KB.
+- **Best practices reads 79 for both** only because the test server is plain HTTP.
+- **A brand-new browser** runs the intro and the film at 60 frames a second from their first frame of motion: 2 of 3,094 frames came late, one in the intro and one after it.
+- **The still frame, with the processor slowed four times,** stays up to 0.34 s instead of 0.3 s (over 0.3 s in 3 of 6 visits): the timer that ends it runs late, because the page's thread is busy loading. Nothing moves meanwhile.
+- **Chrome's frame report for the intro** (48 to 53 on a first visit) counts from the moment the intro starts, before its first picture is on the screen. Counted from its first frame of motion, as in the brand-new browser table, it is 60. The intro's longest wait in the compositor's log (0.25 to 0.41 s on a first visit; v5: 0.44 to 0.59 s) falls in the same window, before any motion: the wait for the first picture, then the still frame.
+- **The film's longest wait, about 0.35 s, is a hold:** the film stands still there, by design, and no frame is dropped.
+- **The pour** runs at 59 to 60 frames a second, as v5's, and its longest wait is 17 to 27 ms in most visits. Before W14, the first pour in a brand-new browser waited 88 to 494 ms. Some visits now show a wait of 39 to 64 ms, more often since W15 (on the laptop at full speed, 7 of 30 visits on the final commit, against none of 22 on `b6ee9e0`, before it). In the two I traced, nothing at all ran in any of the browser's processes during it: the screen had nothing new to draw for two or three frames, and the card was not busy. I haven't found why these pauses come more often.
+- **The first scroll** through «كيف تشتغل قطّة؟» waited 88 to 298 ms on a first visit before W15. Now it waits 24 to 29 ms in 10 of 12 first visits, and 47 and 62 ms in two on the phone (v5: 23 to 32). The copy leaves 6 to 13 programs for that scroll, and none takes the card for more than about 30 ms at a time.
+- **Slowed six times,** the full version still runs the film at 60 and the pour at 59, and the flat version, forced, puts 44 to 46 frames a second on the screen in the film. No visit switched to the flat version by itself: none of 24 at full speed and 4×, and none of 4 at 6×.
+- **Every visit checked the processor first** (140 to 217 ms, about 150 being normal speed), and the charger stayed in throughout.
+
+## Not sure: your call
+
+1. **One cloth everywhere** (W8). The hero's teal band replaced round 5's red one in the app. Keeping the red would give the app its own colour, at the cost of a second band.
+2. **«خالصين» keeps its finjans** (W9). The brief took the cups out of the first screen and the intro. Inside the app, «خالصين» is a moment of its own, and its empty cups say «خالصين» without words.
+3. **The tablet's first screen is airy.** At 768 × 1024 upright, the band sits in the middle of a tall first screen, with room above and below. Filling it would mean a bigger band than the phone's and the desktop's.
+4. **A cold visit's motion starts about 0.35 s later** (W11). It is the price of never showing a film that is already running. The still frame is on the screen for about 0.1 s of it at full speed, and up to 0.34 s with the processor slowed four times, when the 300 ms limit runs late. The first pour waits the same way, about 0.1 s (W14).
+5. **An invisible copy of the coffee's drawings** (W15) lies over the page for about a third of a second after the film: the one place the site draws something nobody sees. A visitor who starts scrolling in that moment waits for it to end. Without it, the first scroll in a brand-new browser waited 0.1 to 0.3 s through «كيف تشتغل قطّة؟», and up to 0.6 s in a fast scroll down to the calculator.
+
 # Decisions, round 5: «المجلس», a night majlis
 
 Every choice I made on my own in round 5 (30 and 31 December 2026), with the reason and what I didn't do. The audit this round answers is [V5_AUDIT.md](V5_AUDIT.md), and each decision names the audit items it fixes (F1, H3 …). Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new. Round 4.1's decisions follow below, unchanged.
