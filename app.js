@@ -2780,7 +2780,7 @@ async function loadGroup(groupId, { silent = false } = {}) {
   }
 }
 
-/** The top of a group's page, a stage card (the night majlis): its name, what it has spent, the pot, in gold, and its
+/** The top of a group's page, a stage card (light by day, the lamp at night): its name, what it has spent, the pot, in gold, and its
     people, sitting together as a row of initials. Without `expenses` (the dashboard's copy, while the group loads) the
     sums and the faces are still to come. */
 function renderGroupHeader(g) {

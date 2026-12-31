@@ -2,7 +2,7 @@
    قطّة / Gatta — base and shared components (direction G + H «السدو والقهوة», see DESIGN_SYSTEM.md)
    Inside the app everything is calm: paper surfaces, teal for what you can press, for shares and for money coming
    to you, coral for what you owe, gold only for a pot of money. The figures that matter (your balance, a group's
-   top, the transfer you confirm) sit on a small piece of the night majlis, .stage-card. Tokens, the fonts and the first screen are in index.html's first <style>.
+   top, the transfer you confirm) sit on a stage card, .stage-card: light by day, the lamp at night. Tokens, the fonts and the first screen are in index.html's first <style>.
    ========================================================================== */
 
 /* ==========================================================================
@@ -77,8 +77,8 @@
 :root[data-theme="dark"] .auth-scene::before { background: var(--grain-light); }
 .auth-words { display: grid; justify-items: center; align-content: center; gap: var(--space-1); padding: var(--space-6) var(--space-5) var(--space-4); }
 .auth-scene .brand { color: var(--wordmark); }
-.auth-majlis { position: relative; height: 22px; }
-.auth-majlis > * { position: absolute; display: block; }
+.auth-cloth { position: relative; height: 22px; }
+.auth-cloth > * { position: absolute; display: block; }
 .auth-band { left: 0; right: 0; top: 0; height: 100%; overflow: hidden; }
 .auth-body { padding: var(--space-5) var(--space-5) var(--space-5); }
 .auth-head { margin-bottom: var(--space-4); text-align: center; }
@@ -88,8 +88,8 @@
   .auth-card { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); max-width: 880px; }
   .auth-scene { order: 1; }
   .auth-words { gap: var(--space-3); padding: var(--space-7) var(--space-6) var(--space-5); }
-  .auth-majlis { height: 148px; }
-  .auth-band { top: 22px; height: 82px; box-shadow: 0 18px 22px -14px rgba(var(--shadow-rgb), 0.42); } /* it hangs on the wall: its shadow under it */
+  .auth-cloth { height: 148px; }
+  .auth-band { top: 22px; height: 82px; box-shadow: 0 18px 22px -14px rgba(var(--shadow-rgb), 0.42); } /* it hangs: its shadow falls under it */
   :root[data-theme="dark"] .auth-band { box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
   .auth-scene .brand-stacked .brand-word { height: 76px; }
   .auth-scene .brand-tagline { max-width: 22ch; font-size: var(--fs-lg); }
@@ -642,7 +642,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
   flex-shrink: 0;
 }
 .avatar-circle.avatar-you { background: var(--accent-solid); color: var(--on-accent); }
-/* On dark paper (and on the stage) a circle of bone barely shows against the card: a hairline draws it */
+/* On dark paper (and on a stage card at night) a circle of bone barely shows against the card: a hairline draws it */
 :root[data-theme="dark"] .avatar-circle:not(.avatar-you) { border: 1px solid var(--border-strong); }
 
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
