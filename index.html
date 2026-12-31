@@ -1271,12 +1271,24 @@
             if (calm) { later(function () { leave(320, 'calm'); }, 900); return; }
             intro.classList.add('intro-film');
             if (film) hero.classList.add('film-warm');
-            /* The still opening frame: motion waits until the frames come steadily (two in a row under 25 ms apart: every
-               layer is made and painted and the graphics card is ready), and 300 ms at most */
-            var last = 0, n = 0;
-            var tick = function (now) { if (began) return; if (n++ > 1 && now - last < 25) { go(); return; } last = now; requestAnimationFrame(tick); };
-            requestAnimationFrame(tick);
-            setTimeout(go, 300);
+            /* The still opening frame. Motion waits for the page's first picture to reach the screen (the browser's own paint
+               timing): a fresh browser spends a few hundred ms compiling the graphics card's programs and drawing it, and
+               animation frames tick all along, before anything is shown, so a film started on them would be a quarter of a
+               second in when it is first seen. Then it waits until the frames come steadily (two in a row under 25 ms apart:
+               every layer is made and painted), 300 ms at most after that picture */
+            var last = 0, n = 0, shown = false;
+            var steady = function () {
+              if (shown) return;
+              shown = true;
+              var tick = function (now) { if (began) return; if (n++ > 1 && now - last < 25) { go(); return; } last = now; requestAnimationFrame(tick); };
+              requestAnimationFrame(tick);
+              setTimeout(go, 300);
+            };
+            var types = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes;
+            if (types && types.indexOf('paint') >= 0) {
+              try { new PerformanceObserver(function (list, watch) { watch.disconnect(); steady(); }).observe({ type: 'paint', buffered: true }); } catch (x) { steady(); }
+              setTimeout(steady, 3000); // no first picture reported: as if it had been
+            } else steady();
           } else go();
         })();
       </script>

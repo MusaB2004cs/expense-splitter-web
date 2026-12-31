@@ -52,3 +52,17 @@ test('nothing else on the page loads a script or a stylesheet', () => {
   const page = html.replace(/<script>[^]*?<\/script>|<noscript>[^]*?<\/noscript>|<!--[^]*?-->/g, '');
   assert.doesNotMatch(page, /<script|rel="stylesheet"|@import/);
 });
+
+/* A fresh browser ticks animation frames for a few hundred ms before its first picture is on the screen (it is compiling
+   the graphics card's programs). A film started on those frames is already moving when it is first seen: the jump of round
+   5.1's brief. So the still frame starts counting at the browser's own report of that picture (paint timing). */
+test('the intro\'s still frame waits for the first picture on the screen, then for steady frames, 300 ms at most', () => {
+  const still = between('var last = 0, n = 0, shown = false;', '} else go();');
+  const steady = still.slice(0, still.indexOf('var types'));
+  assert.match(steady, /requestAnimationFrame\(tick\);\s*setTimeout\(go, 300\);/, 'the frames are counted, and the 300 ms run, from that picture');
+  assert.match(still, /PerformanceObserver\.supportedEntryTypes/);
+  assert.match(still, /new PerformanceObserver\(function \(list, watch\) \{ watch\.disconnect\(\); steady\(\); \}\)\.observe\(\{ type: 'paint', buffered: true \}\)/, 'the first paint, even one already reported');
+  assert.match(still, /setTimeout\(steady, 3000\)/, 'and never stuck: the layer settles by 5.4 s in any case');
+  assert.match(still, /\} else steady\(\);\s*$/, 'a browser without paint timing counts at once, as before');
+  assert.equal(html.match(/setTimeout\(go, 300\)/g).length, 1, 'nothing starts the film on the old count');
+});
