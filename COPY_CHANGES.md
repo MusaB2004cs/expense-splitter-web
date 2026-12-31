@@ -1,6 +1,6 @@
 # Copy changes, round 5
 
-Every Arabic and English string that changed in round 5 (30 December 2026), old → new, with the reason. Round 5 was mostly visual, so the list is short: the words that moved into pictures, the default example without names, and what a native read and a proofread found. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5). "Key" is the string's name in `app.js` (`translations`); index.html carries the same words where it shows them before the script runs.
+Every Arabic and English string that changed in round 5 (30 and 31 December 2026), old → new, with the reason. Round 5 was mostly visual, so the list is short: the words that moved into pictures, the default example without names, and what a native read and a proofread found. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5). "Key" is the string's name in `app.js` (`translations`); index.html carries the same words where it shows them before the script runs.
 
 **What changed, in short**
 

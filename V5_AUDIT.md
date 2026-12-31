@@ -161,4 +161,79 @@ Each problem has an id (F1, H3 …). Round 5 fixes them and DECISIONS.md refers 
 
 ## Judged after round 5
 
-This part is filled in by the "wow" test at the end of round 5 (see DECISIONS.md, round 5, "The wow test").
+The same first visit as at the top, on the final build: a phone (390 × 844) and your laptop's window (1280 × 665, with Windows' scrollbars), in Arabic and the light theme. DECISIONS.md (round 5, "The wow test") has the three rounds of filming. This is the last one.
+
+### The first five seconds, again
+
+**Phone (390 × 844), Arabic, light theme, a first visit**
+
+| Time | What the visitor sees |
+| --- | --- |
+| 0.0–0.2 s | The night wall, already lit by the lamp, with a fine grain. |
+| 0.2–1.3 s | Seven rows are woven across, a teal thread at a time, and «قطّة» appears row by row. |
+| 1.4–2.1 s | The word flies to the header and lands on its wordmark (38 px). Under it the room comes up: the lamp, the Sadu band woven in strip by strip, the brass dallah and four finjans. |
+| 1.9–2.6 s | The headline rises, then the lede, the button and the names. The camera settles in on the dallah. |
+| 2.8–6.6 s | The dallah lifts with the whole pot (380), tips and pours 95 into each cup. Its level falls in the window, it tips further as it empties, and each cup's «95» rolls in. A last drop, and it goes back to its place as a little steam rises. |
+
+**Laptop (1280 × 665):** the same film, composed for the wide screen. The title runs across the top. The scene is under it, with the dallah 274 px tall in the lamp's pool. The lede and the buttons sit under the band, beside the cups.
+
+**Verdict: an opening, not a template.** Within 5 s the visitor has watched the word being woven, the room light up around a brass dallah, and the first cups poured. The five reasons at the top (F1–F5) are gone.
+
+- **Concept:** the page carries it now: the weave gathers, the pour shares, and the dallah empties into equal cups.
+- **Craft:** paper, wool, brass and porcelain under one light. Hairlines stay only where a field needs an edge.
+- **Typography:** Kufam 800 leads in Arabic and Zain 800 in English, over Zain for the text. The calculator's labels are a size up.
+- **Motion:** it has weight now. The dallah lifts, tips further as it empties, and settles. The stream thins, and the coffee ripples in the cup.
+- **Details:** an empty finjan instead of «0», stage cards for the figures that matter, and «خالصين» as a moment.
+
+### Item by item
+
+**Fixed** means the problem is gone. **Partly** means it is better but still there; the reason follows. **Kept** means I left it as it was, on purpose.
+
+| Item | Now | Where |
+| --- | --- | --- |
+| F1 No material, light or depth | **Fixed.** Paper grain, wool ribs with a drape, brass, porcelain, and one lamp with soft shadows. | V4 |
+| F2 The stars are missing | **Fixed.** The dallah and the band are the first screen: on your laptop the dallah is 274 px tall (round 4.1's drawing: about 80 px). | V1, V2 |
+| F3 The intro is a loading animation | **Fixed.** The intro weaves on the hero's own lit wall, and the hero's film starts as the word lands: one film, no cut. | V3 |
+| F4 Mono-teal | **Fixed.** Teal, Sadu red, gold and cream on charcoal, with room to be rich. | V1, V15 |
+| F5 Weak on wide screens | **Fixed.** The title runs across the top, the scene is as big as the screen allows, and the lamp's pool leads the eye to the dallah. | V2, wow test round 1 |
+| I1 Flat strokes on flat paper | **Fixed.** The wall is lit and grained from the first frame. | V3, wow test round 1 |
+| I2 The grid of hairlines | **Fixed.** Gone. | V3 |
+| I3 The word lands small | **Fixed.** It lands at 48 px on a desktop and 38 px on a phone, within 0.05 px of the header's word. | V12 |
+| I4 No coffee, no band | **Fixed.** The intro is the hero's first shot: the same wall and lamp, then the band and the dallah as the word lands. | V3 |
+| N1 Small word, «GATTA» beside it | **Fixed.** 48/38 px, and «GATTA» is only on the sign-in card. | V12 |
+| N2 Unrelated controls | **Partly.** «دخول»'s outline is now the fields' edge, quieter still on the stage. The controls are still of three kinds (a teal word, an outline, two quiet icons). I kept them as the order of importance: make an account, log in, then the language and the theme. | V10, V15 |
+| N3 A fixed scroll padding | **Fixed.** The header's real height plus 16 px. | V13 |
+| H1 No dallah, no loom | **Fixed.** | V1 |
+| H2 The bars read as a progress bar | **Fixed.** The band is wide wool across the wall, its motif ribbed and draped. | V4 |
+| H3 Names far from their numbers | **Fixed.** Each name and its share are under its cup. | V2, V7 |
+| H4 «شباب \| بنات» looks like metadata | **Fixed.** It is a two-part switch with 44 px buttons. On a desktop it sits under the cups it renames, and on a phone at the foot of the first screen. | V11 |
+| H5 Names in the default example | **Fixed.** «أنت، الثاني، الثالث، الرابع». | V11 |
+| H6 A small lede and small buttons | **Fixed.** The main button is 56 px tall with a soft teal shadow, and on a phone the title, the whole scene, the lede and the button are on the first screen. The lede keeps its size (18 to 22 px), but in light ink on the night it no longer reads as small grey text. | V2 |
+| H7 Kufam's Latin in English | **Fixed.** Zain 800 for the English headings. | V5 |
+| H8 No depth in the hero | **Fixed.** | V4 |
+| S1, S2 The story reads like documentation | **Fixed.** Three sheets, each with a drawing in the hero's objects. | V10 |
+| C1 A clip-art dallah | **Fixed.** The brass dallah with its window. | V7 |
+| C2 It doesn't empty | **Fixed.** The level falls cup by cup, to the dregs. | V7 |
+| C3 Wrong physics | **Fixed.** It lifts, tips further as it empties, the stream thins and drips, and each cup fills with a ripple. | V6, V7 |
+| C4 Tiny labels, an easy-to-miss «+N» | **Fixed.** «قطّته» over each share, a size up, and «+N» above eight. | V7, V10 |
+| C5 The answer's rows weigh the same | **Kept.** Seen again, the rows already step: quiet labels, bold figures, and each one's total in teal. Round 5 put the dallah over them instead of redrawing the table. | — |
+| C6 The stepper under the header | **Fixed.** A control the browser scrolls to, or one in focus, stops 16 px under the header. | V13 |
+| T1 Four identical feature cards | **Fixed.** Paper cards, each icon on a round plate, with an arrow that nudges towards the tool. | V10 |
+| A1 The placeholder panel | **Fixed.** A corner of the night majlis beside the form. | V10 |
+| A2 A default form | **Fixed.** The demo account is an invitation, not a row that looks like a field. | V10 |
+| D1 A sea of equal cards | **Fixed.** Your balance is the one stage card on the dashboard. | V9 |
+| D2 The giant «0» | **Fixed.** An empty finjan instead. | V10 |
+| D3 Figures as small as their labels | **Fixed.** «لك» or «عليك» over a bigger figure with a lighter currency. | V9, V10 |
+| G1 A plain group header | **Fixed.** A stage card: the name, the total in gold, and the group's people as a row of initials. | V9 |
+| G2 The tabs cut at the edge | **Kept.** They already fade at the edge that scrolls. | V10 |
+| G3 Flat ledger rows | **Partly.** The pot is gold, and a transfer you confirm takes its row's colour. The rows themselves stay on calm paper, as the working screens should. | V9, V10 |
+| K1 A small «خالصين» | **Fixed.** A corner of the majlis: the band, an empty finjan for each member and the word bigger, about 2 s the first time. | V8 |
+| M1 Plain dialogs | **Fixed.** A sheet of the same paper, set down with a little weight, with the amount as the form's big figure. | V10 |
+| E1 A bare 404 | **Fixed.** The dallah tipped over an empty finjan, a last drop and nothing after it. | V10 |
+| L1 The skeleton bars | **Kept.** | — |
+
+### Still open
+
+- **N2 and G3 (partly), C5 (kept):** the reasons are in the table above.
+- **A brand-new browser's first visit.** In a fresh browser profile, as Lighthouse uses, the screen can hold still for about half a second at the start of the intro. The graphics card is preparing the scene's drawings, and the weaving's first rows then appear at once instead of sliding in. A browser that has drawn the page once doesn't do this, and it doesn't cost the Lighthouse score (measured with the scene left out). DECISIONS.md (round 5, Numbers, and Not sure, point 9) says what I tried and what would fix it.
+- **A night first screen for a light-theme visitor** (DECISIONS.md, V1, and Not sure, point 1).

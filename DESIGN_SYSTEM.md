@@ -82,7 +82,7 @@ Two families, both self-hosted, nothing from Google or any other host (a test re
 
 Kufam's Arabic file holds the letters Saudi Arabic uses (with پ چ ڤ گ ک ی, for names), the digits and the punctuation. A letter it lacks in a group's name comes from Zain, already loaded.
 
-Zain's Arabic has two weights, so 500 shows as 400 and 600 as 700: write 400 or 700 for text. Headings ask for 800, which is Kufam in Arabic and Zain's Latin 800 in English (the test allows the heading face no other weight, and 400 only for the figures). The one other exception is the language switch, at 701: that weight picks two small cuts of Zain's bold, the same letters with their hinting, that hold only «عربي» and «EN», so the switch never makes a page fetch the other language's whole bold file for one word. Nothing else may use 701.
+Zain's Arabic has two weights, so 500 shows as 400 and 600 as 700: write 400 or 700 for text. Headings ask for 800, which is Kufam in Arabic and Zain's Latin 800 in English (the test allows the heading face no other weight, and 400 only for the figures). The one other exception is the language switch, at 701: that weight picks two small cuts of Zain's bold, the same letters with their hinting, that hold only «عربي» and «EN», so the switch never makes a page fetch the other language's whole bold file for one word. Nothing else may use 701. `<b>` and `<strong>` are 700 too, inside bold text as well: the browser's own "bolder" asks for 900 there, a weight no file has, and an Arabic page then drew those digits from the English headings' 800 file, one more download (round 5; the test allows nothing above 800).
 
 | Use | Face, weight | Size |
 |---|---|---|
