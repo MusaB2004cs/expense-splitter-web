@@ -3,6 +3,7 @@
  * The flat version (motion.js): while something moves, frames are counted, and a visit that drops under 45 a second
  * for a second is drawn flat (html.is-lite) from then on. The site's own scripts arriving don't count against the
  * phone: while index.html's loader brings those for below the first screen (gattaStartup.busy), frames aren't counted.
+ * And the film's moving parts stay on the compositor, where a busy page thread costs them nothing.
  * Run with: node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -78,4 +79,27 @@ test('index.html marks the scripts for below the first screen as busy, until the
   assert.match(loader, /function ready\(\) \{\s*if \(--waiting\) return;\s*requestAnimationFrame\(function \(\) \{ requestAnimationFrame\(function \(\) \{ start\.busy = false; \}\); \}\);/,
     'cleared two frames after the last of them (hub.js) has run, so the frame that draws what they made is left out too');
   assert.match(source, /if \(gap < 1000 && !startup\.busy\) \{/, 'motion.js reads it at every frame, so it is never missed');
+});
+
+/* The film's frames are drawn by the compositor, so a busy page (the scripts for below the first screen arrive while the
+   threads move) costs it nothing. Chrome puts only one running animation of a property per element there: a second one
+   sends both to the page's thread. Round 5.1 measured it: two moves per thread dropped a 4x visit to 34 fps */
+test('the film\'s moving parts stay on the compositor: one animation each, and the rises made as the failsafe ends', () => {
+  const film = html.slice(html.indexOf('function weaveHero() {'), html.indexOf('/* ---- The first moment of motion ---- */'));
+  const code = film.slice(film.indexOf('var chain = function'), film.indexOf('var lanes = '));
+  const made = [];
+  const chain = vm.runInNewContext(`(function () { var A = function (el, frames, opts) { made.push({ el: el, frames: frames, opts: opts }); }; ${code} return chain; })()`, { made });
+  chain('lane', [
+    { at: 60, duration: 940, frames: [{ transform: 'a', offset: 0 }, { transform: 'b', offset: 0.5, easing: 'ease' }, { transform: 'c', offset: 1 }] },
+    { at: 1700, duration: 780, frames: [{ transform: 'c' }, { transform: 'd' }] }
+  ], { fill: 'both' });
+  const [{ frames, opts }] = made;
+  assert.equal(opts.delay, 60); assert.equal(opts.duration, 2420); assert.equal(opts.fill, 'both');
+  assert.deepEqual(Array.from(frames, (k) => +k.offset.toFixed(4)), [0, +(470 / 2420).toFixed(4), +(940 / 2420).toFixed(4), +(1640 / 2420).toFixed(4), 1], 'each move keeps its own time, held still between');
+  assert.equal(frames[1].easing, 'ease', 'and its own easing, keyframe by keyframe');
+  assert.doesNotMatch(film, /\bA\(l,/, 'a thread moves only through chain');
+  assert.equal(film.match(/chain\(l, \[/g).length, 1, 'both its moves in one');
+  assert.equal(film.match(/chain\(tag\.firstChild, /g).length, 2, 'the names: the fourth one\'s roll in and out in one');
+  assert.match(html, /root\.classList\.add\('intro-landing'\);\s*rise\(\);/, 'the rises are made with the class that ends the CSS failsafe\'s opacity animation on the same words');
+  assert.doesNotMatch(html, /id: 'gatta-rise', duration: 600, delay: FLY/, 'not at the start, while that one still runs');
 });

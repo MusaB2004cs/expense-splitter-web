@@ -1126,19 +1126,23 @@
             intro.querySelector('.intro-skip').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: FLY, fill: 'forwards' });
             intro.querySelector('.intro-back').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: FLY + 260, easing: 'linear', fill: 'forwards' });
             // what it lands on rises in under it: the header's buttons as it flies, the title once the word has cleared its
-            // lines, then the words under the scene (the loader waits for these, by their id, before what is below)
+            // lines, then the words under the scene (the loader waits for these, by their id, before what is below). Made as
+            // the word takes off, with the class that ends the CSS failsafe's own opacity animation on them: while that one
+            // runs, a second animation of opacity would keep both on the page's thread, off the compositor
             var RISE = [{ opacity: 0, transform: 'translateY(0.4em)' }, { opacity: 1, transform: 'none' }];
-            [].forEach.call(document.querySelectorAll('.home-header .app-header-actions'), function (el) { play(landing, el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: FLY, easing: OUT, fill: 'backwards' }); });
-            if (hero) {
-              play(landing, hero.querySelector('.hero-title'), RISE, { id: 'gatta-rise', duration: 600, delay: FLY + 520, easing: OUT, fill: 'backwards' });
-              each('.hero-side > *', function (el) { play(landing, el, RISE, { id: 'gatta-rise', duration: 600, delay: FLY + 620, easing: OUT, fill: 'backwards' }); });
-            }
+            var rise = function () {
+              [].forEach.call(document.querySelectorAll('.home-header .app-header-actions'), function (el) { play(landing, el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: OUT, fill: 'backwards' }); });
+              if (!hero) return;
+              play(landing, hero.querySelector('.hero-title'), RISE, { id: 'gatta-rise', duration: 600, delay: 520, easing: OUT, fill: 'backwards' });
+              each('.hero-side > *', function (el) { play(landing, el, RISE, { id: 'gatta-rise', duration: 600, delay: 620, easing: OUT, fill: 'backwards' }); });
+            };
             // the flight, to the wordmark in the header (whichever page is under it), measured as it starts
             later(function () {
               var list = document.querySelectorAll('.app-header .brand-word'), target = null, i, b;
               for (i = 0; i < list.length && !target; i++) { b = list[i].getBoundingClientRect(); if (b.width > 0 && b.bottom > 0) target = b; }
               leaving = true;
               root.classList.add('intro-landing');
+              rise();
               removeEventListener('keydown', onKey, true);
               removeEventListener('pointerdown', onTap, true);
               emit('gatta:intro-landing');
@@ -1159,40 +1163,56 @@
             var pieces = loom.querySelectorAll('.loom-piece'), gap = Math.abs(pieces[1].getBoundingClientRect().left - pieces[0].getBoundingClientRect().left) - band / 4;
             var lane = parseFloat(getComputedStyle(loom).getPropertyValue('--lane')) || 27;
             var T = function (x, y) { return 'translate(' + (x || 0).toFixed(1) + 'px, ' + (y || 0).toFixed(1) + 'px)'; };
-            var ROLL_IN = [{ transform: 'translateY(115%)' }, { transform: 'none' }], ROLL_OUT = [{ transform: 'none' }, { transform: 'translateY(-115%)' }];
-            var lanes = loom.querySelectorAll('.loom-lane'), paid = [], before = 0;
-            [].forEach.call(lanes, function (l) { paid.push(l.querySelector('.yarn') ? parseFloat(l.querySelector('.yarn').style.getPropertyValue('--p')) * 380 : 0); });
+            var ROLL_IN = [{ transform: 'translateY(115%)' }, { transform: 'none' }];
+            /* One element, one animation: Chrome puts a single running transform animation per element on the compositor (a
+               second sends both to the page's thread, where any busy moment drops their frames), so a part that moves twice
+               gets both moves as one animation, held still between them. moves: [{ at, duration, frames }], in order, each
+               eased per keyframe (keyframes without an offset are spaced evenly, as the browser would) */
+            var chain = function (el, moves, opts) {
+              var from = moves[0].at, last = moves[moves.length - 1], span = last.at + last.duration - from, frames = [];
+              moves.forEach(function (m) {
+                m.frames.forEach(function (k, j) {
+                  var c = {}, key;
+                  for (key in k) c[key] = k[key];
+                  c.offset = (m.at - from + (k.offset != null ? k.offset : j / (m.frames.length - 1)) * m.duration) / span;
+                  frames.push(c);
+                });
+              });
+              opts.delay = from;
+              opts.duration = span;
+              return A(el, frames, opts);
+            };
+            var lanes = loom.querySelectorAll('.loom-lane'), paid = [], far = [], before = 0;
+            [].forEach.call(lanes, function (l) {
+              var yarn = l.querySelector('.yarn'), out = l.getBoundingClientRect(), t = l.querySelector('.loom-tag').getBoundingClientRect();
+              paid.push(yarn ? parseFloat(yarn.style.getPropertyValue('--p')) * 380 : 0);
+              far.push((end > 0 ? t.right - out.left : out.right - t.left) + 24); // from the screen's start edge to the end of the tag, and a little more
+            });
             /* Beat 1: each thread is pulled in from beyond the screen's edge, its name and figure riding at its tip: it
-               peeks in, gives a little, runs, and comes taut. The fourth paid nothing: only their name comes */
-            var b1 = 60, PULL = 'cubic-bezier(0.5, 0, 0.15, 1)';
+               peeks in, gives a little, runs, and comes taut. The fourth paid nothing: only their name comes.
+               Beat 2: the names and figures go, and the three threads come down onto one line, end to end: 240, 80, 60, the
+               band's whole width */
+            var b1 = 60, b2 = 1700, PULL = 'cubic-bezier(0.5, 0, 0.15, 1)';
             [].forEach.call(lanes, function (l, i) {
-              var tag = l.querySelector('.loom-tag'), d = b1 + i * 140;
-              if (!paid[i]) { A(tag.firstChild, ROLL_IN, { duration: 560, delay: b1 + 3 * 140, easing: OUT, fill: 'backwards' }); return; }
-              var out = l.getBoundingClientRect(), t = tag.getBoundingClientRect(), far = end > 0 ? t.right - out.left : out.right - t.left; // from the screen's start edge to the end of the tag
-              var w = far + 24;
-              A(l, lite ? [{ transform: T(-end * w) }, { transform: T(0) }] : [
+              var tag = l.querySelector('.loom-tag'), w = far[i];
+              var off = { at: b2 - 60 + i * 30, duration: 380, frames: [{ transform: 'none', easing: IN }, { transform: 'translateY(-115%)' }] };
+              if (!paid[i]) { chain(tag.firstChild, [{ at: b1 + 3 * 140, duration: 560, frames: [{ transform: 'translateY(115%)', easing: OUT }, { transform: 'none' }] }, off], { fill: 'both' }); return; }
+              chain(tag.firstChild, [off], { fill: 'forwards' });
+              var dy = (2 - i) * lane - lane / 2, dx = end * before * u;
+              before += paid[i];
+              chain(l, [{ at: b1 + i * 140, duration: 940, frames: lite ? [{ transform: T(-end * w), easing: OUT }, { transform: T(0) }] : [
                 { transform: T(-end * w), offset: 0 },
                 { transform: T(-end * (w - 22)), offset: 0.16, easing: 'ease-in-out' },
                 { transform: T(-end * (w - 12)), offset: 0.27, easing: PULL },
                 { transform: T(end * 7), offset: 0.79, easing: 'ease-in-out' },
                 { transform: T(-end * 2), offset: 0.9, easing: 'ease-in-out' },
                 { transform: T(0), offset: 1 }
-              ], { duration: 940, delay: d, easing: lite ? OUT : 'linear', fill: 'backwards' });
-            });
-            /* Beat 2: the names and figures go, and the three threads come down onto one line, end to end: 240, 80, 60, the
-               band's whole width */
-            var b2 = 1700;
-            [].forEach.call(lanes, function (l, i) {
-              A(l.querySelector('.loom-tag').firstChild, ROLL_OUT, { duration: 380, delay: b2 - 60 + i * 30, easing: IN, fill: 'forwards' });
-              if (!paid[i]) return;
-              var dy = (2 - i) * lane - lane / 2, dx = end * before * u;
-              before += paid[i];
-              A(l, [
+              ] }, { at: b2 + i * 80, duration: 780, frames: [
                 { transform: T(0, 0) },
                 { transform: T(0, -6), offset: 0.16, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
                 { transform: T(dx * 0.3, dy * 0.86), offset: 0.6, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
                 { transform: T(dx, dy) }
-              ], { duration: 780, delay: b2 + i * 80, fill: 'forwards' });
+              ] }], { fill: 'both' });
             });
             /* The shuttle crosses the screen: the band's window slides open from the start edge as the threads' window
                slides shut, both with the same curve, so the band is woven where the threads were. A light rides the
