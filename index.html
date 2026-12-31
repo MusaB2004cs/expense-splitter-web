@@ -808,7 +808,7 @@
   (function () {
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
-      'motion.js?v=9418f77c62',
+      'motion.js?v=28f43f195a',
       'app.js?v=1b4ad3b526',
       'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', 'hero.js?v=4ee9d546d1', // the coffee (how much, then the picture), and the first screen's film, which pours it
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
@@ -829,6 +829,7 @@
       }
       function ready() {
         if (--waiting) return;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { start.busy = false; }); }); // hub.js has run: the frame after the one that draws what they made
         document.removeEventListener('click', press, true);
         if (early) { early.classList.remove('is-down'); early.click(); }
       }
@@ -844,13 +845,15 @@
       /* The first screen's scripts come once it has been painted. Those for below it (the calculator, the tools, the
          password reset) come once it is complete: at once without the intro, or, as the intro ends, once its words have
          risen and been drawn; sooner if the visitor reaches for the page. Until then the first screen has the network
-         and the processor to itself. Measured on a processor six times slower than a laptop's, they then take 90 ms in
-         all, while the hero's film plays on the compositor (DECISIONS.md, round 5). */
+         and the processor to itself. On a processor six times slower than a laptop's they then hold the page's thread
+         for about 140 ms while the hero's film plays on the compositor, so start.busy asks motion.js not to count those
+         frames against the phone (DECISIONS.md, round 5). */
       var phase = 0, reach = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
       function rest() {
         if (phase !== 1) { phase = phase || -1; return; } // asked before the first screen's scripts are on their way: right after them
         phase = 2;
         reach.forEach(function (type) { removeEventListener(type, rest, true); });
+        start.busy = true;
         add(scripts.filter(function (f) { return below.test(f); }));
       }
       reach.forEach(function (type) { addEventListener(type, rest, { capture: true, passive: true }); });

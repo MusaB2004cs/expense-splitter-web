@@ -32,7 +32,7 @@ Started from the tag `redesign-v4.1`, also saved as `backup-before-v5` ([RESTORE
   - secondary buttons drawn with the fields' edge;
   - the night stage in both themes.
 - **The share image** is the new first screen.
-- **On the home page, the scripts for what is below the first screen (the calculator, the tools, the password reset) wait until it is complete.** Without the intro they come at once. After the intro they come once its words have risen, or sooner if the visitor taps, types or scrolls. A button pressed before they arrive stays down and is pressed when they do. Until then the first screen has the network and the processor to itself.
+- **On the home page, the scripts for what is below the first screen (the calculator, the tools, the password reset) wait until it is complete.** Without the intro they come at once. After the intro they come once its words have risen, or sooner if the visitor taps, types or scrolls. A button pressed before they arrive stays down and is pressed when they do. Until then the first screen has the network and the processor to itself. While they arrive, the frame count that picks the flat version for weak phones leaves them out: they are the site's own work, not the phone's.
 
 **Fixed along the way**
 - On a laptop at 150% scaling the scene was a strip, with a dallah 170 px tall. The first screen also ran past the fold at 1280 × 800 and 1920 × 950.
@@ -44,7 +44,7 @@ Started from the tag `redesign-v4.1`, also saved as `backup-before-v5` ([RESTORE
 - On phones the dashboard's tool cards left a word alone on a line («وابدأ», «هالشهر»), and in English the ledger's line broke inside "Owed to you".
 - The bold amounts in "How it works" asked for a weight that no font file has. On an Arabic page their digits came from the English headings' file, one more download.
 
-Tests: 89 → 106, none removed.
+Tests: 89 → 110, none removed.
 
 ## Round 4.1: polishing «السدو والقهوة» (tag `redesign-v4.1`)
 

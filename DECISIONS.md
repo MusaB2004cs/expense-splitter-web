@@ -1,6 +1,6 @@
 # Decisions, round 5: «المجلس», a night majlis
 
-Every choice I made on my own in round 5 (30 December 2026), with the reason and what I didn't do. The audit this round answers is [V5_AUDIT.md](V5_AUDIT.md), and each decision names the audit items it fixes (F1, H3 …). Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new. Round 4.1's decisions follow below, unchanged.
+Every choice I made on my own in round 5 (30 and 31 December 2026), with the reason and what I didn't do. The audit this round answers is [V5_AUDIT.md](V5_AUDIT.md), and each decision names the audit items it fixes (F1, H3 …). Every string that changed is in [COPY_CHANGES.md](COPY_CHANGES.md), old → new. Round 4.1's decisions follow below, unchanged.
 
 Branch `creative-redesign`, started from `redesign-v4.1` (`b8ed462`). That commit is also saved as `backup-before-v5`, a tag and a branch on GitHub, and [RESTORE.md](RESTORE.md) has the commands to go back. Nothing was merged or deployed, and no pull request was opened.
 
@@ -12,12 +12,15 @@ Branch `creative-redesign`, started from `redesign-v4.1` (`b8ed462`). That commi
 4. **Inside the app, the figures that matter sit on a small piece of the same night** (V9): your balance on the dashboard, a group's top, the transfer you confirm, and «خالصين». Everything you work on (forms, lists, tools) stays on paper.
 5. **The default example has no names: «أنت، الثاني، الثالث، الرابع»** (V11), "You, B, C, D" in English. Names come only from «شباب | بنات».
 6. **Some of round 4's rules changed** (V15). Gold is now on every pot, the Sadu dyes are on the stage cards' woven trim, and the hairline warp is gone from the working screens.
-7. **Tests: 89 before, 104 now**, none removed. The 15 new ones check:
+7. **Tests: 89 before, 110 now**, none removed. The 21 new ones check:
    - the dallah: its level after each cup, that it is empty after the last, the tilt and the timing;
    - that the scene drawn into the page is pour.js's own;
    - that the stage wears the night theme's colours, and its scrollbar too;
    - that the intro's wool is the colour of its wall;
-   - that the words beside the hero's scene use the scene's own proportions.
+   - that the words beside the hero's scene use the scene's own proportions;
+   - that on the home page the scripts for what is below the first screen wait until it is complete;
+   - that while they arrive, the frame count that picks the flat version leaves them out, and still finds a phone that can't keep up;
+   - that nothing asks for a font weight above 800.
 
 ## The hero
 
@@ -191,6 +194,16 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 - The share image (og-image.jpg) was still round 4.1's loom with نور، جود، ريان. It is the new first screen now, rendered by the site itself (concept/brand/og-image.css says how).
 - Copy: «لـ» and a space before a name showed as a stray letter; «ما زبطت» isn't white dialect; the tagline had no full stop; in English "Share" named two different things side by side (COPY_CHANGES.md).
 - On a phone, the tool cards' new forward arrow (V10) took 28 px of a 132 px line beside the stat. «وابدأ» and «هالشهر» were left alone on their lines, and «عليك» broke away from its amount. On phones the arrow now sits in the card's top corner, across from the icon, and the stats lay out as in round 4.1. In English, "Owed to / you" broke inside the phrase; no-break spaces keep each label whole (COPY_CHANGES.md).
+- **Lighthouse on a phone's first visit gave 92 to 94**: under the brief's 95, and under round 4.1's 96.
+  - **Why:** Lighthouse times the title, the largest thing on the first screen, which counts once it has finished rising. Its model then charges everything that arrived before that moment. v5 sent 42 KB more by then than v4.1, so its estimate was 3.02 s against 2.72 s.
+  - **Not the scene:** in scratch copies with the scene left out entirely, or drawn only once the word takes off, the score was the same (four variants, three runs each).
+  - **Fix 1, the bold amounts in "How it works":** they were `<b>` inside bold text, which the browser makes 900, a weight no file has. On an Arabic page their digits came from the English headings' 800 file (20 KB), and «ر.س» beside them from the regular one. `<b>` and `<strong>` are 700 now, and the currency stays regular, as elsewhere in the app. The figures look a touch lighter, like the 240, 80 and 60 above them.
+  - **Fix 2, the loading order:** on the home page, the scripts for what is below the first screen (the calculator, the tools, the password reset: 59 KB) now wait until that screen is complete.
+    - They come at once without the intro, once the intro's words have risen, or as soon as the visitor taps, types or scrolls.
+    - A button pressed before they arrive stays down, and is pressed when they do.
+    - **Found by the final measurement:** on a processor slowed six times they hold the page's thread for about 140 ms while the film plays on the compositor. Next to the pour's start, that left the worst second motion.js counts at 47 frames, two above the 45 at which it switches the visit to the flat version (53 to 55 before the change). Under the measuring tool's own load, a brand-new browser did switch, and the calculator's pour came out flat.
+    - **So motion.js no longer counts those frames:** index.html's loader marks the moment (`gattaStartup.busy`) from when it adds the scripts until they have run and been drawn. Measured the same way, the worst second is back to 52 to 53 frames and no visit switched. A phone that really can't keep up is still found, because the rest of the film and the pour are counted as before (tests).
+  - **Measured the same way:** 94, then 94 to 95 with the first fix, then 97 with both. The final build's numbers are under Numbers.
 
 ## The wow test
 
@@ -239,6 +252,42 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
 - **The verdict: yes.** Within 5 s a first-time visitor has seen the word woven, the majlis lit and the brass dallah pouring, and no frame looks flat, generic or unfinished.
 - **One reservation:** in a browser that has never drawn shapes like these (a fresh profile, as Lighthouse uses), the first half second of the weaving can jump while the graphics card prepares the scene (see Numbers, and Not sure, point 9).
 
+## How I checked
+
+- **Tests:** all 110 pass (`node --test tests/*.test.js`). There were 89 at the start of the round, and none was removed.
+- **Every screen, every size:** 820 screens (360, 390, 768, 1280 and 1440 px × Arabic and English × light and dark; guest and signed in, every tab, tool and dialog). No sideways scrolling, overlap, cut-off text or console error. After the tool cards' fix (above), the 328 phone screens again: the same.
+- **Four more ways of looking:** reduced motion, forced colours (Windows high contrast), a 20 px default text size and WCAG text spacing. 164 screens each, at 360 and 1280 px in both languages, in the light theme. Nothing was left moving with reduced motion, and nothing was cut off.
+- **Keyboard only:** 1196 stops with Tab alone, at 360 and 1280 px in both languages.
+  - Every control shows its focus, can be reached and has a name.
+  - Dialogs keep the focus and give it back on Esc. A dialog opened from the phone's menu gives it back to the menu's button, because the menu has closed (as in round 4.1).
+  - On wide screens only, the order goes back up a column in the same three places as in round 4.1: the wheel's button to the suggestions field, the last tool card to the calculator's tabs, and the calculator's last control (now «ابدأ من جديد») to the answer's first button. That is the reading order, accepted.
+- **axe:** every screen, dialog and state (60) in four variants (Arabic light and English light at 390 px, Arabic dark and English dark at 1280), 240 runs: 0 issues.
+  - Round 4.1's three issues were the people stepper half under the sticky header, because the test centred the cups. The test now scrolls to the cups the way the browser scrolls to a focused field, under the header and its 16 px gap, and there the stepper is out of view.
+  - After the tool cards' fix, the dashboard's 24 runs again: 0.
+- **The intro:** it lands on the header's word within 0.05 px at 358, 360, 390, 1280 and 1920 px, in Arabic and English, measured frame by frame.
+- **The words under it** (round 3 of the wow test): they rise once the word has passed. Skipped, with reduced motion, after a tap during the landing, or on a second view, they are there at once.
+- **The pour, case by case, on the final build:**
+  - the first answer pours by itself 0.68 s after the last key and lasts 3.9 s, and the four cups end at «95»;
+  - a new amount (400) changes them in place, with no second pour: the amounts change at once and the coffee glides over 0.4 s;
+  - «صبّ مرة ثانية» pours again, and a tap finishes it at once;
+  - after a reload in the same tab there is no second pour;
+  - reduced motion fills the cups at once;
+  - on weak phones the cups fill together in 0.91 s and the dallah stays put;
+  - eleven people show eight cups and «+3»;
+  - the dallah starts full, its level only falls while it pours (116 samples), it ends at the dregs after the last cup, and it tips past 40° and further as it empties, up to 84°;
+  - no console error.
+- **The loading order** (Found in the self-check), in six cases, Arabic and English:
+  - a first visit with the intro: the scripts for below the first screen arrive 70 ms after the title is drawn;
+  - the intro seen already: at once, as before;
+  - the intro skipped at 0.7 s: at the tap;
+  - reduced motion: as the calm intro ends;
+  - «شباب» pressed after the intro but before they arrived: it stayed down, then was pressed, and the names changed;
+  - the four tool cards were drawn every time, nothing switched to the flat version, and there was no console error;
+  - on a processor slowed six times, three first visits in a brand-new browser: the worst second motion.js counted was 52 to 53 frames (47 before `gattaStartup.busy`), and none switched to the flat version.
+- **Lone last words:** the scan of 12 screens at 360, 390 and 1280 px in both languages, run again after the tool cards' fix, finds none, apart from the intended «مين / بيجيب وش؟» and "Who's / bringing what?".
+- **The words:** all 563 Arabic and 541 English strings read again (COPY_CHANGES.md).
+- **The wow test:** three rounds of filming, on a phone and in your laptop's window (above).
+
 ## Not sure: your call
 
 1. **A night first screen in the light theme** (V1). It is the strongest opening, but a light-theme visitor gets a dark hero. A hero that follows the theme would be B's daylight version, which was clearly weaker.
@@ -252,10 +301,11 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
 9. **A brand-new browser's first visit** (Numbers).
    - **What happens:** the scene is drawn with gradients, masks and soft shadows. A browser that has never drawn them first prepares about 80 small programs for its graphics card. In a fresh profile (as Lighthouse uses), that holds the screen still for about half a second at the start of the intro, and the weaving's first rows then appear at once instead of sliding in. Round 4.1, with flat drawings, held it for under 0.1 s.
    - **Who sees it:** a browser that has drawn the page once doesn't, and from then on every frame comes on time.
+   - **What it doesn't cost:** the Lighthouse score. With the whole scene left out, the first frame came 0.33 s sooner and the score was the same, because Lighthouse's estimate comes from what downloads before the title, not from the first frame (see Found in the self-check).
    - **What I tried:**
      - holding the weaving until the frames flow: better on the laptop, worse on a slow phone;
      - flat gradients, gradients with more stops, no grain: almost no gain.
-   - **What would fix it:** the dallah and the cups as pictures instead of drawings. A first visit would download about 50 KB more. Measured with parts of the scene left out, the hold drops to 0.29 s without the dallah and to 0.16 s without the whole scene, so pictures would bring it to somewhere between the two. The cost: the drawing's sharpness at every size, and some of the pour's detail.
+   - **What would fix it:** the dallah and the cups as pictures instead of drawings. A first visit would download about 50 KB more, and Lighthouse's model counts what arrives before the title against it (see Found in the self-check). Measured with parts of the scene left out, the hold drops to 0.29 s without the dallah and to 0.16 s without the whole scene, so pictures would bring it to somewhere between the two. The cost: the drawing's sharpness at every size, and some of the pour's detail.
    - I left it as it is. Your call.
 
 # Decisions, round 4.1: polishing «السدو والقهوة»

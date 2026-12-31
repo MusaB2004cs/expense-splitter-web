@@ -38,7 +38,7 @@
   /* ---- The flat version ----
      The same moments without travel or depth (html.is-lite): the hero's lights come up without the weaving, the cups
      fill together while the dallah stays put and empties. Used from the start on weak phones and with Save-Data on. On the others, frames are counted while
-     something really moves: under 45 a second for a second, and it's the flat one for the rest of the visit. */
+     something really moves (not while the site's own scripts arrive, below): under 45 a second for a second, and it's the flat one for the rest of the visit. */
   const STEADY = 45;
   const root = document.documentElement;
   const device = { memory: navigator.deviceMemory || 8, cores: navigator.hardwareConcurrency || 8, saving: !!(navigator.connection && navigator.connection.saveData) };
@@ -55,10 +55,14 @@
   if (before === 'lite' || device.saving || device.memory <= 2 || device.cores <= 2 || (device.memory <= 4 && device.cores <= 4)) lighten();
 
   const pace = { until: 0, last: 0, spent: 0, frames: 0 };
+  /* index.html's loader brings the scripts for below the first screen while the hero's film plays. Until they have run
+     and what they made has been drawn (gattaStartup.busy), the page's thread is busy once with our own code. That says
+     nothing about the phone, and the film runs on the compositor meanwhile, so those frames aren't counted. */
+  const startup = window.gattaStartup || {};
   function count(now) {
     const gap = now - pace.last;
     pace.last = now;
-    if (gap < 1000) { pace.spent += gap; pace.frames += 1; } // longer: the tab was away
+    if (gap < 1000 && !startup.busy) { pace.spent += gap; pace.frames += 1; } // longer: the tab was away
     if (pace.spent >= 1000) {
       if ((pace.frames / pace.spent) * 1000 < STEADY) lighten();
       pace.spent = pace.frames = 0;
