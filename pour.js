@@ -228,10 +228,37 @@
       if (again) again.hidden = false;
     }
 
+    /* The first pour of a page starts on a picture on the screen (DESIGN_SYSTEM.md, Motion, rule 8). At rest the coffee,
+       the stream and its drop, the ripples and the steam are clear, so they have never been drawn: a fresh browser
+       would compile the graphics card's programs for them as they first appear, and lose the pour's first tenth of a
+       second. So they are drawn once first, out of sight (a thousandth of their colour, each on its own layer:
+       .is-warming), and the pour starts when the frames come steadily again (two in a row under 25 ms apart), 300 ms
+       at most. Whatever changes meanwhile (a new answer, a redraw, the pour finished) has the last word */
+    let warmed = false;
+    function warm() {
+      warmed = true;
+      const parts = [el.stream, el.drip, ...el.coffees, ...el.ripples, ...el.steams].filter(Boolean);
+      const was = parts.map((p) => p.style.opacity), from = state, of = model;
+      host.classList.add('is-warming');
+      parts.forEach((p) => { p.style.opacity = '0.001'; });
+      let last = 0, n = 0, done = false;
+      const go = () => {
+        if (done) return;
+        done = true;
+        parts.forEach((p, i) => { if (p.style.opacity === '0.001') p.style.opacity = was[i]; });
+        host.classList.remove('is-warming');
+        if (state === from && model === of) run();
+      };
+      const tick = (now) => { if (done) return; if (n++ > 1 && now - last < 25) { go(); return; } last = now; requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      setTimeout(go, 300);
+    }
+
     function run() {
       clear();
       if (!model || !model.levels) return;
       if (!el.scene.animate || motion.reduced()) { finish(); return; }
+      if (!warmed) { warm(); return; }
       state = 'pouring';
       key = model.key;
       remember();

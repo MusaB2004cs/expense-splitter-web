@@ -3,7 +3,8 @@
  * The flat version (motion.js): while something moves, frames are counted, and a visit that drops under 45 a second
  * for a second is drawn flat (html.is-lite) from then on. The site's own scripts arriving don't count against the
  * phone: while index.html's loader brings those for below the first screen (gattaStartup.busy), frames aren't counted.
- * And the film's moving parts stay on the compositor, where a busy page thread costs them nothing.
+ * And the film's moving parts stay on the compositor, where a busy page thread costs them nothing; the calculator's first
+ * pour starts on a picture on the screen, what it will move drawn once first, out of sight.
  * Run with: node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -102,4 +103,20 @@ test('the film\'s moving parts stay on the compositor: one animation each, and t
   assert.equal(film.match(/chain\(tag\.firstChild, /g).length, 2, 'the names: the fourth one\'s roll in and out in one');
   assert.match(html, /root\.classList\.add\('intro-landing'\);\s*rise\(\);/, 'the rises are made with the class that ends the CSS failsafe\'s opacity animation on the same words');
   assert.doesNotMatch(html, /id: 'gatta-rise', duration: 600, delay: FLY/, 'not at the start, while that one still runs');
+});
+
+test('the first pour of a page starts on a picture on the screen: what it will move is drawn once first, out of sight', () => {
+  const pour = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
+  const run = pour.slice(pour.indexOf('function run() {'), pour.indexOf("state = 'pouring';"));
+  assert.match(run, /if \(!warmed\) \{ warm\(\); return; \}/, 'the first pour warms up first');
+  assert.ok(run.indexOf('motion.reduced()') < run.indexOf('warm()'), 'with reduced motion there is no pour, so nothing to warm');
+  const warm = pour.slice(pour.indexOf('function warm() {'), pour.indexOf('function run() {'));
+  assert.match(warm, /\[el\.stream, el\.drip, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams\]/, 'every part that is clear at rest');
+  assert.match(warm, /p\.style\.opacity = '0\.001'/, 'drawn, but a thousandth of its colour: nothing changes on the screen');
+  assert.match(warm, /if \(p\.style\.opacity === '0\.001'\) p\.style\.opacity = was\[i\]/, 'and given back as it was');
+  assert.match(warm, /n\+\+ > 1 && now - last < 25/, 'it pours once the frames come steadily, as the intro starts');
+  assert.match(warm, /setTimeout\(go, 300\)/, '300 ms at most');
+  assert.match(warm, /if \(state === from && model === of\) run\(\);/, 'a new answer or a redraw meanwhile has the last word');
+  assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-drip, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; will-change: transform, opacity; \}/, 'each on its own layer, as it will be while it pours, and no transition to and from the thousandth');
 });
