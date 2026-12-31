@@ -198,12 +198,12 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
   - **Why:** Lighthouse times the title, the largest thing on the first screen, which counts once it has finished rising. Its model then charges everything that arrived before that moment. v5 sent 42 KB more by then than v4.1, so its estimate was 3.02 s against 2.72 s.
   - **Not the scene:** in scratch copies with the scene left out entirely, or drawn only once the word takes off, the score was the same (four variants, three runs each).
   - **Fix 1, the bold amounts in "How it works":** they were `<b>` inside bold text, which the browser makes 900, a weight no file has. On an Arabic page their digits came from the English headings' 800 file (20 KB), and «ر.س» beside them from the regular one. `<b>` and `<strong>` are 700 now, and the currency stays regular, as elsewhere in the app. The figures look a touch lighter, like the 240, 80 and 60 above them.
-  - **Fix 2, the loading order:** on the home page, the scripts for what is below the first screen (the calculator, the tools, the password reset: 59 KB) now wait until that screen is complete.
+  - **Fix 2, the loading order:** on the home page, the scripts for what is below the first screen (the calculator, the tools, the password reset: 59 KB as sent, compressed) now wait until that screen is complete.
     - They come at once without the intro, once the intro's words have risen, or as soon as the visitor taps, types or scrolls.
     - A button pressed before they arrive stays down, and is pressed when they do.
     - **Found by the final measurement:** on a processor slowed six times they hold the page's thread for about 140 ms while the film plays on the compositor. Next to the pour's start, that left the worst second motion.js counts at 47 frames, two above the 45 at which it switches the visit to the flat version (53 to 55 before the change). Under the measuring tool's own load, a brand-new browser did switch, and the calculator's pour came out flat.
-    - **So motion.js no longer counts those frames:** index.html's loader marks the moment (`gattaStartup.busy`) from when it adds the scripts until they have run and been drawn. Measured the same way, the worst second is back to 52 to 53 frames and no visit switched. A phone that really can't keep up is still found, because the rest of the film and the pour are counted as before (tests).
-  - **Measured the same way:** 94, then 94 to 95 with the first fix, then 97 with both. The final build's numbers are under Numbers.
+    - **So motion.js no longer counts those frames:** index.html's loader marks the moment (`gattaStartup.busy`) from when it adds the scripts until they have run and been drawn. In three first visits at 6×, the worst second is back to 52 to 53 frames, and none switched. A phone that really can't keep up is still found, because the rest of the film and the pour are counted as before (tests).
+  - **In the scratch copies, three Lighthouse runs each:** 94, then 94 to 95 with the first fix, then 97 with both. The final build's numbers are under Numbers.
 
 ## The wow test
 
@@ -287,6 +287,91 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
 - **Lone last words:** the scan of 12 screens at 360, 390 and 1280 px in both languages, run again after the tool cards' fix, finds none, apart from the intended «مين / بيجيب وش؟» and "Who's / bringing what?".
 - **The words:** all 563 Arabic and 541 English strings read again (COPY_CHANGES.md).
 - **The wow test:** three rounds of filming, on a phone and in your laptop's window (above).
+
+## Numbers
+
+Measured on the final build (`362c779`; the commits after it change only the documents and the gallery) on 31 December, with the laptop plugged in for every run (checked before each one). Lighthouse ran v4.1 (`redesign-v4.1`) and v5 in turn, run by run, on the same laptop, server and settings. "From a link" starts Lighthouse on a page of another site, as a visitor who follows a link arrives, instead of on a blank tab. Every frame visit ran in a window that holds the whole page, as round 4.1's final visits did.
+
+**Lighthouse**, the middle of 5 runs each on the phone profile and 3 on desktop.
+
+|  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+|---|---|---|---|---|---|---|
+| Phone, first visit, the intro plays: v4.1 | 96 | 0.9 s | 2.7 s | 0 ms | 0.000 | 281 KB |
+| Phone, first visit, the intro plays: v5 | 96 | 1.1 s | 2.6 s | 12 ms | 0.000 | 304 KB |
+| Phone, first visit from a link, the intro plays: v4.1 | 96 | 0.9 s | 2.8 s | 6 ms | 0.000 | 281 KB |
+| Phone, first visit from a link, the intro plays: v5 | 96 | 1.1 s | 2.6 s | 2 ms | 0.000 | 304 KB |
+| Phone, intro already seen: v4.1 | 100 | 0.9 s | 1.7 s | 0 ms | 0.000 | 281 KB |
+| Phone, intro already seen: v5 | 100 | 1.1 s | 1.8 s | 3 ms | 0.000 | 304 KB |
+| Desktop, first visit, the intro plays: v4.1 | 100 | 0.2 s | 0.6 s | 0 ms | 0.000 | 281 KB |
+| Desktop, first visit, the intro plays: v5 | 99 | 0.3 s | 0.6 s | 0 ms | 0.000 | 304 KB |
+| Desktop, first visit from a link, the intro plays: v4.1 | 100 | 0.2 s | 0.6 s | 0 ms | 0.000 | 281 KB |
+| Desktop, first visit from a link, the intro plays: v5 | 99 | 0.3 s | 0.6 s | 0 ms | 0.000 | 304 KB |
+| Desktop, intro already seen: v4.1 | 100 | 0.2 s | 0.4 s | 0 ms | 0.000 | 281 KB |
+| Desktop, intro already seen: v5 | 100 | 0.3 s | 0.4 s | 0 ms | 0.000 | 304 KB |
+
+Scores, run by run: Phone, first visit, the intro plays: v4.1 96, 96, 96, 96, 96; Phone, first visit, the intro plays: v5 96, 96, 96, 96, 96; Phone, first visit from a link, the intro plays: v4.1 96, 96, 96, 96, 96; Phone, first visit from a link, the intro plays: v5 96, 96, 96, 96, 96; Phone, intro already seen: v4.1 100, 100, 100, 100, 100; Phone, intro already seen: v5 100, 100, 100, 100, 100; Desktop, first visit, the intro plays: v4.1 100, 100, 100; Desktop, first visit, the intro plays: v5 99, 99, 99; Desktop, first visit from a link, the intro plays: v4.1 100, 100, 100; Desktop, first visit from a link, the intro plays: v5 99, 99, 99; Desktop, intro already seen: v4.1 100, 100, 100; Desktop, intro already seen: v5 100, 100, 100.
+
+Accessibility / best practices / SEO (medians): Phone, first visit, the intro plays: v4.1 100/79/100; Phone, first visit, the intro plays: v5 100/79/100; Phone, first visit from a link, the intro plays: v4.1 100/79/100; Phone, first visit from a link, the intro plays: v5 100/79/100; Phone, intro already seen: v4.1 100/79/100; Phone, intro already seen: v5 100/79/100; Desktop, first visit, the intro plays: v4.1 100/79/100; Desktop, first visit, the intro plays: v5 100/79/100; Desktop, first visit from a link, the intro plays: v4.1 100/79/100; Desktop, first visit from a link, the intro plays: v5 100/79/100; Desktop, intro already seen: v4.1 100/79/100; Desktop, intro already seen: v5 100/79/100.
+
+- **A phone's first visit: 96 in every run, as v4.1's** (the brief asks for 95 or more), and no layout shift on any visit. It was 92 to 94 before the two fixes under Found in the self-check.
+- **Desktop: 99 on a first visit, 100 with the intro seen.** The point lost is Speed Index, 1.2 s: the first screen is a film that keeps changing for about 4 s, and Lighthouse reads every change as the page still arriving. The largest paint is 0.6 s, as in v4.1.
+- **Best practices 79, for both versions:** the test server is plain HTTP, so the two HTTPS checks fail. On the real server, with HTTPS, they pass.
+
+**Frames a second** (Chrome's frame report, the middle of the visits: 2 of each for v5, 3 for v4.1, round 4.1's final ones; a first visit in a fresh browser / a later visit)
+
+| Frames a second | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: v5 | 42 / 60 | 41 / 57 | 43 / 60 | 44 / 58 |
+| The intro: v4.1 | 59 / 60 | 59 / 60 | 58 / 60 | 59 / 60 |
+| The hero's film: v5 | 59 / 60 | 58 / 60 | 59 / 60 | 59 / 60 |
+| The loom: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: v5 | 59 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Scrolling to «how it works»: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through «how it works»: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Through the calculator: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Into the tools: v5 | 60 / 60 | 60 / 60 | – | – |
+| Into the tools: v4.1 | 60 / 60 | 60 / 60 | – | – |
+| The pour: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| The pour: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: v5 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Top to bottom, fast: v4.1 | 60 / 60 | 60 / 60 | 60 / 60 | 60 / 60 |
+| Long tasks while scrolling (all visits): v5 | none | none | none | none |
+| Long tasks while scrolling (all visits): v4.1 | none | none | none | none |
+
+- **The intro on a first visit in a brand-new browser, 41 to 44:** the half-second hold while the graphics card prepares the scene (Not sure, point 9; the longest waits are below). On a later visit it is 57 to 60.
+- Everything else (the hero's film, the scrolling, the pour) runs at 58 to 60 on both screens, at full speed and slowed 4×, with no long task while scrolling.
+
+**The screen itself**: the longest wait between two frames, from the compositor's own log (all visits; first visit / later visit). v4.1 was measured again this round on the phone at 4× and the laptop at full speed.
+
+| Longest wait | Phone, full speed | 4× | Laptop, full speed | 4× |
+|---|---|---|---|---|
+| The intro: v5 | 521–551 ms / 67 ms | 535–591 ms / 35–78 ms | 459–569 ms / 27–67 ms | 225–530 ms / 28–50 ms |
+| The intro: v4.1 | – | 28–69 ms / 17–75 ms | 68–88 ms / 67 ms | – |
+| The hero's film: v5 | 108 ms / 23–25 ms | 124–135 ms / 17–18 ms | 95–96 ms / 21–27 ms | 87–114 ms / 17–18 ms |
+| Scrolling to «how it works»: v5 | 35–77 ms / 24 ms | 34–50 ms / 34 ms | 33–34 ms / 24–28 ms | 36–50 ms / 33 ms |
+| Scrolling to «how it works»: v4.1 | – | 45 ms / 24 ms | 34–77 ms / 24–28 ms | – |
+| The pour: v5 | 20–22 ms / 27–28 ms | 19–27 ms / 18–64 ms | 27–28 ms / 24–28 ms | 17–51 ms / 18–23 ms |
+| The pour: v4.1 | – | 18–26 ms / 26–28 ms | 23–24 ms / 19–23 ms | – |
+
+- A first visit's film also has one wait of about 0.1 s, as the lights come up on parts of the scene drawn for the first time. On a later visit the longest wait is 17 to 27 ms.
+
+| Phone, processor slowed 6× (2 visits each) | v5, full version | v5, flat version | v5, flat version: frames on the screen | v4.1, full | v4.1, flat |
+|---|---|---|---|---|---|
+| The intro | 41 / 54–58 | 39–41 / 55 | 38–42 / 58–59 | 59–60 / 60 | 58–59 / 60 |
+| The hero's film | 58 / 60 | 58 / 60 | 9–10 / 9 | 59–60 / 60 | 60 / 60 |
+| The pour | 60 / 59–60 | 55–60 / 60 | 54–57 / 56–57 | 59–60 / 60 | 60 / 60 |
+| Top to bottom, fast | 59–60 / 58–60 | 60 / 60 | 53 / 53 | 60 / 60 | 60 / 60 |
+
+Visits that ended on the flat version: full speed and 4×, 0 of 16; slowed 6×, 0 of 4; with the flat version forced from the start, 4 of 4.
+
+- **No visit switched to the flat version** at full speed, at 4× or at 6×. Before the fix under Found in the self-check, both first visits at 6× did.
+- The flat version's film is only the lights coming up, so the screen draws 9 or 10 frames a second there: there is nothing more to draw.
+
+Processor check before the visits: 149 to 210 ms (about 150 ms is normal speed).
+
+**Weight:** the fonts are 167 KB in all (v4.1: 164 KB), of which a first visit loads 92 KB in Arabic and 63 KB in English. The site's own code is 706 KB in 18 files (v4.1: 629 KB in 17), and the 404 page 30 KB (18). On the home page, the calculator's, the tools' and the password reset's scripts (201 KB as files, 59 KB as sent) wait until the first screen is complete. Nothing comes from another server, and there is no sound.
 
 ## Not sure: your call
 
