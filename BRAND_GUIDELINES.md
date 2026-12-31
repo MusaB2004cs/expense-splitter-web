@@ -1,20 +1,20 @@
 # قطّة / Gatta: brand guidelines
 
-How the brand looks, speaks and moves, wherever it appears: the site, the app icon on a phone, a link shared in a chat. This is direction **«السدو والقهوة»** (rounds 4 and 4.1), staged in round 5 as **«المجلس», a night majlis**. The before and after of every screen is in [concept/final-v5/index.html](concept/final-v5/index.html). How the site builds all of this (tokens, files, motion code) is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). If the two ever disagree, this file says what is intended and the code is fixed to match.
+How the brand looks, speaks and moves, wherever it appears: the site, the app icon on a phone, a link shared in a chat. This is direction **«السدو والقهوة»** (rounds 4 and 4.1), staged in round 5 as «المجلس» and in round 5.1 as **«الشريط», the woven band**. The before and after of every screen, in both themes, is in [concept/final-v5.1/index.html](concept/final-v5.1/index.html) (round 5's in [concept/final-v5/index.html](concept/final-v5/index.html)). How the site builds all of this (tokens, files, motion code) is in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). If the two ever disagree, this file says what is intended and the code is fixed to match.
 
 ## 1. The idea
 
-«قطّة» is what Saudis call pooling money: everyone puts in, and nobody pays more than their share. The brand tells it with two gestures every Saudi knows, in the room where they happen, the majlis:
+«قطّة» is what Saudis call pooling money: everyone puts in, and nobody pays more than their share. The brand tells it with two crafts every Saudi knows, Sadu weaving and Arabic coffee:
 
-- **Weaving is gathering.** Everyone's threads are woven into one Sadu band, as everyone's money is gathered into one pot.
-- **Pouring is sharing.** The dallah holds the whole pot and pours it out, one finjan a person, every cup to exactly the same level, until it is empty. The finjan's little shake means «بس، كفاية»: enough, thank you. Here it means «خالص»: nothing more to pay.
+- **Weaving is gathering.** What each one paid is a thread of wool, as long as their part. The threads are woven into one band, as everyone's money is gathered into one pot.
+- **Sharing is fair to the last thread, and to the last drop.** The band is cut into equal pieces, one a person, all of the same cloth. Under the calculator's answer the dallah does the same with coffee: it holds the whole pot and pours it out, one finjan a person, every cup to exactly the same level, until it is empty. The finjan's little shake means «بس، كفاية»: enough, thank you. Here it means «خالص»: nothing more to pay.
 
 How it should feel:
 
-- **Warm**: a majlis at night under one lamp, paper surfaces, the hospitality of coffee, Saudi without folklore.
-- **Crafted**: real materials, gently: brass that catches the light, porcelain, wool, a fine paper grain. Felt more than seen.
-- **Exact**: tabular figures, equal cups, amounts that always line up, a dallah that holds exactly what the cups get.
-- **Calm where people work**: inside the app, paper and teal; the night comes back only where a figure matters.
+- **Warm**: wool and paper in window light by day, under one lamp at night; the hospitality of coffee; Saudi without folklore.
+- **Crafted**: real materials, gently: wool with its plies and stray hairs, a ribbed cloth, brass that catches the light, porcelain, a fine paper grain. Felt more than seen.
+- **Exact**: tabular figures, threads exactly as long as what each one paid, equal pieces and equal cups, amounts that always line up, a dallah that holds exactly what the cups get.
+- **Calm where people work**: inside the app, the page and teal; the band comes back only where a figure matters.
 
 Less, but better: every element has to earn its place. One scene a screen, besides the type.
 
@@ -36,9 +36,9 @@ The Latin name is **GATTA** in spaced capitals (`#g-gatta`). It only ever appear
 
 - **Clear space**: x is a fifth of H, about one dot of the «ق». Keep 2x clear on every side: no text, edge or picture inside it.
 - **Smallest size**: 20 px high on a screen (39 px wide), 40 px for the stacked lockup, and GATTA never under 8 px high. In print, 8 mm high.
-- **Colours**: teal (`--wordmark`: #08806F on light, #4FCBB3 on dark and on the night stage); cream on the app mark's teal tile; plain black or plain white for print, embossing or a one-colour stamp.
+- **Colours**: teal (`--wordmark`: #08806F on light, #4FCBB3 on dark); cream on the app mark's teal tile; plain black or plain white for print, embossing or a one-colour stamp.
 - **In the header** it is a link to the home page («/»), named «قطّة: الصفحة الرئيسية» ("Gatta: home page"), on every screen and on the 404 page. Its target is at least 44 px high; the keyboard's focus ring sits 4 px around it; a pointer over it lightens the drawing to 78%, while the focus ring stays sharp.
-- **Moving**: only in the intro, where it is woven in row by row on the night wall and then flies to the header, landing on the header's size exactly, whatever it is. Nowhere else.
+- **Moving**: only in the intro, where it is woven in row by row on an empty loom, on the first screen's own ground, and then flies to the header, landing on the header's size exactly, whatever it is. Nowhere else.
 - **Never**: stretch, slant or rotate it; outline it; add a shadow, glow or gradient; colour it coral, gold or red; set it over a busy photo or over the Sadu; set the Latin name first on an Arabic page; add a cat.
 
 ### The app mark
@@ -52,13 +52,13 @@ Unchanged since round 2: the «ق» of the wordmark on its own, cream on teal, w
 | Dots | Coin gold #F3C25A, flat: no rim, no shine, nothing that could read as a pair of eyes |
 | Letter height | 68% of the tile, dots included; 56% in the maskable icon (Android crops it to a circle, so it stays inside the middle 80%); 75% in the favicons, so it survives at 16 px |
 
-Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.jpg` (1200 × 630): the first screen itself, rendered by the site: the wordmark in the header, the line «نجمع القطّة سوا، ونقسمها بالعدل.», the lede, and the night majlis with the brass dallah after it has poured the pot into four cups of 95 (أنت، الثاني، الثالث، الرابع). `concept/brand/og-image.css` says how to render it again.
+Files, all in the site's root and listed in `manifest.webmanifest`: `favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`. The share image is `og-image.jpg` (1200 × 630): the first screen itself, rendered by the site: by day: the wordmark in the header, the line «نجمع القطّة سوا، ونقسمها بالعدل.», and under it the band cut into four pieces, a name over each (أنت، الثاني، الثالث، الرابع) and 95 under it. `concept/brand/og-image.css` says how to render it again.
 
 - **Never**: put the whole wordmark in the icon (it can't be read at 60 px); use another tile colour on another platform; animate the mark; add a border or a shadow to it.
 
 ## 3. Colour
 
-One palette: the brand teal, gold for the coffee and money, warm paper and charcoal, one coral for "you owe", and the Sadu dyes kept for the band. Colours have jobs: use the token for the job, never a hex. Every pair keeps WCAG AA in both themes; `tests/design-system.test.js` checks each one.
+One palette: the brand teal, gold for the coffee and money, warm paper and charcoal, one coral for "you owe", and the dyes of the wool kept for the threads and the band. Colours have jobs: use the token for the job, never a hex. Every pair keeps WCAG AA in both themes; `tests/design-system.test.js` checks each one.
 
 | Job | Token | Light | Dark | Lowest ratio (light / dark) |
 |---|---|---|---|---|
@@ -75,16 +75,19 @@ One palette: the brand teal, gold for the coffee and money, warm paper and charc
 | **The coffee** | `--coffee` | #D6A54E | #C99B46 | inside the finjan |
 | A pot's total in words | `--gold-text` | #7A4E0A | #E9BB5C | 6.3 / 9.8 |
 | **The Sadu dyes** of the wheel's rim: madder red, cream | `--sadu-red`, `--sadu-cream` | #9A3626, #EFE3C8 | #B9473A, #E6D8BB | |
+| **The wool's dyes**: the hero's threads and the band, teal, gold and madder red | `--yarn-1`, `--yarn-2`, `--yarn-3` | #0B6E5F, #C8902C, #9E3524 | #2DB29C, #E0AE4E, #D8634C | in the wool, never text |
+| The band's goat-hair black and cream | `--weave-dark`, `--weave-light` | #231C15, #EFE3C8 | #0D0A07, #E9DCC0 | in the band only |
+| The intro's warp: the empty loom | `--loom` | #C1B29B | #4B3F2E | |
 | The warp: the empty track a thread is spun along | `--warp` | #DCCFB6 | #332A21 | 1.36 / 1.33: seen on an ordinary screen, still faint |
 
-**The night stage.** The first screen (the hero, the header over it, the intro) and the stage cards inside the app wear the dark theme's colours in both themes. It is a scene, not a theme: below the hero, everything follows the visitor's theme.
+**One theme at a time, everywhere.** In the light theme every part of the site is paper in window light: the first screen, the intro, the header, the cards and the scenes. In the dark theme every part is the lamp-lit night. Nothing wears the other theme, and a switch (the system's setting or the site's toggle) changes everything at once, even in the middle of the film. Each is designed, not inverted: by day two bars of window light cross the paper and the wool casts warm, soft shadows on it; at night the lamp lights the band and the edges fall into shadow.
 
-- **Teal is what you can press, a share, or money coming to you. Coral is money you owe. Red is only for errors. Gold is the dallah, the coffee and money itself:** every pot (a group's total, the expenses' total, the sums in «كيف تشتغل قطّة؟»). Never a button, a badge or an ornament.
-- **The Sadu dyes stay in the band**: on the hero's wall, cut to size for «خالصين» and along the foot of the stage cards, and in the wheel's rim. Never a background, never behind words.
-- **The night is for the figures that matter**: your balance on the dashboard, a group's top, the transfer you confirm, «خالصين». Everything you work on stays on paper.
+- **Teal is what you can press, a share, or money coming to you. Coral is money you owe. Red is only for errors. Gold is the coffee, the brass and money itself:** every pot (a group's total, the expenses' total, the sums in «كيف تشتغل قطّة؟»). Never a button, a badge or an ornament.
+- **The dyes stay in the wool**: the hero's threads and band, the band cut to size for «خالصين», along the foot of the stage cards and in the sign-in card, the threads of «كيف تشتغل قطّة؟», and the wheel's rim. There they are dyes, not signals. Never a background, never behind words.
+- **The stage cards are for the figures that matter**: your balance on the dashboard, a group's top, the transfer you confirm, «خالصين». They carry a corner of the theme's light and the band along their foot, light by day and dark at night. Everything you work on stays plain.
 - One teal button per screen: the thing most people came to do. Everything else is outlined, plain or a link.
 - Colour never says anything alone. An amount also has a word or a sign («لك», «عليك», «خالص»), a state has an icon.
-- **Gradients are light on a material**: the brass, the porcelain, the band's drape, the lamp's warmth on the wall and the shade of the room. Never a decorative wash; no glass, no blur. The app icon keeps its soft top-down shade.
+- **Gradients are light on a material**: the light across the wool, the band's drape, the brass, the porcelain, the window light on the paper by day, the lamp's warmth and the shade beyond it at night. Never a decorative wash; no glass, no blur. The app icon keeps its soft top-down shade.
 
 ## 4. Type
 
@@ -97,7 +100,7 @@ Two typefaces, both self-hosted: nine files, 167 KB together. A first visit to a
 |---|---|
 | Kufam 800 | Arabic headlines, section and page titles, step and dialog titles, «خالصين», the wheel's winner |
 | Zain 800, Latin | The same headings in English |
-| Kufam 400 | «404» only: a file of its ten digits |
+| Kufam 400 | The hero's figures and «404»: a file of its ten digits |
 | Zain 700 | Big figures, buttons, labels, names, amounts in a list |
 | Zain 400 | Everything people read |
 
@@ -144,21 +147,21 @@ One set: **Lucide** (ISC licence, free for commercial use), with a raffle wheel 
 
 ## 6. Motifs
 
-Each Saudi detail has one home. The objects of the majlis (the dallah, the finjans, the band) are painted with light: brass with a highlight and a dark core, porcelain with a gold rim, wool ribbed under a soft drape, all lit from one lamp behind the dallah. Icons, threads and rules are drawn with the one 2 px line. **One scene a screen, besides the type.** If a screen feels busy, remove; don't add.
+Each Saudi detail has one home. The objects (the threads, the band, the dallah, the finjans) are painted with light: wool as twisted plies with stray hairs and a light across it, the cloth ribbed under a soft drape, brass with a highlight and a dark core, porcelain with a gold rim, all under the theme's light (a window by day, the lamp at night). Icons, threads and rules are drawn with the one 2 px line. **One scene a screen, besides the type.** If a screen feels busy, remove; don't add.
 
 | Motif | Means | Its home |
 |---|---|---|
-| **«قطّة» woven in** | Everyone's threads make the name | The intro, on the night wall |
-| **The night majlis**: the lamp, the Sadu band on the wall, the dallah and the cups on the floor | We are gathered | The home page's first screen; a corner of it beside the sign-in form, in «خالصين» and on the page that isn't there |
-| **The dallah and the finjans** | Sharing it fairly: the dallah holds exactly the pot and pours every cup to the same level, until it is empty. A Gulf dallah as it really is: the long curved beak from the upper body, the waisted body, the stepped neck, the cone lid with its crescent finial, the handle; small handleless finjans | The hero, and the calculator's answer |
-| **The Sadu band** | Everyone's threads in one weave | The hero's wall; cut to size for «خالصين» and along the foot of the stage cards; the wheel's rim |
-| **A thread of wool** | How much each one paid; how much is owed, and which way | The first step of «كيف تشتغل قطّة؟», a group's balances, the calculator's who-paid-what |
+| **«قطّة» woven in** | Everyone's threads make the name | The intro, on an empty loom |
+| **The threads, woven and cut**: three threads of wool as long as what each one paid, woven into one band of 380, cut into four equal pieces of 95 | Gathered, then shared fairly | The home page's first screen and the share image |
+| **The dallah and the finjans** | Sharing it fairly: the dallah holds exactly the pot and pours every cup to the same level, until it is empty. A Gulf dallah as it really is: the long curved beak from the upper body, the waisted body, the stepped neck, the cone lid with its crescent finial, the handle; small handleless finjans | The calculator's answer, and nowhere else |
+| **The band** | Everyone's threads in one cloth | Cut to size: whole beside the sign-in form, across «خالصين», along the foot of the stage cards; its four pieces in «كيف تشتغل قطّة؟»; its Sadu red and cream in the wheel's rim |
+| **A thread of wool** | How much each one paid; how much is owed, and which way | The hero, the first step of «كيف تشتغل قطّة؟», a group's balances, the calculator's who-paid-what |
 | **The finjan's shake** | «بس، كفاية»: enough, nothing more to pay | Beside a member who is square, once; the empty cups on «خالصين» |
 | **An empty finjan** | Nothing poured yet | Empty states; a group's card when you're square |
 
 - **Inside the app** the motifs are rarer still: the stage cards with their woven trim, the balance threads, the finjan, «خالصين». Forms have none; dialogs only the transfer being confirmed, on a small stage card.
-- **Nothing here, not found, not loaded, loading**: an empty finjan; the dallah tipped over an empty cup, with a last drop, over «404»; words with a way to try again; a running 2 px line.
-- **Never**: confetti, sparkles, emoji, stock 3D shapes, glassy blur, palm trees, camels, a dallah or a Sadu pattern used as decoration, coins as eyes, or a cat. A motif never frames content, never fills a background, and never sits behind words.
+- **Nothing here, not found, not loaded, loading**: an empty finjan; an empty loom with one loose thread, over «404»; words with a way to try again; a running 2 px line.
+- **Never**: confetti, sparkles, emoji, stock 3D shapes, glassy blur, palm trees, camels, a ball of yarn (a cat's toy), a dallah or a Sadu pattern used as decoration, coins as eyes, or a cat. A motif never frames content, never fills a background, and never sits behind words.
 
 ## 7. Space, shape and depth
 
@@ -166,7 +169,7 @@ Each Saudi detail has one home. The objects of the majlis (the dallah, the finja
 - **Page**: 20 to 56 px from the edge (`--pad`); content at most 1200 px wide.
 - **Corners**: small and square, as woven things are: 2 px for threads and small marks, 4 px for buttons, fields and chips, 6 px for small panels and stage cards, 8 px for cards and dialogs, round for pills, avatars and the tools' icon plates. Nothing rounder.
 - **Line**: one weight, 2 px, round caps and joins, for icons, threads and drawn rules. Hairlines (1 px) separate rows and sit over totals.
-- **Depth**: three shadows, low and warm: `--shadow-sm` (things that sit on the page), `--shadow-md` (a card that lifts), `--shadow-lg` (dialogs and menus). Flat things have a 1 px border. On the night stage, each object casts a soft shadow on the floor, and the lamp's warmth falls on the wall behind the dallah.
+- **Depth**: three shadows, low and warm: `--shadow-sm` (things that sit on the page), `--shadow-md` (a card that lifts), `--shadow-lg` (dialogs and menus). Flat things have a 1 px border. In a scene each object casts a soft shadow: a warm one on the paper by day, a deeper one under the lamp at night.
 - **Texture**: a fine paper grain on the hero, the stage cards, the steps of «كيف تشتغل قطّة؟», the tool cards and the dialogs. Felt more than seen.
 - **Touch**: anything you press is at least 44 × 44 px.
 
@@ -174,11 +177,12 @@ Each Saudi detail has one home. The objects of the majlis (the dallah, the finja
 
 Motion shows money being gathered and shared. It never decorates. Things move with weight: they lift before they travel, follow through, and settle.
 
-- **Four signature moments, and only four**: the weave of the intro (≈ 2.2 s, once a session); the hero's film (the lights come up, the band is woven in, and the dallah pours the pot into four cups: ≈ 5.2 s, once a visit); the pour in the calculator (3.5 to 4.5 s by the number of cups, for the first answer of a visit; later answers glide in place within 400 ms; «صبّ مرة ثانية» pours again, a tap finishes it); and «خالصين» inside the app (≈ 2 s, once a group).
+- **Four signature moments, and only four**: the weave of the intro (≈ 2 s after a still opening frame, once a session); the hero's film (the threads are pulled in, woven into one band and cut into four equal pieces: ≈ 5.3 s, once a visit); the pour in the calculator (3.5 to 4.5 s by the number of cups, for the first answer of a visit; later answers glide in place within 400 ms; «صبّ مرة ثانية» pours again, a tap finishes it); and «خالصين» inside the app (≈ 2 s, once a group).
+- **The threads have weight**: each is pulled in from beyond the screen's edge, peeks in, gives a little, runs, overshoots and comes taut; the shuttle crosses with a light riding it; the cloth is beaten in; the pieces part and settle.
 - **The pour is physical**: the dallah starts full and its window shows the coffee falling by each cup's share; it tips further as it empties (46° to 84°); the stream starts strong, thins and ends with a drop; each cup fills with a ripple; a little steam rises at the end.
 - **Everything else is quick and quiet**, 600 ms at most for each part: a finjan's shake, the threads spun out in «كيف تشتغل قطّة؟», lists and dialogs. The wheel's spin is the one exception, because the spin is the tool.
 - Only position, size and opacity move, so a phone never lays the page out again in the middle of a movement.
-- "Reduce motion" gets a calm version that is complete: every final state, without anything travelling. Weak phones get a flat version of the same moments: the lights come up without the weaving, the cups fill together while the dallah stays put and empties.
+- "Reduce motion" gets a calm version that is complete: every final state, without anything travelling. Weak phones get a flat version of the same moments: the threads come straight in and the band is woven without its light, its beat or the scissors; the cups fill together while the dallah stays put and empties.
 - Nothing loops for more than 5 seconds, except a loading line.
 - **Silent**: the site never plays a sound. There is no audio file and no audio code.
 

@@ -2,6 +2,40 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 5.1: «الشريط», the woven band (tag `redesign-v5.1`)
+
+Started from the tag `redesign-v5`, also saved as `backup-before-v5.1` ([RESTORE.md](RESTORE.md) has the commands to go back). Two notes from testing round 5: the dallah didn't belong in the first screen, and the light theme was broken in the hero. So the first screen tells the story in wool again (round 4's threads, rebuilt with round 5's craft), the dallah pours only in the calculator, and every part of the site follows the theme. Choices are in [DECISIONS.md](DECISIONS.md) (round 5.1), the one changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v5 beside v5.1, in both themes, in [concept/final-v5.1/](concept/final-v5.1/index.html).
+
+**Added**
+- **The hero «الشريط».** What each one paid is a thread of wool as long as their part of the pot: 240, 80, 60, and nothing for the fourth.
+  - The film: the threads are pulled in from beyond the screen's edge, a name and a figure at each tip; each peeks in, gives a little, runs, overshoots and comes taut.
+  - The names go, and the threads come down onto one line, end to end: the band's whole width, 380.
+  - A shuttle crosses, and the band opens behind it where the threads were, with a light riding it and «القطّة 380» over it. The cloth is beaten in.
+  - Three snips, and the four pieces part, a name over each and 95 under it.
+  - About 5.3 s, once a visit. A tap, scrolling it away or leaving the tab finishes it.
+- **Wool you can see:** twisted plies with stray hairs (two small tiles, `--wool` and `--wool-halo`, drawn by `tools/hero-scene.mjs`), a light across each thread and a soft shadow on the paper. The band is ribbed and draped, and each quarter of it is one tile of the cloth, so the four pieces are the same cloth.
+- **A daylight hero and intro:** warm paper, two bars of window light, soft warm shadows. At night, the lamp. Both are designed, not inverted.
+- **The intro on an empty loom,** on the hero's own ground: the warp and the word faint on it, still until the browser's first picture is on the screen (then 300 ms at most). The shuttle weaves «قطّة» in seven rows, each leaving a thread in one of the hero's dyes. The word flies to the header, and the hero's threads follow 150 ms later, so the intro and the hero are one film.
+
+**Changed**
+- **One theme at a time, everywhere.** Round 5's night stage is gone. In the light theme the hero, the intro, the header, the stage cards, «خالصين», the sign-in card and the calculator's scene are light; in the dark theme they are all dark. A switch (the system's setting or the toggle) changes everything in the same frame, the film included, and the first picture is always in the right theme.
+- **The stage cards inside the app** (your balance, a group's top, the transfer you confirm) are light cards by day, with a corner of window light and the paper's grain. At night they keep the lamp.
+- **One band through the whole site:** the hero's cloth (`#g-band`, a teal field with eyes of gold, madder red and cream) is also the stage cards' trim, «خالصين»'s band and the sign-in card's. Round 5's red band is gone; the wheel keeps its Sadu red and cream.
+- **The dallah pours only in the calculator,** exactly as in round 5: the level falling cup by cup, the tilt as it empties, «صبّ مرة ثانية», the skip, reduced motion and the flat version. Its styles moved to `scenes.css`, and its scripts load with the calculator, below the first screen.
+- **«كيف تشتغل قطّة؟»:** the first step's threads are in the hero's dyes and wool, and the second step shows the band's four pieces instead of four cups.
+- **The 404 page:** an empty loom with one loose thread, instead of the dallah tipped over an empty cup.
+- **The share image** is the new first screen by day: the headline over the band cut into four, a name over each and 95 under it. Its description says so.
+- **The hero's figures** use Kufam 400's digits, the 404's file (5.6 KB, not preloaded).
+
+**Fixed along the way**
+- **The jump at the start of a first visit.** A brand-new browser ticks animation frames for a few hundred ms before it shows anything, so the intro was already moving when it was first seen. The still frame now waits for the browser's paint timing and two steady frames, 300 ms at most. In a fresh profile the intro and the film run at 58 to 60 frames a second from their first frame of motion, at full speed and with the processor slowed four times.
+- **Dropped frames mid-film on slow machines.** 17 of the film's 88 animations ran on the page's thread, because some parts had two animations of the same property at once. Each part's moves are now one animation, and 75 of 79 run on the compositor (the other four change nothing on screen).
+- The sign-in dialog's close button was night cream, invisible by day.
+- The pot's label rolled out before its hold had ended.
+- «خالصين» by day showed an edge at the foot of its scene.
+
+Tests: 110 → 115, none removed; four of round 5's stage tests now check the new hero.
+
 ## Round 5: «المجلس», a night majlis (tag `redesign-v5`)
 
 Started from the tag `redesign-v4.1`, also saved as `backup-before-v5` ([RESTORE.md](RESTORE.md) has the commands to go back). The same soul, staged: «السدو والقهوة» in a night majlis, made of paper, wool, brass and porcelain under one lamp, with a dallah that empties with every cup, and the same craft inside the app. Choices are in [DECISIONS.md](DECISIONS.md) (round 5), the audit they answer in [V5_AUDIT.md](V5_AUDIT.md), every changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v4.1 beside v5 in [concept/final-v5/](concept/final-v5/index.html).

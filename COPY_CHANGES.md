@@ -1,3 +1,11 @@
+# Copy changes, round 5.1
+
+One string changed in round 5.1 (31 December 2026): the share image's description, because the picture changed. Every other word is round 5's. All 1104 strings of the translations (563 Arabic, 541 English), the text every screen shows, and every `aria-label`, `alt`, `title` and `content` in `index.html` and `404.html` were compared with `redesign-v5`, and nothing else differs. The hero's caption for screen readers stays «380 على أربعة: قطّة كل واحد 95 ر.س.» (`heroSumShare`), which is still true of the new picture. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5.1).
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| (share image's alt text, `og:image:alt`) | قطّة: نجمع القطّة سوا، ونقسمها بالعدل. دلّة نحاس قدّام شريط سدو، صبّت القطّة كلها، 380، في أربعة فناجين بالتساوي: قطّة كل واحد 95 ر.س. | قطّة: نجمع القطّة سوا، ونقسمها بالعدل. شريط سدو منسوج من خيوط اللي دفعوا، مقصوص أربع قطع بالتساوي، فوق كل قطعة اسم وتحتها 95: قطّة كل واحد من 380. | (Arabic only) | The picture a shared link shows is the new first screen by day: the band cut into four, a name over each and 95 under it. The dallah has left it. |
+
 # Copy changes, round 5
 
 Every Arabic and English string that changed in round 5 (30 and 31 December 2026), old → new, with the reason. Round 5 was mostly visual, so the list is short: the words that moved into pictures, the default example without names, and what a native read and a proofread found. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5). "Key" is the string's name in `app.js` (`translations`); index.html carries the same words where it shows them before the script runs.
