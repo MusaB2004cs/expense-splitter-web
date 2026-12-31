@@ -4,7 +4,8 @@
  * for a second is drawn flat (html.is-lite) from then on. The site's own scripts arriving don't count against the
  * phone: while index.html's loader brings those for below the first screen (gattaStartup.busy), frames aren't counted.
  * And the film's moving parts stay on the compositor, where a busy page thread costs them nothing; the calculator's first
- * pour starts on a picture on the screen, what it will move drawn once first, out of sight.
+ * pour starts on a picture on the screen, what it will move drawn once first, out of sight; and the coffee's art is
+ * drawn once out of sight the first time the page is still, before the first scroll reaches it.
  * Run with: node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -119,4 +120,24 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   assert.match(warm, /setTimeout\(go, 300\)/, '300 ms at most');
   assert.match(warm, /if \(state === from && model === of\) run\(\);/, 'a new answer or a redraw meanwhile has the last word');
   assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-drip, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; will-change: transform, opacity; \}/, 'each on its own layer, as it will be while it pours, and no transition to and from the thousandth');
+});
+
+test('the coffee\'s art, which the first screen no longer draws, is drawn once out of sight the first time the page is still', () => {
+  const pour = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
+  const art = pour.slice(pour.indexOf('function warmArt() {'), pour.indexOf('function whenStill('));
+  assert.match(art, /querySelector\('#qc-pour \.pour-scene'\)/, 'the calculator\'s scene');
+  assert.match(art, /querySelector\('\.how-done \.finjan'\)/, 'and the finjan of «كيف تشتغل قطّة؟»');
+  assert.match(art, /cloneNode\(true\)/, 'copies, so nothing that watches the real ones wakes up');
+  assert.match(art, /class="pour is-poured"/, 'poured, so the coffee in the cups is drawn too');
+  assert.match(art, /'\.pour-stream, \.pour-drip, \.finjan-coffee, \.finjan-ripple, \.finjan-steam'/, 'and every part that only shows while it pours');
+  assert.match(art, /setAttribute\('aria-hidden', 'true'\)/, 'nothing for a screen reader');
+  assert.match(art, /setAttribute\('inert', ''\)/, 'nothing for the keyboard');
+  assert.match(art, /n\+\+ > 2 && now - last < 25/, 'gone once the frames come steadily again');
+  assert.match(art, /setTimeout\(end, 600\)/, '600 ms at most');
+  const still = pour.slice(pour.indexOf('function whenStill('));
+  assert.match(still, /\/\^\(waiting\|playing\)\$\/\.test\(hero\.getAttribute\('data-film'\)/, 'never while the intro or the film plays');
+  assert.match(still, /\['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'\]/, 'nor while the visitor scrolls or reaches for the page');
+  assert.match(still, /setTimeout\(fire, 300\)/, 'the page still for 300 ms first');
+  assert.match(scenes, /\.art-warm \{ position: fixed; top: 0; inset-inline-start: 0; z-index: 100; opacity: 0\.001; pointer-events: none; will-change: opacity; \}/, 'over the page and on its own layer, so it is drawn in full and shown at a thousandth; no hand can touch it');
 });

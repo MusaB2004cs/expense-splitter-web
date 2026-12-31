@@ -490,4 +490,53 @@
   Gatta.pour.short = short;
   Gatta.pour.markup = markup;
   Gatta.pour.levels = { full: levelTop(1), empty: levelTop(0) }; // the window's two states, as the CSS has them (tests/pour.test.js)
+
+  /* ---- The coffee's art, drawn once before it is needed (DESIGN_SYSTEM.md, Motion, rule 8) ----
+     Since round 5.1 the first screen draws no coffee: the finjan first appears in «كيف تشتغل قطّة؟»'s last step and
+     the dallah in the calculator. A browser that has never drawn them compiles the graphics card's programs for them
+     as they come into view, and the first scroll down stalls there for 0.1 to 0.3 s. So the first time the page is
+     still (the hero's film over, nothing touched for 300 ms), copies of both are drawn once, out of sight: fixed in a
+     corner of the screen at a thousandth of their colour, poured, with the stream, its drop, the ripples and the steam
+     showing. They go once the frames come steadily again, 600 ms at most. Nothing on the screen changes */
+  function warmArt() {
+    const scene = document.querySelector('#qc-pour .pour-scene'), small = document.querySelector('.how-done .finjan');
+    const column = scene && document.getElementById('qc-pour').parentNode.clientWidth;
+    if (!column && !small) return;
+    const box = document.createElement('div');
+    box.className = 'art-warm';
+    box.setAttribute('aria-hidden', 'true');
+    box.setAttribute('inert', '');
+    if (column) { // the calculator's scene at its own size: its column's width, its classes, its cups
+      box.insertAdjacentHTML('beforeend', `<div class="qc-pour" style="width:${column}px"><div class="pour is-poured"></div></div>`);
+      box.querySelector('.pour').appendChild(scene.cloneNode(true));
+    }
+    if (small) { box.insertAdjacentHTML('beforeend', '<p class="how-done"></p>'); box.lastChild.appendChild(small.cloneNode(true)); }
+    box.querySelectorAll('.pour-stream, .pour-drip, .finjan-coffee, .finjan-ripple, .finjan-steam').forEach((e) => { e.style.opacity = '1'; });
+    document.body.appendChild(box);
+    let last = 0, n = 0, done = false;
+    const end = () => { if (!done) { done = true; box.remove(); } };
+    const tick = (now) => { if (done) return; if (n++ > 2 && now - last < 25) { end(); return; } last = now; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    setTimeout(end, 600);
+  }
+  /* The first moment the page is still: no film playing, the tab in view, and no scroll, wheel, touch, key or press
+     for 300 ms */
+  function whenStill(then) {
+    const hero = document.getElementById('hero'), kinds = ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const filming = () => !!hero && /^(waiting|playing)$/.test(hero.getAttribute('data-film') || '');
+    let timer = 0, watch = null;
+    const arm = () => { clearTimeout(timer); timer = setTimeout(fire, 300); };
+    function fire() {
+      if (filming() || document.hidden) return; // the film's end, or the tab's return, arms it again
+      kinds.forEach((k) => removeEventListener(k, arm, true));
+      document.removeEventListener('visibilitychange', arm);
+      if (watch) watch.disconnect();
+      then();
+    }
+    kinds.forEach((k) => addEventListener(k, arm, { capture: true, passive: true }));
+    document.addEventListener('visibilitychange', arm);
+    if (hero && typeof MutationObserver === 'function') { watch = new MutationObserver(arm); watch.observe(hero, { attributes: true, attributeFilter: ['data-film'] }); }
+    arm();
+  }
+  if (typeof document !== 'undefined' && window.requestAnimationFrame) whenStill(warmArt);
 })();

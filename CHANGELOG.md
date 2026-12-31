@@ -31,11 +31,12 @@ Started from the tag `redesign-v5`, also saved as `backup-before-v5.1` ([RESTORE
 - **The jump at the start of a first visit.** A brand-new browser ticks animation frames for a few hundred ms before it shows anything, so the intro was already moving when it was first seen. The still frame now waits for the browser's paint timing and two steady frames, 300 ms at most. In a fresh profile the intro and the film run at 58 to 60 frames a second from their first frame of motion, at full speed and with the processor slowed four times.
 - **Dropped frames mid-film on slow machines.** 17 of the film's 88 animations ran on the page's thread, because some parts had two animations of the same property at once. Each part's moves are now one animation, and 75 of 79 run on the compositor (the other four change nothing on screen).
 - **A hitch at the start of the first pour.** At rest the coffee, the stream and its drop, the ripples and the steam are clear, so a brand-new browser had never drawn them, and it compiled the graphics card's programs for them as the pour began: 0.1 to 0.2 s without a new frame (half a second in one visit with the processor slowed 4×). In round 5 the hero's dallah had paid for that on the first screen. Now the first pour of a page draws them once, out of sight, and starts when the frames come steadily, 300 ms at most: about 0.1 s later in a brand-new browser, two or three frames otherwise. Nothing else about the pour changed.
+- **A stall in the first scroll.** Since this round the first screen draws no coffee: the finjan first appears in the last step of «كيف تشتغل قطّة؟», and the dallah's scene in the calculator. A brand-new browser compiled the graphics card's programs for them as the first scroll reached them: 0.1 to 0.3 s without a new frame. In round 5 the hero's dallah and cups had paid for that on the first screen. Now copies of both are drawn once, out of sight, the first time the page is still after the film, and taken away when the frames come steadily, 600 ms at most. Nothing on the screen changes.
 - The sign-in dialog's close button was night cream, invisible by day.
 - The pot's label rolled out before its hold had ended.
 - «خالصين» by day showed an edge at the foot of its scene.
 
-Tests: 110 → 116, none removed; four of round 5's stage tests now check the new hero.
+Tests: 110 → 117, none removed; four of round 5's stage tests now check the new hero.
 
 ## Round 5: «المجلس», a night majlis (tag `redesign-v5`)
 

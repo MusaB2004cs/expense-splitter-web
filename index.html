@@ -790,7 +790,7 @@
       'motion.js?v=28f43f195a',
       'app.js?v=c17f2f93d4',
       'hero.js?v=ce2d43b994', // the first screen's film is in index.html; this keeps its numbers and plays «كيف تشتغل قطّة؟»
-      'pour-core.js?v=c443f1fd82', 'pour.js?v=565b7d13b4', // the coffee: the calculator's dallah (how much, then the picture)
+      'pour-core.js?v=c443f1fd82', 'pour.js?v=a5c9a826f8', // the coffee: the calculator's dallah (how much, then the picture)
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b721674657' // they use app.js (and the last two the wheel)
     ];
@@ -851,7 +851,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=741b9fd512', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=09230be5b0', 1], ['scenes.css?v=b59f32b06d', 1]].forEach(function (s) {
+    [['styles.css?v=741b9fd512', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=09230be5b0', 1], ['scenes.css?v=5cda28e84f', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -866,7 +866,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=741b9fd512"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=09230be5b0"><link rel="stylesheet" href="scenes.css?v=b59f32b06d"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=741b9fd512"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=09230be5b0"><link rel="stylesheet" href="scenes.css?v=5cda28e84f"></noscript>
 </head>
 <body>
 

@@ -172,6 +172,7 @@ html.is-lite .settled.is-weaving .band-row { animation-name: settled-light; } /*
 .pour.is-poured .finjan-coffee { opacity: 1; transform: none; } /* a scene drawn already poured (the home page's), until pour.js takes it */
 .pour.is-pouring :is(.finjan-coffee, .dallah-level) { transition: none; } /* the pour's own animations run them: a transition would outrank them */
 .pour.is-warming :is(.pour-stream, .pour-drip, .finjan-coffee, .finjan-ripple, .finjan-steam) { transition: none; will-change: transform, opacity; } /* the first pour's still picture (pour.js: warm): each clear part drawn once on its own layer, out of sight */
+.art-warm { position: fixed; top: 0; inset-inline-start: 0; z-index: 100; opacity: 0.001; pointer-events: none; will-change: opacity; } /* the coffee's art drawn once, out of sight, the first time the page is still (pour.js: warmArt). Its own layer is drawn in full and only shown at a thousandth (painted into the page at a thousandth, it would be skipped as nothing), and it lies over the page, so nothing hides it from the graphics card */
 /* under each cup: its name, and its share, which rolls up into its line (pour.js); a hidden row measures nothing */
 .pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); direction: ltr; font-variant-numeric: tabular-nums; }
 .pour-labels.has-names { height: 3.1em; }
