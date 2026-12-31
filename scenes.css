@@ -72,22 +72,28 @@ html[dir="ltr"] .how-thread::after { transform-origin: 0 50%; }
 .pour-again { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-text); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .pour-again:hover { text-decoration: underline; text-underline-offset: 6px; } }
 
-/* ---- «خالصين» (app.js, once a group): a corner of the night majlis. The hero's Sadu band hangs across the card, the
-   members' empty finjans stand on the floor in front of it (eight at most, then «+N»), and the word is under them.
-   The first time a group is seen settled the band's four strips are woven in from either side, the word rolls up into
-   its line, and the cups give the guest's shake one after the other, as a guest does when he has had enough: about
-   2 s. Later, and with reduced motion, it is simply there. It wears the night theme in both themes (.on-stage). ---- */
-.settled { position: relative; isolation: isolate; display: grid; justify-items: center; padding: 0 var(--space-4) var(--space-6); overflow: hidden; text-align: center; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 18px 40px -28px rgba(20, 14, 6, 0.55); }
-.settled::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain-light); } /* the grain over the wall, the band and the floor */
+/* ---- «خالصين» (app.js, once a group): the hero's band hangs across the card, the members' empty finjans stand on the
+   floor in front of it (eight at most, then «+N»), and the word is under them. It follows the theme: by day a window's
+   light on the wall, by night the lamp and the room beyond it in shadow. The first time a group is seen settled the
+   band's four strips are woven in from either side, the word rolls up into its line, and the cups give the guest's
+   shake one after the other, as a guest does when he has had enough: about 2 s. Later, and with reduced motion, it is
+   simply there. ---- */
+.settled { position: relative; isolation: isolate; display: grid; justify-items: center; padding: 0 var(--space-4) var(--space-6); overflow: hidden; text-align: center; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 18px 40px -28px rgba(var(--shadow-rgb), 0.5); }
+.settled::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain-dark); } /* the grain over the wall, the band and the floor */
+:root[data-theme="dark"] .settled::before { background: var(--grain-light); }
 .settled-scene { --floor: 124px; position: relative; width: calc(100% + 2 * var(--space-4)); height: 148px; margin-bottom: var(--space-4); }
 .settled-scene > * { position: absolute; display: block; }
-.settled-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 8, 6, 0.78), rgba(10, 8, 6, 0) 22%, rgba(10, 8, 6, 0) 78%, rgba(10, 8, 6, 0.78)); } /* the room beyond the lamp, in shadow */
-.settled-glow { left: 10%; right: 10%; top: -110%; height: 260%; border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 170, 80, 0.26), rgba(226, 170, 80, 0.09) 50%, rgba(226, 170, 80, 0)); } /* the lamp on the wall */
-.settled-band { left: 0; right: 0; top: 30px; height: 66px; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
-.settled-floor { left: 0; right: 0; top: var(--floor); bottom: 0; background: linear-gradient(#1f1812, var(--bg) 70%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
+:root[data-theme="dark"] .settled-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 8, 6, 0.78), rgba(10, 8, 6, 0) 22%, rgba(10, 8, 6, 0) 78%, rgba(10, 8, 6, 0.78)); } /* at night the room beyond the lamp is in shadow (by day the window lights the whole wall) */
+.settled-glow { left: 10%; right: 10%; top: -110%; height: 260%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0.4) 50%, rgba(255, 252, 244, 0)); } /* the window's light on the wall */
+:root[data-theme="dark"] .settled-glow { background: radial-gradient(closest-side, rgba(226, 170, 80, 0.26), rgba(226, 170, 80, 0.09) 50%, rgba(226, 170, 80, 0)); } /* the lamp on the wall */
+.settled-band { left: 0; right: 0; top: 30px; height: 66px; overflow: hidden; box-shadow: 0 16px 20px -14px rgba(var(--shadow-rgb), 0.42); }
+:root[data-theme="dark"] .settled-band { box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
+.settled-floor { left: 0; right: 0; top: var(--floor); bottom: 0; background: linear-gradient(rgba(var(--shadow-rgb), 0.075), rgba(var(--shadow-rgb), 0) 85%); box-shadow: 0 -1px 0 rgba(var(--sheen), 0.75); } /* by day the floor is a little in shade, fading into the light, its edge catching it */
+:root[data-theme="dark"] .settled-floor { background: linear-gradient(#1f1812, var(--bg) 70%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
 .settled-cups { left: 0; right: 0; bottom: calc(100% - var(--floor) - 3px); z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: clamp(6px, 2.4vw, 20px); padding-inline: var(--space-4); }
 .settled-cup { position: relative; width: clamp(36px, 10vw, 52px); flex: none; }
-.settled-cup::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); } /* its shadow on the floor */
+.settled-cup::before { content: ''; position: absolute; left: 4%; right: 4%; bottom: -4px; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.34), rgba(var(--shadow-rgb), 0)); } /* its shadow on the floor */
+:root[data-theme="dark"] .settled-cup::before { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); }
 .settled-cup svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 92%; }
 .settled-more { align-self: center; min-width: 2.5em; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 700; }
 .settled-word { position: relative; z-index: 2; padding-block: 0.08em; overflow: hidden; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); font-weight: 800; line-height: 1.2; color: var(--text); } /* its line clips it as it rolls up */

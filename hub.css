@@ -240,15 +240,15 @@
   overscroll-behavior: contain;
   animation: rise var(--t-ui) var(--ease-out);
 }
-.auth-modal-close { /* over the night scene: a faint plate of cream, the cross in cream (the night's own text colours) */
+.auth-modal-close { /* over the scene: a faint plate of the scene's own ink, and the cross in it, by day and by night */
   position: absolute;
   top: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
-  background: rgba(243, 235, 221, 0.08);
-  color: #f3ebdd;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
 }
-.auth-modal-close:hover { background: rgba(243, 235, 221, 0.16); color: #f3ebdd; }
+.auth-modal-close:hover { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
 @media (max-height: 560px) and (max-width: 859px) { /* no scene (a phone on its side): over the form, as any dialog's */
   .auth-modal-close, .auth-modal-close:hover { background: var(--surface-2); color: var(--text); }
 }

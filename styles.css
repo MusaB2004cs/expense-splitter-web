@@ -59,9 +59,9 @@
   overflow: hidden;
   animation: rise var(--t-ui) var(--ease-out);
 }
-/* The scene is a corner of the night majlis (.on-stage: the night colours in both themes): the lamp over the wordmark,
-   the grain, and at its foot the Sadu band on the wall with the dallah and two poured cups on the floor in front of it.
-   On a phone only the band shows, as a strip under the wordmark */
+/* The scene is a corner of the hero's ground: by day a bar of window light across the paper and the light of the window
+   in its top corner, by night the lamp over the wordmark; the grain; and at its foot the hero's band, whole. On a phone
+   only the band shows, as a strip under the wordmark */
 .auth-scene {
   position: relative;
   isolation: isolate;
@@ -69,19 +69,17 @@
   grid-template-rows: 1fr auto;
   overflow: hidden;
   color: var(--text);
-  background: radial-gradient(90% 70% at 50% 12%, rgba(226, 170, 80, 0.17), rgba(226, 170, 80, 0) 72%), var(--bg);
+  background: linear-gradient(118deg, rgba(255, 253, 247, 0) 30%, rgba(255, 253, 247, 0.62) 40%, rgba(255, 253, 247, 0.62) 47%, rgba(255, 253, 247, 0) 58%), radial-gradient(90% 70% at 92% -6%, rgba(255, 251, 240, 0.9), rgba(255, 251, 240, 0) 66%), var(--bg);
   text-align: center;
 }
-.auth-scene::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-light); }
+:root[data-theme="dark"] .auth-scene { background: radial-gradient(90% 70% at 50% 12%, rgba(226, 170, 80, 0.17), rgba(226, 170, 80, 0) 72%), var(--bg); }
+.auth-scene::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-dark); }
+:root[data-theme="dark"] .auth-scene::before { background: var(--grain-light); }
 .auth-words { display: grid; justify-items: center; align-content: center; gap: var(--space-1); padding: var(--space-6) var(--space-5) var(--space-4); }
 .auth-scene .brand { color: var(--wordmark); }
 .auth-majlis { position: relative; height: 22px; }
 .auth-majlis > * { position: absolute; display: block; }
-.auth-band { left: 0; right: 0; top: 0; height: 100%; overflow: hidden; background: #211b17; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06); }
-.auth-floor, .auth-table { display: none; }
-.auth-table { left: 0; right: 0; bottom: 18px; justify-content: center; align-items: flex-end; gap: 14px; direction: ltr; } /* drawn left to right, the dallah on the right as in every scene */
-.auth-cup { width: 46px; height: auto; overflow: visible; filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.55)); }
-.auth-dallah { width: 132px; height: auto; margin-inline-start: 6px; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.6)); }
+.auth-band { left: 0; right: 0; top: 0; height: 100%; overflow: hidden; }
 .auth-body { padding: var(--space-5) var(--space-5) var(--space-5); }
 .auth-head { margin-bottom: var(--space-4); text-align: center; }
 .auth-title { font-family: var(--font-display); font-size: var(--fs-head-sm); font-weight: 800; line-height: 1.35; }
@@ -90,10 +88,9 @@
   .auth-card { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); max-width: 880px; }
   .auth-scene { order: 1; }
   .auth-words { gap: var(--space-3); padding: var(--space-7) var(--space-6) var(--space-5); }
-  .auth-majlis { height: 196px; }
-  .auth-band { top: 20px; height: 82px; box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
-  .auth-floor { display: block; left: 0; right: 0; top: 150px; bottom: 0; background: linear-gradient(#1f1812, var(--bg) 80%); box-shadow: 0 -1px 0 rgba(255, 226, 170, 0.07); }
-  .auth-table { display: flex; }
+  .auth-majlis { height: 148px; }
+  .auth-band { top: 22px; height: 82px; box-shadow: 0 18px 22px -14px rgba(var(--shadow-rgb), 0.42); } /* it hangs on the wall: its shadow under it */
+  :root[data-theme="dark"] .auth-band { box-shadow: 0 1px 0 rgba(255, 236, 200, 0.06), 0 16px 22px -12px rgba(0, 0, 0, 0.85); }
   .auth-scene .brand-stacked .brand-word { height: 76px; }
   .auth-scene .brand-tagline { max-width: 22ch; font-size: var(--fs-lg); }
   .auth-body { align-self: center; padding: var(--space-6) var(--space-6) var(--space-5); }
@@ -328,9 +325,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--space-3); }
 
-/* A stage card: a piece of the night majlis inside the app, where the money is summed up (your balance, a group's
-   top). With .on-stage it wears the night theme's colours in both themes; the lamp's warmth at its start corner, the
-   grain, and a strip of the Sadu band woven along its foot (stageTrim() in app.js). Everything else is paper */
+/* A stage card: a corner of the hero's ground inside the app, where the money is summed up (your balance, a group's
+   top, the transfer being confirmed). It follows the theme like the hero: by day the window's light at its start
+   corner, by night the lamp's warmth; the grain; and a strip of the hero's cloth woven along its foot (stageTrim() in
+   app.js). Everything else is paper */
 .stage-card {
   --trim-h: 18px;
   position: relative;
@@ -339,13 +337,21 @@ h1[tabindex="-1"]:focus { outline: none; }
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: radial-gradient(70% 120% at 100% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg);
-  box-shadow: 0 22px 44px -30px rgba(20, 14, 6, 0.6);
+  background: radial-gradient(70% 120% at 100% 0%, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0) 70%), var(--bg);
+  box-shadow: 0 22px 44px -30px rgba(var(--shadow-rgb), 0.5);
 }
-html[dir="ltr"] .stage-card { background: radial-gradient(70% 120% at 0% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg); } /* the lamp is at the start corner */
-.stage-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-light); }
-.stage-trim { position: absolute; left: 0; right: 0; bottom: 0; height: var(--trim-h); overflow: hidden; box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
+html[dir="ltr"] .stage-card { background: radial-gradient(70% 120% at 0% 0%, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0) 70%), var(--bg); } /* the light is at the start corner */
+:root[data-theme="dark"] .stage-card { background: radial-gradient(70% 120% at 100% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg); }
+:root[data-theme="dark"][dir="ltr"] .stage-card { background: radial-gradient(70% 120% at 0% 0%, rgba(226, 170, 80, 0.13), rgba(226, 170, 80, 0) 70%), var(--bg); }
+.stage-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain-dark); }
+:root[data-theme="dark"] .stage-card::before { background: var(--grain-light); }
+.stage-trim { position: absolute; left: 0; right: 0; bottom: 0; height: var(--trim-h); overflow: hidden; box-shadow: 0 -1px 0 rgba(var(--shadow-rgb), 0.18); }
+:root[data-theme="dark"] .stage-trim { box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5); }
 .stage-trim svg { display: block; width: 100%; height: 100%; }
+/* The hero's cloth in strips (bandHtml() in app.js: «خالصين», and the sign-in card's band): each strip a run of the
+   cloth's rows, and over all four the band's roundness, lit from above */
+.band-row { position: absolute; left: 0; width: 100%; display: block; }
+.band-drape { position: absolute; inset: 0; background: linear-gradient(rgba(var(--sheen), 0.16), rgba(var(--sheen), 0) 30%, rgba(0, 0, 0, 0.06) 70%, rgba(0, 0, 0, 0.32)); }
 
 /* Your balance across every group: the net, then what you're owed and what you owe */
 .dash-summary {
@@ -633,7 +639,7 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 }
 .avatar-circle.avatar-you { background: var(--accent-solid); color: var(--on-accent); }
 /* On dark paper (and on the stage) a circle of bone barely shows against the card: a hairline draws it */
-:root[data-theme="dark"] .avatar-circle:not(.avatar-you), .on-stage .avatar-circle:not(.avatar-you) { border: 1px solid var(--border-strong); }
+:root[data-theme="dark"] .avatar-circle:not(.avatar-you) { border: 1px solid var(--border-strong); }
 
 .expense-row-amount { flex-shrink: 0; font-weight: 700; font-size: var(--fs-md); color: var(--text); white-space: nowrap; }
 .balance-row-value { font-weight: 700; font-size: var(--fs-lg); white-space: nowrap; }
@@ -711,8 +717,8 @@ html[dir="rtl"] .facts { clip-path: inset(-0.5em var(--dot) -0.5em -0.5em); }
 .transfer.is-out .transfer-amount { color: var(--owe); }
 .transfer.is-in .transfer-amount { color: var(--positive); }
 .transfer .you-tag { font-weight: 400; }
-/* The one being confirmed, in the dialog: money moving, so a small stage card (.stage-card.on-stage, the trim at its
-   foot), in the same colour as the row it came from: coral if you pay, green if it comes to you */
+/* The one being confirmed, in the dialog: money moving, so a small stage card (.stage-card, the trim at its foot), in
+   the same colour as the row it came from: coral if you pay, green if it comes to you */
 .settle-card { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) calc(var(--space-4) + var(--trim-h)); border-radius: var(--radius-md); }
 .settle-card .transfer-route { font-size: var(--fs-lg); }
 .settle-card .transfer-amount { font-size: var(--fs-3xl); line-height: 1.2; }

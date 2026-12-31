@@ -2659,7 +2659,7 @@ function renderBalanceSummary(groups, animate) {
           <dd class="bento-meta">${escapeHtml(cents ? t(metaKey, { groups: countLabel('groupCount', count) }) : t(noneKey))}</dd>
         </div>`;
   return `
-    <section class="dash-summary stage-card on-stage${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
+    <section class="dash-summary stage-card${animate ? '' : ' no-entrance'}" aria-labelledby="dash-summary-title">
       <div class="dash-summary-main">
         <div class="dash-summary-head">
           <h2 class="eyebrow dash-summary-title" id="dash-summary-title">${t('summaryTitle')}</h2>
@@ -2792,7 +2792,7 @@ function renderGroupHeader(g) {
   const people = g.expenses ? g.members.length : g.member_count;
   const crowd = g.expenses ? `<span class="crowd" aria-hidden="true">${g.members.slice(0, 6).map((m) => renderAvatar(localizedName(m), sameId(m.id, me))).join('')}</span>` : ''; // the count beside them says how many in all
   return `
-    <div class="group-detail-header stage-card on-stage">
+    <div class="group-detail-header stage-card">
       <div class="group-detail-info">
         <h1 class="group-detail-title" tabindex="-1">${bdi(localizedField(g.name))}</h1>
         ${desc ? `<p class="group-detail-desc">${bdi(desc)}</p>` : ''}
@@ -3112,34 +3112,39 @@ function renderSettlements(transfers) {
   return `<ol class="transfer-list">${items}</ol>`;
 }
 
-/** Nobody owes anybody: «خالصين», under the Sadu band and the members' empty finjans, which weave() draws once it is
-    on the page. A corner of the night majlis, in both themes (.on-stage wears the night theme's colours). */
+/** Nobody owes anybody: «خالصين», under the hero's band and the members' empty finjans, which weave() draws once it is
+    on the page. By day a sunlit wall, by night the lamp: it follows the theme like every card. */
 function renderSettledState() {
   const g = state.currentGroupData;
   if (!g.expenses.length) return renderEmptyState('noExpensesTitle', 'noExpensesDesc'); // new, not settled
   return `
-    <div class="settled on-stage" data-people="${Math.max(2, g.members.length)}">
+    <div class="settled" data-people="${Math.max(2, g.members.length)}">
       <div class="settled-scene" aria-hidden="true"></div>
       <h3 class="settled-word"><span>${t('settledWord')}</span></h3>
       <p class="settled-desc"><span>${t('allSettledDesc')}</span></p>
     </div>`;
 }
 
-/* The hero's Sadu band (tools/hero-scene.mjs draws the same): four strips of #g-weave, ribbed like wool, under one
-   drape. Each strip is cut from the 88-unit tile and scaled by its height, so the band's motif keeps its proportions
-   at any width; --i is the strip's place, for the weave. */
-const BAND_STRIPS = [[0, 6], [6, 11], [11, 16], [16, 22]];
-const weaveStrip = (y, h, attrs = '') => `<svg viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" focusable="false"${attrs}>`
-  + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-weave)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-ribs)"/></svg>`;
-/** A strip of the band woven along the foot of a stage card (the dashboard's balance, a group's top): its red middle,
-    between the two gold threads */
-const stageTrim = () => `<span class="stage-trim" aria-hidden="true">${weaveStrip(24, 40)}</span>`;
+/* The hero's cloth (#g-band, woven by tools/hero-scene.mjs) in strips, ribbed like the hero's band: a strip is a run of
+   the tile's 22 rows, scaled by its height so the cloth keeps its proportions at any width. The band is four strips
+   under one drape: its edge (selvedge, teeth, gold line), the field's two halves with the eyes, the other edge; --i is
+   a strip's place, for the weave. index.html's sign-in card has the same band (tests/design-system.test.js). */
+const BAND_ROWS = 22, BAND_ROW = 24 / BAND_ROWS; // the tile's rows, in the band's units (a tile is 95 x 24)
+const BAND_STRIPS = [[0, 5], [5, 11], [11, 17], [17, 22]];
+const weaveStrip = (from, to, attrs = '') => {
+  const y = +(from * BAND_ROW).toFixed(4), h = +((to - from) * BAND_ROW).toFixed(4);
+  return `<svg viewBox="0 ${y} 20000 ${h}" preserveAspectRatio="xMidYMin slice" focusable="false"${attrs}>`
+    + `<rect y="${y}" width="20000" height="${h}" fill="url(#g-band)"/><rect y="${y}" width="20000" height="${h}" fill="url(#g-band-ribs)"/></svg>`;
+};
+/** A strip of the cloth woven along the foot of a stage card (the dashboard's balance, a group's top, the transfer
+    being confirmed): its field, the eyes, between its two gold lines */
+const stageTrim = () => `<span class="stage-trim" aria-hidden="true">${weaveStrip(4, 18)}</span>`;
 function bandHtml() {
-  return BAND_STRIPS.map(([a, b], i) => weaveStrip(a * 4, (b - a) * 4,
-    ` class="band-row" style="top:${(a / 22 * 100).toFixed(3)}%;height:${((b - a) / 22 * 100).toFixed(3)}%;--i:${i}"`)).join('') + '<i class="band-drape"></i>';
+  return BAND_STRIPS.map(([a, b], i) => weaveStrip(a, b,
+    ` class="band-row" style="top:${(a / BAND_ROWS * 100).toFixed(3)}%;height:${((b - a) / BAND_ROWS * 100).toFixed(3)}%;--i:${i}"`)).join('') + '<i class="band-drape"></i>';
 }
 
-/* «خالصين», earned: the lamp, the band on the wall and an empty finjan on the floor for each member (eight at most,
+/* «خالصين», earned: the light on the wall, the band on it and an empty finjan on the floor for each member (eight at most,
    then «+N»). The first time a group is seen settled (wasStamped) the band is woven in, the word rolls up and the
    cups give the guest's shake one after the other, about 2 s (scenes.css); after that, and with reduced motion, it
    is simply there. */
@@ -3309,7 +3314,7 @@ function renderSettleDescription() {
   const tr = state.pendingSettlement;
   if (!tr) return;
   const me = state.currentUser.id;
-  $('settle-ticket').innerHTML = `<div class="settle-card stage-card on-stage${transferTone(tr, me)}">${transferRoute(tr, me)}<span class="transfer-amount">${amountHtml(tr.amount)}</span>${stageTrim()}</div>`; // a picture (aria-hidden): the sentence says it
+  $('settle-ticket').innerHTML = `<div class="settle-card stage-card${transferTone(tr, me)}">${transferRoute(tr, me)}<span class="transfer-amount">${amountHtml(tr.amount)}</span>${stageTrim()}</div>`; // a picture (aria-hidden): the sentence says it
   $('settle-description').textContent = t('settleSentence', {
     from: isolate(tr.fromName),
     to: isolate(tr.toName),

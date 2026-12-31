@@ -9,9 +9,7 @@
 //     as HTML (.dallah-window), so it can fall cup by cup and stay level when the dallah tips.
 //   - #g-dallah-glass: the window's rim and its reflection, drawn over that coffee.
 //   - #g-finjan: a porcelain finjan, its inside seen through the mouth; #g-finjan-lip: its rim, over the coffee.
-//   - #g-weave: the Sadu band as woven ribs: madder red, goat-hair black, cream, with the four people's threads (teal,
-//     gold) in it, the teeth («الضروس») at its edges and a chain of eyes («العين») down its middle; #g-ribs shades
-//     every rib, and #g-drape gives the band its roundness.
+// The band is the hero's cloth since round 5.1 (#g-band: tools/hero-scene.mjs weaves it).
 // The numbers the pages need (the window's place, the beak's tip, the grip) are in pour-core.js and the stylesheets,
 // and are printed at the end of the block as a comment, so a change here shows what to change there.
 import fs from 'node:fs';
@@ -130,50 +128,8 @@ const lip = `<symbol id="g-finjan-lip" viewBox="0 0 64 54"><g fill="none">`
   + `<path d="M5.6 12.8A27 7 0 0 0 58.4 12.8" stroke="#fffaf0" stroke-width=".8" opacity=".85"/>`
   + `</g></symbol>`;
 
-/* ---- The Sadu band: a 52 × 22 grid of ribs, 3 × 4 units each (156 × 88), two eyes a tile ---- */
-const COLS = 52, ROWS = 22, CW = 3, CH = 4;
-const DYE = { k: '#211b17', w: '#ecdfc3', r: '#8e2a21', g: '#c99a3e', t: '#0f6b5f', o: '#b5532c' };
-function dye(c, r) {
-  if (r <= 1 || r >= 20) return 'k';
-  if (r === 2 || r === 19) return 'w';
-  const tooth = (row, width) => { const m = c % 6; return m >= (5 - width) / 2 && m < (5 + width) / 2; };
-  if (r === 3) return tooth(r, 5) ? 'k' : 'w';
-  if (r === 4) return tooth(r, 3) ? 'k' : 'w';
-  if (r === 5) return tooth(r, 1) ? 'k' : 'w';
-  if (r === 18) return tooth(r, 5) ? 'k' : 'w';
-  if (r === 17) return tooth(r, 3) ? 'k' : 'w';
-  if (r === 16) return tooth(r, 1) ? 'k' : 'w';
-  if (r === 6 || r === 15) return 'g';
-  // the field, rows 7..14: an eye at the middle of each half, a comb between them
-  const half = c < 26 ? 0 : 1, x = (c % 26) - 12.5, y = r - 10.5;
-  const d = Math.abs(x) / 9.5 + Math.abs(y) / 4;
-  if (d <= 0.32) return half ? 't' : 'g';
-  if (d <= 0.62) return 'k';
-  if (d <= 0.88) return 'w';
-  if (Math.abs(x) >= 11.5 && r >= 9 && r <= 12) return (r === 9 || r === 12) ? 'o' : 'w';
-  return 'r';
-}
-function weaveTile() {
-  const runs = {};
-  for (let r = 0; r < ROWS; r++) {
-    let c = 0;
-    while (c < COLS) {
-      const k = dye(c, r);
-      let e = c;
-      while (e + 1 < COLS && dye(e + 1, r) === k) e++;
-      (runs[k] = runs[k] || []).push(`M${c * CW} ${r * CH}h${(e - c + 1) * CW}v${CH}h-${(e - c + 1) * CW}z`);
-      c = e + 1;
-    }
-  }
-  return Object.entries(runs).map(([k, d]) => `<path fill="${DYE[k]}" d="${d.join('')}"/>`).join('');
-}
-const weaveDefs = `<pattern id="g-weave" width="${COLS * CW}" height="${ROWS * CH}" patternUnits="userSpaceOnUse">${weaveTile()}</pattern>`
-  + `<linearGradient id="g-rib" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff', 0.2], [0.4, '#fff', 0.04], [0.75, '#000', 0.08], [1, '#000', 0.34]])}</linearGradient>`
-  + `<pattern id="g-ribs" width="${CW}" height="${CH}" patternUnits="userSpaceOnUse"><rect x=".25" y=".15" width="${CW - 0.5}" height="${CH - 0.3}" rx="1.2" fill="url(#g-rib)"/><rect x="${CW - 0.3}" width=".3" height="${CH}" fill="#000" opacity=".22"/></pattern>`
-  + `<linearGradient id="g-drape" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff4dc', 0.16], [0.3, '#fff', 0], [0.72, '#000', 0.06], [1, '#000', 0.36]])}</linearGradient>`;
-
 const block = `<!-- art: begin (made by tools/art.mjs: change it there, then node tools/art.mjs --write) -->
-  <defs>${dallahDefs}${finjanDefs}${weaveDefs}</defs>
+  <defs>${dallahDefs}${finjanDefs}</defs>
   <!-- The dallah in brass, a window in its belly (the coffee in it is HTML: .dallah-window), and the window's glass -->
   ${dallah}
   ${glass}

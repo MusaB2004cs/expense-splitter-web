@@ -140,6 +140,37 @@ test('the hero\'s band is 380, every thread its share of it, and its four pieces
   assert.match(inline, /--gap: clamp\(10px, 1\.6vw, 22px\);/);
 });
 
+/* Nothing wears the night by day (round 5.1): no class forces the dark theme's colours on a card any more (round 5's
+   .on-stage), and the night's own colours (its paper and surfaces, the wall behind the band, the floor, the room in
+   shadow) are only ever written in rules for the dark theme */
+test('nothing wears the night by day: the night\'s own colours only in the dark theme\'s rules', () => {
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+  const night = [dark['--bg'], dark['--surface'], dark['--surface-2'], dark['--text'], dark['--text-muted'], dark['--text-faint'], '#211b17', '#1f1812', 'rgba(10, 8, 6',
+    'rgba(' + rgb(dark['--text']), 'rgba(' + rgb(dark['--text-muted'])].map((c) => c.toLowerCase()); // its paper, its inks (as hex or rgba), the wall, the floor, the room in shadow
+  let rules = 0;
+  for (const [file, text] of [['index.html', inline], ...Object.entries(css)]) {
+    for (const [, selector, body] of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/data-theme="dark"/.test(selector)) continue;
+      rules++;
+      for (const colour of night) assert.ok(!body.toLowerCase().includes(colour), `${file}: ${selector.trim()} paints ${colour} by day`);
+    }
+  }
+  assert.ok(rules > 500, rules + ' rules');
+  for (const file of ['index.html', 'app.js', '404.html', ...sheets]) assert.doesNotMatch(read(file), /on-stage|home-stage/, file);
+});
+
+/* The sign-in card's band is the one app.js weaves for «خالصين» (bandHtml()): the hero's cloth, in four strips */
+test('the sign-in card\'s band is the hero\'s cloth, as app.js weaves it', () => {
+  const app = read('app.js');
+  const code = app.slice(app.indexOf('const BAND_ROWS'), app.indexOf('\n}\n', app.indexOf('function bandHtml()')) + 3);
+  const bandHtml = new Function(code + '\nreturn bandHtml;')();
+  const band = html.match(/<span class="auth-band">([^]*?)<\/span>\n/);
+  assert.ok(band, 'the sign-in card\'s band');
+  assert.equal(band[1], bandHtml());
+  assert.equal((band[1].match(/fill="url\(#g-band\)"/g) || []).length, 4, 'four strips of the hero\'s cloth');
+  assert.doesNotMatch(html + app, /#g-weave|#g-ribs|#g-drape/, 'round 5\'s band is gone');
+});
+
 /* The warp, the empty track a thread is spun along: seen on an ordinary screen, still faint (DESIGN_SYSTEM.md, Colour) */
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name}: the warp is a step off the ground, 1.3 to 1.5:1`, () => {
