@@ -4,14 +4,14 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 
 | Design | Saved as | Commit |
 | --- | --- | --- |
-| **v5 «المجلس»** (round 5, the current design) | tag `redesign-v5`, the tip of branch `creative-redesign` | see below |
+| **v5 «المجلس»** (round 5, the current design) | tag `redesign-v5`, on branch `creative-redesign` | `d3104a3` |
 | **v4.1 «السدو والقهوة», polished** (round 4.1, the design before v5) | tag `backup-before-v5`, branch `backup-before-v5`, tag `redesign-v4.1` | `b8ed462` |
 | G + H «السدو والقهوة» as first built (round 4) | tag `redesign-v4` | `953c134` |
 | **L «الخلاصة»** (round 3, the design before G + H) | tag `backup-before-G`, branch `backup-before-G`, tag `redesign-v3` | `fc03933` |
 | **v2** (round 2, made silent in round 3) plus the round-3 prototypes | tag `backup-before-L`, branch `backup-before-L` | `efbf30c` |
 | v2 exactly as published in round 2, still with sound | tag `redesign-v2` | `43b12c3` |
 
-`main` was never touched (`3c51dec`), so there is nothing to restore there. The current design, v5, is the tip of `creative-redesign`, tagged `redesign-v5`. Its row names no commit because a commit can't contain its own id: `git rev-parse "redesign-v5^{commit}"` prints it.
+`main` was never touched (`3c51dec`), so there is nothing to restore there. The current design, v5, is on `creative-redesign` and tagged `redesign-v5`; the one commit after the tag only corrects this file.
 
 A branch and a tag share each backup name, so the commands write `refs/tags/…` wherever git could otherwise warn that the name is ambiguous.
 
@@ -19,12 +19,13 @@ A branch and a tag share each backup name, so the commands write `refs/tags/…`
 
 ```sh
 git fetch origin --tags
-git switch backup-before-v5     # v4.1
-git switch backup-before-G      # L
-git switch backup-before-L      # v2
+git switch --detach refs/tags/backup-before-v5     # v4.1
+git switch --detach refs/tags/backup-before-G      # L
+git switch --detach refs/tags/backup-before-L      # v2
+git switch --detach refs/tags/redesign-v5          # v5, once creative-redesign has moved on
 ```
 
-Serve the folder as usual (for example `php -S localhost:5500`) and open it. Go back to the current design with `git switch creative-redesign`.
+Serve the folder as usual (for example `php -S localhost:5500`) and open it. Go back to the current design with `git switch creative-redesign`. In a fresh clone a plain `git switch backup-before-v5` fails ("a branch is expected, got tag"), because the name is a tag as well as a branch; `--detach` with the tag works everywhere and changes no branch.
 
 ## Bring v4.1 back on creative-redesign, keeping the history (recommended)
 
