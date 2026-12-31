@@ -101,6 +101,16 @@ test('the heading face is asked only for the weights it has: 800, and 400 for th
   for (const figure of figures) assert.match(figure, /^[0-9]+$/, 'the empty figure is digits only');
 });
 
+/* Bold is 700. The browser's own "bolder" asks for 900 inside bold text, a weight no file has: the digits then came from
+   the English headings' 800 file, a download the Arabic page never needs, and «ر.س» beside them from the regular one
+   (the story's amounts, round 5) */
+test('bold is 700, inside bold text too: nothing asks for a weight above 800', () => {
+  assert.match(index, /\n {2}b, strong \{ font-weight: 700; \}/, 'index.html: b and strong are 700');
+  const css = [index, notFound, ...sheets].join('\n').replace(/\/\*[^]*?\*\//g, '');
+  assert.doesNotMatch(css, /font-weight:\s*(?:bolder|9\d\d)\b/);
+  for (const [, weight] of css.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(+weight <= 800, 'font-weight: ' + weight);
+});
+
 /* The fonts a first visit preloads: each language its own three files (text 400 and 700, headings 800), nothing of the
    other language's, and at most 95 KB in all. The budget is what keeps the phone's first visit at 95 or more. */
 test('a first visit preloads its own language\'s fonts, at most 95 KB', () => {

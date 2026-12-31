@@ -228,6 +228,7 @@
 
   /* ---- Base -------------------------------------------------------------------------------------------- */
   *, *::before, *::after { box-sizing: border-box; }
+  b, strong { font-weight: 700; } /* bold is 700, inside bold text too: the browser's own "bolder" asks for 900 there, which no file has, so an Arabic page drew those digits from the English headings' file (one more download) */
 
   html {
     height: 100%;
@@ -797,7 +798,8 @@
 </script>
 <!-- Stylesheets, in cascade order, and the app's scripts, in the order they need each other.
      The guest home page's first screen is styled above and is finished without any script, so it waits for none
-     of them: they start once it has been painted, the stylesheets first. Signed-in pages and tools can't do without
+     of them: they start once it has been painted, the stylesheets first, and the scripts for what is below it once it
+     is complete (start.app, below). Signed-in pages and tools can't do without
      either: there they load at once, behind the intro on a first visit; otherwise the stylesheets hold the first
      paint. forgot-password.css is not part of any first view, so it never does. group-tools.css is: the wheel's page
      («فكّنا من الحيرة») and the other tools can be opened by their address, and without it their panels would move
@@ -812,10 +814,12 @@
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
       'forgot-password.js?v=7b845501fb', 'wheel.js?v=5bf31f39ed', 'group-tools.js?v=7f91068ff3', 'hub.js?v=b721674657' // they use app.js (and the last two the wheel)
     ];
+    var below = /^(quick-calc-core|quick-calc|forgot-password|wheel|group-tools|hub)\./; // what is below the first screen, or behind a button
     start.app = function () { // called at the end of <body>
       if (!start.home) { document.write(scripts.map(function (f) { return '<script src="' + f + '" defer><\/script>'; }).join('')); return; }
-      /* A button pressed before app.js has run stays down, and is pressed again as soon as it has. Links work without it. */
-      var early = null;
+      /* A button pressed before the scripts have run stays down, and is pressed again as soon as they have: app.js, and
+         the last of those for below the first screen. Links work without them. */
+      var early = null, waiting = 2;
       function press(e) {
         var button = e.target.closest('button');
         if (!button || button.closest('.intro')) return;
@@ -824,21 +828,47 @@
         (early = button).classList.add('is-down');
       }
       function ready() {
+        if (--waiting) return;
         document.removeEventListener('click', press, true);
         if (early) { early.classList.remove('is-down'); early.click(); }
       }
       document.addEventListener('click', press, true);
-      start.painted(function () {
-        scripts.forEach(function (f) {
+      function add(list) {
+        list.forEach(function (f) {
           var s = document.createElement('script');
           s.src = f; s.async = false; // in order
-          if (/^app\./.test(f)) s.onload = s.onerror = ready;
+          if (/^(app|hub)\./.test(f)) s.onload = s.onerror = ready;
           document.body.appendChild(s);
         });
+      }
+      /* The first screen's scripts come once it has been painted. Those for below it (the calculator, the tools, the
+         password reset) come once it is complete: at once without the intro, or, as the intro ends, once its words have
+         risen and been drawn; sooner if the visitor reaches for the page. Until then the first screen has the network
+         and the processor to itself. Measured on a processor six times slower than a laptop's, they then take 90 ms in
+         all, while the hero's film plays on the compositor (DECISIONS.md, round 5). */
+      var phase = 0, reach = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+      function rest() {
+        if (phase !== 1) { phase = phase || -1; return; } // asked before the first screen's scripts are on their way: right after them
+        phase = 2;
+        reach.forEach(function (type) { removeEventListener(type, rest, true); });
+        add(scripts.filter(function (f) { return below.test(f); }));
+      }
+      reach.forEach(function (type) { addEventListener(type, rest, { capture: true, passive: true }); });
+      function risen() { // the words rise after the intro has gone (fly(), above): the scripts come once they are up
+        var rises = document.getAnimations && window.Promise ? document.getAnimations().filter(function (a) { return a.id === 'gatta-rise'; }) : [];
+        if (!rises.length) { rest(); return; }
+        Promise.all(rises.map(function (a) { return a.finished.catch(function () {}); })).then(function () { requestAnimationFrame(function () { setTimeout(rest); }); });
+      }
+      start.painted(function () {
+        var asked = phase === -1;
+        add(scripts.filter(function (f) { return !below.test(f); }));
+        phase = 1;
+        if (asked || !root.classList.contains('intro-on')) rest();
+        else addEventListener('gatta:intro-settled', risen, { once: true });
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=e5fe813fb7', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=b38a88024c', 1], ['scenes.css?v=d233db2c19', 1]].forEach(function (s) {
+    [['styles.css?v=e5fe813fb7', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=b38a88024c', 1], ['scenes.css?v=2c30dba67d', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -853,7 +883,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=e5fe813fb7"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=b38a88024c"><link rel="stylesheet" href="scenes.css?v=d233db2c19"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=e5fe813fb7"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=b38a88024c"><link rel="stylesheet" href="scenes.css?v=2c30dba67d"></noscript>
 </head>
 <body>
 

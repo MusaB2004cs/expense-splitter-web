@@ -30,6 +30,23 @@ test('every stylesheet is on the list, once, and in the same order without JavaS
   assert.deepEqual(names(between('<noscript><link rel="stylesheet"', '</noscript>'), '.css'), styles);
 });
 
+/* On the home page the scripts for what is below the first screen wait until it is complete, so that a first visit's
+   network and processor go to the first screen alone (DECISIONS.md, round 5: Lighthouse's model counts everything that
+   arrives before the title is up). The first screen's own are the hero's film and app.js, which runs the header. */
+test('on the home page, the scripts for below the first screen come once it is complete', () => {
+  const below = new RegExp(between('var below = /', '/;').slice('var below = /'.length));
+  const later = scripts.filter((f) => below.test(f));
+  assert.deepEqual(later, ['quick-calc-core.js', 'quick-calc.js', 'forgot-password.js', 'wheel.js', 'group-tools.js', 'hub.js']);
+  assert.deepEqual(scripts.slice(0, scripts.length - later.length), ['motion.js', 'app.js', 'pour-core.js', 'pour.js', 'hero.js'], 'the first screen\'s come first');
+  const loader = between('start.app = function', 'start.sheet = function');
+  assert.match(loader, /if \(!start\.home\) \{ document\.write\(scripts\.map/, 'signed-in pages and tools: every script at once');
+  assert.match(loader, /a\.id === 'gatta-rise'/, 'after the intro, once its words have risen');
+  assert.match(loader, /addEventListener\('gatta:intro-settled', risen/);
+  assert.match(loader, /if \(asked \|\| !root\.classList\.contains\('intro-on'\)\) rest\(\);/, 'without the intro, at once');
+  assert.match(loader, /reach = \['pointerdown', 'keydown', 'wheel', 'touchstart'\]/, 'sooner if the visitor reaches for the page');
+  assert.match(html, /el\.animate\(RISE, \{ id: 'gatta-rise'/, 'the words that rise (fly()) are the ones it waits for');
+});
+
 test('nothing else on the page loads a script or a stylesheet', () => {
   const page = html.replace(/<script>[^]*?<\/script>|<noscript>[^]*?<\/noscript>|<!--[^]*?-->/g, '');
   assert.doesNotMatch(page, /<script|rel="stylesheet"|@import/);
