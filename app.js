@@ -1849,7 +1849,7 @@ function renderErrorState(action, err) {
 
 /* The pot is empty: the dallah tipped over an empty finjan, and nothing but a last drop comes out. 404.html draws the
    same (tests/not-found.test.js) */
-const LOST_ART = '<div class="lost-art" aria-hidden="true"><svg class="lost-dallah" viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/><use href="#g-dallah-glass"/></svg><i class="lost-drop"></i><svg class="lost-cup" viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/><use href="#g-finjan-lip"/></svg></div>';
+const LOST_ART = '<div class="lost-art" aria-hidden="true"><svg viewBox="0 0 280 190" focusable="false"><path class="lost-warp" d="M68 29V150M80 29V150M92 29V150M104 29V150M116 29V150M128 29V150M140 29V150M152 29V150M164 29V150M176 29V150M188 29V150M200 29V150M212 29V150"/><rect class="lost-beam" x="44" y="18" width="192" height="11" rx="5.5"/><rect class="lost-beam" x="44" y="150" width="192" height="11" rx="5.5"/><path class="lost-yarn" d="M222 139H140C129 139 123 146 123 156C123 166 128 171 126 180"/><path class="lost-ply" d="M222 139H140C129 139 123 146 123 156C123 166 128 171 126 180"/><path class="lost-fray" d="M126 180l-3.5 5.5M126 180l.5 6.5M126 180l4 4.5"/><path class="lost-warp" d="M212 133V145M188 133V145M164 133V145M140 133V145"/></svg></div>';
 /** A page with nothing at its address: 'lost' (the address itself), 'groupGone' or 'groupClosed' (a group you can't open).
     404.html is the same page for addresses the server doesn't know. */
 function renderLost(kind = 'lost') {

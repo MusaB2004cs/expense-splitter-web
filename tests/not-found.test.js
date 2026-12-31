@@ -77,12 +77,13 @@ test('the rules it shares with the site are the same there', () => {
 test('the empty figure is the one the site shows, and its drawings are the site\'s', () => {
   const figure = page.slice(page.indexOf('<p class="empty-figure"'), page.indexOf('<h1')).trim();
   assert.equal(figure, constant('emptyFigure')('404'));
-  assert.ok(page.includes(constant('LOST_ART')), 'the empty pot is drawn as the site draws it'); // the dallah tipped over an empty finjan
+  assert.ok(page.includes(constant('LOST_ART')), 'the empty pot is drawn as the site draws it'); // an empty loom: one row begun, its thread let go
+  assert.doesNotMatch(page, /g-dallah|g-finjan/, 'the coffee is the calculator\'s alone (round 5.1)');
 
   // Its drawings, and the gradients they are painted with, are the site's own, and every one it points to is there
   const drawings = [...page.matchAll(/<(symbol|linearGradient|radialGradient|pattern) id="([\w-]+)"[^]*?<\/\1>/g)];
   const ids = new Set(drawings.map((d) => d[2]));
-  assert.ok(ids.size >= 6, [...ids].join());
+  assert.ok(ids.has('g-word'), [...ids].join()); // the wordmark; the empty loom is drawn in place
   for (const [drawing, , id] of drawings) assert.ok(index.includes(drawing), id + ' is drawn differently');
   for (const [, a, b] of page.matchAll(/href="#([\w-]+)"|url\(#([\w-]+)\)/g)) assert.ok(ids.has(a || b), (a || b) + ' is missing');
 });

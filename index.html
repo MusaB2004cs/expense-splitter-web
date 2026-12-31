@@ -89,7 +89,7 @@
     --tick: rgba(246, 240, 228, 0.5); /* where the warp crosses a woven thread: the wheel winner's */
 
     /* The hero's threads: what each one paid, dyed teal, gold and madder red. Woven together they are the band (#g-band),
-       with goat-hair black and cream at its edges. --sheen: the light on the wool, daylight here; --loom: the intro's warp */
+       with goat-hair black and cream at its edges. --sheen is the light on the wool (daylight here), --loom the intro's warp */
     --yarn-1: #0b6e5f;
     --yarn-2: #c8902c;
     --yarn-3: #9e3524;
@@ -787,7 +787,7 @@
     var start = window.gattaStartup, root = document.documentElement, left = 0, html = '', hold = start.home;
     var scripts = [
       'motion.js?v=28f43f195a',
-      'app.js?v=e8e527668f',
+      'app.js?v=7beb2c0454',
       'hero.js?v=ce2d43b994', // the first screen's film is in index.html; this keeps its numbers and plays «كيف تشتغل قطّة؟»
       'pour-core.js?v=c443f1fd82', 'pour.js?v=fde882542e', // the coffee: the calculator's dallah (how much, then the picture)
       'quick-calc-core.js?v=6902639a15', 'quick-calc.js?v=7f9d0f5119', // the calculator: its maths, its form (its cups are pour.js's)
@@ -850,7 +850,7 @@
       });
     };
     start.sheet = function (link) { link.onload = link.onerror = null; link.media = 'all'; if (!--left) start.styled(); };
-    [['styles.css?v=feb683786f', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=09230be5b0', 1], ['scenes.css?v=8ed4cfe51d', 1]].forEach(function (s) {
+    [['styles.css?v=f73cf61f61', 1], ['quick-calc.css?v=c5151f0f10', 1], ['forgot-password.css?v=9a95e39fd5', 0], ['group-tools.css?v=ca4cf3a12d', 1], ['hub.css?v=09230be5b0', 1], ['scenes.css?v=8ed4cfe51d', 1]].forEach(function (s) {
       if (start.blocking) html += '<link rel="stylesheet" href="' + s[0] + '"' + (s[1] ? '' : ' media="print" onload="this.media=\'all\'"') + '>';
       else { left++; html += '<link rel="stylesheet" ' + (hold ? 'data-' : '') + 'href="' + s[0] + '" media="print" onload="gattaStartup.sheet(this)" onerror="gattaStartup.sheet(this)">'; }
     });
@@ -865,7 +865,7 @@
     if (hold) start.painted(function () { document.querySelectorAll('link[data-href]').forEach(function (l) { l.href = l.getAttribute('data-href'); }); });
   })();
 </script>
-<noscript><link rel="stylesheet" href="styles.css?v=feb683786f"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=09230be5b0"><link rel="stylesheet" href="scenes.css?v=8ed4cfe51d"></noscript>
+<noscript><link rel="stylesheet" href="styles.css?v=f73cf61f61"><link rel="stylesheet" href="quick-calc.css?v=c5151f0f10"><link rel="stylesheet" href="forgot-password.css?v=9a95e39fd5"><link rel="stylesheet" href="group-tools.css?v=ca4cf3a12d"><link rel="stylesheet" href="hub.css?v=09230be5b0"><link rel="stylesheet" href="scenes.css?v=8ed4cfe51d"></noscript>
 </head>
 <body>
 
