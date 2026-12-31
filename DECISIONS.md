@@ -190,6 +190,7 @@ I built all three as working pages, with the same brass dallah, Sadu band and po
 - «قطّة كل واحد» under the second step had plain spaces, so it could break across two lines.
 - The share image (og-image.jpg) was still round 4.1's loom with نور، جود، ريان. It is the new first screen now, rendered by the site itself (concept/brand/og-image.css says how).
 - Copy: «لـ» and a space before a name showed as a stray letter; «ما زبطت» isn't white dialect; the tagline had no full stop; in English "Share" named two different things side by side (COPY_CHANGES.md).
+- On a phone, the tool cards' new forward arrow (V10) took 28 px of a 132 px line beside the stat. «وابدأ» and «هالشهر» were left alone on their lines, and «عليك» broke away from its amount. On phones the arrow now sits in the card's top corner, across from the icon, and the stats lay out as in round 4.1. In English, "Owed to / you" broke inside the phrase; no-break spaces keep each label whole (COPY_CHANGES.md).
 
 ## The wow test
 
@@ -220,6 +221,24 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
   - The strip is the colour of the wall's edge while the intro plays.
   - **The camera settles in.** As the lights come up, the stage comes 4% closer, slowing to rest over 2.6 s as the pour begins. The words stay where they are, and weak phones skip it. It costs nothing measurable: the hero stays at 60 frames a second on the laptop and on a phone slowed 4 and 6 times.
 
+**Round 3**
+
+- **Phone and laptop: one film, from the first frame to the last cup.**
+  - The wall is lit from the start.
+  - The word is woven and flies to the header.
+  - The lights come up as the camera settles.
+  - The dallah pours four even cups, its level falling cup by cup in the window. By 5 s it is half way through its pour.
+- **Still wrong:**
+  - As the word flew to the header, the title was already rising under it. For about 0.15 s a big teal word sat on half-faded cream text, on both screens.
+  - The intro's end, 740 ms into the flight, cut the words' rise short: the lede and the buttons jumped the last fifth of their fade.
+- **Fixed:**
+  - The title rises once the word has cleared its lines, 520 ms into the flight. The lede, the buttons and the names follow 100 ms later.
+  - They are script animations now, so they run to their end after the intro has gone.
+  - A tap on the hero shows them at once. When the intro is skipped, or with reduced motion, they are simply there.
+  - Checked frame by frame in Arabic (light) and English (dark), on both screens: the word crosses an empty wall and lands, and then the words rise under it.
+- **The verdict: yes.** Within 5 s a first-time visitor has seen the word woven, the majlis lit and the brass dallah pouring, and no frame looks flat, generic or unfinished.
+- **One reservation:** in a browser that has never drawn shapes like these (a fresh profile, as Lighthouse uses), the first half second of the weaving can jump while the graphics card prepares the scene (see Numbers, and Not sure, point 9).
+
 ## Not sure: your call
 
 1. **A night first screen in the light theme** (V1). It is the strongest opening, but a light-theme visitor gets a dark hero. A hero that follows the theme would be B's daylight version, which was clearly weaker.
@@ -230,6 +249,14 @@ I filmed the first 10 s of a first visit on a phone (390 × 844) and in your lap
 6. **7% of dregs left in the dallah** (V7): "nearly empty" and true to life. At 0% the window would look dry and broken.
 7. **The woven trim brings the Sadu dyes into the app** (V15). It ties the app to the hero; without it the stage cards would be plain dark boxes.
 8. **«قطّته» over the calculator's cups, names over the hero's** (V7). The brief asks for «قطّته» on each cup. In the hero the cups belong to named people, starting with «أنت», where «قطّته» would be wrong («قطّتك») and would push out the names the visitor can change.
+9. **A brand-new browser's first visit** (Numbers).
+   - **What happens:** the scene is drawn with gradients, masks and soft shadows. A browser that has never drawn them first prepares about 80 small programs for its graphics card. In a fresh profile (as Lighthouse uses), that holds the screen still for about half a second at the start of the intro, and the weaving's first rows then appear at once instead of sliding in. Round 4.1, with flat drawings, held it for under 0.1 s.
+   - **Who sees it:** a browser that has drawn the page once doesn't, and from then on every frame comes on time.
+   - **What I tried:**
+     - holding the weaving until the frames flow: better on the laptop, worse on a slow phone;
+     - flat gradients, gradients with more stops, no grain: almost no gain.
+   - **What would fix it:** the dallah and the cups as pictures instead of drawings. A first visit would download about 50 KB more. Measured with parts of the scene left out, the hold drops to 0.29 s without the dallah and to 0.16 s without the whole scene, so pictures would bring it to somewhere between the two. The cost: the drawing's sharpness at every size, and some of the pour's detail.
+   - I left it as it is. Your call.
 
 # Decisions, round 4.1: polishing «السدو والقهوة»
 

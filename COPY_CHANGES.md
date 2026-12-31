@@ -7,7 +7,7 @@ Every Arabic and English string that changed in round 5 (30 December 2026), old 
 - **The default example has no names:** «أنت، الثاني، الثالث، الرابع» (English: You, B, C, D). Names appear only when the visitor picks «شباب» (فهد، نواف، سعود) or «بنات» (ريم، سارة، نوف). A field's example still has to be a name, so the fields' hints keep names given to boys and girls alike (نور، جود، ريان) until the visitor picks.
 - **The numbers moved out of the sentences and into the pictures.** Each step of «كيف تشتغل قطّة؟» now has its own drawing: what each one paid on a thread of wool with «القطّة 380 ر.س» at the foot, four finjans filled to the same level with «قطّة كل واحد 95 ر.س», and the three transfers ending in «خالصين.». The sentences tell the story and the rule, and stop repeating digits that the drawings already show.
 - **In the calculator each finjan says «قطّته»** with its amount. In English the cups say "Pays", because "Share" is the button beside them. In the hero each cup has its person's name and 95, and the dallah is labelled «القطّة 380».
-- **What a native Saudi read and a proofread changed:** «إلى» before a name instead of «لـ» and a space (it showed as a stray letter), «ما ضبطت» (white dialect) instead of «ما زبطت», a full stop at the end of the tagline, and one curly apostrophe made straight like the rest.
+- **What a native Saudi read and a proofread changed:** «إلى» before a name instead of «لـ» and a space (it showed as a stray letter), «ما ضبطت» (white dialect) instead of «ما زبطت», a full stop at the end of the tagline, one curly apostrophe made straight like the rest, and no-break spaces that keep the English labels on the ledger's tool card whole.
 - **Nothing else changed.** All 563 Arabic and 541 English strings were read again. The 22 strings with no English are Arabic plural forms (two, few, many) that English doesn't have.
 
 ## Home page
@@ -47,6 +47,12 @@ Every Arabic and English string that changed in round 5 (30 December 2026), old 
 | `settleSentence` | بنسجّل تحويل {amount} من {from} لـ {to}، والأرصدة تتحدّث على طول. | بنسجّل تحويل {amount} من {from} إلى {to}، والأرصدة تتحدّث على طول. | (unchanged) | Same as `qcTransferSentence`: «لـ» and a space before a name showed as a stray letter. |
 | `authTagline` | قسّم المصاريف مع شلّتك بدون إحراج | قسّم المصاريف مع شلّتك بدون إحراج. | Split expenses with friends, effortlessly → Split expenses with friends, minus the awkwardness. | It is a sentence, so it takes a full stop like the hero's line. The English now says what the Arabic says («بدون إحراج»): the awkwardness, not the effort. |
 | `errGeneric` | ما زبطت هالمرة، جرّب مرة ثانية. | ما ضبطت هالمرة، جرّب مرة ثانية. | (unchanged) | «زبطت» is Hijazi and Levantine. «ضبطت» is what the white dialect says. |
+
+## The dashboard's tools
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `statLedger` | (unchanged) | (unchanged) | Owed to you {owed} · You owe {owe} → the same words, with no-break spaces inside "Owed to you" and "You owe" | On a phone's tool card the line broke inside the phrase: "Owed to / you 0.00 SAR". Now each label stays whole, and the line can only break between a label and its amount. |
 
 # Copy changes, round 4.1
 

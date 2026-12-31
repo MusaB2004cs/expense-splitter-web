@@ -723,6 +723,9 @@ html[dir="rtl"] .hub-progress-fill { transform-origin: right center; }
   .hub-grid-compact .hub-card-title { font-size: var(--fs-md); }
   .hub-grid-compact .hub-card-desc { display: none; }
   .hub-grid-compact .hub-card-stat { min-height: calc(var(--space-3) + 3em); }
+  /* The way in goes to the top corner, across from the icon: beside the stat it took 28 px of a 132 px line, and the
+     stats broke badly («وابدأ» or «هالشهر» alone, «عليك» away from its amount) */
+  .hub-grid-compact .hub-card-go { position: absolute; top: calc(var(--space-3) + 10px); inset-inline-end: var(--space-3); margin: 0; }
   .dash-layout, .dash-main { gap: var(--space-6); }
   /* Ledger rows wrap: amount at the start, status + delete at the end of a full-width second line
      (or of a third one, when the amount needs the second to itself) */

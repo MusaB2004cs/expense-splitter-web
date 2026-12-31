@@ -992,7 +992,7 @@ const translations = {
     statItemsLeft_other: '{n} items left',
     statAllReady: 'All set',
     youWord: 'You',
-    statLedger: 'Owed to you {owed} · You owe {owe}',
+    statLedger: 'Owed to\u00a0you {owed} · You\u00a0owe {owe}', // \u00a0: on a narrow card the label breaks from its amount, never «Owed to / you»
     statBudget: '{amount} this month',
     statBudgetOf: '{amount} of {budget}',
     statPickGroup: 'Pick a group to start',
