@@ -129,8 +129,8 @@ test('the coffee\'s art, which the first screen no longer draws, is drawn once o
   assert.match(art, /querySelector\('#qc-pour \.pour-scene'\)/, 'the calculator\'s scene');
   assert.match(art, /querySelector\('\.how-done \.finjan'\)/, 'and the finjan of «كيف تشتغل قطّة؟»');
   assert.match(art, /cloneNode\(true\)/, 'copies, so nothing that watches the real ones wakes up');
-  assert.match(art, /class="pour is-poured"/, 'poured, so the coffee in the cups is drawn too');
-  assert.match(art, /'\.pour-stream, \.pour-drip, \.finjan-coffee, \.finjan-ripple, \.finjan-steam'/, 'and every part that only shows while it pours');
+  assert.match(art, /<div class="pour"><\/div>/, 'at rest, as the first scroll meets it: the cups empty, the dallah full');
+  assert.doesNotMatch(art, /is-poured|style\.opacity/, 'what shows only while it pours is left to the first pour\'s own warm-up');
   assert.match(art, /setAttribute\('aria-hidden', 'true'\)/, 'nothing for a screen reader');
   assert.match(art, /setAttribute\('inert', ''\)/, 'nothing for the keyboard');
   assert.match(art, /n\+\+ > 2 && now - last < 25/, 'gone once the frames come steadily again');

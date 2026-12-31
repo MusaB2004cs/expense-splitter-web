@@ -496,8 +496,10 @@
      the dallah in the calculator. A browser that has never drawn them compiles the graphics card's programs for them
      as they come into view, and the first scroll down stalls there for 0.1 to 0.3 s. So the first time the page is
      still (the hero's film over, nothing touched for 300 ms), copies of both are drawn once, out of sight: fixed in a
-     corner of the screen at a thousandth of their colour, poured, with the stream, its drop, the ripples and the steam
-     showing. They go once the frames come steadily again, 600 ms at most. Nothing on the screen changes */
+     corner of the screen at a thousandth of their colour, as the first scroll will meet them: the cups empty, the dallah
+     full. What shows only while it pours is left to the first pour, which draws it first (warm, above). Drawn here too,
+     it made this one burst of the card's work longer, and a scroll that begins during the burst waits for its end.
+     They go once the frames come steadily again, 600 ms at most. Nothing on the screen changes */
   function warmArt() {
     const scene = document.querySelector('#qc-pour .pour-scene'), small = document.querySelector('.how-done .finjan');
     const column = scene && document.getElementById('qc-pour').parentNode.clientWidth;
@@ -506,12 +508,11 @@
     box.className = 'art-warm';
     box.setAttribute('aria-hidden', 'true');
     box.setAttribute('inert', '');
-    if (column) { // the calculator's scene at its own size: its column's width, its classes, its cups
-      box.insertAdjacentHTML('beforeend', `<div class="qc-pour" style="width:${column}px"><div class="pour is-poured"></div></div>`);
+    if (column) { // the calculator's scene at its own size (its column's width, its classes, its cups), at rest as the first scroll meets it
+      box.insertAdjacentHTML('beforeend', `<div class="qc-pour" style="width:${column}px"><div class="pour"></div></div>`);
       box.querySelector('.pour').appendChild(scene.cloneNode(true));
     }
     if (small) { box.insertAdjacentHTML('beforeend', '<p class="how-done"></p>'); box.lastChild.appendChild(small.cloneNode(true)); }
-    box.querySelectorAll('.pour-stream, .pour-drip, .finjan-coffee, .finjan-ripple, .finjan-steam').forEach((e) => { e.style.opacity = '1'; });
     document.body.appendChild(box);
     let last = 0, n = 0, done = false;
     const end = () => { if (!done) { done = true; box.remove(); } };
