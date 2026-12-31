@@ -1,32 +1,32 @@
 # قطّة / Gatta: design system
 
-Direction **«السدو والقهوة»** (rounds 4 and 4.1), staged in round 5 as **«المجلس», a night majlis.** Two Saudi gestures tell the one story the app is about: **weaving is gathering the money, pouring is sharing it fairly.** The first screen is a majlis at night: a Sadu band hangs on the wall, and a brass dallah holding the whole pot pours it into one finjan a person, every cup to the same level. Inside the app the same night comes back in small pieces, wherever a figure matters. The reasons for each choice are in [DECISIONS.md](DECISIONS.md) (round 5 first), what was taken out to get here is in [REDUCTION.md](REDUCTION.md), and how it should feel and sound is in [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md).
+Direction **«السدو والقهوة»** (rounds 4 and 4.1), staged in round 5 as «المجلس» and in round 5.1 as **«الشريط», the woven band.** Two Saudi gestures tell the one story the app is about: **weaving is gathering the money; cutting the band, or pouring the coffee, is sharing it fairly.** The first screen tells it in wool. What each one paid is a thread as long as their part, the threads are woven into one band (the pot), and the band is cut into equal pieces, one a person. Under the calculator's answer, the brass dallah pours the same story into one finjan a person. The reasons for each choice are in [DECISIONS.md](DECISIONS.md) (round 5.1 first), what was taken out to get here is in [REDUCTION.md](REDUCTION.md), and how it should feel and sound is in [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md).
 
 Three rules hold the whole system together:
 
 1. **One scene a screen, besides the type.** Each idea has one home (table below). If a screen feels busy, take something away.
 2. **Four signature moments:** the intro's weave, the hero's film, the pour, and «خالصين» inside the app, the one that is earned. Everything else that moves is quick and quiet: 600 ms at most for each part.
-3. **The night for the figures, paper for the work.** The first screen is night in both themes. Signed in, you work on paper; the figures that matter (your balance, a group's top, the transfer you confirm, «خالصين») sit on a small piece of the night, a stage card.
+3. **One theme at a time, everywhere.** In the light theme every part of the site is paper in window light, and in the dark theme every part is the lamp-lit night: the first screen, the intro, the header, the cards and the scenes. The figures that matter (your balance, a group's top, the transfer you confirm, «خالصين») sit on a stage card, light by day and dark at night.
 
 ## Where things are
 
 | File | What it holds |
 |---|---|
-| `index.html`, first `<style>` | **All tokens**, the nine font faces, the header, buttons, and the whole first screen: the hero «المجلس», the art (the dallah, the finjans), the pour's styles and the intro |
-| `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">`: the wordmark, the brass dallah and porcelain finjans, the Sadu weave (`#g-weave`, ribbed like wool by `#g-ribs`), the icons |
-| `index.html`, scripts | Before the first paint: theme, language, whether the intro plays, and the stage's colours for the header (`html.home-stage`). Just after `<body>`: the intro. Just after the hero: the start of its film |
-| `hero.js` | The hero's film (the lights and the camera, the band woven in, then the pour) and the threads of «كيف تشتغل قطّة؟» |
+| `index.html`, first `<style>` | **All tokens**, the nine font faces, the header, buttons, and the whole first screen: the hero «الشريط» (its ground, the threads' wool, the band and its pieces) and the intro |
+| `index.html`, top of `<body>` | The shared drawings, reused with `<use href="#g-…">` or as a fill: the hero's cloth (`#g-band`, ribbed by `#g-band-ribs`, rounded by `#g-band-drape`), the wordmark, the brass dallah and the porcelain finjan, the icons |
+| `index.html`, scripts | Before the first paint: the theme (and following the system's), the language, whether the intro plays. Just after `<body>`: the intro's markup. Just after the hero: the intro and the hero's film, as one timeline, from the still opening frame |
+| `hero.js` | `DINNER`, the dinner the page tells; `Gatta.hero.finish()`, the film's end at once; the frame count while the film plays (for the flat version); the threads of «كيف تشتغل قطّة؟». The film itself is in `index.html` |
 | `pour-core.js` | The pour's arithmetic, without the page: the dallah's level after each cup, its tilt, the timing (`tests/pour.test.js`) |
-| `pour.js` | The pour (`Gatta.pour`): the hero's and the calculator's |
+| `pour.js` | The pour (`Gatta.pour`), under the calculator's answer |
 | `tools/art.mjs` | Paints the dallah and the finjans from numbers into `index.html`: `node tools/art.mjs --write` |
-| `tools/hero-scene.mjs` | Writes the hero's scene into `index.html`, already poured, from `pour.js`: `node tools/hero-scene.mjs --write` |
-| `scenes.css` | What moves below the first screen: rolling numbers, «كيف تشتغل قطّة؟», the calculator's pour around its scene, «خالصين», the finjan beside a settled member |
+| `tools/hero-scene.mjs` | Writes the hero into `index.html` from `DINNER`, already cut: the scene (the threads, the band, the pieces), the cloth (`#g-band`) and the wool's two tiles (`--wool`, `--wool-halo`): `node tools/hero-scene.mjs --write` |
+| `scenes.css` | What moves below the first screen: rolling numbers, «كيف تشتغل قطّة؟», the dallah, the finjans and their pour (the calculator's), «خالصين», the finjan beside a settled member |
 | `motion.js` | The motion system (`Gatta.motion`) |
 | `styles.css` | Shared components, the stage cards (`.stage-card`), the dialogs, the sign-in card and the signed-in screens, with a group's balances (`.tally`) |
 | `quick-calc.css`, `hub.css`, `group-tools.css`, `forgot-password.css` | The calculator; the home's tools, the personal tools and the wheel; polls and the checklist; the password reset |
 | `wheel.js` | «فكّنا من الحيرة»: the fair pick and the wheel |
 | `404.html` | The page for a wrong address. It stands on its own, so it holds copies of what it needs |
-| `tests/design-system.test.js`, `fonts.test.js`, `pour.test.js`, `static-copy.test.js`, `not-found.test.js`, `story.test.js`, `wheel.test.js`, `quick-calc.test.js`, `loading.test.js` | The rules below and the sums, checked |
+| `tests/design-system.test.js`, `fonts.test.js`, `pour.test.js`, `static-copy.test.js`, `not-found.test.js`, `story.test.js`, `wheel.test.js`, `quick-calc.test.js`, `loading.test.js`, `motion.test.js` | The rules below and the sums, checked |
 
 There is no build step. After changing any CSS, JS or font file, run `php tools/stamp.php` so browsers fetch the new one.
 
@@ -49,6 +49,11 @@ Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). U
 | Errors only | `--negative`, `--negative-soft` | `#a3233b`, `#fbe3e6` | `#ff8fa3`, `#3a1c24` |
 | Gold: money marks | `--gold` | `#a2752b` | `#e2b45c` |
 | The coffee | `--coffee` | `#d6a54e` | `#c99b46` |
+| The hero's threads, and the band's dyes: teal, gold, madder red | `--yarn-1`, `--yarn-2`, `--yarn-3` | `#0b6e5f`, `#c8902c`, `#9e3524` | `#2db29c`, `#e0ae4e`, `#d8634c` |
+| The band's goat-hair black and cream | `--weave-dark`, `--weave-light` | `#231c15`, `#efe3c8` | `#0d0a07`, `#e9dcc0` |
+| The light across the wool (daylight; the lamp) | `--sheen` (r, g, b) | `255, 255, 255` | `255, 231, 189` |
+| The intro's warp | `--loom` | `#c1b29b` | `#4b3f2e` |
+| Shadows; the ones the wool and the cloth cast on the paper | `--shadow-rgb`; the hero's `--cast` | `31, 26, 20`; `74, 52, 26` | `0, 0, 0` |
 | Gold words (a pot's total) | `--gold-text` | `#7a4e0a` | `#e9bb5c` |
 | The Sadu dyes of the wheel's rim | `--sadu-red`, `--sadu-cream` | `#9a3626`, `#efe3c8` | `#b9473a`, `#e6d8bb` |
 | Where the warp crosses a woven thread (the wheel winner's) | `--tick` | paper at 50 % | the night at 42 % |
@@ -56,14 +61,14 @@ Tokens have a light and a dark value (`:root` and `:root[data-theme="dark"]`). U
 | Focus ring | `--focus` | `#1f1a14` | `#f3ebdd` |
 | The paper's grain | `--grain-dark` (dark specks, on light paper), `--grain-light` (light specks, on dark paper and the stage) | | |
 
-**The stage.** The hero, the header while the hero is under it (`html.home-stage`), the intro and every `.on-stage` (the stage cards, «خالصين», the sign-in scene) wear the dark column in both themes: `tests/design-system.test.js` checks that each of their tokens is the dark theme's. While `html.home-stage` is on, the page's own scrollbar is the night's too (`scrollbar-color`: the stage's `--bg` and `--field-border`), not a white strip down the side of the night on Windows; inner scrollers keep the browser's. A `.stage-card` adds the lamp's warmth at its start corner, the grain, and a strip of the band woven along its foot (`stageTrim()` in `app.js`, `--trim-h`, 18 px).
+**No stage (since round 5.1).** Nothing wears the other theme. The hero, the intro, the header, the stage cards, «خالصين» and the sign-in scene take the theme's own tokens. `tests/design-system.test.js` checks that no rule outside the two theme blocks sets a colour token, and that the night's colours (its paper, surfaces and text) appear only in rules for the dark theme. The browser's own parts (scrollbars, form controls) follow `color-scheme`. A `.stage-card` adds a corner of light at its start corner (daylight by day, the lamp at night), the grain, and a strip of the hero's band woven along its foot (`stageTrim()` in `app.js`, `--trim-h`, 18 px).
 
 Rules:
 - **Teal is what you can press, a share, or money coming to you. Coral is money you owe. Red is only for errors. Gold is the dallah, the coffee and money itself:** every pot (a group's total, the expenses' total, the sum at the foot of each step of «كيف تشتغل قطّة؟») and the money highlights. Never a button, a badge or a decoration.
-- **The Sadu dyes (madder red, black, cream) live in the band and the wheel only:** the band on the hero's wall, its strips on the stage cards and in «خالصين», and the wheel's rim and slices. Never as a background.
+- **The cloth's dyes live in the threads, the band and the wheel only:** the hero's threads and band; the band's strips on the stage cards, in «خالصين» and in the sign-in card; the threads of «كيف تشتغل قطّة؟»; the wheel's rim and slices (its own Sadu red and cream). Never as a background.
 - Colour never carries a meaning alone: an amount also has a sign or a word («لك», «عليك», «خالص»).
 - Text keeps 4.5:1 on every background it is used on, and marks keep 3:1 (the balance threads, the intro's teal weft, the controls' edges). `tests/design-system.test.js` lists every pair.
-- **Gradients are light falling on a material, never decoration:** the brass and the porcelain (in the drawings), the lamp's warmth on the wall, the shade of the room beyond it, the band's drape, the floor. No glass, no blur. Shadows are low and warm (`--shadow-sm`, `--shadow-md`, `--shadow-lg`), and on the stage each object has a soft shadow on the floor.
+- **Gradients are light falling on a material, never decoration:** the window light across the paper by day, the lamp's warmth at night and the shade beyond it, the light across the wool, the band's drape, the brass and the porcelain (in the drawings), the floor. No glass, no blur. Shadows are low and warm (`--shadow-sm`, `--shadow-md`, `--shadow-lg`), and each object casts a soft shadow on the paper or the floor.
 - High-contrast themes (Windows) remove every background and shadow. The threads of the balances become `CanvasText`; whatever only those themes show, such as the selected tab, uses the system's `Highlight`. The rules are at the end of `styles.css`.
 
 ## Type
@@ -75,7 +80,7 @@ Two families, both self-hosted, nothing from Google or any other host (a test re
 | **Zain**, 400 and 700 | Every word: body, labels, buttons, figures | `fonts/zain-400-arabic.woff2`, `zain-700-arabic.woff2`, `zain-400-latin.woff2`, `zain-700-latin.woff2` | 34, 34, 21, 21 KB |
 | **Kufam**, 800 | Arabic headings only: the hero, section and page titles, step titles, «خالصين», the wheel's winner | `fonts/kufam-800-arabic.woff2` | 23 KB |
 | **Zain**, 800, Latin | English headings only, the same roles | `fonts/zain-800-latin.woff2` | 21 KB |
-| **Kufam**, 400, figures only | «404»: its ten digits | `fonts/kufam-400-figures.woff2` | 5.6 KB |
+| **Kufam**, 400, figures only | The hero's figures and «404»: its ten digits | `fonts/kufam-400-figures.woff2` | 5.6 KB |
 | **Zain** bold, declared at 701 | The language switch's one word: «عربي» and «EN» only | `fonts/zain-toggle-arabic.woff2`, `zain-toggle-latin.woff2` | 4.4, 2.5 KB |
 
 `--font` puts the page's language first (`'Zain Arabic', 'Zain Latin', …` in Arabic, the other way round in English), and so does `--font-display` (Kufam's Arabic first in Arabic, Zain's Latin first in English), so an Arabic page downloads no Latin file until there is Latin text on it. Each `unicode-range` declares exactly what its file holds: `tests/fonts.test.js` reads the files and checks it. A first visit preloads its language's three files (Zain 400 and 700, and the headings' face): 92 KB in Arabic, 63 KB in English; the test keeps that under 95 KB.
@@ -94,6 +99,7 @@ Zain's Arabic has two weights, so 500 shows as 400 and 600 as 700: write 400 or 
 | Big figures (the net, a share, a group's total, an amount being typed) | Zain 700 | `--fs-2xl` to `--fs-4xl`, `--fs-figure` (a group's total) |
 | Body | Zain 400 | `--fs-md` |
 | Labels, buttons, amounts in rows | Zain 700 | `--fs-sm` to `--fs-xl` |
+| The hero's figures (each thread's amount, the pot's 380, the four 95s) | Kufam 400 (its figures only) | the 95s `--fig`, 28 to 53 px |
 | «404» | Kufam 400 (its figures only) | larger than `--fs-4xl`, on the lost page |
 
 - Arabic is never letter-spaced. Uppercase and tracking are for short Latin labels only.
@@ -110,21 +116,21 @@ Zain's Arabic has two weights, so 500 shows as 400 and 600 as 700: write 400 or 
 - Space: `--space-1` to `--space-8` (4, 8, 12, 16, 24, 32, 48, 64 px). Page width `--page` 1200 px, side padding `--pad`.
 - The sticky header is `--header-h` tall (64 px, 76 px from 641 px wide). `scroll-padding-top` is that plus 16 px, so a focused or scrolled-to element always stops under it (WCAG 2.4.11), and the calculator's answer sticks under the same height.
 - Corners: small and square, like weaving. `--radius-control` 4 (buttons, fields), `--radius-sm` 4, `--radius-md` 6 (chips, small panels, stage cards), `--radius-lg` 8 (cards and dialogs), `--radius-xs` 2 for threads and small marks. Nothing is rounder than 8, except pills and round plates (`--radius-full`: the initials, the tools' icons).
-- **One line: `--line`, 2 px, with round caps and joins,** for what is drawn as a line: the icons, the rules, the tabs' underline, the steps of the password reset, the wheel's rings, the threads' edges. Totals sit over a hairline of `--border-strong`, not a heavy rule. The objects of the scene (the dallah, the finjans, the band) are painted with light instead.
+- **One line: `--line`, 2 px, with round caps and joins,** for what is drawn as a line: the icons, the rules, the tabs' underline, the steps of the password reset, the wheel's rings, the threads' edges. Totals sit over a hairline of `--border-strong`, not a heavy rule. The objects of the scenes (the threads, the band, the dallah, the finjans) are painted with light instead.
 - Anything you press is at least 44 px each way.
 
 ## The motifs: one home each
 
-The objects of the majlis are painted the same way everywhere: brass with a highlight and a dark core, porcelain with a gold rim, wool ribbed under a soft drape, all under one warm light from behind the dallah. Everything else (icons, threads, diagrams) is drawn with the one 2 px line.
+The objects are painted the same way everywhere: wool as twisted plies with stray hairs and a light across it, the cloth ribbed under a soft drape, brass with a highlight and a dark core, porcelain with a gold rim, all under the theme's light (the window by day, the lamp at night). Everything else (icons, the balances' threads, diagrams) is drawn with the one 2 px line.
 
 | Motif | Its home | Nowhere else |
 |---|---|---|
-| A shuttle weaving «قطّة» | The intro, on the night wall; then the wordmark in the header | |
-| The night majlis: the Sadu band on the wall, the brass dallah, the finjans on the floor | The home page's first screen | A corner of it in the sign-in card, «خالصين» and the page that isn't there |
-| The pour: a Gulf dallah (a long beak curving from the upper body, a waisted body, a stepped neck, a cone lid with a crescent finial, the handle) and small handleless finjans with a turned-out lip on a low foot | The hero, and under the calculator's answer | |
-| The Sadu band, woven | The hero's wall | Cut to size: «خالصين»'s band, the stage cards' trim; its dyes make the wheel's rim |
-| A thread of wool | What each one paid, in the first step of «كيف تشتغل قطّة؟»; a balance, in a group's balances and the calculator's who-paid-what | |
-| The finjan, alone and still | Beside a member who is square (it shakes once: «بس، كفاية»); empty, where nothing has been poured yet (an empty state, a square group's card) | |
+| A shuttle weaving «قطّة» | The intro, on an empty loom on the hero's ground; then the wordmark in the header | |
+| The threads and the band: three threads of wool as long as what each one paid, woven into one band of 380, cut into four pieces of 95 | The home page's first screen | The band whole in the sign-in card; its four pieces in «كيف تشتغل قطّة؟»; an empty loom with a loose thread on the page that isn't there |
+| The pour: a Gulf dallah (a long beak curving from the upper body, a waisted body, a stepped neck, a cone lid with a crescent finial, the handle) and small handleless finjans with a turned-out lip on a low foot | Under the calculator's answer | |
+| The band, woven (`#g-band`) | The hero | Cut to size: «خالصين»'s band, the stage cards' trim, the sign-in card's; the Sadu red and cream make the wheel's rim |
+| A thread of wool | What each one paid: in the hero and in the first step of «كيف تشتغل قطّة؟»; a balance, in a group's balances and the calculator's who-paid-what | |
+| The finjan, alone and still | Beside a member who is square (it shakes once: «بس، كفاية»); empty, where nothing has been poured yet (an empty state, a square group's card, «خالصين») | |
 
 ## Motion
 
@@ -141,9 +147,9 @@ Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dr
 
 | Moment | Where | Length | Plays |
 |---|---|---|---|
-| The weave | First visit of the session | ≈ 2.2 s | Once a session |
-| The hero's film | Home, first screen, from the moment the intro's word flies to the header: the lights come up (0.85 s) while the camera settles in on the dallah (the stage 4% closer, slowing to rest over 2.6 s; the words stay put; not in the flat version), the band's four strips are woven in from either side (to 2 s), the dallah lifts and pours | ≈ 5.2 s with four cups | Once a visit; a tap, scrolling it away or leaving the tab finishes it |
-| The pour | The hero, and under the calculator's answer | 3.5 s for one or two cups, up to 4.5 s for eight (3.8 s for four) | The calculator: the first answer of a visit, once typing has paused; «صبّ مرة ثانية» pours again |
+| The weave | First visit of the session, after a still frame (until the first picture is on the screen, then 300 ms at most) | ≈ 2 s | Once a session |
+| The hero's film | Home, first screen, from 150 ms after the intro's word takes off: the three threads are pulled in from beyond the screen's edge, a name and a figure at each tip (each peeks in, gives, runs, overshoots and comes taut); the names go and the threads come down onto one line, end to end; the shuttle crosses, the band opening behind it where the threads were, a light riding it and «القطّة 380» over it; the cloth is beaten in; three snips, and the four pieces part, a name over each and 95 under it | ≈ 5.3 s | Once a visit; a tap, scrolling it away or leaving the tab finishes it |
+| The pour | Under the calculator's answer | 3.5 s for one or two cups, up to 4.5 s for eight (3.8 s for four) | The calculator: the first answer of a visit, once typing has paused; «صبّ مرة ثانية» pours again |
 | «خالصين» | A group, the first time it is seen settled | ≈ 2 s | Once a group (`gatta_stamped`) |
 
 **The pour, step by step.** The dallah starts full, and its window shows the coffee. The host lifts it and carries it over the first cup (620 ms), the one on the right, as coffee is served. Over each cup it tips until the beak is down: 46° when full, up to 84° nearly empty, set by what is left. The stream starts strong, thins and breaks, and a last drop falls. The cup's coffee rises with a ripple and settles; in the window the level falls by that cup's share of the volume (`pour-core.js` measures it on the belly's real shape, so it falls slower in the wide middle), its surface staying level a little behind the turning brass. After the last cup only the dregs are left (7 % of what it held), the dallah is carried back and set down (620 ms), and a little steam rises once (1.5 s). The dallah always holds exactly what the cups get.
@@ -152,28 +158,30 @@ Curves: `--ease-out` (arriving), `--ease-in-out` (travelling), `--ease-fall` (dr
 
 Rules:
 1. Only `transform` and `opacity` animate (plus `visibility` at the end of a keyframe). The coffee in a finjan is its surface, an ellipse that rises and widens as the cup does; the level in the dallah's window slides down. The theme change is a View Transition. The test rejects anything else, `stroke` and `stroke-dashoffset` included.
-2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished: the hero's scene is written into the page already poured.
+2. The final state is in the CSS, and animations only play towards it. Cancelled, skipped or unsupported, the page is simply finished: the hero's scene is written into the page already cut.
 3. Nothing loops for more than 5 seconds except loading indicators. In a background tab everything pauses. Nothing is pinned, snapped or scrolled for the visitor.
 4. No `backdrop-filter` anywhere. No sound anywhere.
 5. Scripts move things with `transform`, never with the `translate`, `rotate` or `scale` properties: Chrome can't hand those properties of an SVG to the compositor, so they wait for the main thread. A test checks.
 6. Inside a moment, words and figures roll, never fade: the old one goes up out of its line as the new one comes up into it, at full strength the whole way, and its line clips it (`odometer`, «خالصين»'s word and sentence, the cups' shares). A fading word is faint for a moment, and a contrast check made at that moment fails: Lighthouse checks the first screen while the hero's film plays. With reduced motion they crossfade in place instead.
+7. **One running animation of a property per element.** Chrome hands only that to the compositor; a second one on the same element sends both to the page's thread, where any busy moment drops their frames. A part that moves twice gets both moves as one animation (`chain()` in the film's script), and an animation is never made while another of the same property still runs on its element (the words that rise under the intro are made as the class that ends the CSS failsafe's animation goes on). `tests/motion.test.js` checks the film.
+8. **Motion starts on a picture that is on the screen.** The intro's still frame waits for the browser's paint timing, then for two steady frames, 300 ms at most after it. A brand-new browser ticks animation frames for a few hundred ms before it shows anything, and a film started on them is already moving when it is first seen (`tests/loading.test.js`).
 
-**With "reduce motion" on:** the intro is the still word, then a 320 ms fade; the hero is simply there, poured; the calculator's cups are simply full; «خالصين» is there with its band and its cups still; no finjan shakes; the wheel shows its result at once; the loader is a still line.
+**With "reduce motion" on:** the intro is the still word, then a 320 ms fade; the hero is simply there, cut into its four pieces; the calculator's cups are simply full; «خالصين» is there with its band and its cups still; no finjan shakes; the wheel shows its result at once; the loader is a still line.
 
-**The flat version (`html.is-lite`)**, for phones that can't keep up: the hero's lights come up without the weaving; the cups fill together while the dallah stays where it is and its level falls; no stream, no drop, no steam; «خالصين» only brings its strips up. Used from the start with 2 GB of memory or less, 2 cores or fewer, 4 GB together with 4 cores, or Save-Data on. On other devices frames are counted while something really moves; under 45 a second for a whole second, and the page switches for the rest of the visit (`gatta_pace` in `sessionStorage`). Frames aren't counted while the site's own scripts arrive: on the home page, index.html's loader sets `gattaStartup.busy` from the moment it adds the scripts for below the first screen until they have run and been drawn, because that work says nothing about the phone (round 5). In code: `Gatta.motion.lite()` and the event `gatta:lite`.
+**The flat version (`html.is-lite`)**, for phones that can't keep up: the hero's threads come straight in, the shuttle carries no light, the cloth isn't beaten and there are no scissors; the cups fill together while the dallah stays where it is and its level falls; no stream, no drop, no steam; «خالصين» only brings its strips up. Used from the start with 2 GB of memory or less, 2 cores or fewer, 4 GB together with 4 cores, or Save-Data on. On other devices frames are counted while something really moves; under 45 a second for a whole second, and the page switches for the rest of the visit (`gatta_pace` in `sessionStorage`). Frames aren't counted while the site's own scripts arrive: on the home page, index.html's loader sets `gattaStartup.busy` from the moment it adds the scripts for below the first screen until they have run and been drawn, because that work says nothing about the phone (round 5). In code: `Gatta.motion.lite()` and the event `gatta:lite`.
 
 `Gatta.motion`: `play(el, frames, opts)`, `fade(el)`, `inView(el, fn)`, `rest(el)`, `reel(steps)`, `odometer(el, text)`, `lite()`, `watch(ms)`. Each is described in the file.
 
 ## The intro
 
-On the night wall of the first screen, lit by the lamp (an even warmth over the whole word, falling away into shadow and grain towards the edges), «قطّة» is hidden under seven rows of wool. The wool is the lit wall's own colour (#2a2114: the lamp, 10% over the night), so it never shows as it shrinks; a test keeps the two equal. A shuttle crosses the rows one after the other, right to left first as Arabic is written, then back, and leaves a teal thread where the wool was: the word is woven in. Then the word flies to the wordmark in the header, and the hero's film starts under it.
+On the hero's own ground (window light on paper by day, the lamp on the night wall in the dark theme; a test keeps the two grounds one), an empty loom: its warp of fine threads (`--loom`) and on it the faint drawing of «قطّة», the weaver's. It holds still while the page gets ready: until the browser's first picture is on the screen, then two steady frames, 300 ms at most after it. Then a shuttle weaves the word in, seven rows one after the other, right to left first as Arabic is written, then back; each pass uncovers its slice of the word and leaves a thread in one of the hero's three dyes. The word flies to the wordmark in the header, and 150 ms later the hero's threads start coming in under it.
 
-| Time | What happens |
+| From the first moment of motion | What happens |
 |---|---|
-| 0 to 0.18 s | The night wall, the word under its wool |
-| 0.18 to 1.3 s | The seven rows are woven, 120 ms apart, 400 ms each; each row's thread fades once it has passed |
-| 1.42 to 2.12 s | The word flies to the header and lands on the wordmark exactly (within 0.05 px, at 48 px and at 38 px); the hero's film starts (`gatta:intro-landing`); the wool fades from 1.68 s and taps reach the page from then |
-| 1.94 to 2.64 s | The words rise in under it, 600 ms each: the title once the word has cleared its lines (1.94 s), then the lede, the buttons and the names (2.04 s). They are script animations, so they finish after the intro has gone; a tap on the hero shows them at once, and when the intro is skipped they are simply there as its layer fades |
+| Before it | The still frame: the empty loom and the faint word on the hero's ground, while the first picture is made, then 300 ms at most |
+| 0 to 1.12 s | The seven rows are woven, 120 ms apart, 400 ms each; each row's thread fades once it has passed |
+| 1.3 to 2.0 s | The word flies to the header and lands on the wordmark exactly (within 0.05 px, from 358 to 1920 px wide, in both languages; `gatta:intro-landing`); the header's buttons fade in; the hero's first thread starts at 1.51 s; the loom fades from 1.56 s, and taps reach the page from then |
+| 1.82 to 2.52 s | The words rise in under it, 600 ms each: the title once the word has cleared its lines (1.82 s), then the lede, the buttons and the names (1.92 s). They are made as the word takes off and finish after the intro has gone (2.04 s); a tap on the hero shows them at once, and when the intro is skipped they are simply there as its layer fades |
 
 | Case | What happens |
 |---|---|
@@ -188,8 +196,8 @@ The intro is in `index.html` itself (drawings, styles and a short script). It lo
 
 ## The home page
 
-- **First screen: «المجلس».** The headline «نجمع القطّة سوا، ونقسمها بالعدل.» runs across the top. Under it, the night majlis: the lamp's warmth on the wall, the Sadu band across it, and the brass dallah holding the whole pot (380) in front of it, labelled «القطّة 380»; it pours four finjans of 95, one for each person, each labelled with its person and 95 (أنت، الثاني، الثالث، الرابع until the visitor picks «شباب» or «بنات»; the names roll in, `app.js`). Then the lede, «احسبها الحين» and «كيف تشتغل قطّة؟». On a phone the title, the scene, the lede and the main button fill the first screen. From 900 px wide the scene stands on one side and grows into the room the title leaves beside it, as far as its band can go without reaching the title (and, in Arabic, the dallah without reaching the title's last word); on the other side the lede and the buttons stand under the band, level with the cups, never on it. All CSS (the words work out the scene's size from the same proportions, `--col`), so nothing moves once the page is drawn, and every first screen from 900 × 560 to 1920 × 1200 fits. The lamp lights a pool on the wall around the dallah: the band is bright behind it and goes dark towards the screen's edges and the words (`.stage-shade`, sized in `vw` because a radial gradient's size may not mix % and px).
-- **«كيف تشتغل قطّة؟».** Three sheets of paper, «نجمع»، «نقسم»، «نصفّي», each a sentence and a drawing in the hero's objects with its sum at the foot over a hairline: what each one paid as a thread of wool, as long as their part of the biggest (the pot, 380, in gold); four cups poured to the same level (قطّة كل واحد 95); the three transfers, all to «أنت», and the finjan with «خالصين.». On a wide screen the sheets line up row by row (subgrid). `tests/story.test.js` checks every figure against the calculator and `hero.js`'s `DINNER`, each number with the right person.
+- **First screen: «الشريط».** The headline «نجمع القطّة سوا، ونقسمها بالعدل.» runs across the top. Under it, as wide as the page's text, the band of 380 cut into four pieces of 95: a name over each (أنت، الثاني، الثالث، الرابع until the visitor picks «شباب» or «بنات»; the names roll in, `app.js`) and 95 under it. The film tells how it got there (Motion). Then the lede, «احسبها الحين» and «كيف تشتغل قطّة؟». The band spans the text column less one and a half gaps on each side (`--m`), so the pieces' outer edges line up with the title's at every width; it is 34 px tall on a phone, 50 px from 641 px wide and 56 px from 1000 px. On a phone the title, the scene, the lede and the main button fill the first screen. It is all CSS, so nothing moves once the page is drawn. The ground: by day two bars of window light cross the paper, warm in the top corner and in shade in the far one; at night the lamp lights the band and the edges fall into shadow.
+- **«كيف تشتغل قطّة؟».** Three sheets of paper, «نجمع»، «نقسم»، «نصفّي», each a sentence and a drawing in the hero's objects with its sum at the foot over a hairline: what each one paid as a thread of wool in its own dye, as long as their part of the biggest (the pot, 380, in gold); the band's four pieces of the same cloth, a name over each (قطّة كل واحد 95); the three transfers, all to «أنت», and the finjan with «خالصين.». On a wide screen the sheets line up row by row (subgrid). `tests/story.test.js` checks every figure against the calculator and `hero.js`'s `DINNER`, each number with the right person.
 - **The calculator.** See below.
 - **The tools.** Four cards on the paper's grain, each icon on a round plate of the teal's quiet ground, and a forward arrow at the foot.
 
@@ -208,7 +216,7 @@ The form is a paper card. The answer is the pour, then the words under it: the w
 - **A group:** its top is a stage card: the name (display face), what it has spent in gold, how many expenses, and its people as a row of initials (six, four on a phone) with how many in all. The back link is a plain link. Everything under the tabs is calm paper; the tabs fade at the edge that scrolls.
 - **Balances:** two short lists, «لهم» and «عليهم». Each row is a name, an amount (teal if they get it, coral if they owe it) and a thread whose length is the balance against the largest one. Whoever is square is listed under it with the finjan. Who pays whom follows in short lines, from → to, the amount.
 - **«مين يحوّل لمين»:** one row a transfer: from → to, the amount, «سجّل التحويل». Your own is the filled button. The confirm dialog shows the transfer on a small stage card, its amount in the colour of its row (coral if you pay, green if it comes to you).
-- **«خالصين»:** when every balance is truly zero, a corner of the night majlis: the band across the card, an empty finjan on the floor for each member (eight at most, then «+N»), and the word under them. The first time: the lamp comes up, the band's strips are woven in from either side, the cups rise, the word and then the sentence roll up into their lines, and the cups give the guest's shake one after the other. After that, and with reduced motion, it is simply there. A group without expenses is new, not settled: it gets the empty state instead.
+- **«خالصين»:** when every balance is truly zero, a card in the theme's light (daylight by day, the lamp at night): the hero's band across it, an empty finjan on the floor for each member (eight at most, then «+N»), and the word under them. The first time: the light comes up, the band's strips are woven in from either side, the cups rise, the word and then the sentence roll up into their lines, and the cups give the guest's shake one after the other. After that, and with reduced motion, it is simply there. A group without expenses is new, not settled: it gets the empty state instead.
 - **Dialogs:** a sheet of paper with its grain, its title in the display face; an amount being typed is the form's big figure (`.input-money`), and the field in focus wears a soft halo of the teal's quiet ground.
 - A page that opens puts the focus on its title, the only `h1` in view. A refresh or a change of language draws the page again without replaying anything.
 
@@ -221,7 +229,7 @@ The form is a paper card. The answer is the pour, then the words under it: the w
 
 ## Signing in and the password reset
 
-- Beside the form (on top on phones) is a corner of the night majlis: the wordmark with GATTA and its line under the lamp, on the grain, and at its foot the Sadu band with the brass dallah and two poured cups (on a phone only the band, as a strip under the wordmark). From 860 px it stands beside the form. The title is in the display face.
+- Beside the form (on top on phones) is a corner of the hero's ground (window light by day, the lamp at night): the wordmark with GATTA and its line, on the grain, and at its foot the hero's band, whole, as a group's money is before it is shared out (on a phone only the band, as a strip under the wordmark). From 860 px it stands beside the form. The title is in the display face.
 - The demo account is an invitation on the teal's quiet ground. Login and register are one segmented control.
 - The reset's three steps are joined by one 2 px line, teal as far as you have got. The code is six boxes. Every password can be shown with the same eye button.
 
@@ -230,15 +238,15 @@ The form is a paper card. The answer is the pour, then the words under it: the w
 | State | Picture | What it offers |
 |---|---|---|
 | Nothing yet | An empty finjan: the coffee not poured yet | The first step, as a button, when there is one |
-| No such page, or a group you can't open | The brass dallah tipped over an empty finjan, a last drop and nothing after it, over «404» and «القطّة فاضية…» | One way back |
+| No such page, or a group you can't open | An empty loom: the warp between two beams, and one loose thread of teal wool hanging from it, over «404» and «القطّة فاضية…» | One way back |
 | It didn't load | Words only | What to check, and «جرّب مرة ثانية» |
 | Loading | The shape of what is coming (`.skeleton`), or a 2 px line that runs | Nothing to press |
 
-`404.html` is the lost page for addresses the server doesn't know. Its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies (the dallah, the finjan and the gradients they are painted with), and the test asks for the copy too.
+`404.html` is the lost page for addresses the server doesn't know. Its addresses all start with a slash. Change a token, a rule, a word or a drawing it copies (the loom, and the tokens it is drawn with), and the test asks for the copy too.
 
 ## Arabic first
 
-- Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right margins, paddings, borders, alignment and floats, except in the password fields, which are always left to right, and the wheel's labels, which lie in a turned slice. The scenes (the pour, the band, the majlis) are pictures laid out left to right in their own coordinates, the same in both languages.
+- Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `text-align: start`). The test rejects left and right margins, paddings, borders, alignment and floats, except in the password fields, which are always left to right, and the wheel's labels, which lie in a turned slice. The pour's scene is a picture laid out left to right in its own coordinates, the same in both languages. The hero follows the reading direction: the threads come in from the screen's start edge (the right in Arabic), and «أنت»'s piece is at the start.
 - The intro's shuttle starts from the right, and the dallah pours the right-hand cup first, in both languages.
 - Changing the language lays out every word again; what is on screen goes first.
 - The page is served in Arabic. The first screen also carries its English (`data-en`), so it is right before `app.js` runs; a test keeps both the same as the translations.
