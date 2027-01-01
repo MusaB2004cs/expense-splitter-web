@@ -156,7 +156,7 @@
       + `<i class="pour-floor" style="top:${pc(z.ground, H)}"></i>`
       + `<i class="pour-shadow" style="left:${pc(g.rest + 6 * z.scale - sw / 2, g.width)};top:${pc(z.ground + 0.5 * z.scale - sh / 2, H)};width:${pc(sw, g.width)};height:${pc(sh, H)}"></i>`
       + g.x.map(cup).join('')
-      + `<i class="pour-stream" style="top:${top};height:${pc(z.lip - z.mouth + DROP, H)}"><i class="pour-flow"><i class="pour-glint"></i></i></i>` // over the cups, under the dallah: pour.js moves it to the beak
+      + `<i class="pour-stream" style="top:${top};height:${pc(z.lip - z.mouth + DROP, H)}"><i class="pour-flow"><i class="pour-body"></i><i class="pour-glint"></i></i></i>` // over the cups, under the dallah: pour.js moves it to the beak
       + `<i class="pour-drip" style="top:${top}"></i><i class="pour-drip" style="top:${top}"></i>`
       + (g.more > 0 ? `<span class="pour-more" style="left:${pc(EDGE + MORE - CUP_W / 2 - 6, g.width)};top:${pc(z.cupTop + 26, H)}">+${g.more}</span>` : '')
       + `<span class="pour-dallah" style="left:${pc(g.rest - z.base[0], g.width)};top:${pc(z.ground - z.base[1], H)};width:${pc(z.box[0], g.width)};height:${pc(z.box[1], H)};transform-origin:${pc(z.grip[0], z.box[0])} ${pc(z.grip[1], z.box[1])}">${dallahHtml()}</span>`

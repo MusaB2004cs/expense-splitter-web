@@ -123,8 +123,33 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   assert.match(warm, /n\+\+ > 1 && now - last < 25/, 'it pours once the frames come steadily, as the intro starts');
   assert.match(warm, /setTimeout\(go, 300\)/, '300 ms at most');
   assert.match(warm, /if \(state === from && model === of\) run\(\);/, 'a new answer or a redraw meanwhile has the last word');
-  assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-flow, \.pour-glint, \.pour-drip, \.dallah-steam, \.finjan-sway, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; will-change: transform, opacity; \}/, 'each on its own layer, as it will be while it pours (the stream\'s insides too), and no transition to and from the thousandth');
+  assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-flow, \.pour-glint, \.pour-drip, \.dallah-steam, \.finjan-sway, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; \}/, 'no transition to and from the thousandth');
+  const layered = scenes.match(/\.pour\.is-warming :is\(([^)]*)\), \.pour\.is-pouring :is\(([^)]*)\) \{ will-change: transform, opacity; \}/);
+  assert.ok(layered, 'each part the pour moves is on its own layer in the still picture before it, so none takes one as the pour starts (drawn then, the first time, in a brand-new browser)');
+  const moved = [...pour.matchAll(/el\.(\w+)(?:\[i\])?\.animate\(/g)].map((m) => m[1]);
+  const classOf = { dallah: '.pour-dallah', tilt: '.dallah-tilt', shadow: '.pour-shadow', stream: '.pour-stream', drip: '.pour-drip', drip2: '.pour-drip', flow: '.pour-flow', glint: '.pour-glint', vapour: '.dallah-steam', level: '.dallah-level', coffees: '.finjan-coffee', ripples: '.finjan-ripple', sways: '.finjan-sway', steams: '.finjan-steam' };
+  for (const part of new Set(moved)) { assert.ok(classOf[part], `pour.js animates el.${part}: give it its layer in scenes.css`); assert.ok(layered[1].includes(classOf[part]), `${classOf[part]} has its layer in the still picture`); }
+  for (const part of ['.finjan-sway', '.finjan-coffee', '.finjan-ripple', '.finjan-steam']) assert.ok(layered[2].includes(part), `${part}, whose animation ends with its cup, keeps its layer to the pour's end: given back mid-pour, what lay under it was drawn again`);
+  assert.match(pour, /a\.animate\(ROLL_IN/, 'the shares under the cups roll as each cup is poured');
+  assert.ok(layered[2].includes('.pour-label > span'), 'so they keep theirs too');
+  assert.ok(!/pour-stream|pour-drip/.test(layered[2]), 'not the stream and its drops: they start at no size, and held on a layer they were drawn afresh as they first poured (a frame lost at each first stream)');
   assert.doesNotMatch(pour, /Infinity|infinite/, 'what repeats while it pours (the stream\'s waver, the light down it, the rings) stops with it');
+});
+
+test('the stream\'s shape is cut on a part that does not move by itself, and the light down the stream stays inside it', () => {
+  /* A clip-path over a part on its own layer (the light, .pour-glint, which runs down the stream) can't be drawn with the part that
+     carries it: the browser makes it a layer of its own, a mask, and redrew it afresh at the third cup (round 5.3: a frame lost on a
+     phone). Cut on .pour-body, which doesn't move by itself and holds no layer, the shape is drawn with it */
+  const pour = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
+  assert.match(pour, /<i class="pour-flow"><i class="pour-body"><\/i><i class="pour-glint"><\/i><\/i>/, 'the light beside the shape, inside what wavers');
+  const rule = (sel) => (scenes.match(new RegExp('(?:^|\\n)' + sel.replace(/[.:]/g, (c) => '\\' + c) + ' \\{([^}]*)\\}')) || [])[1] || '';
+  assert.doesNotMatch(rule('.pour-flow'), /clip-path/, 'what wavers, on its own layer with the light inside it, cuts nothing but its box');
+  assert.match(rule('.pour-body'), /clip-path: polygon\(22% 0, 78% 0, 66% 100%, 34% 100%\)/, 'the stream, narrower as it falls');
+  assert.doesNotMatch(pour, /el\.body|pour-body'\)/, 'pour.js never moves it');
+  assert.ok(!/pour-body/.test((scenes.match(/will-change: transform, opacity; \}/) || [''])[0]) && !/:is\([^)]*pour-body/.test(scenes), 'nor does it get a layer of its own');
+  const glint = rule('.pour-glint'), left = +glint.match(/left: ([\d.]+)%/)[1], width = +glint.match(/width: ([\d.]+)%/)[1];
+  assert.ok(left >= 34 && left + width <= 66, `the light stays inside the shape all the way down (34% to 66% wide at its foot): ${left}% to ${left + width}%`);
 });
 
 test('the coffee\'s art, which the first screen no longer draws, is drawn once out of sight the first time the page is still', () => {
