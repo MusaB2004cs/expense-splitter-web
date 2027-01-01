@@ -18,7 +18,7 @@ const translations = new Function('return ' + source)();
 /* The example's people ({nameA}, {nameB}, {nameC}) and the names in fields ({hintA}, {hintB}, {hintC}): the page is
    written with the default ones, before «شباب | بنات» picks any */
 const list = (name) => { const at = app.indexOf(`const ${name} = {`); return new Function('return ' + app.slice(at + `const ${name} = `.length, app.indexOf('\n};', at) + 2))(); };
-const names = list('EXAMPLE_NAMES'), hints = list('HINT_NAMES');
+const names = list('EXAMPLE_NAMES'), hints = list('HINT_NAMES'), cups = list('CUP_NAMES');
 const withNames = (text, lang) => (typeof text === 'string' ? text.replace(/\{(name|hint)([ABC])\}/g, (_, kind, x) => (kind === 'name' ? names : hints)[lang].mixed['ABC'.indexOf(x)]) : text);
 
 const plain = (s) => s.replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
@@ -80,7 +80,7 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
   test(`every character of the ${lang} text is in its own font files`, () => {
     const files = faces.filter((f) => f.family === 'Zain ' + own);
     assert.ok(files.length >= 1, files.length + ' files');
-    const examples = Object.fromEntries([...Object.entries(names[lang]).map(([set, people]) => ['names.' + set, people.join(' ')]), ...Object.entries(hints[lang]).map(([set, people]) => ['hints.' + set, people.join(' ')])]);
+    const examples = Object.fromEntries([...Object.entries(names[lang]).map(([set, people]) => ['names.' + set, people.join(' ')]), ...Object.entries(hints[lang]).map(([set, people]) => ['hints.' + set, people.join(' ')]), ...Object.entries(cups[lang]).map(([set, people]) => ['cups.' + set, [].concat(people).join(' ')])]);
     for (const [key, text] of Object.entries({ ...translations[lang], ...examples })) {
       if (/^pageTitle/.test(key)) continue; // the tab's title: the browser draws it, in its own font
       for (const char of String(text).replace(/\{\w+\}/g, '')) {
@@ -89,6 +89,21 @@ for (const [lang, own, otherScript] of [['ar', 'Arabic', /[A-Za-z]/], ['en', 'La
     }
   });
 }
+
+/* The calculator's cups, when no name was typed (app.js: CUP_NAMES): «أنت» first, then seven more, the first three the
+   example's own in each set («شباب | بنات», or neither), and no name twice */
+test('the cups\' own names go on from the example\'s: «أنت», then seven more in each set', () => {
+  assert.equal(cups.ar.you, translations.ar.heroName1);
+  assert.equal(cups.en.you, translations.en.heroName1);
+  for (const lang of ['ar', 'en']) {
+    for (const set of ['mixed', 'boys', 'girls']) {
+      const people = cups[lang][set];
+      assert.equal(people.length, 7, `${lang} ${set}: eight cups, «أنت» and seven`);
+      assert.deepEqual(people.slice(0, 3), names[lang][set], `${lang} ${set}: the example's three first`);
+      assert.equal(new Set(people).size, 7, `${lang} ${set}: no name twice`);
+    }
+  }
+});
 
 /* Two typefaces (Zain for text, Kufam for big headings), self-hosted: nothing is loaded from another host, not even a font. */
 test('two typefaces, from this site only: every font file is Zain or Kufam, under fonts/', () => {

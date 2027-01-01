@@ -12,7 +12,8 @@
  * staying level as the dallah turns. The dallah comes up a little, moves on and tips again. After the last cup it is
  * carried back to its place and set down without a bump, and a wisp of steam leaves its beak.
  * It plays by itself once a visit (sessionStorage), the first time an answer appears (when typing has paused and the
- * cups are on screen): 5.1 s for two cups, 7.6 s for four, 9.9 s for eight (pour-core.js); a tap finishes it at once.
+ * cups are on screen): the coffee flows a second a cup (0.8 s with eight); 5.25 s for two cups, 8.46 s for four, 10.45 s
+ * for eight (pour-core.js); a tap finishes it at once.
  * After that the cups follow the answer in place: the coffee glides to its new level and the changed amounts roll in,
  * within 400 ms. «صبّ مرة ثانية» fills the dallah again and pours again.
  * Reduced motion: the cups are simply poured and the dallah empty. Weak phones (html.is-lite): the cups fill together
@@ -23,7 +24,7 @@
  * animation per element, on HTML boxes, so the compositor runs it even while the page is busy.
  *
  *   const pour = Gatta.pour(host, { again: button, once: 'gattaPoured', film: false });
- *   pour.show({ cups, labels, names, levels, key })   levels null: empty cups, a full dallah, waiting for an answer
+ *   pour.show({ cups, labels, unit, names, levels, key })   levels null: empty cups, a full dallah, waiting for an answer
  *   pour.point(index)                                 the cup of the person being typed (−1: none)
  *   pour.replay()                                     fill the dallah again and pour
  *   pour.play()                                       (film) pour now, unless it was poured this visit
@@ -206,7 +207,7 @@
       el.scene.addEventListener('pointerdown', () => { if (state === 'pouring') finish(); });
     }
 
-    const amountOf = (l) => l && l.querySelector(':scope > span'); // a label's share (its name is a <b>)
+    const amountOf = (l) => l && l.querySelector(':scope > span'); // a label's amount (its name is a <b>)
     const amountTexts = () => (el.labels || []).map((l) => { const s = amountOf(l); return s ? s.textContent : null; });
     /* A share comes up into its line under the cup (the label clips it), at full strength the whole way: it rolls,
        never fades (DESIGN_SYSTEM.md, Motion, rule 6) */
@@ -223,24 +224,61 @@
     const dallahAt = (left) => { el.level.style.transform = `translateY(${levelTop(left)})`; };
     function label(m) {
       if (fixedLabels) { requestAnimationFrame(fit); return; } // index.html wrote them
-      el.labels.forEach((l, i) => {
-        const name = m.names && m.names[i] ? `<b>${esc(m.names[i])}</b>` : '';
-        const text = m.labels && m.labels[i] ? `<span>${esc(m.labels[i])}</span>` : '';
+      el.labels.forEach((l, i) => { // whose cup (the whole name in its title: a long one ends in «…»), over what they pay
+        const name = m.names && m.names[i] ? `<b title="${esc(m.names[i])}">${esc(m.names[i])}</b>` : '';
+        const text = m.labels && m.labels[i] ? `<span>${esc(m.labels[i])}${m.unit ? `<i class="pour-unit">\u00a0${esc(m.unit)}</i>` : ''}</span>` : '';
         l.innerHTML = name + text;
       });
       el.row.classList.toggle('has-names', !!(m.names && m.names.some(Boolean)));
       requestAnimationFrame(fit);
     }
-    /* Labels that don't fit under their cups give way: measured, not guessed, and always drawn in full first (a
-       hidden row measures nothing). Names too wide: the shares alone (the names are in the words under the cups).
-       Shares too wide as well: one line under the cups says it (quick-calc.js writes it). */
+    /* The labels fit under their cups: measured, not guessed, and always drawn in full first (a hidden row measures
+       nothing). In one line under the cups while they fit there; if not, a size smaller (is-small); if not, every other
+       label a line lower, with two cups' room each (is-stagger), then a size smaller; then the amounts without «ر.س»
+       (is-bare). A name longer than its room ends in «…». Past all that (six-figure amounts for eight cups on a phone)
+       they give way to the words under the cups */
+    const FITS = [[], ['is-small'], ['is-stagger'], ['is-stagger', 'is-small'], ['is-stagger', 'is-small', 'is-bare']];
+    const FIT_ALL = ['is-small', 'is-stagger', 'is-bare', 'is-tight'];
+    const GAP = 8; // px at least between two labels side by side
     function fit() {
       if (!el.row || !el.labels.length) return;
-      host.classList.remove('is-tight', 'is-unnamed');
-      const slot = el.row.clientWidth * z.step / shape.width - 4;
-      const widest = (part) => Math.max(0, ...el.labels.map((l) => { const e = l.querySelector(part); return e ? e.offsetWidth : 0; }));
-      host.classList.toggle('is-unnamed', widest(':scope > b') > slot);
-      host.classList.toggle('is-tight', widest(':scope > span') > slot);
+      host.classList.remove(...FIT_ALL); // measured as drawn (is-tight hides the row: it measures nothing)
+      const W = el.row.clientWidth, slot = W * z.step / shape.width; // from one cup to the next, in px
+      if (!W) return;
+      const hb = host.getBoundingClientRect(), rb = el.row.getBoundingClientRect(), k = W / (rb.width || W); // a label may use the room
+      const lo = Math.min(0, (hb.left - rb.left) * k), hi = Math.max(W, (hb.right - rb.left) * k); // beside the row, to the host's sides
+      for (const step of FITS) {
+        host.classList.remove(...FIT_ALL);
+        host.classList.add(...step);
+        if (place(W, lo, hi, slot, step.includes('is-stagger'))) return;
+      }
+      host.classList.remove(...FIT_ALL);
+      host.classList.add('is-tight');
+    }
+    /* A name has the room between its neighbours in its line (apart: 1 cup, or 2 staggered), an amount a little more.
+       The labels of a line sit as near their cups as they can while GAP apart and inside lo..hi, the host's sides (on a
+       wide screen the scene keeps to one side, and a label may use the room beside it): core.spread. They fit if no
+       amount is cut, a name has room for a few letters, and no label moves more than 0.4 of a cup's step from its cup.
+       Staggered, the row is two labels deep */
+    function place(W, lo, hi, slot, stagger) {
+      const apart = stagger ? 2 : 1, first = el.labels[0];
+      el.row.style.setProperty('--name-room', `${(apart * slot - GAP).toFixed(1)}px`);
+      el.row.style.setProperty('--room', `${((apart + 0.4) * slot - GAP).toFixed(1)}px`);
+      const em = parseFloat(getComputedStyle(first.querySelector('b') || first).fontSize) || 16;
+      if (apart * slot - GAP < 2.6 * em || el.labels.some((l) => { const a = amountOf(l); return a && a.scrollWidth > a.clientWidth + 0.5; })) return false;
+      const w = el.labels.map((l) => l.offsetWidth), want = el.labels.map((_, i) => shape.x[i] / shape.width * W), at = want.slice();
+      for (let r = 0; r < apart; r++) {
+        const line = want.map((_, i) => i).filter((i) => i % apart === r).sort((a, b) => want[a] - want[b]); // left to right
+        const got = core.spread(line.map((i) => want[i]), line.map((i) => w[i]), lo, hi, GAP);
+        if (!got) return false;
+        line.forEach((i, j) => { at[i] = got[j]; });
+        if (line.some((i) => Math.abs(at[i] - want[i]) > 0.4 * slot)) return false;
+      }
+      el.labels.forEach((l, i) => { l.style.left = `${at[i].toFixed(1)}px`; });
+      const lift = Math.max(...el.labels.map((l) => l.offsetHeight));
+      el.row.style.setProperty('--lift', `${lift}px`);
+      el.row.style.height = `${apart * lift}px`;
+      return true;
     }
 
     function clear() {
@@ -338,7 +376,7 @@
       }
 
       wide = el.scene.clientWidth;
-      const g = shape, n = plan.cups.length, total = plan.total, E = plan.each, k = wide / g.width; // px for a unit
+      const g = shape, n = plan.cups.length, total = plan.total, k = wide / g.width; // px for a unit
       /* The dallah: where its handle is, and how far it is turned. At rest the handle is here; over cup i at an angle,
          it is where the beak's tip, turned with it, stands h above that cup's mouth: high enough for the body to clear
          the cups (above), and the same height all through one cup's pour, so the stream keeps its length */
@@ -384,20 +422,21 @@
 
       plan.cups.forEach((c, i) => {
         const t = c.at, from = -c.from, to = -c.to, h = heights[i];
-        /* 2. Over the cup the beak tips down and the coffee comes; the dallah tips further as it empties (from, to); the
-           beak comes up, not all the way, and the stream thins and breaks */
+        /* 2. Over the cup the beak tips down and the coffee comes (plan.flow, from start to brk); the dallah tips further
+           as it empties (from, to); the beak starts up, the stream thins and breaks, and the dallah comes up to its full
+           height (up), not yet upright */
+        const start = c.start, brk = c.brk, full = start + 100, thin = brk - 60, gone = brk + 70, up = brk + plan.rise;
         at(t, held(i, HOLD), HOLD, i ? 'cubic-bezier(0.4, 0, 0.5, 1)' : 'cubic-bezier(0.3, 0, 0.4, 1)');
-        at(t + E * 0.17, held(i, from, h), from, 'cubic-bezier(0.45, 0, 0.35, 1)');
-        [0.31, 0.45, 0.6].forEach((s) => { const a = from + (to - from) * (s - 0.17) / 0.57; at(t + E * s, held(i, a, h), a); });
-        at(t + E * 0.74, held(i, to, h), to, 'cubic-bezier(0.5, 0, 0.4, 1)');
-        at(t + E * 0.92, held(i, HOLD), HOLD, 'cubic-bezier(0.3, 0, 0.35, 1)'); // up to its full height: held lower, its foot could touch the cups on its right
+        at(start, held(i, from, h), from, 'cubic-bezier(0.45, 0, 0.35, 1)');
+        [0.25, 0.5, 0.75].forEach((s) => { const a = from + (to - from) * s; at(start + (thin - start) * s, held(i, a, h), a); });
+        at(thin, held(i, to, h), to, 'cubic-bezier(0.5, 0, 0.4, 1)');
+        at(up, held(i, HOLD), HOLD, 'cubic-bezier(0.3, 0, 0.35, 1)'); // up to its full height: held lower, its foot could touch the cups on its right
         // the stream: it falls, flows, wavering (.pour-flow), narrows as the beak starts up and breaks before the beak
         // has moved away from it; a drop or two follow
-        const start = t + E * 0.17, full = start + 100, thin = t + E * 0.73, brk = t + E * 0.79, gone = brk + 70;
         flow(start - 1, i, sy(i), 1.15, 0, 0);
         flow(start, i, sy(i), 1.15, 0, 1, FALL);
         flow(full, i, sy(i), 1.12, sl(i));
-        flow(t + E * 0.44, i, sy(i), 1, sl(i));
+        flow(start + (thin - start) * 0.45, i, sy(i), 1, sl(i));
         flow(thin, i, sy(i), 0.94, sl(i), 1, 'ease-in');
         flow(brk, i, sy(i), 0.4, sl(i), 1, FALL);
         flow(gone, i, sy(i, 0.9), 0.34, sl(i) * 0.1, 1);
@@ -427,9 +466,9 @@
            clear of them, to its place */
         if (i < n - 1) {
           const q = held(i, HOLD), q2 = held(i + 1, HOLD);
-          at(t + E + plan.move / 2, [(q[0] + q2[0]) / 2, q[1] - RAISE], HOLD, IO);
+          at((up + plan.cups[i + 1].at) / 2, [(q[0] + q2[0]) / 2, q[1] - RAISE], HOLD, IO);
         } else {
-          at(t + E, held(i, HOLD), HOLD, SPEED);
+          at(up + 60, held(i, HOLD), HOLD, SPEED);
         }
       });
       /* 4. Set down without a bump; its weight settles */

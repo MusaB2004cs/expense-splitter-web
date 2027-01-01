@@ -378,9 +378,10 @@
 .qc-reset { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .qc-reset:hover { color: var(--text); } }
 
-/* ---- The cups' labels, read at arm's length: «قطّته» (or the name) over the share ---- */
+/* ---- The cups' labels, read at arm's length: the name over the amount (pour.js fits them: .is-small, .is-stagger) ---- */
 .qc-pour .pour-label > span { font-size: var(--fs-md); }
 .qc-pour .pour-label b { font-size: var(--fs-sm); }
+.qc-pour .pour.is-small .pour-label > span, .qc-pour .pour.is-small .pour-label b { font-size: var(--fs-xs); }
 .qc-pour .pour-labels.has-names { height: 3.4em; }
 
 /* ---- Actions + sign-up nudge ---- */

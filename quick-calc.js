@@ -329,6 +329,21 @@
 
   const promptHtml = (key) => `<p class="qc-headline">${esc(tr(key))}</p>`;
 
+  /* The cups under the answer (pour.js): a name and an amount under each, the first eight people. The name is the one
+     typed in the calculator, or the cup's own: «أنت», then «الثاني، الثالث…», or the example names once «شباب | بنات»
+     picked some (app.js: Gatta.cupName). A screen reader hears them with the answer (cupsSr, in the summary): the
+     picture itself is aria-hidden */
+  const cupName = (i) => (window.Gatta && typeof window.Gatta.cupName === 'function' && window.Gatta.cupName(i)) || tr('qcPersonDefault', { n: i + 1 });
+  function cupNames(count) {
+    if (calc.mode === 'equal') return Array.from({ length: Math.min(count, 8) }, (_, i) => cupName(i));
+    const typed = displayNames();
+    return calc.paid.rows.slice(0, 8).map((row, i) => (row.name.trim() ? typed[i] : cupName(i)));
+  }
+  function cupsSr(names, amounts, more) {
+    const list = names.map((name, i) => `${name} ${money(amounts[i])}`).concat(more > 0 ? [tr('qcCupsMore', { n: more })] : []);
+    return `<p class="qc-sr-only">${esc(tr('qcCupsSr', { list: list.join(tr('qcCupsJoin')) }))}</p>`;
+  }
+
   function renderEmpty(key) {
     lastModel = null;
     paidShape = '';
@@ -454,7 +469,9 @@
         ? esc(`${tr('qcGrandTotal')}: ${money(r.grandTotalHalalas)}`)
         : esc(`${tr('qcBill')}: ${money(r.totalHalalas)}`);
     }
-    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>`, false);
+    const eachOf = (i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i]);
+    const cups = Math.min(r.people, 8);
+    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>${cupsSr(cupNames(cups), Array.from({ length: cups }, (_, i) => eachOf(i)), r.people - cups)}`, false);
 
     // Rows only when they add something: with a tip, the bill and the tip that make the total. The bill alone is
     // already under the headline, and the number of people is the field right above.
@@ -529,7 +546,7 @@
     // the total, and the fair share when everyone counts the same: one line, no table of figures under the rows
     const subline = [`${tr('qcTotalSpent')}: ${money(r.totalHalalas)}`].concat(r.weighted ? [] : [`${tr('qcFairShare')}: ${fairShareText(r)}`])
       .map((part) => `<span class="nowrap">${esc(part)}</span>`).join(' · '); // a line breaks between the two, never inside one
-    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>`, false);
+    setSummary(`<p class="qc-headline">${headline}</p><p class="qc-subline">${subline}</p>${cupsSr(cupNames(r.people.length), r.people.slice(0, 8).map((p) => p.shareHalalas), r.people.length - 8)}`, false);
 
     const nameOf = (index) => r.people[index].name;
     const shape = `${r.people.length}|${r.transfers.map((t) => `${t.from}>${t.to}`).join(',')}`;
@@ -597,16 +614,16 @@
       const people = core.parseCount(calc.equal.people);
       if (people.ok) seats = people.count;
       const shares = r ? Array.from({ length: Math.min(seats, 8) }, (_, i) => (r.rounding ? r.rounding.perPersonHalalas : r.shares[i])) : null;
-      picture.show({ key: 'equal', cups: seats, names: shares && shares.map(() => tr('qcCupShare')), labels: shares && shares.map(short), levels: shares && levelsOf(shares) }); // «قطّته» over each share
+      picture.show({ key: 'equal', cups: seats, names: cupNames(seats), labels: shares && shares.map(short), unit: tr('currency'), levels: shares && levelsOf(shares) }); // whose cup, over what they pay
       return;
     }
-    const names = displayNames().slice(0, 8);
     const shares = r ? r.people.slice(0, 8).map((p) => p.shareHalalas) : null;
     picture.show({
       key: 'paid',
       cups: calc.paid.rows.length,
-      names: names.map((name, i) => (calc.paid.rows[i].name.trim() ? name : '')), // no name yet: just the cup
+      names: cupNames(calc.paid.rows.length), // the name typed, or the cup's own
       labels: shares && shares.map(short),
+      unit: tr('currency'),
       levels: shares && levelsOf(shares),
     });
   }
@@ -906,6 +923,7 @@
 
   /* app.js sets <html lang> when the language changes: re-render the dynamic text */
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.addEventListener('gatta:examples', render); // «شباب | بنات» names the cups too (app.js)
 
   /* ------------------------------------------------------------------ */
   /* Start                                                               */

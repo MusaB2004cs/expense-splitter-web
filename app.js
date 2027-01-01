@@ -189,7 +189,9 @@ const translations = {
     qcCtaMemberLink: 'سوّ قروب جديد',
     qcPersonDefault: 'شخص {n}',
     qcPourAgain: 'صبّ مرة ثانية',
-    qcCupShare: 'قطّته',
+    qcCupsSr: 'قطّة كل واحد: {list}.',
+    qcCupsJoin: '، ',
+    qcCupsMore: 'و{n} غيرهم',
     qcNameAria: 'اسم الشخص {n}',
     qcPaidAria: 'المبلغ من جيب {name}',
     qcWeightAria: 'كم قطّة على {name}',
@@ -771,7 +773,9 @@ const translations = {
     qcCtaMemberLink: 'Make a new group',
     qcPersonDefault: 'Person {n}',
     qcPourAgain: 'Pour again',
-    qcCupShare: 'Pays',
+    qcCupsSr: 'What each one pays: {list}.',
+    qcCupsJoin: ', ',
+    qcCupsMore: 'and {n} more',
     qcNameAria: 'Name of person {n}',
     qcPaidAria: 'Amount {name} paid',
     qcWeightAria: 'Shares for {name}',
@@ -1185,6 +1189,14 @@ const EXAMPLE_NAMES = {
 };
 /* The examples inside fields ({hintA}, {hintB}, {hintC}: a name to type, a person to owe) need real names: names given
    to boys and girls alike, until «شباب» or «بنات» picks the same names as the cups */
+/* The calculator's cups (pour.js), for a person whose name wasn't typed: «أنت» first, then the others as the example
+   names them (EXAMPLE_NAMES, «شباب | بنات»), carried on past its three to the eight cups the pour draws. Examples only:
+   never a real person's name (tests/static-copy.test.js keeps the first three the example's, and every letter in the
+   font files) */
+const CUP_NAMES = {
+  ar: { you: 'أنت', mixed: ['الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'], boys: ['فهد', 'نواف', 'سعود', 'خالد', 'تركي', 'ماجد', 'بندر'], girls: ['ريم', 'سارة', 'نوف', 'لمى', 'هيا', 'دانة', 'شهد'] },
+  en: { you: 'You', mixed: ['B', 'C', 'D', 'E', 'F', 'G', 'H'], boys: ['Fahad', 'Nawaf', 'Saud', 'Khalid', 'Turki', 'Majed', 'Bandar'], girls: ['Reem', 'Sara', 'Nouf', 'Lama', 'Haya', 'Dana', 'Shahad'] },
+};
 const HINT_NAMES = {
   ar: { mixed: ['نور', 'جود', 'ريان'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
   en: { mixed: ['Noor', 'Jood', 'Rayan'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
@@ -2412,6 +2424,7 @@ document.querySelectorAll('.theme-toggle').forEach((el) =>
    The names over the band's pieces roll into their line (words roll, never fade: DESIGN_SYSTEM.md, Motion, rule 6). */
 function setExamples(set) {
   state.examples = set;
+  document.dispatchEvent(new CustomEvent('gatta:examples')); // the calculator's cups go by them too (quick-calc.js)
   if (set === 'mixed') storage.remove(STORAGE_KEYS.examples); else storage.set(STORAGE_KEYS.examples, set);
   document.querySelectorAll('[data-examples]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.examples === set)));
   const names = [...document.querySelectorAll('#hero-loom .loom-who [data-i18n]')];
@@ -2422,6 +2435,12 @@ function setExamples(set) {
     if (n.textContent !== before[i] && n.animate) n.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 360, delay: i * 40, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
   });
 }
+/** The name under the calculator's cup i when none was typed (quick-calc.js): «أنت», then «الثاني، الثالث…», or the
+    example names once «شباب» or «بنات» is picked */
+window.Gatta.cupName = (i) => {
+  const names = CUP_NAMES[state.lang] || CUP_NAMES.ar;
+  return i === 0 ? names.you : (names[state.examples] || names.mixed)[i - 1] || '';
+};
 document.querySelectorAll('[data-examples]').forEach((b) => {
   b.setAttribute('aria-pressed', String(b.dataset.examples === state.examples));
   b.addEventListener('click', () => setExamples(b.getAttribute('aria-pressed') === 'true' ? 'mixed' : b.dataset.examples));

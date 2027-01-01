@@ -2,8 +2,9 @@
 /*
  * The pour's arithmetic (pour-core.js): the dallah starts full, holds exactly what the cups get, its level falls with
  * every cup (by the belly's real volume) and it is empty after the last; the emptier it is, the further it is tipped;
- * each cup is poured slowly enough to watch (0.88 to 1.3 s), the whole pour lasts 10 s at most, and a finjan gets a
- * third of a cup at the most (round 5.3). Then the numbers pour.js and the CSS take from the drawings, checked against
+ * the coffee flows 0.8 to 1 s a cup, four cups take about 8.5 s and eight under 10.5 s, and a finjan gets a third of a
+ * cup at the most (round 5.3); the names and amounts under the cups, where they crowd, move apart as little as they can.
+ * Then the numbers pour.js and the CSS take from the drawings, checked against
  * the tools that draw them, and where a rising coffee starts: just inside the rim, clear, so that it is drawn before it
  * shows.
  * Run with: node --test tests/*.test.js
@@ -98,26 +99,36 @@ test('the emptier it is, the further it is tipped', () => {
   p.cups.forEach((c, i) => { assert.ok(c.to > c.from, `cup ${i + 1}: it tips further as the coffee leaves`); if (i) assert.ok(c.from > p.cups[i - 1].from, `cup ${i + 1} starts further tipped than cup ${i}`); });
 });
 
-test('each cup is poured slowly enough to watch, the whole pour lasts 10 s at most, and its parts add up', () => {
+test('the coffee flows 0.8 to 1 s a cup, four cups take about 8.5 s and eight under 10.5 s, and the parts add up', () => {
   let last = 0;
   for (let n = 1; n <= 8; n++) {
     const t = core.timing(n);
-    assert.ok(t.total >= 3000 && t.total <= 10000, `${n} cups: ${t.total} ms`);
-    assert.ok(t.total >= last, `${n} cups last no less than ${n - 1}`);
+    assert.ok(t.total >= 3000 && t.total <= 10500, `${n} cups: ${t.total} ms`);
+    assert.ok(t.total > last, `${n} cups last longer than ${n - 1}`);
     last = t.total;
-    assert.ok(t.each >= 880 && t.each <= 1300, `${n} cups: ${t.each} ms a cup`); // tipped, poured and brought up again: about 0.9 to 1.3 s
-    assert.ok(t.move <= 480, `${n} cups: ${t.move} ms from cup to cup`);
-    assert.ok(t.lift >= 700, `${n} cups: ${t.lift} ms to take it up, the moment before included`);
-    if (n > 2) { const before = core.timing(n - 1); assert.ok(t.each < before.each && t.move < before.move, `${n} cups: each cup and each move a little quicker than with ${n - 1}`); }
-    near(t.lift + n * t.each + (n - 1) * t.move + t.back, t.total, 1e-6, `${n} cups:`);
+    assert.ok(t.flow >= 800 && t.flow <= 1000, `${n} cups: the coffee flows ${t.flow} ms a cup`); // the user's call: about 0.8 to 1 s
+    assert.ok(t.tipIn >= 100 && t.rise >= 90, `${n} cups: tipped in ${t.tipIn} ms, up again ${t.rise} ms after the stream breaks`);
+    assert.ok(t.move <= 350 && (n === 1 || t.move >= 150), `${n} cups: ${t.move} ms from cup to cup`);
+    assert.ok(t.lift >= 600 && t.back >= 680, `${n} cups: ${t.lift} ms to take it up, the moment before included, and ${t.back} ms to set it down`);
+    if (n > 2) {
+      const before = core.timing(n - 1);
+      assert.ok(t.flow <= before.flow && t.move < before.move && t.rise < before.rise && t.tipIn < before.tipIn, `${n} cups: everything but the pouring a little quicker than with ${n - 1}, the pouring never slower`);
+    }
+    near(t.lift + n * (t.tipIn + t.flow) + (n - 1) * (t.rise + t.move) + t.rise + t.back, t.total, 1e-6, `${n} cups:`);
   }
-  assert.equal(core.timing(2).total, 5080);
-  assert.equal(core.timing(4).total, 7621);
-  assert.equal(core.timing(8).total, 9900);
+  near(core.timing(4).total, 8500, 200, 'four cups, about 8.5 s:');
+  assert.ok(core.timing(8).total < 10500, 'eight cups, under 10.5 s');
+  assert.equal(core.timing(2).total, 5250);
+  assert.equal(core.timing(4).total, 8460);
+  assert.equal(core.timing(8).total, 10450);
   assert.equal(core.timing(20).cups, 8, 'eight cups at most');
   const p = core.plan(Array(5).fill(1));
-  p.cups.forEach((c, i) => { if (i) assert.ok(c.at > p.cups[i - 1].at); });
-  near(p.cups[4].at + p.each + p.back, p.total, 1e-6, 'the last cup ends where the way back starts:');
+  p.cups.forEach((c, i) => {
+    near(c.start - c.at, p.tipIn, 1e-9, `cup ${i + 1}: tipped in, then the coffee comes:`);
+    near(c.brk - c.start, p.flow, 1e-9, `cup ${i + 1}: the coffee flows for plan.flow:`);
+    if (i) near(c.at - p.cups[i - 1].brk, p.rise + p.move, 1e-9, `cup ${i + 1}: up again and carried over from cup ${i}:`);
+  });
+  near(p.cups[4].brk + p.rise + p.back, p.total, 1e-6, 'the last cup ends where the way back starts:');
 });
 
 /* The page draws what pour.js would: the window's two levels in the CSS, and the home page's whole scene */
@@ -242,4 +253,40 @@ test('a rising coffee starts just inside the rim, clear: drawn before it shows, 
   assert.match(rise, /\{ transform: cupCoffee\(l\), opacity: l > FIRST \? 1 : 0, offset: flowing \}/, 'where it ends it is seen, however little shows over the rim');
   assert.match(pour, /c\.animate\(\[\{ transform: cupCoffee\(SEEN\), opacity: 0 \}, \{ transform: cupCoffee\(l\)/, 'cups drawn anew after a pour rise from there too');
   assert.doesNotMatch(pour, /cupCoffee\(0\.02/, 'never from deeper');
+});
+
+test('labels that crowd move apart as little as they can: gap apart, inside the row, in order, or null when they cannot fit', () => {
+  const { spread } = core;
+  assert.deepEqual(spread([], [], 0, 100, 8), []);
+  assert.deepEqual(spread([20, 60, 100], [20, 20, 20], 0, 200, 8), [20, 60, 100], 'room enough: each stays under its cup');
+  const three = spread([50, 100, 150], [78, 78, 78], -400, 400, 8); // the round 5.3 case: three «166.67 ر.س» a cup's step (50) apart
+  near(three[1], 100, 1e-9, 'the middle one stays');
+  near(100 - three[0], three[2] - 100, 1e-9, 'the ends move out alike');
+  near(three[2] - three[1], 86, 1e-9, 'gap apart');
+  const wall = spread([15, 79, 143, 207], [47, 53, 32, 34], 0, 328, 8); // pushed off the row's left end, the next makes room
+  near(wall[0], 23.5, 1e-9, 'the first just inside the row');
+  assert.ok(wall[1] - wall[0] >= (47 + 53) / 2 + 8 - 1e-9 && Math.abs(wall[2] - 143) < 1e-9 && Math.abs(wall[3] - 207) < 1e-9, 'only those it has to move');
+  assert.equal(spread([10, 20, 30, 40], [60, 60, 60, 60], 0, 200, 8), null, 'wider than the row together');
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 300; k++) {
+    const n = 1 + Math.floor(rnd() * 8), W = 200 + rnd() * 400;
+    const wants = Array.from({ length: n }, () => rnd() * W).sort((a, b) => a - b), widths = wants.map(() => 20 + rnd() * 60);
+    const at = spread(wants, widths, 0, W, 8);
+    const need = widths.reduce((s, x) => s + x, 0) + 8 * (n - 1);
+    if (need > W + 0.5) { assert.equal(at, null, 'too wide together'); continue; }
+    assert.ok(at, `fits: ${need} in ${W}`);
+    at.forEach((x, i) => {
+      assert.ok(x >= widths[i] / 2 - 0.51 && x <= W - widths[i] / 2 + 0.51, 'inside the row');
+      if (i) assert.ok(x - at[i - 1] >= (widths[i] + widths[i - 1]) / 2 + 8 - 1e-6, 'gap apart, in order');
+    });
+    // the least moving: no single label can come nearer its cup without crowding a neighbour or leaving the row
+    at.forEach((x, i) => {
+      const d = wants[i] - x;
+      if (Math.abs(d) < 1e-6) return;
+      const step = Math.sign(d) * 1e-3, y = x + step;
+      const blocked = (i > 0 && y - at[i - 1] < (widths[i] + widths[i - 1]) / 2 + 8 - 1e-9) || (i < n - 1 && at[i + 1] - y < (widths[i] + widths[i + 1]) / 2 + 8 - 1e-9) || y < widths[i] / 2 - 1e-9 || y > W - widths[i] / 2 + 1e-9;
+      assert.ok(blocked, `label ${i + 1} of ${n} could move nearer its cup`);
+    });
+  }
 });

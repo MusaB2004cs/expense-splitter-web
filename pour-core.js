@@ -7,8 +7,9 @@
  *   - how far the host has to tip it: the emptier it is, the further;
  *   - how much stands in each finjan: never a full cup, a third of one for the largest share, and the others in
  *     proportion, by the cup's own volume (it is a bowl, narrow at the bottom);
- *   - how long each part of the pour takes: slow enough to watch every cup being poured, and never more than about
- *     10 s, however many cups.
+ *   - how long each part of the pour takes: the coffee flows for a second a cup (0.8 s with eight cups), and the whole
+ *     pour never takes more than about 10.5 s, however many cups;
+ *   - where the names and amounts under the cups go when they crowd each other (spread).
  *
  * Used in the browser as Gatta.pourCore (pour.js) and by the Node tools and tests via require('./pour-core.js')
  * (tools/art.mjs draws the finjan's inside from FINJAN; tests/pour.test.js).
@@ -45,16 +46,24 @@
   const FINJAN = Object.freeze([[5.4, 0], [5.6, 6.2], [6.2, 10.8], [7.4, 14.4], [9.3, 17.7], [12.3, 21.0], [15.8, 23.5], [19.8, 25.4], [24.0, 26.5], [28.2, 27.1], [32.0, 27.4], [34.6, 27.7]]);
   const CUP_SHARE = 1 / 3;
 
-  /* Timing, in ms. Over each cup the host tips the dallah, pours and brings it up again; then carries it to the next.
-     From two cups to eight, the pouring stays long enough to watch (1.3 s a cup down to 0.88 s) and the rest tightens:
-     from one cup to the next 480 down to 200 ms; lifting it, with the moment before it as the hand takes its weight,
-     and carrying it over the first cup 1050 down to 750 ms; carrying it back and setting it down 950 down to 710 ms.
-     Two cups take 5.1 s, four 7.6 s, eight 9.9 s: about 10 s at most. One cup, 3.3 s. */
+  /* Timing, in ms, by the number of cups (round 5.3, at the user's call: the coffee itself flows 0.8 to 1 s a cup, the
+     moves between cups tighter). Over each cup the host tips the dallah (tip in), the coffee flows (flow: from the
+     stream's start to its break), the beak comes up to its full height (rise, after the break), and the host carries it
+     to the next cup (move). Lift: the moment the hand takes its weight, lifting it and carrying it over the first cup.
+     Back: from the last cup, upright again, carried home and set down. The more cups, the tighter everything but the
+     pouring, which stays a second a cup up to four cups and 0.8 s with eight: one cup takes 3.4 s, two 5.25 s, four
+     8.46 s, eight 10.45 s. */
   const MAX_CUPS = 8;
-  const EACH = Object.freeze([1300, 880]);
-  const MOVE = Object.freeze([480, 200]);
-  const LIFT = Object.freeze([1050, 750]);
-  const BACK = Object.freeze([950, 710]);
+  const TIMES = Object.freeze([ // [tip in, flow, rise, move, lift, back], for 1 to 8 cups
+    [250, 1000, 250, 0, 1050, 850],
+    [250, 1000, 250, 350, 1050, 850],
+    [240, 1000, 240, 320, 1000, 810],
+    [230, 1000, 230, 290, 950, 800],
+    [200, 950, 180, 240, 850, 760],
+    [165, 900, 140, 200, 760, 720],
+    [140, 850, 115, 175, 680, 700],
+    [120, 800, 95, 150, 600, 680],
+  ].map(Object.freeze));
 
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
   const between = (table, x) => { // a table [x, y] with x running one way: y, straight between its points
@@ -134,16 +143,18 @@
     return steps;
   }
 
-  /** How long the pour lasts for n cups (n is the cups drawn, eight at most), and how it splits up */
+  /** How long the pour lasts for n cups (n is the cups drawn, eight at most), and how it splits up. each: over a cup,
+      from upright enough to the stream's break (tip in and flow) */
   function timing(n) {
     const cups = clamp(Math.round(+n || 1), 1, MAX_CUPS);
-    const k = Math.max(0, cups - 2) / (MAX_CUPS - 2), at = ([a, b]) => Math.round(a + (b - a) * k);
-    const each = at(EACH), move = cups > 1 ? at(MOVE) : 0, lift = at(LIFT), back = at(BACK);
-    return { cups, total: lift + cups * each + (cups - 1) * move + back, lift, back, move, each };
+    const [tipIn, flow, rise, move, lift, back] = TIMES[cups - 1];
+    const each = tipIn + flow;
+    return { cups, total: lift + cups * each + (cups - 1) * (rise + move) + rise + back, lift, back, tipIn, flow, rise, move, each };
   }
 
-  /** Everything pour.js needs, cup by cup: when it starts (ms from the start), what is left before and after, the tilt
-      while pouring (it tips a little further as the coffee leaves), and the heights of the coffee in the window */
+  /** Everything pour.js needs, cup by cup: when the dallah is over it, upright enough (at), when the coffee starts to
+      flow and when the stream breaks (ms from the start), what is left before and after, the tilt while pouring (it
+      tips a little further as the coffee leaves), and the heights of the coffee in the window */
   function plan(levels) {
     const steps = remaining((levels || []).slice(0, MAX_CUPS)); // the cups drawn: the dallah holds what they get
     const tm = timing(steps.length);
@@ -151,12 +162,36 @@
     return {
       ...tm,
       cups: steps.map((s, i) => {
-        const at = t;
-        t += tm.each + (i < steps.length - 1 ? tm.move : 0);
-        return { ...s, at, from: tilt(s.before), to: tilt(Math.max(s.after, 0)), heightBefore: height(s.before), heightAfter: height(s.after) };
+        const at = t, start = at + tm.tipIn, brk = start + tm.flow;
+        t = brk + tm.rise + tm.move;
+        return { ...s, at, start, brk, from: tilt(s.before), to: tilt(Math.max(s.after, 0)), heightBefore: height(s.before), heightAfter: height(s.after) };
       }),
     };
   }
 
-  return Object.freeze({ ELEV, BELLY, FLOOR, FULL_MARK, TILT_FULL, TILT_EMPTY, TILT_HOLD, FINJAN, CUP_SHARE, MAX_CUPS, EACH, MOVE, LIFT, BACK, height, surfaceY, tilt, cup, remaining, timing, plan });
+  /** Labels side by side (the names and amounts under the cups: pour.js). wants: where each would be centred, left to
+      right; widths: how wide each is. The centres, in the same order, as near the wants as they can be (the least moving
+      in all, squared) while gap apart and inside lo..hi; null if they cannot all fit in it. Less the room each needs
+      from the first, the centres only have to rise from left to right: where two would not, they pool at their mean
+      (isotonic regression, pooling adjacent violators); then the first's and the last's bounds hold them all */
+  function spread(wants, widths, lo, hi, gap) {
+    const n = wants.length, room = [0], pools = [];
+    if (!n) return [];
+    for (let j = 1; j < n; j++) room[j] = room[j - 1] + (widths[j - 1] + widths[j]) / 2 + gap;
+    for (let j = 0; j < n; j++) {
+      pools.push({ sum: wants[j] - room[j], count: 1 });
+      for (let q = pools.length - 1; q > 0 && pools[q - 1].sum / pools[q - 1].count > pools[q].sum / pools[q].count; q--) {
+        pools[q - 1].sum += pools[q].sum;
+        pools[q - 1].count += pools[q].count;
+        pools.pop();
+      }
+    }
+    const L = lo + widths[0] / 2, U = hi - widths[n - 1] / 2 - room[n - 1];
+    if (L > U + 0.5) return null;
+    const at = [];
+    pools.forEach((p) => { const y = Math.min(U, Math.max(L, p.sum / p.count)); for (let k = 0; k < p.count; k++) at.push(y + room[at.length]); });
+    return at;
+  }
+
+  return Object.freeze({ ELEV, BELLY, FLOOR, FULL_MARK, TILT_FULL, TILT_EMPTY, TILT_HOLD, FINJAN, CUP_SHARE, MAX_CUPS, TIMES, height, surfaceY, tilt, cup, remaining, timing, plan, spread });
 });
