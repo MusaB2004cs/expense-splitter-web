@@ -4,6 +4,7 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 
 | Design | Saved as | Commit |
 | --- | --- | --- |
+| **v5.3** (round 5.3, the current design: the coffee pour rebuilt as Saudi coffee is served) | branch `creative-redesign` (not tagged or pushed yet) | `6593654` (its site; the commit after it adds only notes) |
 | **v5.2** (round 5.2, the design before v5.3: v5.1's site unchanged, and round 5.2's measurements) | tag `backup-before-v5.3`, branch `backup-before-v5.3` | `6955f71` |
 | v5.2 as tagged (the same design; the commit after it only adds its row to this file) | tag `redesign-v5.2` | `e54d989` |
 | **v5.1 «الشريط»** (round 5.1, the same site as v5.2) | tag `redesign-v5.1` | `8148d7f` |
@@ -15,7 +16,7 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 | **v2** (round 2, made silent in round 3) plus the round-3 prototypes | tag `backup-before-L`, branch `backup-before-L` | `efbf30c` |
 | v2 exactly as published in round 2, still with sound | tag `redesign-v2` | `43b12c3` |
 
-`main` was never touched (`3c51dec`), so there is nothing to restore there. Round 5.3, a new coffee pour in the calculator, is being built on `creative-redesign`. v5.2, the design before it, is saved as `backup-before-v5.3`. Its site is v5.1's, unchanged, so there is nothing of v5.1 to bring back.
+`main` was never touched (`3c51dec`), so there is nothing to restore there. Round 5.3, the calculator's coffee pour rebuilt, is on `creative-redesign`, on this computer until it is pushed. v5.2, the design before it, is saved as `backup-before-v5.3`. Its site is v5.1's, unchanged, so there is nothing of v5.1 to bring back.
 
 A branch and a tag share each backup name, so the commands write `refs/tags/…` wherever git could otherwise warn that the name is ambiguous.
 

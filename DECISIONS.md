@@ -1,3 +1,104 @@
+# Decisions, round 5.3: the coffee pour, as Saudi coffee is served
+
+Your answers to round 5.2 (1 January 2027): the wait of about 0.25 s during the burst, in a brand-new browser's first visit, is acceptable, so W15 stays. The pauses in the pour were not to be chased on their own; the new pour had to be smooth instead. Then one last design task: the calculator's coffee pour, which was too fast, didn't read as Arabic coffee, and had a dallah that could look better. No string changed. Round 5.2's decisions follow below, unchanged.
+
+Branch `creative-redesign`. v5.2 was saved first as tag and branch `backup-before-v5.3` (`6955f71`, pushed), and [RESTORE.md](RESTORE.md) has the commands to bring it back. Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **The dallah is now a picture, rendered from a 3D model of it** (Y1). It is polished brass, with the long beak, the waisted neck, the stepped lid, the crescent and the handle, on a soft shadow. Look at it in both themes, at rest and while it pours. One thing a picture can't do: its highlights turn with it when it tips, as if the light turned too. I found it hard to see while it moves; tell me if it bothers you.
+2. **The pour is slower: 5.1 s for two people, 7.6 s for four, 9.9 s for eight** (Y7). I read "about 0.9–1.3 s of pouring per cup" as each cup's whole action: tip, pour, come back up. The coffee itself flows for about 0.55 to 0.8 s of it. If you meant the stream alone, every cup gets about 0.4 s longer and four people take about 9 s; say so and I'll change it.
+3. **The coffee is honey-gold and clear** (Y4), with a thin line of foam, darker where it is deep. In the dallah's window it is a deeper amber, because there the eye looks through the whole belly; at the cups' colour it read as brass.
+4. **Each finjan gets a third of a cup at most, by volume** (Y3). The largest share fills a third of the cup; the others get less, in proportion. Seen from 26° above, a small share hides behind the front of the rim, as it would in a real finjan.
+5. **Smoothness** (Y12): I traced every wait of over 30 ms between two pictures while it pours and sorted them by cause. Two were the page's own, and both are fixed: a frame lost as each cup's coffee came into sight, and three or four lost in a brand-new browser's first pour. Two more are fixed in a variant that measured smoother but failed one test of the rule I had written before measuring it, so it isn't on the branch: it waits on a branch of its own for your call (Not sure, below). What's left is a wait at the very start of a brand-new browser's first pour (under 2 px of movement), a frame lost at the third cup in most later visits on the phone, and the test machine's own hiccups.
+
+## The dallah and the finjans
+
+**Y1. The dallah is a picture rendered from its geometry; the finjans stay drawn in SVG.**
+- **How:** `tools/dallah.mjs` builds the dallah as geometry: profiles turned about its axis (the foot, the belly, the waist with its ring, the lid, the crescent), the spout as a tube along a curve opening into its beak, and the strap handle. It renders it in Node with no libraries, as polished brass reflecting a studio (a big soft light at the upper left, a thin one behind, a small one in front, the warm table), rougher in the engraved band round the window and darker in the creases. The PNG it writes is the master; the site serves it as `dallah.webp` (444 × 420 px, 23 KB, encoded by Chrome's canvas), shown as an `<img>`.
+- **Why a picture:** it costs nothing while the page runs and looks like metal. I tried two others:
+  - a WebGL scene: the graphics card compiles its programs the first time it draws, which is the kind of stall this brief is about;
+  - detailed SVG with gradients and filters: it looked like an icon next to the rendered one, and its filters are heavy to redraw on a phone.
+- **The finjans** (`tools/art.mjs`): white porcelain, handleless, with a thin gold rim and a soft shadow, drawn from the same 26° as the dallah.
+- **The trade-off:** the dallah's light is baked into the picture, so it turns with the dallah when it tips (Check these first, 1).
+
+**Y2. One viewpoint for everything: 26° above the table** (`core.ELEV`, shared by `tools/coffee-view.mjs`). From there the coffee shows over a cup's rim, the window on the belly reads, and the beak's curve stays long.
+
+**Y3. A third of a cup, by volume.** The level is found from the finjan's inside, which is a bowl: half of the coffee fills the narrow bottom, so the surface climbs fast and then slower. `tests/pour.test.js` integrates the bowl on its own to check it.
+
+**Y4. The coffee's colours** (`scenes.css`):
+- **In the cups:** clear honey, darker and warmer in the middle, almost golden at the edge, under a thin foam ring and a soft light.
+- **In the window:** a deeper amber, from light at the surface to brown below, so it never reads as the brass around it.
+- **Both themes:** the coffee is the same by day and at night. Only the steam changes, a warm grey by day (white steam vanishes on the paper) and white at night.
+
+## The pour
+
+**Y5. The stream is liquid.** It is clear amber, narrower as it falls, with light along one edge and a glint running down it, and it wavers a little. As the beak comes up it thins and breaks, and two drops follow it. Where it lands, rings spread; the coffee rises with an easing, goes a hair past its mark and settles, and the surface sways once as the stream stops.
+
+**Y6. It moves as a host serves.**
+- The host takes the dallah's weight (it dips a hair), lifts it while leaning it back, and brings it over the first cup.
+- Over each cup the beak tips down and the coffee comes. The dallah tips a little further as it empties, with the beak held at one height, so the stream keeps its length.
+- The beak comes back up, the dallah moves a little higher to the next cup, and pours again.
+- After the last cup it goes back over the cups, clear of them, and is set down without a bump.
+- The level in the window falls with each cup, in step with the stream.
+
+**Y7. The timing** (`pour-core.js: timing`):
+
+| Cups | Before the first tilt | Each cup | Between cups | Set-down | In all |
+|---|---|---|---|---|---|
+| 1 | 1.05 s | 1.3 s | — | 0.95 s | 3.3 s |
+| 2 | 1.05 s | 1.3 s | 0.48 s | 0.95 s | 5.1 s |
+| 4 | 0.95 s | 1.16 s | 0.39 s | 0.87 s | 7.6 s |
+| 8 | 0.75 s | 0.88 s | 0.2 s | 0.71 s | 9.9 s |
+
+With more cups each pour stays readable and the moves tighten, so eight cups take under 10 s. Over eight people, eight cups and «+N» show, as before.
+
+**Y8. It tips from 46° full to 72° empty.** It was 84° empty at first, but the last cup then needed the hand about 200 units above it, which cut the top of the scene off.
+
+**Y9. The scene is as tall as before (242 units).** Its height now counts every pose: the lift, the move between cups, every angle it pours at, and the way home.
+
+**Y10. Steam:** a thin wisp leaves the beak as it is lifted and again once it is set down, and a little rises from each cup after it is poured. It is faint, four soft streaks of light, and each plays once.
+
+**Y11. Fixed: the dallah's foot could come close to the cups on its right** as the beak came up after a pour. It now rises to its full height before it moves.
+
+**Y12. Smoothness: what the pour waited on.** I traced the finished pour on the laptop (1280 px, full speed) and the phone (412 px, the processor slowed 4×), in brand-new browsers and on later visits, and sorted every wait of over 30 ms between two pictures on screen by its cause.
+- **Fixed: a frame lost as each cup's coffee came into sight.** Seen from above, a little coffee is wholly hidden behind the front of the rim, and the browser doesn't draw what the rim hides entirely. As it came into sight, the coffee and its ripples had to be drawn in that one frame, and the frame was dropped, cup after cup. Now a rising coffee starts just inside the rim, clear (drawn, but not seen), and comes into sight between where it would first show over the rim and a twentieth of the mouth above that (`pour.js`: `FIRST`, `SEEN`).
+- **Fixed: three or four frames lost in a brand-new browser's first pour.** The still picture before the first pour draws the scene's moving parts once, out of sight, so that the graphics card prepares them before anything moves. It never drew the coffee: an empty cup's coffee has no size at all. It now draws it at a full share. With the first fix, the longest wait in a brand-new browser's pour went from 54.5 ms to 21 on the laptop and from 63.5 to 25 on the phone (medians of 6 browsers against `7c9b9cc`, in the window the harness measured until then; see What's left).
+- **Found and fixed in a variant, not kept:**
+  - *Layers taken and given back.* The dallah, its shadow and its level took a layer of their own only as the pour began, so a brand-new browser drew them then. And each cup's coffee, ripples, sway, steam and share gave its layer back as its own animation ended, and what lay under it was drawn again, mid-pour. The variant gives every moving part its layer in the still picture, and each cup's parts keep theirs to the end of the pour.
+  - *The stream's cut, a layer of its own.* The stream's shape is cut (`clip-path`) on the part that wavers, around the light that runs down it, which has a layer of its own. The browser then makes the cut a layer too, and it drew it afresh at the third cup: 35 tiles at once for a stream 9 px wide, a frame lost on the phone. The variant cuts the shape on a part inside that doesn't move by itself (`.pour-body`), so it is drawn with the stream; the light sits 4% of the stream's width further in (0.4 px), inside the shape at its foot. Side by side at 5×, the two streams look the same.
+  - *Measured*, interleaved with the branch's version, 6 browsers each a version and a device (a brand-new visit and a later one each), the longest wait from the pour's exact start to 390 ms after it, median: in a brand-new browser 75 → 42.5 ms on the laptop and 107.5 → 78 on the phone; on a later visit 26 → 25.5 and 32 → 27.5. Traced, it lost no frame at the third cup.
+  - *Why it isn't on the branch:* the rule I wrote before the run also asked that waits over 25 ms be no more frequent anywhere, and on the phone's brand-new visits their median was 2.5 against 2 (4, 4, 1, 2, 1, 3 against 2, 3, 1, 2, 3, 1). Only after it failed did I see that "no more" on so noisy a count, in four places at once, fails most variants even when they change nothing. So I haven't overridden it. It is on the branch `try-v5.3-layers` (`4d5d7f6`, not pushed).
+- **Tried and not kept:** drawing the still picture 650 ms before the pour (the first moments of the pour got worse on the phone); making it last at least 250 ms (no better than waiting for steady frames); holding the stream on a layer through the pour (a frame lost at each cup's first stream: it starts with no height, and held on a layer it was drawn afresh as it first poured).
+- **What's left on the branch:**
+  - In a brand-new browser, the first pour's second picture waits while the graphics card prepares what it draws: 75 ms on the laptop, 107.5 on the phone (the variant: 42.5 and 78). It falls as the host takes the dallah's weight, when the dallah has moved under 2 px, and it happens once: the card keeps what it prepared, for later pours and later visits. The harness's window, which opens when it sees the pour, 14 to 29 ms after it starts, never saw it; this round's window opens at the pour's exact start.
+  - On the phone, a frame is lost at the third cup in most later visits (5 of 6 traced), the stream's cut drawn afresh (the variant: none).
+  - On the test machine, about one visit in four (more with the processor slowed 4×) has a wait of 45 to 80 ms at a random moment in which no part of Chrome was busy: every process stopped receiving messages at the same instant, and a finished picture waited up to 50 ms on its way to the screen. That is the machine; nothing on the page can change it.
+
+## Kept
+
+- A tap on the scene finishes the pour.
+- «صبّ مرة ثانية» fills the dallah again and pours again.
+- Reduced motion shows the poured cups and the empty dallah at once.
+- Weak phones get the lighter version: the cups fill together, the dallah stays put and empties, and there is no stream and no steam.
+- The pour plays by itself once a visit, and later answers glide to their new levels.
+
+## How I checked
+
+- **Tests:** 121, all passing, none removed. Four are new: a finjan holds a third at most, by volume; the dallah in `pour.js`, `pour-core.js` and the CSS is where `tools/dallah.mjs` drew it; the finjan's coffee is where `tools/art.mjs` drew the cup; a rising coffee starts just inside the rim, clear. The timing, level and warm-up tests follow the new pour.
+- **Looked at, in both themes:** 360, 390 and 1280 px; 2, 4, 8 and 9 people (eight cups and «+1»); at rest, mid-pour and poured; the lighter version; reduced motion.
+- **Played with, at 390 px:** a tap finishes the pour; «صبّ مرة ثانية» empties the cups, fills the dallah and pours again; a new total rolls the amounts; a new number of people redraws the cups; weights 2/1/1 give 200/100/100, and the replay serves سارة's cup first.
+- **The shares under the cups** hide when one is too wide for its cup (166.67 each for three people at 500), and the line under the cups gives it: the same as v5.2 in all 18 totals and widths I tried.
+- **Smoothness** (Y12): traces of every wait over 30 ms, by cause, in 18 visits of the finished pour and in each variant; three interleaved comparisons, each with its rule written before the run: the early still picture against `7c9b9cc` (not kept); `7c9b9cc`, the fixes, and the fixes with the dallah's layers and 250 ms at least (the fixes kept); the branch against the variant (the branch kept). On mains throughout.
+
+## Not sure: your call
+
+- **"Pouring per cup"** (Check these first, 2): each cup's whole action, or the stream alone.
+- **The light turns with the dallah** (Check these first, 1).
+- **Grey steam by day:** white steam can't be seen on the paper, so by day it is a warm grey, which may read as smoke.
+- **The floor line** under the cups stays, as in round 5.2, so the cups stand on something.
+- **The smoother variant** (Y12) is on the local branch `try-v5.3-layers` (`4d5d7f6`, not pushed): a shorter wait at the start of a brand-new browser's first pour (42.5 ms against 75 on the laptop, 78 against 107.5 on the phone) and no frame lost at the third cup, but on the phone's brand-new visits a median of 2.5 waits over 25 ms against 2, which failed the rule. Its four files don't touch these notes, so it comes across cleanly (`git merge try-v5.3-layers` on `creative-redesign`); the design system's note on the warm-up would then need a line. Say so and I'll bring it over.
+
 # Decisions, round 5.2: the coffee's warm-up, measured
 
 Your answers to round 5.1 (1 January 2027): W1 «الشريط», W8 (one teal band everywhere), W9 (the empty finjans in «خالصين») and W11 (the still frame of about 0.35 s) are approved. You asked for two more things. First, to confirm that W15's invisible copy never blocks a tap, a click or a scroll. Second, to look into the pauses in the pour for about two hours, trying first a warm-up that waits until the calculator comes near. No string changed. Round 5.1's decisions follow below, unchanged.

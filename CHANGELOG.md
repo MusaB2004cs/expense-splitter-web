@@ -2,6 +2,28 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 5.3: the coffee pour, as Saudi coffee is served
+
+Started from round 5.2 (`redesign-v5.2`), saved first as `backup-before-v5.3` ([RESTORE.md](RESTORE.md) has the commands to go back). Only the calculator's pour changed; choices are in [DECISIONS.md](DECISIONS.md) (round 5.3). No string changed.
+
+**Changed**
+- **The dallah is a picture of polished brass** (`dallah.webp`, 23 KB), rendered from its geometry by `tools/dallah.mjs`: the long curved beak opening like a bird's, the round belly with an engraved band and the window on the coffee, the waisted neck with its ring, the stepped lid, the crescent finial, the strap handle with its thumb rest, on a soft shadow. The finjans are redrawn in white porcelain with a gold rim (`tools/art.mjs`). Both are seen from 26° above, so the coffee in a cup shows over its rim.
+- **The coffee is Saudi coffee:** honey-gold and clear, a little darker where it is deep, golden at its edge, with a thin line of foam; a deeper amber in the dallah's window, where the eye looks through the whole belly.
+- **The stream is liquid:** clear amber, narrowing as it falls, light along its edge and running down it, wavering a little. It thins and breaks as the beak comes up, and two drops follow. Rings spread where it lands, the coffee rises and sways as it settles, and a little steam rises from the cups and from the beak.
+- **Served as a host serves:** each finjan gets a third of a cup at most, by volume; the others in proportion. Over each cup the dallah tips, pours, comes back up a little, moves to the next cup and pours again; it tips further as it empties (46° to 72°).
+- **Slower:** a moment before the first tilt, each cup 1.3 s (0.88 s with eight), the move between cups 480 ms down to 200 ms, and a calm set-down: 5.1 s for two cups, 7.6 s for four, 9.9 s for eight.
+- **Kept:** a tap finishes it, «صبّ مرة ثانية» fills the dallah again and pours again, reduced motion shows the poured cups at once, weak phones get the cups filling together, it plays by itself once a visit, later answers glide in place, and more than eight people show as eight cups and «+N».
+
+**Fixed**
+- The dallah's foot could dip close to the cups on its right as the beak came up after a pour: it now always clears them.
+- A frame was lost as each cup's coffee came into sight over the rim. The coffee now starts just inside the rim, clear, so it is drawn before it shows.
+- A brand-new browser's first pour lost three or four frames: the still picture drawn before it, out of sight, left out the coffee. It now draws it at a full share.
+
+**Tried and not kept**
+- **The pour's parts on steady layers, and the stream's shape cut on a part that doesn't move by itself.** It measured smoother: a shorter wait at the very start of a brand-new browser's first pour, and no frame lost at the third cup on the phone. But it failed one test of the rule written before the run (waits over 25 ms on the phone's brand-new visits, 2.5 against 2), so it waits on the local branch `try-v5.3-layers` for your call ([DECISIONS.md](DECISIONS.md), round 5.3, Y12).
+
+Tests: 121 (4 new: a cup holds a third; pour.js, pour-core.js and the CSS use the numbers the drawing tools print, for the dallah and for the finjans; a rising coffee starts just inside the rim, clear. The timing, level and warm-up tests follow the new pour).
+
 ## Round 5.2: the coffee's warm-up, measured (tag `redesign-v5.2`)
 
 Started from the tag `redesign-v5.1`. Nothing on the site changes. This round checked round 5.1's invisible copy of the coffee's drawings, and looked into the pauses in the pour ([DECISIONS.md](DECISIONS.md), round 5.2).
