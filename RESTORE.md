@@ -4,7 +4,8 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 
 | Design | Saved as | Commit |
 | --- | --- | --- |
-| **v5.1 «الشريط»** (round 5.1, the current design; the commit after the tag only adds this row) | tag `redesign-v5.1` | `8148d7f` |
+| **v5.2** (round 5.2, the current design: v5.1's site unchanged, and round 5.2's measurements; the commit after the tag only adds this row) | tag `redesign-v5.2` | `e54d989` |
+| **v5.1 «الشريط»** (round 5.1, the same site as v5.2) | tag `redesign-v5.1` | `8148d7f` |
 | **v5 «المجلس»** (round 5, the design before v5.1) | tag `backup-before-v5.1`, branch `backup-before-v5.1` | `2acc1ba` |
 | v5 as tagged (the same design; the commit after it only corrects this file) | tag `redesign-v5` | `d3104a3` |
 | **v4.1 «السدو والقهوة», polished** (round 4.1, the design before v5) | tag `backup-before-v5`, branch `backup-before-v5`, tag `redesign-v4.1` | `b8ed462` |
@@ -13,7 +14,7 @@ Before each new direction was built, the design as it stood was saved on GitHub.
 | **v2** (round 2, made silent in round 3) plus the round-3 prototypes | tag `backup-before-L`, branch `backup-before-L` | `efbf30c` |
 | v2 exactly as published in round 2, still with sound | tag `redesign-v2` | `43b12c3` |
 
-`main` was never touched (`3c51dec`), so there is nothing to restore there. Round 5.1 is the current design, on `creative-redesign` and tagged `redesign-v5.1`.
+`main` was never touched (`3c51dec`), so there is nothing to restore there. Round 5.2 is the current design, on `creative-redesign` and tagged `redesign-v5.2`. Its site is v5.1's, unchanged, so there is nothing of v5.1 to bring back.
 
 A branch and a tag share each backup name, so the commands write `refs/tags/…` wherever git could otherwise warn that the name is ambiguous.
 
@@ -21,7 +22,8 @@ A branch and a tag share each backup name, so the commands write `refs/tags/…`
 
 ```sh
 git fetch origin --tags
-git switch --detach refs/tags/redesign-v5.1        # v5.1, the current design
+git switch --detach refs/tags/redesign-v5.2        # v5.2, the current design (v5.1's site)
+git switch --detach refs/tags/redesign-v5.1        # v5.1
 git switch --detach refs/tags/backup-before-v5.1   # v5
 git switch --detach refs/tags/backup-before-v5     # v4.1
 git switch --detach refs/tags/backup-before-G      # L
@@ -40,7 +42,7 @@ git diff --stat refs/tags/backup-before-v5.1 HEAD
 git push origin creative-redesign
 ```
 
-The `git diff` line should print nothing: the files are then exactly as they were at the backup. v5.1 stays reachable through the tag `redesign-v5.1`.
+The `git diff` line should print nothing: the files are then exactly as they were at the backup. v5.1 and v5.2 stay reachable through the tags `redesign-v5.1` and `redesign-v5.2`.
 
 ## Bring v4.1 back on creative-redesign, keeping the history
 
@@ -52,7 +54,7 @@ git diff --stat refs/tags/backup-before-v5 HEAD
 git push origin creative-redesign
 ```
 
-The `git diff` line should print nothing: the files are then exactly as they were at the backup. v5 and v5.1 stay reachable through the tags `redesign-v5` and `redesign-v5.1`.
+The `git diff` line should print nothing: the files are then exactly as they were at the backup. v5, v5.1 and v5.2 stay reachable through the tags `redesign-v5`, `redesign-v5.1` and `redesign-v5.2`.
 
 ## Bring L back on creative-redesign, keeping the history
 
@@ -64,7 +66,7 @@ git diff --stat refs/tags/backup-before-G HEAD
 git push origin creative-redesign
 ```
 
-The `git diff` line should print nothing. G + H stays reachable through the tags `redesign-v4` and `redesign-v4.1`, v5 through `redesign-v5`, and v5.1 through `redesign-v5.1`.
+The `git diff` line should print nothing. G + H stays reachable through the tags `redesign-v4` and `redesign-v4.1`, v5 through `redesign-v5`, and v5.1 and v5.2 through `redesign-v5.1` and `redesign-v5.2`.
 
 ## Bring v2 back on creative-redesign, keeping the history
 
@@ -76,7 +78,7 @@ git diff --stat refs/tags/backup-before-L HEAD
 git push origin creative-redesign
 ```
 
-Again the `git diff` line should print nothing. This also removes this file, which stays in the history. L stays reachable through `redesign-v3`, G + H through `redesign-v4` and `redesign-v4.1`, v5 through `redesign-v5`, and v5.1 through `redesign-v5.1`.
+Again the `git diff` line should print nothing. This also removes this file, which stays in the history. L stays reachable through `redesign-v3`, G + H through `redesign-v4` and `redesign-v4.1`, v5 through `redesign-v5`, and v5.1 and v5.2 through `redesign-v5.1` and `redesign-v5.2`.
 
 ## Or put creative-redesign back exactly where it was (rewrites the branch)
 
@@ -86,4 +88,4 @@ git reset --hard refs/tags/backup-before-v5.1   # v5; for v4.1 write backup-befo
 git push --force-with-lease origin creative-redesign
 ```
 
-This drops the newer commits from the branch; they stay reachable through their tags (`redesign-v5.1` for v5.1, `redesign-v5` for v5, `redesign-v4.1` for v4.1, `redesign-v3` for L).
+This drops the newer commits from the branch; they stay reachable through their tags (`redesign-v5.2` for v5.2, `redesign-v5.1` for v5.1, `redesign-v5` for v5, `redesign-v4.1` for v4.1, `redesign-v3` for L).
