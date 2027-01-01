@@ -2,6 +2,23 @@
 
 Newest first. The redesign lives on branch `creative-redesign`; the plan is in [CREATIVE_CONCEPT.md](CREATIVE_CONCEPT.md).
 
+## Round 5.2: the coffee's warm-up, measured (tag `redesign-v5.2`)
+
+Started from the tag `redesign-v5.1`. Nothing on the site changes. This round checked round 5.1's invisible copy of the coffee's drawings, and looked into the pauses in the pour ([DECISIONS.md](DECISIONS.md), round 5.2).
+
+**Checked**
+- **The invisible copy takes no tap, click or scroll.**
+  - On a phone, every tap on the button under it reached the button and did its job.
+  - On a desktop, every click on a button did, within 3 ms.
+  - Focus never enters it, and every scroll moved the page.
+  - In a brand-new browser, a tap or a scroll during its burst waits about a quarter of a second for the graphics card. On a later visit it waits 23 to 62 ms.
+- **The pauses in the pour don't come from the copy.** In a brand-new browser, about one first pour in ten misses a frame or more, with or without it (6 of 60 visits each).
+
+**Tried and dropped**
+- **Warming the coffee's drawings when the calculator nears,** at an idle moment once the calculator is within a screen's height. It is that near as soon as the first scroll starts, so the burst landed in that scroll: 0.26 to 0.38 s in every visit, where the copy after the film waits 77 ms at most. The pauses stayed (9 of 60).
+
+Tests: 117, unchanged.
+
 ## Round 5.1: «الشريط», the woven band (tag `redesign-v5.1`)
 
 Started from the tag `redesign-v5`, also saved as `backup-before-v5.1` ([RESTORE.md](RESTORE.md) has the commands to go back). Two notes from testing round 5: the dallah didn't belong in the first screen, and the light theme was broken in the hero. So the first screen tells the story in wool again (round 4's threads, rebuilt with round 5's craft), the dallah pours only in the calculator, and every part of the site follows the theme. Choices are in [DECISIONS.md](DECISIONS.md) (round 5.1), the one changed string in [COPY_CHANGES.md](COPY_CHANGES.md), and every screen of v5 beside v5.1, in both themes, in [concept/final-v5.1/](concept/final-v5.1/index.html).

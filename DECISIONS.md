@@ -1,3 +1,159 @@
+# Decisions, round 5.2: the coffee's warm-up, measured
+
+Your answers to round 5.1 (1 January 2027): W1 «الشريط», W8 (one teal band everywhere), W9 (the empty finjans in «خالصين») and W11 (the still frame of about 0.35 s) are approved. You asked for two more things. First, to confirm that W15's invisible copy never blocks a tap, a click or a scroll. Second, to look into the pauses in the pour for about two hours, trying first a warm-up that waits until the calculator comes near. No string changed. Round 5.1's decisions follow below, unchanged.
+
+Branch `creative-redesign`, started from `redesign-v5.1` (`8148d7f`; the branch was at `19aa3b9`, one RESTORE.md row later). Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **The site is unchanged: W15 stays as it was** (X1). I built the warm-up you suggested. It waits until the calculator is within a screen's height of the view, then for an idle moment. I measured it against W15 and against the version before W15:
+   - 180 visits in brand-new browsers, 60 per version, taken in turns;
+   - on the laptop at full speed and on the phone slowed 4×;
+   - with the charger in.
+
+   The calculator is within a screen's height as soon as the first scroll starts, so the graphics card's burst landed in that scroll. The scroll stalled 0.26 to 0.38 s at its very start, in every visit. With W15, no first scroll waited 0.1 s: most waited 24 ms, and 4 of 60 waited 50 to 77 ms.
+2. **The pauses in the pour don't come from W15** (X1). They came in all three versions alike, including the one without W15. A pause here is a wait of 35 ms or more between two frames, which means at least one frame was missing:
+
+   | Version | Pours that paused |
+   |---|---|
+   | Before W15 | 6 of 60 |
+   | W15 | 6 of 60 |
+   | The new warm-up | 9 of 60 |
+
+   The three longest pauses, about 0.1 s each, came one from each version, in the same round, within a minute. The phone visits right after didn't pause at all. In round 5.1 I wrote that the pauses came more often since W15, but that compared runs made at different times. So there was no version without pauses to go back to.
+3. **The copy never takes a tap, a click or a scroll** (W15). It has `pointer-events: none`, `aria-hidden="true"` and `inert`, at a thousandth of its colour, and the tests enforce all three.
+   - **Phone:** the copy covers the language button, and every tap on that button reached it and switched the language.
+   - **Desktop:** the copy covers no button, and every click on a button worked within 3 ms.
+   - **Focus and scrolling:** focus never went into the copy, and every scroll moved the page.
+
+   One thing to know: in a brand-new browser, a tap or a scroll that lands during the copy's 0.3 s waits about a quarter of a second for the graphics card. On a later visit in the same browser, the copy is gone within 70 ms and a tap lands in 25 to 31 ms.
+
+## The invisible copy, checked (W15)
+
+- **What it is:** a copy of the finjan and of the calculator's scene, fixed at the top corner at a thousandth of its colour. It is drawn once over the page for about 0.3 s after the film (0.25 to 0.42 s on the laptop). Three settings keep it out of the visitor's way, and `tests/motion.test.js` checks all three:
+  - `pointer-events: none`: the browser sends every tap, click and wheel to what lies under it.
+  - `inert`: focus and Tab skip it.
+  - `aria-hidden="true"`: screen readers skip it.
+- **On a phone** (390 × 844, touch; Arabic by day and English at night, three brand-new browsers each):
+  - the copy covers the language button;
+  - a tap sent 7 to 9 ms after the copy went in reached the button and switched the language, 6 times out of 6;
+  - its click came 246 to 259 ms after the tap, because the graphics card's burst held it back; the copy didn't catch it;
+  - Tab then went to the button, never into the copy.
+- **On a desktop** (1280 × 800, mouse, the same languages and themes):
+  - the copy covers no button;
+  - a click in its middle landed on the title under it within 3 ms, 6 times out of 6;
+  - a click on the language button while the copy was on the page switched the language within 3 ms, 12 times out of 12, in both languages and both themes.
+- **Scrolling:** a touch drag on the phone and the mouse wheel on the desktop, each started 5 or 6 ms after the copy went in. Every time the page moved the full distance (600 to 706 px). It first moved 258 to 276 ms after the scroll started, when the burst ended. An earlier check, before this round's measurements, saw waits of up to 0.39 s.
+- **A later visit in the same browser:** there the graphics card has already done this work.
+  - The copy stays 34 to 68 ms.
+  - A tap lands in 25 to 31 ms and a click in 2 ms.
+  - A scroll starts within 23 to 62 ms.
+
+## The pauses in the pour (X1)
+
+**X1. The coffee's drawings keep W15's warm-up, right after the film.**
+- **What you asked:**
+  - warm the drawings when the calculator approaches instead of right after the film, which might protect the first scroll and remove the pauses;
+  - measure both;
+  - keep the better version, or, if neither is clearly better, go back to the version without pauses.
+- **Tried:** a warm-up that waits until the calculator comes within a screen's height below the view (an IntersectionObserver with that margin), with no film playing and the tab in view. It then waits for the page's first idle moment.
+  - It works as built: nothing is drawn after the film, and the copy goes in as the calculator nears and is gone 0.27 to 0.44 s later.
+  - But the calculator is that near almost at once: after 30 px of scrolling at the laptop's size, and after 375 px at the phone's. So the copy went in 60 to 81 ms into the first scroll on the laptop, and about 0.45 s into it on the phone.
+  - That scroll stalled 0.26 to 0.38 s, every time. That is longer than with no warm-up at all (0.06 to 0.25 s), because it does in one burst what the version before W15 spreads over the scroll.
+- **Measured:** 180 visits in brand-new browsers:
+  - each version 30 times on the laptop's screen at full speed, and 30 times on a phone's screen with the processor slowed 4×;
+  - in rounds of three, taken in turn, with the charger in.
+- **The rule for choosing:** I wrote it down before I read any pour result.
+  - Two measures: first scrolls that waited 0.1 s or more, and pours that waited 35 ms or more.
+  - A version is clearly better if it has significantly fewer on one measure (Fisher's exact test, p < 0.05) and isn't significantly worse on the other.
+- **Result:** W15 is clearly better.
+  - None of its 60 first scrolls waited 0.1 s, against all 60 of the new warm-up's (p = 2 × 10⁻³⁵).
+  - It didn't pause more: 6 of 60 pours against 9 of 60 (p = 0.58).
+  - So the site keeps W15, and this round changes no code.
+- **The pauses:** about one first pour in ten, in a brand-new browser, waits 35 ms or more between two frames. That holds in every version: 6 of 60 without W15, 6 of 60 with it, and 9 of 60 with the new warm-up.
+  - 18 of those 21 pauses were 36 to 66 ms, that is, one to three frames.
+  - The three of about 0.1 s came together, one from each version, within a minute.
+  - Round 5.1's count (7 of 30 pours with W15, none of 22 without) compared runs made at different times. Measured in turns, the difference went away.
+  - In the two pauses I traced in round 5.1, nothing ran in any of the browser's processes.
+  - I haven't found the cause, and I stopped looking at the time box (see "Not sure" 2).
+- **Cost of keeping W15:**
+  - On the phone at 4×, the scroll through the calculator waited 59 to 67 ms in 4 of W15's 30 visits, and in none without W15. With p = 0.11, that may be chance; the new warm-up had 3 of 30.
+  - Without W15, the first scroll waited 83 to 134 ms in every phone visit, and 63 to 247 ms on the laptop.
+- **The other way:** go back to the version before W15 (`b6ee9e0`). It has no invisible copy, a stall of 0.06 to 0.25 s in every first scroll of a brand-new browser, and the same pauses in the pour.
+
+## How I checked
+
+- **The three versions,** each from an export of its commit, on a local server with the API answered from memory:
+  - A: the version before W15 (`b6ee9e0`);
+  - B: W15, the site (`d1ba792`);
+  - C: B with the new warm-up in `pour.js`. Its code isn't on the branch.
+- **Each visit:**
+  - a brand-new browser profile with the intro playing, in a 2000 × 2500 window, so the whole emulated screen is drawn;
+  - after the film and a still moment, it scrolls down to «كيف تشتغل قطّة؟» at 900 px a second, through it to the calculator at 600, and on through the calculator;
+  - then it types an answer and times the pour;
+  - the longest wait between two frames comes from Chrome's own frame report.
+- **The order:** 30 rounds. In each round the three versions ran in a rotating order (A B C, B C A, C A B), first on the laptop's screen at full speed, then on the phone's at 4×. That way any change in the machine over time falls on all three alike.
+- **The charger and the processor:** each visit is meant to check two things before it starts: that the laptop is on the charger, and that a short processor test reads a mains figure.
+  - I started the first run with those two checks switched off.
+  - At 02:38 the laptop came off the charger and went to sleep. The visits then running failed instead of waiting, and that is how I noticed.
+  - I kept the 41 visits finished before then; their processor test read 166 to 186 ms, the charger's range.
+  - I threw away the round the sleep cut off, and ran the other 139 visits with both checks on (142 to 170 ms). None had to wait.
+- **The time box:** the search ran from 02:04 to 04:16, a little over two hours, and the laptop slept through 25 minutes of it. The copy's checks and this write-up came after.
+- **The copy's checks,** all on the final code with the charger in:
+  - 16 brand-new browsers on a phone's and a desktop's screen, in Arabic by day and English at night: 12 taps or clicks on what lies under the copy, each followed by Tab, and 4 scrolls;
+  - 12 more on the desktop clicking the language button;
+  - 12 on a later visit in the same browser.
+
+## Numbers
+
+Measured on 1 January 2027 on this laptop with the charger in, each visit in a brand-new browser, 30 visits per version and screen. A is the version before W15, B is W15 (the site), and C waits for the calculator.
+
+**The laptop's screen (1280 × 800), full speed**
+
+| | A, before W15 | B, W15 | C, calculator near |
+|---|---|---|---|
+| First scroll: longest wait, median (range) | 180 ms (63–247) | 24 ms (24–64) | 267 ms (261–382) |
+| First scrolls that waited 0.1 s or more | 23 | 0 | 30 |
+| First scrolls that waited 50 ms or more | 30 | 1 | 30 |
+| Scrolls through the calculator that waited 50 ms or more | 0 | 0 | 0 |
+| Pour: longest wait, median (range) | 18 ms (17–101) | 18 ms (17–99) | 18 ms (17–108) |
+| Pours that waited 35 ms or more | 4 | 4 | 4 |
+| Pours that waited 50 ms or more | 2 | 1 | 3 |
+| Where the copy went in | no copy | after the film, the page still | in the first scroll |
+
+**The phone's screen (412 × 915), processor slowed 4×**
+
+| | A, before W15 | B, W15 | C, calculator near |
+|---|---|---|---|
+| First scroll: longest wait, median (range) | 91 ms (83–134) | 24 ms (24–77) | 283 ms (267–375) |
+| First scrolls that waited 0.1 s or more | 10 | 0 | 30 |
+| First scrolls that waited 50 ms or more | 30 | 3 | 30 |
+| Scrolls through the calculator that waited 50 ms or more | 0 | 4 | 3 |
+| Pour: longest wait, median (range) | 19 ms (17–58) | 19 ms (17–62) | 21 ms (17–61) |
+| Pours that waited 35 ms or more | 2 | 2 | 5 |
+| Pours that waited 50 ms or more | 2 | 2 | 4 |
+| Where the copy went in | no copy | after the film, the page still | in the first scroll |
+
+**Tests between versions:** Fisher's exact test, two-sided, both screens together, 60 visits each.
+
+| Comparison | Counts | p |
+|---|---|---|
+| First scrolls that waited 0.1 s or more, B against C | 0 and 60 | 2 × 10⁻³⁵ |
+| First scrolls that waited 0.1 s or more, A against B | 33 and 0 | 5 × 10⁻¹³ |
+| Pours that waited 35 ms or more, B against C | 6 and 9 | 0.58 |
+| Pours that waited 35 ms or more, A against B | 6 and 6 | 1 |
+| Phone only, scrolls through the calculator that waited 50 ms or more, A against B (30 visits each) | 0 and 4 | 0.11 |
+
+- **The pour** ran at 58 to 60 frames a second in every version (56 in one of W15's phone visits, the one with a 62 ms pause).
+- **The copy's checks:** in "The invisible copy, checked" above.
+
+## Not sure: your call
+
+1. **Input during the burst** (W15). In a brand-new browser, a tap or a scroll during the copy's 0.3 s waits about a quarter of a second: 246 to 276 ms here, and up to 0.39 s in an earlier check. Without the copy, the same browser stalls 0.06 to 0.25 s in every first scroll through «كيف تشتغل قطّة؟». I kept the copy for two reasons:
+   - it comes while the page is still, right after the film, when a visitor is least likely to be touching it;
+   - a later visit barely notices it.
+2. **The pauses in the pour.** About one first pour in ten, in a brand-new browser, misses one to three frames, in every version. I stopped looking for the cause at the time box. Finding it would mean tracing many first pours until a few pause, then reading what the browser and the system did in those frames. Round 5.1's two traces showed nothing running at all. Is it worth another session?
+
 # Decisions, round 5.1: «الشريط», the woven band
 
 Every choice I made on my own in round 5.1 (31 December 2026 to 1 January 2027), with the reason and what I didn't do. Your feedback on round 5 was that you didn't like the dallah in the first screen, and that the light theme was broken in the hero. One string changed, the share image's description ([COPY_CHANGES.md](COPY_CHANGES.md)). Round 5's decisions follow below, unchanged.
