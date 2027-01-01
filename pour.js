@@ -103,6 +103,16 @@
     const c = core.cup(Math.max(0, Math.min(1.1, level)));
     return `translateY(${((FULL.h - c.h) * Math.cos(EL) / (2 * FULL.r * Math.sin(EL)) * 100).toFixed(2)}%) scale(${(c.r / FULL.r).toFixed(4)})`;
   };
+  /* Low in the bowl the coffee is wholly behind the front of the rim: the mouth clips all of it (above(level) < 0), and a
+     browser then does not draw it at all. Drawing it the moment it first shows costs the pour a frame, cup after cup
+     (round 5.3). So a rising coffee starts at SEEN, clear: drawn, a sliver of it a twentieth of the mouth inside the
+     rim, but not seen. It comes into sight as the level passes from FIRST, where it would first show over the rim, to
+     SEEN (rise, below). above: how far the far edge of the surface stands over the front of the rim, in heights of the
+     mouth (the rim is core.FINJAN's last row) */
+  const RIM = core.FINJAN[core.FINJAN.length - 1];
+  const above = (level) => { const c = core.cup(level); return ((RIM[1] + c.r) * Math.sin(EL) - (RIM[0] - c.h) * Math.cos(EL)) / (2 * RIM[1] * Math.sin(EL)); };
+  const levelAbove = (gap) => { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (above(m) < gap) lo = m; else hi = m; } return hi; };
+  const FIRST = levelAbove(0), SEEN = levelAbove(0.05);
 
   const IO = 'cubic-bezier(0.65, 0, 0.35, 1)', OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const FALL = 'cubic-bezier(0.55, 0, 1, 0.45)'; // what falls gathers speed
@@ -258,21 +268,25 @@
        the stream and its drops, the ripples and the steam are clear, so they have never been drawn: a fresh browser
        would compile the graphics card's programs for them as they first appear, and lose the pour's first tenth of a
        second. So they are drawn once first, out of sight (a thousandth of their colour, each on its own layer, the
-       stream's insides too: .is-warming), and the pour starts when the frames come steadily again (two in a row under
-       25 ms apart), 300 ms at most. Whatever changes meanwhile (a new answer, a redraw, the pour finished) has the last
-       word */
+       stream's insides too: .is-warming), the coffee at a full share: at an empty cup's level it is not drawn at all,
+       which cost a brand-new browser's first pour three or four frames (round 5.3). The pour starts when the frames come
+       steadily again (two in a row under 25 ms apart), 300 ms at most. Whatever changes meanwhile (a new answer, a
+       redraw, the pour finished) has the last word */
     let warmed = false;
     function warm() {
       warmed = true;
       const parts = [el.stream, el.drip, el.drip2, el.vapour, ...el.coffees, ...el.ripples, ...el.steams].filter(Boolean);
-      const was = parts.map((p) => p.style.opacity), from = state, of = model;
+      const cups = el.coffees.slice(), was = parts.map((p) => p.style.opacity), shapes = cups.map((c) => c.style.transform), from = state, of = model;
       host.classList.add('is-warming');
       parts.forEach((p) => { p.style.opacity = '0.001'; });
+      cups.forEach((c) => { c.style.transform = 'none'; });
       let last = 0, n = 0, done = false;
       const go = () => {
         if (done) return;
         done = true;
         parts.forEach((p, i) => { if (p.style.opacity === '0.001') p.style.opacity = was[i]; });
+        cups.forEach((c, i) => { if (c.style.transform === 'none') c.style.transform = shapes[i]; });
+        if (cups[0]) void getComputedStyle(cups[0]).transform; // given back while .is-warming still holds their transitions
         host.classList.remove('is-warming');
         if (state === from && model === of) run();
       };
@@ -298,12 +312,17 @@
       const plan = core.plan(levels);
       const amount = (i) => amountOf(el.labels[i]);
       /* The coffee rises as it is poured: its volume grows with the time (the stream is steady), so in the narrow bottom
-         of the bowl the surface climbs quickly and then slower; it goes a hair past its mark and settles */
+         of the bowl the surface climbs quickly and then slower; it goes a hair past its mark and settles. Its level grows
+         in a straight line to flowing (at(level): when); under SEEN it stands at SEEN, coming into sight between FIRST
+         and SEEN, as it would over the rim (above) */
       const rise = (i, delay, duration, flowing = 0.78) => {
-        const l = levels[i], steps = [0, 0.12, 0.3, 0.52, 0.76, 1];
+        const l = levels[i], at = (level) => level / l * flowing, hidden = cupCoffee(SEEN);
+        const frames = [{ transform: hidden, opacity: 0, offset: 0 }];
+        if (l > FIRST) frames.push({ transform: hidden, opacity: 0, offset: at(FIRST) });
+        if (l > SEEN) frames.push({ transform: hidden, opacity: 1, offset: at(SEEN) }, ...[0.12, 0.3, 0.52, 0.76].filter((s) => l * s > SEEN).map((s) => ({ transform: cupCoffee(l * s), opacity: 1, offset: s * flowing })));
         anims.push(el.coffees[i].animate([
-          { transform: cupCoffee(0.02 * l), opacity: 0, offset: 0 },
-          ...steps.slice(1).map((s) => ({ transform: cupCoffee(l * s), opacity: 1, offset: s * flowing })),
+          ...frames,
+          { transform: cupCoffee(l), opacity: l > FIRST ? 1 : 0, offset: flowing },
           { transform: cupCoffee(l * 1.04), opacity: 1, offset: flowing + (1 - flowing) * 0.4, easing: 'ease-in-out' },
           { transform: cupCoffee(l), opacity: 1, offset: 1 },
         ], { duration, delay, easing: 'linear', fill: 'backwards' }));
@@ -466,7 +485,7 @@
       host.classList.add('is-poured');
       if (again) again.hidden = false;
       if (motion.reduced() || !el.scene.animate) return;
-      if (redraw) el.coffees.forEach((c, i) => { const l = model.levels[i] || 0; anims.push(c.animate([{ transform: cupCoffee(0.02), opacity: 0 }, { transform: cupCoffee(l), opacity: l > 0 ? 1 : 0 }], { duration: 340, delay: i * 8, easing: OUT, fill: 'backwards' })); }); // 400 ms at most, eight cups too
+      if (redraw) el.coffees.forEach((c, i) => { const l = model.levels[i] || 0; anims.push(c.animate([{ transform: cupCoffee(SEEN), opacity: 0 }, { transform: cupCoffee(l), opacity: l > 0 ? 1 : 0 }], { duration: 340, delay: i * 8, easing: OUT, fill: 'backwards' })); }); // 400 ms at most, eight cups too
       el.labels.forEach((l, i) => {
         const s = amountOf(l);
         if (s && (fresh || s.textContent !== before[i])) anims.push(s.animate(ROLL_IN, { duration: 300, delay: fresh ? i * 12 : 0, easing: OUT, fill: 'backwards' }));
@@ -550,6 +569,7 @@
   Gatta.pour.markup = markup;
   Gatta.pour.levels = { full: levelTop(1), empty: levelTop(0) }; // the window's two states, as the CSS has them (tests/pour.test.js)
   Gatta.pour.art = { VIEW, BASE, TIP, GRIP, WIN, HULL, CROWN, CUP, ART }; // the numbers taken from the drawings (tests/pour.test.js)
+  Gatta.pour.seen = { first: FIRST, start: SEEN }; // where a rising coffee would first show, and where it starts (tests/pour.test.js)
 
   /* ---- The coffee's art, drawn once before it is needed (DESIGN_SYSTEM.md, Motion, rule 8) ----
      Since round 5.1 the first screen draws no coffee: the finjan first appears in «كيف تشتغل قطّة؟»'s last step and

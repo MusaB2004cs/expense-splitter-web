@@ -4,7 +4,8 @@
  * every cup (by the belly's real volume) and it is empty after the last; the emptier it is, the further it is tipped;
  * each cup is poured slowly enough to watch (0.88 to 1.3 s), the whole pour lasts 10 s at most, and a finjan gets a
  * third of a cup at the most (round 5.3). Then the numbers pour.js and the CSS take from the drawings, checked against
- * the tools that draw them.
+ * the tools that draw them, and where a rising coffee starts: just inside the rim, clear, so that it is drawn before it
+ * shows.
  * Run with: node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -215,4 +216,30 @@ test('the finjan\'s coffee in pour.js and the CSS is where tools/art.mjs drew th
   const sway = scenes.match(/\n\.finjan-sway \{ position: absolute; inset: 0; transform-origin: 50% ([\d.]+)%; \}/);
   assert.ok(sway, '.finjan-sway');
   near(+sway[1], out.coffee.top + out.coffee.height / 2, 0.006, 'the coffee sways about the middle of its surface:');
+});
+
+/* Low in the bowl the coffee is wholly behind the front of the rim: the mouth's box clips all of it, a browser does not
+   draw it, and drawing it the moment it first shows cost the pour a frame per cup (round 5.3). Worked out here from the
+   CSS boxes (in heights of the mouth) and the coffee's transform: moved down a share of its own height, scaled about its
+   middle */
+test('a rising coffee starts just inside the rim, clear: drawn before it shows, seen only once it is poured that high', () => {
+  const at = page.indexOf('<!-- numbers for scenes.css and pour.js: ');
+  const out = JSON.parse(page.slice(at + '<!-- numbers for scenes.css and pour.js: '.length, page.indexOf(' -->', at)));
+  const top = out.coffee.top / 100, tall = out.coffee.height / 100; // the coffee's box, in heights of the mouth (its containing block)
+  const EL = core.ELEV * Math.PI / 180, FULL = core.cup(1);
+  const edge = (level) => { const c = core.cup(level); const down = (FULL.h - c.h) * Math.cos(EL) / (2 * FULL.r * Math.sin(EL)), s = c.r / FULL.r; return top + tall / 2 + down * tall - s * tall / 2; }; // the far edge of its surface
+  const seen = JSON.parse(JSON.stringify(pourJs().seen)); // out of the sandbox
+  near(edge(seen.first), 1, 0.002, 'it first shows where the far edge of its surface reaches the bottom of the mouth:');
+  near(edge(seen.start), 0.95, 0.002, 'it starts a twentieth of the mouth inside it:');
+  assert.ok(seen.first > 0.2 && seen.first < seen.start, `under ${seen.first.toFixed(3)} it is wholly behind the rim; it starts at ${seen.start.toFixed(3)}`);
+  near(1 - edge(1), 1 - out.coffee.top / 100, 1e-9, 'a full share stands where the drawing has it:');
+  const pour = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
+  const rise = pour.slice(pour.indexOf('const rise = ('), pour.indexOf("], { duration, delay, easing: 'linear', fill: 'backwards' }));"));
+  assert.match(rise, /at = \(level\) => level \/ l \* flowing, hidden = cupCoffee\(SEEN\)/, 'as it rises, its level grows in a straight line; under SEEN it stands at SEEN');
+  assert.match(rise, /\[\{ transform: hidden, opacity: 0, offset: 0 \}\]/, 'clear at first');
+  assert.match(rise, /if \(l > FIRST\) frames\.push\(\{ transform: hidden, opacity: 0, offset: at\(FIRST\) \}\)/, 'still clear when it would first show over the rim');
+  assert.match(rise, /if \(l > SEEN\) frames\.push\(\{ transform: hidden, opacity: 1, offset: at\(SEEN\) \}, \.\.\.\[0\.12, 0\.3, 0\.52, 0\.76\]\.filter\(\(s\) => l \* s > SEEN\)/, 'in full at SEEN, and from there it rises as it always did');
+  assert.match(rise, /\{ transform: cupCoffee\(l\), opacity: l > FIRST \? 1 : 0, offset: flowing \}/, 'where it ends it is seen, however little shows over the rim');
+  assert.match(pour, /c\.animate\(\[\{ transform: cupCoffee\(SEEN\), opacity: 0 \}, \{ transform: cupCoffee\(l\)/, 'cups drawn anew after a pour rise from there too');
+  assert.doesNotMatch(pour, /cupCoffee\(0\.02/, 'never from deeper');
 });

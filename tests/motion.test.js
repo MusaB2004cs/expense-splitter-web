@@ -115,7 +115,11 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   const warm = pour.slice(pour.indexOf('function warm() {'), pour.indexOf('function run() {'));
   assert.match(warm, /\[el\.stream, el\.drip, el\.drip2, el\.vapour, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams\]/, 'every part that is clear at rest: the stream, its two drops, the steam from the beak, the coffee, its rings and its steam');
   assert.match(warm, /p\.style\.opacity = '0\.001'/, 'drawn, but a thousandth of its colour: nothing changes on the screen');
+  assert.match(warm, /cups\.forEach\(\(c\) => \{ c\.style\.transform = 'none'; \}\)/, 'the coffee at a full share: an empty cup\'s is not drawn at all');
   assert.match(warm, /if \(p\.style\.opacity === '0\.001'\) p\.style\.opacity = was\[i\]/, 'and given back as it was');
+  assert.match(warm, /if \(c\.style\.transform === 'none'\) c\.style\.transform = shapes\[i\]/, 'the coffee too');
+  const back = warm.indexOf('void getComputedStyle(cups[0]).transform');
+  assert.ok(back > 0 && back < warm.indexOf("host.classList.remove('is-warming')"), 'while .is-warming still holds their transitions, so nothing slides back');
   assert.match(warm, /n\+\+ > 1 && now - last < 25/, 'it pours once the frames come steadily, as the intro starts');
   assert.match(warm, /setTimeout\(go, 300\)/, '300 ms at most');
   assert.match(warm, /if \(state === from && model === of\) run\(\);/, 'a new answer or a redraw meanwhile has the last word');

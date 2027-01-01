@@ -585,7 +585,8 @@
   /* ------------------------------------------------------------------ */
 
   let seats = core.MIN_PEOPLE; // the cups stay while the number of people is being retyped
-  /* Each finjan holds its share: all to the same level when everyone pays the same */
+  /* Each finjan holds its share: all to the same level when everyone pays the same. Level 1, the largest share, is a
+     third of a cup, by volume (pour-core.js: cup) */
   const levelsOf = (shares) => { const top = Math.max(...shares, 1); return shares.map((s) => s / top); };
 
   function drawTable() {
