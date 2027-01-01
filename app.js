@@ -1187,8 +1187,6 @@ const EXAMPLE_NAMES = {
   ar: { mixed: ['الثاني', 'الثالث', 'الرابع'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
   en: { mixed: ['B', 'C', 'D'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
 };
-/* The examples inside fields ({hintA}, {hintB}, {hintC}: a name to type, a person to owe) need real names: names given
-   to boys and girls alike, until «شباب» or «بنات» picks the same names as the cups */
 /* The calculator's cups (pour.js), for a person whose name wasn't typed: «أنت» first, then the others as the example
    names them (EXAMPLE_NAMES, «شباب | بنات»), carried on past its three to the eight cups the pour draws. Examples only:
    never a real person's name (tests/static-copy.test.js keeps the first three the example's, and every letter in the
@@ -1197,6 +1195,8 @@ const CUP_NAMES = {
   ar: { you: 'أنت', mixed: ['الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'], boys: ['فهد', 'نواف', 'سعود', 'خالد', 'تركي', 'ماجد', 'بندر'], girls: ['ريم', 'سارة', 'نوف', 'لمى', 'هيا', 'دانة', 'شهد'] },
   en: { you: 'You', mixed: ['B', 'C', 'D', 'E', 'F', 'G', 'H'], boys: ['Fahad', 'Nawaf', 'Saud', 'Khalid', 'Turki', 'Majed', 'Bandar'], girls: ['Reem', 'Sara', 'Nouf', 'Lama', 'Haya', 'Dana', 'Shahad'] },
 };
+/* The examples inside fields ({hintA}, {hintB}, {hintC}: a name to type, a person to owe) need real names: names given
+   to boys and girls alike, until «شباب» or «بنات» picks the same names as the cups */
 const HINT_NAMES = {
   ar: { mixed: ['نور', 'جود', 'ريان'], boys: ['فهد', 'نواف', 'سعود'], girls: ['ريم', 'سارة', 'نوف'] },
   en: { mixed: ['Noor', 'Jood', 'Rayan'], boys: ['Fahad', 'Nawaf', 'Saud'], girls: ['Reem', 'Sara', 'Nouf'] },
