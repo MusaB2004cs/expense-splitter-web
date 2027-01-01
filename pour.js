@@ -1,22 +1,26 @@
 /*
- * قطّة / Gatta: the pour, one of the site's three signature moments (DESIGN_SYSTEM.md, Motion).
+ * قطّة / Gatta: the pour, one of the site's signature moments (DESIGN_SYSTEM.md, Motion).
  *
- * The answer as Saudi coffee. The dallah starts full, with exactly what the cups will get, and its window shows the
- * coffee inside. The host presses it down a hair, lifts it by its handle and serves a finjan for each person, the first
- * on the right as coffee is served. Over each cup the beak tips down; the further the dallah is emptied, the further it
- * has to tip (pour-core.js). A stream starts strong, thins as the beak comes up, and its last drop falls into the cup;
- * the coffee rises to that person's share with a ripple and settles. In the window the level falls by what left, and
- * its surface stays level, sloshing a little behind the brass as the dallah turns. Then the next guest; after the last,
- * the dallah is empty and goes back down to its place, and a little steam rises from the cups.
+ * The answer as Saudi coffee, served as it is served. The dallah (a picture, dallah.webp: tools/dallah.mjs renders it)
+ * starts full, with exactly what the cups will get, and its window shows the coffee inside. The host takes its weight,
+ * lifts it by the handle (it leans back a little, heavy) and brings it over the first finjan, the one on the right.
+ * Over each cup the beak tips down: the emptier the dallah, the further it has to tip (pour-core.js). The coffee comes
+ * in a stream, golden and clear, narrowing as it falls, wavering a little, light running down it; where it meets the
+ * coffee in the cup, rings spread, and the coffee rises to that person's share: a third of a cup for the largest, never
+ * more, the others in proportion. The beak comes up, the stream thins and breaks, a last drop or two fall, and the
+ * coffee sways and settles; a little steam rises from it. In the window the level falls by what left, its surface
+ * staying level as the dallah turns. The dallah comes up a little, moves on and tips again. After the last cup it is
+ * carried back to its place and set down without a bump, and a wisp of steam leaves its beak.
  * It plays by itself once a visit (sessionStorage), the first time an answer appears (when typing has paused and the
- * cups are on screen): 3.5 to 4.5 s, from two cups to eight; a tap finishes it at once. After that the cups follow the
- * answer in place: the coffee glides to its new level and the changed amounts roll in, within 400 ms.
- * «صبّ مرة ثانية» fills the dallah again and pours again.
- * Reduced motion: the cups are simply full and the dallah empty. Weak phones (html.is-lite): the cups fill together
- * while the dallah stays where it is and its level falls; no stream, no steam. Eight cups at most; more people are «+N».
+ * cups are on screen): 5.1 s for two cups, 7.6 s for four, 9.9 s for eight (pour-core.js); a tap finishes it at once.
+ * After that the cups follow the answer in place: the coffee glides to its new level and the changed amounts roll in,
+ * within 400 ms. «صبّ مرة ثانية» fills the dallah again and pours again.
+ * Reduced motion: the cups are simply poured and the dallah empty. Weak phones (html.is-lite): the cups fill together
+ * while the dallah stays where it is and its level falls; no stream, no drops, no steam. Eight cups at most; more people
+ * are «+N».
  *
- * A picture only (aria-hidden): the words under it say all of it. Everything moves by transform and opacity, on
- * HTML boxes, so the compositor runs it even while the page is busy.
+ * A picture only (aria-hidden): the words under it say all of it. Everything moves by transform and opacity, one
+ * animation per element, on HTML boxes, so the compositor runs it even while the page is busy.
  *
  *   const pour = Gatta.pour(host, { again: button, once: 'gattaPoured', film: false });
  *   pour.show({ cups, labels, names, levels, key })   levels null: empty cups, a full dallah, waiting for an answer
@@ -30,60 +34,75 @@
   const Gatta = (window.Gatta = window.Gatta || {});
   const core = Gatta.pourCore;
 
-  /* The scene in its own units: the floor, the cups standing on it, the dallah to their right. Two sizes: the
-     calculator's, and the home page's, where the dallah is the star (bigger beside its cups, the cups closer) */
+  /* The scene in its own units: the floor, the cups standing on it, the dallah to their right; all seen from the same
+     height above the floor (core.ELEV). Two sizes: the calculator's, and a larger one where the dallah is the star */
   const MAX = 8, EDGE = 34, MORE = 50;
-  /* The finjan (#g-finjan, viewBox 0 0 64 54) at 56 units wide: its foot stands on the floor, its mouth (the rim's
-     ellipse, centred 12 below the top) is where the stream ends */
+  /* The finjan (#g-finjan, viewBox 0 0 64 54: tools/art.mjs draws it and prints these) at 56 units wide: the middle of
+     its foot stands on the floor; its mouth, the inside of the rim, is an ellipse about y = 14; the stream goes into it
+     behind the front of the rim */
   const CUP_W = 56, CUP_H = 56 * 54 / 64;
-  /* The dallah (#g-dallah, viewBox -4 30 200 226): the middle of its base, the beak's tip, and the point of the handle
-     the host holds; it turns about that point. tools/art.mjs prints them. Its box's own viewBox starts at 0 0: a <use>
-     lays the symbol out from the origin of the svg around it */
-  const VIEW = [-4, 30, 200, 226];
-  const BASE = [112, 250], TIP = [-0.18, 98.82], GRIP = [183, 140];
-  /* Its window (.dallah-window): the coffee's surface stands at core.surfaceY(left), in the drawing's units */
-  const WIN_TOP = 217 - 18.6, WIN_H = 2 * 18.6;
+  const CUP = { floor: 45.1, mouth: 14, frontRim: 26.14 };
+  /* The dallah, the picture dallah.webp (tools/dallah.mjs renders it and prints these: tests/pour.test.js): its box,
+     the middle of its foot, the beak's tip, and the point of the handle the host holds, which it turns about */
+  const VIEW = [-24, 56, 222, 210];
+  const BASE = [112, 250], TIP = [-22, 112.48], GRIP = [191.3, 148.62];
+  const ART = 'dallah.webp?v=ac55aa733b';
+  /* Its window (.dallah-window), an ellipse: the coffee's surface stands at core.surfaceY(left), in the drawing's units */
+  const WIN = { cx: 112, cy: 230, rx: 22.5, ry: 16.6 };
+  const WIN_TOP = WIN.cy - WIN.ry, WIN_H = 2 * WIN.ry;
   /* Poured out, a dallah is never quite dry: the grounds and a little coffee stay at the bottom (DREGS, of what it held
      full), so the window still reads as glass with coffee behind it. They never pour, and the cups share the rest */
   const DREGS = 0.07;
   const levelTop = (left) => ((core.surfaceY(DREGS + left * (1 - DREGS)) - WIN_TOP) / WIN_H * 100).toFixed(2) + '%';
   const DROP = 30; // from the beak's tip down to the cup's mouth, at the least, while pouring
   const RAISE = 6; // carried a little higher from one guest to the next
-  /* The dallah's outline (the drawing's units), but for the beak: whatever the angle, its lowest point stays CLEAR above
-     the cups' rims, so the further it is tipped, the closer the beak can come down (above about 55°, DROP). CROWN: its
-     highest points, which the scene keeps room for, at rest and lifted */
-  const HULL = [[80, 250], [144, 250], [65.6, 223], [158.4, 223], [80, 241], [154, 215], [188, 148], [82, 166], [112, 45.6]];
-  const CROWN = [[112, 45.6], [170.4, 104.4], [174.6, 106], [188, 148], [136, 124]];
+  /* The dallah's outline (the drawing's units), but for the beak and the top of the spout: whatever the angle, its
+     lowest point stays CLEAR above the cups' rims, so the further it is tipped, the closer the beak can come down (at
+     the least, DROP). CROWN: its whole outline, whose highest points the scene keeps room for, at rest and lifted */
+  const HULL = [[24.8, 160.5], [104.7, 58.4], [119.3, 58.4], [186, 122.1], [188.8, 125.7], [194, 137.8], [195.5, 147.3], [195.2, 154.3], [192.5, 166.4], [188.8, 174.7], [155.3, 234.8], [142.1, 254.9], [134.2, 259.9], [120.1, 263.3], [111, 263.7], [96.4, 262], [84.5, 257], [50.3, 220.8], [40.1, 205.8], [34.3, 193.6]];
+  const CROWN = [[-21.2, 107.8], [104.7, 58.4], [119.3, 58.4], [186, 122.1], [188.8, 125.7], [194, 137.8], [195.5, 147.3], [195.2, 154.3], [192.5, 166.4], [188.8, 174.7], [155.3, 234.8], [142.1, 254.9], [134.2, 259.9], [120.1, 263.3], [111, 263.7], [96.4, 262], [84.5, 257], [50.3, 220.8], [42.2, 209.3]];
   const CLEAR = 8;
-  const SIZES = { calc: { step: 74, rest: 118, zoom: 0.86 }, hero: { step: 66, rest: 150, zoom: 1.08 } }; // zoom: the drawings, scene units per unit of theirs
+  const LEAN = 3; // lifted, it leans back a hair under its own weight
+  const HOME = -18; // carried back over the cups, coming upright
+  const SIZES = { calc: { step: 74, rest: 128, zoom: 0.82 }, hero: { step: 66, rest: 156, zoom: 1.03 } }; // zoom: the drawings, scene units per unit of theirs
   const sizes = {};
   function sizeOf(kind) { // everything about the scene that depends on its size, worked out once
     if (sizes[kind]) return sizes[kind];
     const { step, rest, zoom: scale } = SIZES[kind] || SIZES.calc;
     const at = (p) => [(p[0] - VIEW[0]) * scale, (p[1] - VIEW[1]) * scale];
     const z = { step, rest, scale, box: [VIEW[2] * scale, VIEW[3] * scale], base: at(BASE), grip: at(GRIP), tip: at(TIP) };
-    const rim = 12 / 54 * CUP_H; // from a cup's top to its mouth
-    z.above = (deg) => { // how high the beak's tip is held over a cup's mouth, tipped by deg (negative: beak down)
-      const tip = turn([TIP[0] - GRIP[0], TIP[1] - GRIP[1]], deg)[1];
-      const low = Math.max(...HULL.map((p) => turn([p[0] - GRIP[0], p[1] - GRIP[1]], deg)[1]));
-      return Math.max(DROP, (low - tip) * scale + rim + CLEAR);
-    };
-    /* The highest it goes: held over a cup, beak up, carried a little higher between two; or standing at rest. The
-       floor is put that far down, so nothing ever leaves the scene */
-    const cupTop = -50.2 / 54 * CUP_H, hold = -core.TILT_HOLD;
-    const reach = turn([TIP[0] - GRIP[0], TIP[1] - GRIP[1]], hold);
-    const gripY = cupTop + rim - z.above(hold) - reach[1] * scale;
-    const crown = Math.min(...CROWN.map((p) => turn([p[0] - GRIP[0], p[1] - GRIP[1]], hold)[1] * scale));
-    const highest = Math.min(gripY + crown - RAISE, -(BASE[1] - CROWN[0][1]) * scale);
+    const u = CUP_H / 54, rim = CUP.mouth * u; // a unit of the finjan's drawing; from a cup's top to its mouth
+    const rel = (p, deg) => turn([p[0] - GRIP[0], p[1] - GRIP[1]], deg).map((v) => v * scale); // a point of it from the handle, turned
+    const low = (deg) => Math.max(...HULL.map((p) => rel(p, deg)[1])); // its lowest point, under the handle
+    const crown = (deg) => Math.min(...CROWN.map((p) => rel(p, deg)[1])); // its highest (negative: over the handle)
+    z.above = (deg) => Math.max(DROP, low(deg) - rel(TIP, deg)[1] + rim + CLEAR); // how high the beak's tip is held over a cup's mouth, tipped by deg (negative: beak down)
+    /* Its heights, from the floor up (negative): held over a cup, upright enough not to pour; carried between two, a
+       little higher; lifted from its place, leaning back, no higher than that; carried home over the cups, nearly
+       upright, just clear of them; and pouring, tipped further and further. The floor is put far enough down for the
+       highest, so nothing leaves the scene */
+    const cupTop = -CUP.floor * u, hold = -core.TILT_HOLD;
+    const gripY = cupTop + rim - z.above(hold) - rel(TIP, hold)[1];
+    const top = gripY + crown(hold) - RAISE;
+    const lift = top - crown(LEAN), home = cupTop - CLEAR - low(HOME);
+    const pouring = []; // pouring, tipped from core.TILT_FULL to core.TILT_EMPTY: the emptier, the higher the hand
+    for (let deg = core.TILT_FULL; deg <= core.TILT_EMPTY + 1e-9; deg += (core.TILT_EMPTY - core.TILT_FULL) / 12) pouring.push(cupTop + rim - z.above(-deg) - rel(TIP, -deg)[1] + crown(-deg));
+    const highest = Math.min(top, home + crown(HOME), ...pouring, -(BASE[1] - Math.min(...CROWN.map((p) => p[1]))) * scale);
     z.ground = Math.ceil(6 - highest);
-    z.height = z.ground + 12;
+    z.height = z.ground + 16; // under the floor: the fronts of the feet, seen from above, and their shadows
+    z.lift = z.ground + lift; // the handle's height, lifted and carried home (from the scene's top)
+    z.home = z.ground + home;
     z.cupTop = z.ground + cupTop;
     z.mouth = z.cupTop + rim;
-    z.lip = z.cupTop + 18.6 / 54 * CUP_H;
+    z.lip = z.cupTop + CUP.frontRim * u; // the front of the rim, where the stream goes in
     return (sizes[kind] = z);
   }
-  /* The coffee in a finjan: an ellipse that rises in the mouth and widens as the cup does; a finjan is never full */
-  const cupCoffee = (level) => { const l = Math.max(0, Math.min(1.1, level)); return `translateY(${(36 * (1 - l)).toFixed(2)}%) scale(${((10 + 12 * l) / 22).toFixed(4)})`; };
+  /* The coffee in a finjan: its surface, an ellipse drawn at a full share (level 1, a third of the cup); any other share
+     stands where its volume puts it (core.cup: the cup is a bowl), lower and narrower, seen from the same height */
+  const EL = core.ELEV * Math.PI / 180, FULL = core.cup(1);
+  const cupCoffee = (level) => {
+    const c = core.cup(Math.max(0, Math.min(1.1, level)));
+    return `translateY(${((FULL.h - c.h) * Math.cos(EL) / (2 * FULL.r * Math.sin(EL)) * 100).toFixed(2)}%) scale(${(c.r / FULL.r).toFixed(4)})`;
+  };
 
   const IO = 'cubic-bezier(0.65, 0, 0.35, 1)', OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const FALL = 'cubic-bezier(0.55, 0, 1, 0.45)'; // what falls gathers speed
@@ -106,28 +125,29 @@
     const cups = Math.max(1, Math.min(n, MAX)), extra = n > MAX ? MORE : 0;
     const x = Array.from({ length: cups }, (_, i) => EDGE + extra + (cups - 1 - i) * z.step); // cup 0 on the right
     const rest = x[0] + z.rest;
-    return { cups, more: n - cups, x, rest, width: Math.ceil(rest + (196 - BASE[0]) * z.scale + 6) };
+    return { cups, more: n - cups, x, rest, width: Math.ceil(rest + (VIEW[0] + VIEW[2] - BASE[0]) * z.scale + 6) };
   }
 
-  /* The drawings, as HTML around their sprites. The dallah's coffee and the cups' are boxes, so they can move */
-  const dallahHtml = () => '<span class="dallah"><svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah"/></svg>'
+  /* The drawings, as HTML around their pictures. The coffee, in the dallah and in the cups, is boxes, so it can move */
+  const dallahHtml = () => `<span class="dallah"><img class="dallah-art" src="${ART}" alt="" width="444" height="420" decoding="async" draggable="false">`
     + '<i class="dallah-window"><i class="dallah-level"><i class="dallah-tilt"><i class="dallah-liquid"></i></i></i></i>' // full, as the CSS has it; empty once .is-poured
-    + '<svg viewBox="0 0 200 226" focusable="false"><use href="#g-dallah-glass"/></svg></span>';
+    + `<svg viewBox="0 0 ${VIEW[2]} ${VIEW[3]}" focusable="false"><use href="#g-dallah-glass"/></svg><i class="dallah-steam"></i></span>`;
   const finjanHtml = () => '<span class="finjan-art"><svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan"/></svg>'
-    + '<i class="finjan-mouth"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i>' // the ripple rides on the coffee, wherever it stands
+    + '<i class="finjan-mouth"><i class="finjan-sway"><i class="finjan-coffee"><i class="finjan-ripple"></i></i></i></i>' // the ripple rides on the coffee, wherever it stands; the sway turns it as it settles
     + '<svg viewBox="0 0 64 54" focusable="false"><use href="#g-finjan-lip"/></svg><i class="finjan-steam"></i></span>';
 
   /** The scene for n cups, before any answer: empty cups, a full dallah at rest. kind: 'calc' or 'hero' */
   function markup(n, kind = 'calc') {
     const z = sizeOf(kind), g = geometry(n, z), H = z.height;
     const cup = (cx, i) => `<span class="pour-cup" data-i="${i}" style="left:${pc(cx - CUP_W / 2, g.width)};top:${pc(z.cupTop, H)};width:${pc(CUP_W, g.width)};height:${pc(CUP_H, H)}">${finjanHtml()}</span>`;
-    const shadow = 104 * z.scale / 0.86;
+    const sw = 104 * z.scale, sh = 38 * z.scale; // the dallah's shadow on the floor, round its foot, a little toward the back at the right
+    const top = pc(z.mouth - DROP, H);
     return `<div class="pour-scene" style="--w:${g.width};--h:${H}">`
       + `<i class="pour-floor" style="top:${pc(z.ground, H)}"></i>`
-      + `<i class="pour-shadow" style="left:${pc(g.rest - shadow / 2, g.width)};top:${pc(z.ground - 6, H)};width:${pc(shadow, g.width)};height:${pc(12, H)}"></i>`
+      + `<i class="pour-shadow" style="left:${pc(g.rest + 6 * z.scale - sw / 2, g.width)};top:${pc(z.ground + 0.5 * z.scale - sh / 2, H)};width:${pc(sw, g.width)};height:${pc(sh, H)}"></i>`
       + g.x.map(cup).join('')
-      + `<i class="pour-stream" style="top:${pc(z.mouth - DROP, H)};height:${pc(z.lip - z.mouth + DROP, H)}"></i>` // over the cups, under the dallah: pour.js moves it to the beak
-      + `<i class="pour-drip" style="top:${pc(z.mouth - DROP, H)}"></i>`
+      + `<i class="pour-stream" style="top:${top};height:${pc(z.lip - z.mouth + DROP, H)}"><i class="pour-flow"><i class="pour-glint"></i></i></i>` // over the cups, under the dallah: pour.js moves it to the beak
+      + `<i class="pour-drip" style="top:${top}"></i><i class="pour-drip" style="top:${top}"></i>`
       + (g.more > 0 ? `<span class="pour-more" style="left:${pc(EDGE + MORE - CUP_W / 2 - 6, g.width)};top:${pc(z.cupTop + 26, H)}">+${g.more}</span>` : '')
       + `<span class="pour-dallah" style="left:${pc(g.rest - z.base[0], g.width)};top:${pc(z.ground - z.base[1], H)};width:${pc(z.box[0], g.width)};height:${pc(z.box[1], H)};transform-origin:${pc(z.grip[0], z.box[0])} ${pc(z.grip[1], z.box[1])}">${dallahHtml()}</span>`
       + '</div>'
@@ -151,20 +171,26 @@
       const g = geometry(n, z);
       shape = { n, ...g };
       const kept = host.querySelector('.pour-scene');
-      if (!kept || kept.querySelectorAll('.pour-cup').length !== g.cups || !!kept.querySelector('.pour-more') !== g.more > 0) host.innerHTML = markup(n, kind); // index.html may have drawn it already (the home page's scene)
+      if (!kept || kept.querySelectorAll('.pour-cup').length !== g.cups || !!kept.querySelector('.pour-more') !== g.more > 0) host.innerHTML = markup(n, kind); // index.html may have drawn it already
+      const drips = host.querySelectorAll('.pour-drip');
       el = {
         scene: host.querySelector('.pour-scene'),
         dallah: host.querySelector('.pour-dallah'),
         level: host.querySelector('.dallah-level'),
         tilt: host.querySelector('.dallah-tilt'),
+        vapour: host.querySelector('.dallah-steam'),
         shadow: host.querySelector('.pour-shadow'),
         stream: host.querySelector('.pour-stream'),
-        drip: host.querySelector('.pour-drip'),
+        flow: host.querySelector('.pour-flow'),
+        glint: host.querySelector('.pour-glint'),
+        drip: drips[0],
+        drip2: drips[1],
         cups: [...host.querySelectorAll('.pour-cup')],
+        sways: [...host.querySelectorAll('.finjan-sway')],
         coffees: [...host.querySelectorAll('.finjan-coffee')],
         ripples: [...host.querySelectorAll('.finjan-ripple')],
         steams: [...host.querySelectorAll('.finjan-steam')],
-        labels: [...host.querySelectorAll('.pour-label[data-i]')], // a cup's own (the home page also labels its pot)
+        labels: [...host.querySelectorAll('.pour-label[data-i]')], // a cup's own
         row: host.querySelector('.pour-labels'),
       };
       el.scene.addEventListener('pointerdown', () => { if (state === 'pouring') finish(); });
@@ -186,7 +212,7 @@
     }
     const dallahAt = (left) => { el.level.style.transform = `translateY(${levelTop(left)})`; };
     function label(m) {
-      if (fixedLabels) { requestAnimationFrame(fit); return; } // index.html wrote them (the home page: its names follow «شباب | بنات», app.js)
+      if (fixedLabels) { requestAnimationFrame(fit); return; } // index.html wrote them
       el.labels.forEach((l, i) => {
         const name = m.names && m.names[i] ? `<b>${esc(m.names[i])}</b>` : '';
         const text = m.labels && m.labels[i] ? `<span>${esc(m.labels[i])}</span>` : '';
@@ -229,15 +255,16 @@
     }
 
     /* The first pour of a page starts on a picture on the screen (DESIGN_SYSTEM.md, Motion, rule 8). At rest the coffee,
-       the stream and its drop, the ripples and the steam are clear, so they have never been drawn: a fresh browser
+       the stream and its drops, the ripples and the steam are clear, so they have never been drawn: a fresh browser
        would compile the graphics card's programs for them as they first appear, and lose the pour's first tenth of a
-       second. So they are drawn once first, out of sight (a thousandth of their colour, each on its own layer:
-       .is-warming), and the pour starts when the frames come steadily again (two in a row under 25 ms apart), 300 ms
-       at most. Whatever changes meanwhile (a new answer, a redraw, the pour finished) has the last word */
+       second. So they are drawn once first, out of sight (a thousandth of their colour, each on its own layer, the
+       stream's insides too: .is-warming), and the pour starts when the frames come steadily again (two in a row under
+       25 ms apart), 300 ms at most. Whatever changes meanwhile (a new answer, a redraw, the pour finished) has the last
+       word */
     let warmed = false;
     function warm() {
       warmed = true;
-      const parts = [el.stream, el.drip, ...el.coffees, ...el.ripples, ...el.steams].filter(Boolean);
+      const parts = [el.stream, el.drip, el.drip2, el.vapour, ...el.coffees, ...el.ripples, ...el.steams].filter(Boolean);
       const was = parts.map((p) => p.style.opacity), from = state, of = model;
       host.classList.add('is-warming');
       parts.forEach((p) => { p.style.opacity = '0.001'; });
@@ -270,21 +297,21 @@
       const levels = el.coffees.map((_, i) => Math.max(0, model.levels[i] || 0));
       const plan = core.plan(levels);
       const amount = (i) => amountOf(el.labels[i]);
-      const rise = (i, delay, duration) => {
-        const end = cupCoffee(levels[i]), over = cupCoffee(levels[i] * 1.06);
+      /* The coffee rises as it is poured: its volume grows with the time (the stream is steady), so in the narrow bottom
+         of the bowl the surface climbs quickly and then slower; it goes a hair past its mark and settles */
+      const rise = (i, delay, duration, flowing = 0.78) => {
+        const l = levels[i], steps = [0, 0.12, 0.3, 0.52, 0.76, 1];
         anims.push(el.coffees[i].animate([
-          { transform: cupCoffee(0.02), opacity: 0 },
-          { transform: cupCoffee(0.08), opacity: 1, offset: 0.08 },
-          { transform: over, opacity: 1, offset: 0.82, easing: 'ease-in-out' },
-          { transform: end, opacity: 1 },
-        ], { duration, delay, easing: 'cubic-bezier(0.37, 0, 0.3, 1)', fill: 'backwards' }));
+          { transform: cupCoffee(0.02 * l), opacity: 0, offset: 0 },
+          ...steps.slice(1).map((s) => ({ transform: cupCoffee(l * s), opacity: 1, offset: s * flowing })),
+          { transform: cupCoffee(l * 1.04), opacity: 1, offset: flowing + (1 - flowing) * 0.4, easing: 'ease-in-out' },
+          { transform: cupCoffee(l), opacity: 1, offset: 1 },
+        ], { duration, delay, easing: 'linear', fill: 'backwards' }));
       };
-      const ripple = (i, delay) => { anims.push(el.ripples[i].animate([{ transform: 'scale(0.3)', opacity: 0.9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 520, delay, easing: OUT, fill: 'backwards' })); };
-      const steam = (delay) => el.steams.forEach((s, i) => anims.push(s.animate([{ transform: 'translateY(10%) scaleY(0.7)', opacity: 0 }, { transform: 'translateY(-14%)', opacity: 0.5, offset: 0.35 }, { transform: 'translateY(-46%) scaleY(1.15)', opacity: 0 }], { duration: 1500, delay: delay + i * 70, easing: 'cubic-bezier(0.3, 0.2, 0.4, 1)', fill: 'both' })));
       const levelAt = (offset, left, easing = 'linear') => ({ offset, transform: `translateY(${levelTop(left)})`, easing });
 
       if (motion.lite()) { // weak phones: the cups fill together, the dallah stays put and empties; only the shares come up
-        el.coffees.forEach((c, i) => rise(i, 60 + i * 50, 560));
+        el.coffees.forEach((c, i) => rise(i, 60 + i * 50, 560, 0.7));
         el.labels.forEach((l, i) => { const a = amount(i); if (a) anims.push(a.animate(ROLL_IN, { duration: 300, delay: 220 + i * 50, easing: OUT, fill: 'backwards' })); });
         anims.push(el.level.animate([{ transform: `translateY(${levelTop(1)})` }, { transform: `translateY(${levelTop(0)})` }], { duration: 620 + el.coffees.length * 50, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'backwards' }));
         timers.push(setTimeout(finish, 700 + el.coffees.length * 50));
@@ -292,7 +319,7 @@
       }
 
       wide = el.scene.clientWidth;
-      const g = shape, n = plan.cups.length, total = plan.total, k = wide / g.width; // px for a unit
+      const g = shape, n = plan.cups.length, total = plan.total, E = plan.each, k = wide / g.width; // px for a unit
       /* The dallah: where its handle is, and how far it is turned. At rest the handle is here; over cup i at an angle,
          it is where the beak's tip, turned with it, stands h above that cup's mouth: high enough for the body to clear
          the cups (above), and the same height all through one cup's pour, so the stream keeps its length */
@@ -307,87 +334,119 @@
         frames.push({ offset, transform: tf(q, r), easing });
         counter.push({ offset, transform: `rotate(${(-r).toFixed(2)}deg)`, easing: SLOSH }); // the surface stays level: it turns back as much, a little late
         const b = base(q, r), lift = Math.max(0, z.ground - b[1]); // its shadow stays on the floor: under it, smaller and fainter the higher it is
-        shade.push({ offset, transform: `translateX(${((b[0] - g.rest) * k).toFixed(1)}px) scale(${Math.max(0.45, 1 - lift / 150).toFixed(3)})`, opacity: Math.max(0.22, 1 - lift / 110).toFixed(3), easing });
+        shade.push({ offset, transform: `translateX(${((b[0] - g.rest) * k).toFixed(1)}px) scale(${Math.max(0.45, 1 - lift / 150).toFixed(3)})`, opacity: Math.max(0.2, 1 - lift / 100).toFixed(3), easing });
       };
       const HOLD = -core.TILT_HOLD;
-      const heights = plan.cups.map((c) => z.above(-c.from)); // the beak's height over each cup while it pours
+      const heights = plan.cups.map((c) => Math.max(z.above(-c.from), z.above(-c.to))); // the beak's height over each cup while it pours
       const LEAD = 4; // the stream starts a little inside the beak, under the brass, so it never hangs below it
-      const high = Math.max(...heights) + LEAD, reachDown = (h) => h + z.lip - z.mouth; // the stream, from the beak to the coffee
+      const high = Math.max(...heights) + LEAD, reachDown = (h) => h + z.lip - z.mouth; // the stream, from the beak to the front of the rim
+      motion.watch(total + 2000);
+
+      /* 1. The host takes its weight (a hair down), lifts it, leaning back a little, and brings it over the first cup */
+      const first = held(0, HOLD);
       at(0, grip0, 0, 'cubic-bezier(0.4, 0, 0.6, 1)');
-      at(90, [grip0[0], grip0[1] + 1.6], 0, 'cubic-bezier(0.3, 0, 0.5, 1)'); // a hair down first, as a hand takes the weight
-      at(plan.lift * 0.45, [grip0[0] - 8, grip0[1] - 44], -6, GLIDE); // lifted, and carried over
-      /* The stream, the last drop and the dallah's level are one animation each over the whole pour, as the dallah is:
-         two animations of one property on one element can't run on the compositor. The stream hangs from the highest
-         beak; over each cup it is moved down to that beak and drawn as long as its fall */
+      at(150, [grip0[0], grip0[1] + 1.8], -0.6, 'cubic-bezier(0.3, 0, 0.3, 1)');
+      at(plan.lift * 0.5, [grip0[0] + (first[0] - grip0[0]) * 0.32, z.lift], LEAN, GLIDE);
+      /* The stream, its drops, the dallah's level, each cup's coffee: one animation each over the whole pour, as the
+         dallah is: two animations of one property on one element can't run on the compositor. The stream hangs from the
+         highest beak; over each cup it is moved to that beak and drawn as long as its fall */
       const sx = (i) => ((g.x[i] - g.x[n - 1]) * k).toFixed(1);
       const top = (i) => heights[i] + LEAD; // where cup i's stream starts, over its mouth
       const sy = (i, part = 0) => (((high - top(i)) + reachDown(top(i)) * part) * k).toFixed(1);
       const sl = (i) => reachDown(top(i)) / reachDown(high);
       const stream = [{ offset: 0, transform: `translate(${sx(0)}px, ${sy(0)}px) scale(1, 0)`, opacity: 0 }];
       const flow = (t, i, y, w, h, o = 1, easing = 'linear') => stream.push({ offset: Math.min(1, t / total), transform: `translate(${sx(i)}px, ${y}px) scale(${w}, ${h.toFixed(4)})`, opacity: o, easing });
-      const drip = [{ offset: 0, transform: `translate(${sx(0)}px, ${sy(0)}px) scale(0)`, opacity: 0 }];
-      const drop = (t, i, y, s, o, easing = 'linear') => drip.push({ offset: Math.min(1, t / total), transform: `translate(${sx(i)}px, ${y}px) scale(${s})`, opacity: o, easing });
+      const drips = [[{ offset: 0, transform: `translate(${sx(0)}px, ${sy(0)}px) scale(0)`, opacity: 0 }], [{ offset: 0, transform: `translate(${sx(0)}px, ${sy(0)}px) scale(0)`, opacity: 0 }]];
+      const drop = (d, t, i, y, s, o, easing = 'linear') => drips[d].push({ offset: Math.min(1, t / total), transform: `translate(${sx(i)}px, ${y}px) scale(${s})`, opacity: o, easing });
       const level = [levelAt(0, 1)];
-      el.stream.style.left = el.drip.style.left = `${((g.x[n - 1] / g.width) * 100).toFixed(3)}%`;
-      el.stream.style.top = el.drip.style.top = pc(z.mouth - high, z.height);
+      el.stream.style.left = el.drip.style.left = el.drip2.style.left = `${((g.x[n - 1] / g.width) * 100).toFixed(3)}%`;
+      el.stream.style.top = el.drip.style.top = el.drip2.style.top = pc(z.mouth - high, z.height);
       el.stream.style.height = pc(reachDown(high), z.height);
-      motion.watch(total + 1600);
 
       plan.cups.forEach((c, i) => {
-        const t = c.at, E = plan.each, from = -c.from, to = -c.to, h = heights[i];
-        at(t, held(i, HOLD), HOLD, 'cubic-bezier(0.3, 0, 0.4, 1)'); // over the cup, the beak still up
-        at(t + E * 0.06, held(i, HOLD + 3), HOLD + 3, 'cubic-bezier(0.5, 0, 0.3, 1)'); // a breath back before it tips
-        at(t + E * 0.22, held(i, from - 2.5, h), from - 2.5, 'cubic-bezier(0.3, 0.6, 0.4, 1)'); // tipped, a little past
-        at(t + E * 0.3, held(i, from, h), from); // and steadied: the coffee comes
-        [0.42, 0.54, 0.66].forEach((s) => { const a = from + (to - from) * (s - 0.3) / 0.42; at(t + E * s, held(i, a, h), a); }); // it tips further as the coffee leaves
-        at(t + E * 0.72, held(i, to, h), to, 'cubic-bezier(0.45, 0, 0.55, 1)');
-        at(t + E * 0.88, held(i, HOLD), HOLD, IO); // the beak comes up
-        // the stream: it falls, flows strong, thins as the beak comes up, breaks; its last drop falls into the cup
-        const start = t + E * 0.2, full = t + E * 0.3, thin = t + E * 0.78, gone = t + E * 0.88;
+        const t = c.at, from = -c.from, to = -c.to, h = heights[i];
+        /* 2. Over the cup the beak tips down and the coffee comes; the dallah tips further as it empties (from, to); the
+           beak comes up, not all the way, and the stream thins and breaks */
+        at(t, held(i, HOLD), HOLD, i ? 'cubic-bezier(0.4, 0, 0.5, 1)' : 'cubic-bezier(0.3, 0, 0.4, 1)');
+        at(t + E * 0.17, held(i, from, h), from, 'cubic-bezier(0.45, 0, 0.35, 1)');
+        [0.31, 0.45, 0.6].forEach((s) => { const a = from + (to - from) * (s - 0.17) / 0.57; at(t + E * s, held(i, a, h), a); });
+        at(t + E * 0.74, held(i, to, h), to, 'cubic-bezier(0.5, 0, 0.4, 1)');
+        at(t + E * 0.92, held(i, HOLD), HOLD, 'cubic-bezier(0.3, 0, 0.35, 1)'); // up to its full height: held lower, its foot could touch the cups on its right
+        // the stream: it falls, flows, wavering (.pour-flow), narrows as the beak starts up and breaks before the beak
+        // has moved away from it; a drop or two follow
+        const start = t + E * 0.17, full = start + 100, thin = t + E * 0.73, brk = t + E * 0.79, gone = brk + 70;
         flow(start - 1, i, sy(i), 1.15, 0, 0);
         flow(start, i, sy(i), 1.15, 0, 1, FALL);
-        flow(full, i, sy(i), 1.15, sl(i));
-        flow(t + E * 0.62, i, sy(i), 0.95, sl(i), 1, 'ease-in');
-        flow(thin, i, sy(i), 0.4, sl(i), 1, FALL);
-        flow(gone, i, sy(i, 0.92), 0.35, sl(i) * 0.08, 1);
-        flow(gone + 1, i, sy(i, 0.92), 0.35, sl(i) * 0.08, 0);
-        drop(gone - 1, i, sy(i), 0, 0);
-        drop(gone, i, sy(i, 0.04), 1, 1, FALL);
-        drop(t + E * 0.97, i, sy(i, 0.9), 1, 1);
-        drop(t + E * 0.97 + 1, i, sy(i, 0.9), 0.2, 0);
-        // the coffee rises from when the stream reaches it until the stream stops, and settles; the dallah empties as much
-        rise(i, full - E * 0.02, thin - full + E * 0.14);
-        ripple(i, t + E * 0.95);
-        level.push(levelAt(full / total, c.before), levelAt(thin / total, c.after));
+        flow(full, i, sy(i), 1.12, sl(i));
+        flow(t + E * 0.44, i, sy(i), 1, sl(i));
+        flow(thin, i, sy(i), 0.94, sl(i), 1, 'ease-in');
+        flow(brk, i, sy(i), 0.4, sl(i), 1, FALL);
+        flow(gone, i, sy(i, 0.9), 0.34, sl(i) * 0.1, 1);
+        flow(gone + 1, i, sy(i, 0.9), 0.34, sl(i) * 0.1, 0);
+        [[0, brk + 30, 1, 170], [1, brk + 150, 0.72, 165]].forEach(([d, t0, s, fall]) => {
+          drop(d, t0 - 1, i, sy(i, 0.02), 0, 0);
+          drop(d, t0, i, sy(i, 0.02), s, 1, FALL);
+          drop(d, t0 + fall, i, sy(i, 0.97), s, 1);
+          drop(d, t0 + fall + 1, i, sy(i, 0.97), s * 0.3, 0);
+        });
+        // in the cup: the coffee rises while the stream flows, rings spread where it lands, the last drops make the
+        // last of them; then the surface sways and settles, and a little steam leaves it
+        rise(i, full - 20, thin - full + 380, (thin - full + 20) / (thin - full + 380));
+        const ring = 330, rings = Math.max(1, Math.round((brk + 340 - full) / ring));
+        anims.push(el.ripples[i].animate([{ transform: 'scale(0.22)', opacity: 0 }, { transform: 'scale(0.38)', opacity: 0.8, offset: 0.14 }, { transform: 'scale(1)', opacity: 0 }], { duration: (brk + 340 - full) / rings, delay: full, iterations: rings, easing: OUT }));
+        anims.push(el.sways[i].animate([{ transform: 'none' }, { transform: 'rotate(2.2deg)', offset: 0.15 }, { transform: 'rotate(-1.6deg)', offset: 0.37 }, { transform: 'rotate(0.9deg)', offset: 0.59 }, { transform: 'rotate(-0.4deg)', offset: 0.8 }, { transform: 'none' }], { duration: 1150, delay: thin + 60, easing: 'ease-in-out' }));
+        anims.push(el.steams[i].animate([
+          { transform: 'translate(0, 14%) scale(0.7, 0.55)', opacity: 0 },
+          { transform: 'translate(-5%, -6%) scale(0.9, 0.85)', opacity: 0.6, offset: 0.3 },
+          { transform: 'translate(6%, -32%) scale(1.05, 1.2) skewX(-7deg)', opacity: 0.32, offset: 0.64 },
+          { transform: 'translate(-3%, -58%) scale(1.15, 1.45) skewX(5deg)', opacity: 0 },
+        ], { duration: 2100, delay: gone + 180 + i * 40, easing: 'cubic-bezier(0.3, 0.2, 0.4, 1)', fill: 'backwards' }));
+        level.push(levelAt((full + 20) / total, c.before), levelAt(thin / total, c.after));
         const a = amount(i);
-        if (a) anims.push(a.animate(ROLL_IN, { duration: 280, delay: full + (thin - full) * 0.45, easing: OUT, fill: 'backwards' }));
-        if (i < n - 1) { // straightened, the host carries it a little higher to the next guest
+        if (a) anims.push(a.animate(ROLL_IN, { duration: 300, delay: full + (thin - full) * 0.45, easing: OUT, fill: 'backwards' }));
+        /* 3. Upright again, the host carries it a little higher to the next guest; after the last, back over the cups,
+           clear of them, to its place */
+        if (i < n - 1) {
           const q = held(i, HOLD), q2 = held(i + 1, HOLD);
-          at(t + E + plan.move / 2, [(q[0] + q2[0]) / 2, (q[1] + q2[1]) / 2 - RAISE], HOLD, IO);
+          at(t + E + plan.move / 2, [(q[0] + q2[0]) / 2, q[1] - RAISE], HOLD, IO);
         } else {
-          at(t + E, held(i, HOLD), HOLD, SPEED); // carried back over the cups, clear of them, and set down in its place
+          at(t + E, held(i, HOLD), HOLD, SPEED);
         }
       });
-      const last = held(n - 1, HOLD);
-      at(total - plan.back * 0.45, [grip0[0] - 10, last[1] - RAISE], -8, LAND);
-      at(total - 70, [grip0[0], grip0[1] + 1], 0, 'cubic-bezier(0.3, 0, 0.4, 1)'); // its weight settles
+      /* 4. Set down without a bump; its weight settles */
+      at(total - plan.back * 0.42, [grip0[0] - 10, z.home], HOME, LAND);
+      at(total - 90, [grip0[0], grip0[1] + 1.2], 0, 'cubic-bezier(0.3, 0, 0.4, 1)');
       at(total, grip0, 0);
-      flow(total, n - 1, sy(n - 1, 0.92), 0.35, 0, 0);
-      drop(total, n - 1, sy(n - 1, 0.9), 0.2, 0);
+      flow(total, n - 1, sy(n - 1, 0.9), 0.34, 0, 0);
+      drips.forEach((d, j) => drop(j, total, n - 1, sy(n - 1, 0.97), 0.2, 0));
       level.push(levelAt(1, 0));
       anims.push(el.dallah.animate(frames, { duration: total, fill: 'none' }));
       anims.push(el.tilt.animate(counter, { duration: total, delay: 90, fill: 'both' }));
       anims.push(el.shadow.animate(shade, { duration: total, fill: 'none' }));
       anims.push(el.stream.animate(stream, { duration: total, easing: 'linear' }));
-      anims.push(el.drip.animate(drip, { duration: total, easing: 'linear' }));
+      anims.push(el.drip.animate(drips[0], { duration: total, easing: 'linear' }));
+      anims.push(el.drip2.animate(drips[1], { duration: total, easing: 'linear' }));
       anims.push(el.level.animate(level, { duration: total, fill: 'backwards' }));
-      steam(total - plan.back * 0.5);
+      /* the stream's liquid: it wavers a little, and light runs down it */
+      anims.push(el.flow.animate([{ transform: 'none' }, { transform: 'skewX(1.5deg)', offset: 0.27 }, { transform: 'skewX(-1.1deg)', offset: 0.6 }, { transform: 'skewX(0.6deg)', offset: 0.84 }, { transform: 'none' }], { duration: 470, iterations: Math.ceil(total / 470), easing: 'ease-in-out' }));
+      anims.push(el.glint.animate([{ transform: 'none' }, { transform: 'translateY(25%)' }], { duration: 260, iterations: Math.ceil(total / 260) }));
+      /* a wisp of steam from the beak: as it is lifted, and once it is set down again */
+      const V = total + 1700;
+      anims.push(el.vapour.animate([
+        { transform: 'translate(0, 10%) scale(0.7)', opacity: 0, offset: 0 },
+        { transform: 'translate(-6%, -20%) scale(0.95)', opacity: 0.45, offset: 240 / V },
+        { transform: 'translate(4%, -52%) scale(1.15)', opacity: 0, offset: 760 / V },
+        { transform: 'translate(0, 10%) scale(0.7)', opacity: 0, offset: (total + 80) / V },
+        { transform: 'translate(-5%, -18%) scale(0.95)', opacity: 0.5, offset: (total + 560) / V },
+        { transform: 'translate(5%, -40%) scale(1.1) skewX(-6deg)', opacity: 0.28, offset: (total + 1100) / V },
+        { transform: 'translate(-2%, -62%) scale(1.25) skewX(4deg)', opacity: 0, offset: 1 },
+      ], { duration: V, easing: 'cubic-bezier(0.3, 0.2, 0.4, 1)' }));
       timers.push(setTimeout(() => { // the pour is over; the steam goes on a moment by itself
         state = 'poured';
         host.classList.remove('is-pouring');
         host.classList.add('is-poured');
       }, total + 20));
-      timers.push(setTimeout(finish, total + 1700));
+      timers.push(setTimeout(finish, total + 1800));
       /* Off screen it doesn't play on: scrolled away, it is simply finished */
       if (typeof IntersectionObserver === 'function') {
         away = new IntersectionObserver((entries) => { if (!entries[entries.length - 1].isIntersecting && state === 'pouring') finish(); });
@@ -473,7 +532,7 @@
         timers.push(setTimeout(run, 380));
       } else run();
     }
-    /** The film (the home page's scene): pour now, unless it was poured this visit or motion is reduced */
+    /** The film: pour now, unless it was poured this visit or motion is reduced */
     function play() {
       if (!model || !model.levels) return;
       if (pouredBefore() || motion.reduced()) { finish(); return; }
@@ -490,6 +549,7 @@
   Gatta.pour.short = short;
   Gatta.pour.markup = markup;
   Gatta.pour.levels = { full: levelTop(1), empty: levelTop(0) }; // the window's two states, as the CSS has them (tests/pour.test.js)
+  Gatta.pour.art = { VIEW, BASE, TIP, GRIP, WIN, HULL, CROWN, CUP, ART }; // the numbers taken from the drawings (tests/pour.test.js)
 
   /* ---- The coffee's art, drawn once before it is needed (DESIGN_SYSTEM.md, Motion, rule 8) ----
      Since round 5.1 the first screen draws no coffee: the finjan first appears in «كيف تشتغل قطّة؟»'s last step and

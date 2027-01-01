@@ -138,40 +138,56 @@ html.is-lite .settled.is-weaving .band-row { animation-name: settled-light; } /*
   .finjan.is-shaking, .settled.is-weaving :is(.settled-glow, .band-row, .settled-cup, .settled-cup svg, .settled-word > span, .settled-desc > span) { animation: none; }
 }
 
-/* ---- The art (round 5; only the calculator draws it since round 5.1, so it lives here, not in index.html): a brass dallah and porcelain finjans with real light (tools/art.mjs draws them, from numbers) and
-   the coffee in them, which is HTML so it can move. The dallah's window: .dallah-level slides the coffee down as it
-   empties (pour-core.js says how far, from the belly's real volume) and .dallah-tilt turns it back as the dallah
-   tips, a little late, so its surface stays level and sloshes. In a finjan the coffee is an ellipse that rises and
-   widens with the cup. pour.js moves all of it; at rest each is simply its finished picture. ---------------- */
+/* ---- The art (only the calculator draws it since round 5.1, so it lives here, not in index.html). Round 5.3: the
+   brass dallah is a picture, dallah.webp (tools/dallah.mjs renders it, lit like polished metal); the porcelain
+   finjans are drawn (tools/art.mjs), both seen from 26° above the floor. The coffee in them is HTML so it can move:
+   Saudi coffee, with cardamom, honey-gold and clear, a little darker where it is deep, golden at its edge, a thin
+   line of foam on it. The dallah's window: .dallah-level slides the coffee down as it empties (pour-core.js says how
+   far, from the belly's real volume) and .dallah-tilt turns it back as the dallah tips, a little late, so its
+   surface stays level and sloshes. In a finjan the coffee is an ellipse drawn at the largest share, a third of the
+   cup; a smaller share stands lower and narrower in the bowl (pour.js: cupCoffee). pour.js moves all of it; at rest
+   each is simply its finished picture. ---------------- */
+.pour { --steam: 168, 152, 128; } /* steam: by day a warm grey, or it would vanish on the paper */
+:root[data-theme="dark"] .pour { --steam: 255, 246, 228; }
 .dallah, .finjan-art { position: relative; display: block; width: 100%; height: 100%; }
-.dallah > svg, .finjan-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.dallah-window { position: absolute; left: 45%; top: 74.513%; width: 26%; height: 16.46%; border-radius: 50%; overflow: hidden; }
+.dallah > :is(svg, img), .finjan-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dallah-art { user-select: none; }
+.dallah-window { position: absolute; left: 51.126%; top: 74.952%; width: 20.27%; height: 15.81%; border-radius: 50%; overflow: hidden; } /* node tools/dallah.mjs --numbers prints it (tests/pour.test.js) */
 .dallah-level, .dallah-tilt { position: absolute; inset: 0; }
-.dallah-level { transform: translateY(16.40%); transition: transform var(--t-scene) var(--ease-out); } /* full (pour.js: Gatta.pour.levels) */
-.pour.is-poured .dallah-level { transform: translateY(90.67%); } /* and poured out, once poured: only the dregs */
+.dallah-level { transform: translateY(16.66%); transition: transform var(--t-scene) var(--ease-out); } /* full (pour.js: Gatta.pour.levels) */
+.pour.is-poured .dallah-level { transform: translateY(91.02%); } /* and poured out, once poured: only the dregs */
 .dallah-tilt { transform-origin: 50% 0; }
-.dallah-liquid { position: absolute; left: -100%; top: 0; width: 300%; height: 300%; background: linear-gradient(#f4d488, #d9a246 1.2%, #b0731f 5%, #7f4c12 14%, #4a2a07 32%); }
-.dallah-liquid::before { content: ''; position: absolute; left: 36%; width: 20%; top: 0.5%; height: 1.4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 210, 0.9), rgba(255, 244, 210, 0)); } /* the light on its surface */
-.finjan-mouth { position: absolute; left: 9.0625%; top: 10.37%; width: 81.875%; height: 23.7%; border-radius: 50%; overflow: hidden; }
-.finjan-coffee { position: absolute; left: 8.02%; top: 31.25%; width: 83.97%; height: 78.125%; border-radius: 50%; opacity: 0; background: radial-gradient(40% 24% at 38% 34%, rgba(255, 241, 204, 0.6), rgba(255, 241, 204, 0) 70%), linear-gradient(90deg, #6f410d, #c58b2e 34%, #d6a246 46%, #a86d1e 66%, #683b0c); transition: transform var(--t-scene) var(--ease-out), opacity var(--t-ui) ease; }
-.finjan-ripple { position: absolute; inset: 16% 20%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.8), inset 0 0 0 1px rgba(90, 50, 8, 0.25); opacity: 0; }
-.finjan-steam { position: absolute; left: 26%; bottom: 84%; width: 48%; height: 120%; opacity: 0; background: radial-gradient(34% 46% at 46% 62%, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0) 72%), radial-gradient(26% 34% at 60% 30%, rgba(255, 250, 238, 0.4), rgba(255, 250, 238, 0) 72%); pointer-events: none; }
+.dallah-liquid { position: absolute; left: -100%; top: 0; width: 300%; height: 300%; background: linear-gradient(#f7e6b4, #e6c27a 0.5%, #d09d4c 1.6%, #c08838 5%, #b07a2f 12%, #9f6c27 22%, #8d5f22 32%, #7b521d 44%); } /* the foam on top, then amber: seen through the whole belly, deeper than in a cup, and never the brass's colour */
+.dallah-liquid::before { content: ''; position: absolute; left: 36%; width: 20%; top: 0.4%; height: 1.2%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 249, 228, 0.95), rgba(255, 249, 228, 0)); } /* the light on its surface */
+.dallah-steam { position: absolute; left: -6.5%; bottom: 72.5%; width: 15%; height: 22%; opacity: 0; pointer-events: none; background: radial-gradient(24% 26% at 50% 82%, rgba(var(--steam), 0.46), rgba(var(--steam), 0)), radial-gradient(22% 24% at 42% 60%, rgba(var(--steam), 0.34), rgba(var(--steam), 0)), radial-gradient(20% 22% at 52% 39%, rgba(var(--steam), 0.22), rgba(var(--steam), 0)), radial-gradient(18% 20% at 62% 20%, rgba(var(--steam), 0.12), rgba(var(--steam), 0)); } /* a wisp from the beak (tools/dallah.mjs: its tip) */
+.finjan-mouth { position: absolute; left: 6.719%; top: 3.442%; width: 86.563%; height: 44.974%; border-radius: 50%; overflow: hidden; } /* the inside of the rim, where the coffee shows (node tools/art.mjs prints these boxes) */
+.finjan-sway { position: absolute; inset: 0; transform-origin: 50% 107.34%; } /* turns about the middle of the coffee's surface as it settles */
+.finjan-coffee { position: absolute; left: 4.746%; top: 62.087%; width: 90.507%; height: 90.507%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(252, 243, 218, 0) 92.5%, rgba(252, 243, 218, 0.95) 97%, rgba(252, 243, 218, 0.6) 100%), radial-gradient(30% 15% at 38% 27%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 72%), radial-gradient(farthest-side at 50% 58%, rgba(166, 112, 40, 0.94) 26%, rgba(186, 134, 56, 0.92) 46%, rgba(207, 160, 80, 0.9) 68%, rgba(226, 188, 110, 0.88) 86%, rgba(238, 208, 140, 0.86) 95%); transition: transform var(--t-scene) var(--ease-out), opacity var(--t-ui) ease; } /* the largest share, a third of the cup: the foam at its edge, the light on it, honey, darker where it is deep */
+.finjan-ripple { position: absolute; inset: 12%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 244, 214, 0.85), inset 0 0 0 1px rgba(120, 78, 24, 0.22); opacity: 0; } /* round where the stream lands, behind the front of the rim */
+.finjan-steam { position: absolute; left: 30%; bottom: 66%; width: 40%; height: 96%; opacity: 0; pointer-events: none; background: radial-gradient(22% 26% at 50% 82%, rgba(var(--steam), 0.4), rgba(var(--steam), 0)), radial-gradient(20% 24% at 43% 62%, rgba(var(--steam), 0.32), rgba(var(--steam), 0)), radial-gradient(18% 22% at 52% 42%, rgba(var(--steam), 0.22), rgba(var(--steam), 0)), radial-gradient(16% 20% at 61% 24%, rgba(var(--steam), 0.12), rgba(var(--steam), 0)); } /* a wisp, thinning as it rises */
 
 /* ---- The pour (pour.js): the dallah pours a finjan for each person, every one to its share. The scene is drawn in
    its own units (--w × --h), its pieces placed in % of it; cups stand on the floor, the dallah at their right ---- */
 .pour-scene { position: relative; aspect-ratio: var(--w) / var(--h); direction: ltr; touch-action: manipulation; }
 .pour-scene > * { position: absolute; display: block; }
 .pour-floor { left: -3%; right: -3%; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 14%, var(--border-strong) 86%, transparent); }
-.pour-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.34), rgba(var(--shadow-rgb), 0)); }
-.pour-cup::before { content: ''; position: absolute; left: 12%; right: 12%; top: 86%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.3), rgba(var(--shadow-rgb), 0)); } /* where the finjan touches the floor */
+.pour-shadow { border-radius: 50%; background: radial-gradient(38% 34% at 46% 48%, rgba(var(--shadow-rgb), 0.3), rgba(var(--shadow-rgb), 0)), radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.2), rgba(var(--shadow-rgb), 0.08) 62%, rgba(var(--shadow-rgb), 0)); } /* under its foot, darkest where it stands, a little to the right: the light comes from the left */
+.pour-cup::before { content: ''; position: absolute; left: 22%; right: 17%; top: 72%; height: 24%; border-radius: 50%; background: radial-gradient(44% 40% at 46% 46%, rgba(var(--shadow-rgb), 0.34), rgba(var(--shadow-rgb), 0)), radial-gradient(closest-side, rgba(var(--shadow-rgb), 0.16), rgba(var(--shadow-rgb), 0)); } /* round the finjan's foot */
 .pour-cup.is-pointed::after { content: ''; position: absolute; left: 24%; right: 24%; top: 108%; height: var(--line); border-radius: 1px; background: var(--accent); } /* the person being typed */
-.pour-stream { width: calc(3.4 / var(--w) * 100%); translate: -50% 0; transform-origin: 50% 0; border-radius: 2px; background: linear-gradient(90deg, #8a5414, #f0c46a 42%, #c18530 70%, #7d4a10); opacity: 0; }
-.pour-drip { width: calc(3.6 / var(--w) * 100%); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(circle at 36% 34%, #f6d48a, #c18530 58%, #7d4a10); opacity: 0; }
+/* the stream: clear amber, narrowing as it falls, light along its left edge and a little down its right; light runs
+   down it (.pour-glint) and it wavers (.pour-flow), both pour.js */
+.pour-stream { width: calc(8 / var(--w) * 100%); translate: -50% 0; transform-origin: 50% 0; opacity: 0; }
+.pour-flow { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; clip-path: polygon(22% 0, 78% 0, 66% 100%, 34% 100%); background: linear-gradient(90deg, rgba(224, 184, 110, 0.86) 24%, rgba(204, 156, 80, 0.84) 42%, rgba(184, 132, 58, 0.86) 60%, rgba(204, 160, 88, 0.8) 76%); }
+.pour-flow::before, .pour-flow::after { content: ''; position: absolute; inset: 0; }
+.pour-flow::before { clip-path: polygon(22% 0, 31% 0, 40% 100%, 34% 100%); background: linear-gradient(90deg, rgba(255, 247, 224, 0.5), rgba(255, 247, 224, 0.85) 45%, rgba(255, 247, 224, 0.4)); }
+.pour-flow::after { clip-path: polygon(70% 0, 78% 0, 66% 100%, 62% 100%); background: rgba(255, 238, 196, 0.38); }
+.pour-glint { position: absolute; left: 30%; width: 16%; top: -100%; height: 200%; background: repeating-linear-gradient(rgba(255, 250, 234, 0) 0, rgba(255, 250, 234, 0) 6%, rgba(255, 250, 234, 0.8) 8.5%, rgba(255, 250, 234, 0) 11%, rgba(255, 250, 234, 0) 12.5%); } /* its pattern repeats every eighth of its height: moved down two of them, it is where it started */
+.pour-drip { width: calc(4.2 / var(--w) * 100%); aspect-ratio: 3 / 4; translate: -50% 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: radial-gradient(circle at 36% 32%, rgba(255, 248, 226, 0.95), rgba(226, 186, 116, 0.92) 30%, rgba(194, 146, 76, 0.9) 68%, rgba(166, 118, 52, 0.9)); opacity: 0; }
 .pour-more { translate: -100% -50%; font-size: var(--fs-sm); font-weight: 700; line-height: 1; color: var(--text-muted); white-space: nowrap; }
 .pour-dallah > .dallah { position: absolute; inset: 0; }
 .pour.is-poured .finjan-coffee { opacity: 1; transform: none; } /* a scene drawn already poured (the home page's), until pour.js takes it */
 .pour.is-pouring :is(.finjan-coffee, .dallah-level) { transition: none; } /* the pour's own animations run them: a transition would outrank them */
-.pour.is-warming :is(.pour-stream, .pour-drip, .finjan-coffee, .finjan-ripple, .finjan-steam) { transition: none; will-change: transform, opacity; } /* the first pour's still picture (pour.js: warm): each clear part drawn once on its own layer, out of sight */
+.pour.is-warming :is(.pour-stream, .pour-flow, .pour-glint, .pour-drip, .dallah-steam, .finjan-sway, .finjan-coffee, .finjan-ripple, .finjan-steam) { transition: none; will-change: transform, opacity; } /* the first pour's still picture (pour.js: warm): each clear part drawn once on its own layer, out of sight */
 .art-warm { position: fixed; top: 0; inset-inline-start: 0; z-index: 100; opacity: 0.001; pointer-events: none; will-change: opacity; } /* the coffee's art drawn once, out of sight, the first time the page is still (pour.js: warmArt). Its own layer is drawn in full and only shown at a thousandth (painted into the page at a thousandth, it would be skipped as nothing), and it lies over the page, so nothing hides it from the graphics card */
 /* under each cup: its name, and its share, which rolls up into its line (pour.js); a hidden row measures nothing */
 .pour-labels { position: relative; height: 1.6em; margin-top: var(--space-2); direction: ltr; font-variant-numeric: tabular-nums; }
@@ -185,4 +201,4 @@ html.is-lite .settled.is-weaving .band-row { animation-name: settled-light; } /*
 .pour.is-tight .pour-labels { display: none; } /* too many to label: the words under the cups say it */
 .pour.is-unnamed .pour-label b { display: none; } /* names too wide for their cups: the shares alone */
 .pour.is-unnamed .pour-labels.has-names { height: 1.6em; }
-html.is-lite :is(.pour-stream, .pour-drip, .finjan-steam) { display: none; } /* weak phones: the cups fill together, no stream */
+html.is-lite :is(.pour-stream, .pour-drip, .dallah-steam, .finjan-steam) { display: none; } /* weak phones: the cups fill together, no stream, no steam */

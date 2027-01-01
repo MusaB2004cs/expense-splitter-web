@@ -2,7 +2,9 @@
 /*
  * The pour's arithmetic (pour-core.js): the dallah starts full, holds exactly what the cups get, its level falls with
  * every cup (by the belly's real volume) and it is empty after the last; the emptier it is, the further it is tipped;
- * the whole pour lasts 3.5 to 4.5 s.
+ * each cup is poured slowly enough to watch (0.88 to 1.3 s), the whole pour lasts 10 s at most, and a finjan gets a
+ * third of a cup at the most (round 5.3). Then the numbers pour.js and the CSS take from the drawings, checked against
+ * the tools that draw them.
  * Run with: node --test tests/*.test.js
  */
 const test = require('node:test');
@@ -33,8 +35,10 @@ test('full is the full mark, empty is the floor', () => {
 test('the level stands where the volume left in the belly puts it (the belly is wider in the middle)', () => {
   const all = volumeUpTo(1);
   for (const f of [0.1, 0.25, 0.5, 0.75, 0.9]) near(volumeUpTo(core.height(f)) / all, f, 0.004, `fraction ${f}:`);
-  /* not a straight line: in the wide middle a given volume makes less height than near the narrow floor */
-  assert.ok(core.height(0.25) > 0.25 && core.height(0.25) < 0.3, `a quarter left stands at ${core.height(0.25)}`);
+  /* not a straight line: the window shows the belly where it is widest and it narrows above, so the bottom quarter of
+     the coffee stands lower than a quarter of the way up (round 5.3's dallah; round 5's window was on a narrower part) */
+  assert.ok(core.height(0.25) > 0.2 && core.height(0.25) < 0.245, `a quarter left stands at ${core.height(0.25)}`);
+  assert.ok(core.height(0.75) > 0.7 && core.height(0.75) < 0.745, `three quarters left stand at ${core.height(0.75)}`);
 });
 
 test('the level only ever falls as coffee leaves', () => {
@@ -93,19 +97,22 @@ test('the emptier it is, the further it is tipped', () => {
   p.cups.forEach((c, i) => { assert.ok(c.to > c.from, `cup ${i + 1}: it tips further as the coffee leaves`); if (i) assert.ok(c.from > p.cups[i - 1].from, `cup ${i + 1} starts further tipped than cup ${i}`); });
 });
 
-test('the pour lasts 3.5 to 4.5 s, a little longer with more cups, and its parts add up', () => {
+test('each cup is poured slowly enough to watch, the whole pour lasts 10 s at most, and its parts add up', () => {
   let last = 0;
   for (let n = 1; n <= 8; n++) {
     const t = core.timing(n);
-    assert.ok(t.total >= 3500 && t.total <= 4500, `${n} cups: ${t.total} ms`);
+    assert.ok(t.total >= 3000 && t.total <= 10000, `${n} cups: ${t.total} ms`);
     assert.ok(t.total >= last, `${n} cups last no less than ${n - 1}`);
     last = t.total;
-    assert.ok(t.each > 250, `${n} cups: ${t.each} ms a cup`);
-    assert.ok(t.move <= 300, `${n} cups: ${t.move} ms from cup to cup`);
+    assert.ok(t.each >= 880 && t.each <= 1300, `${n} cups: ${t.each} ms a cup`); // tipped, poured and brought up again: about 0.9 to 1.3 s
+    assert.ok(t.move <= 480, `${n} cups: ${t.move} ms from cup to cup`);
+    assert.ok(t.lift >= 700, `${n} cups: ${t.lift} ms to take it up, the moment before included`);
+    if (n > 2) { const before = core.timing(n - 1); assert.ok(t.each < before.each && t.move < before.move, `${n} cups: each cup and each move a little quicker than with ${n - 1}`); }
     near(t.lift + n * t.each + (n - 1) * t.move + t.back, t.total, 1e-6, `${n} cups:`);
   }
-  assert.equal(core.timing(3).total, 3667);
-  assert.equal(core.timing(8).total, 4500);
+  assert.equal(core.timing(2).total, 5080);
+  assert.equal(core.timing(4).total, 7621);
+  assert.equal(core.timing(8).total, 9900);
   assert.equal(core.timing(20).cups, 8, 'eight cups at most');
   const p = core.plan(Array(5).fill(1));
   p.cups.forEach((c, i) => { if (i) assert.ok(c.at > p.cups[i - 1].at); });
@@ -154,4 +161,58 @@ test('the coffee\'s drawings in index.html are the ones tools/art.mjs draws', ()
   const a = page.indexOf('<!-- art: begin'), b = page.indexOf('<!-- art: end -->') + '<!-- art: end -->'.length;
   assert.ok(a > 0 && b > a, 'the markers');
   assert.equal(page.slice(a, b), out, 'run node tools/art.mjs --write');
+});
+
+/* A finjan is never filled: the largest share is a third of what the cup holds, by volume (its inside is a bowl, narrow
+   at the bottom, so a third stands about half way up); every other share in proportion to it */
+test('the largest share is a third of the cup, by volume, and the others are in proportion', () => {
+  const F = core.FINJAN, r = (h) => { for (let i = 1; i < F.length; i++) if (h <= F[i][0]) return F[i - 1][1] + (F[i][1] - F[i - 1][1]) * (h - F[i - 1][0]) / (F[i][0] - F[i - 1][0]); return F[F.length - 1][1]; };
+  const upTo = (h) => { const n = 2000, h0 = F[0][0], dh = (h - h0) / n; let s = 0; for (let i = 0; i <= n; i++) { const w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2; s += w * Math.PI * r(h0 + i * dh) ** 2; } return s * dh / 3; };
+  const all = upTo(F[F.length - 1][0]);
+  assert.equal(core.CUP_SHARE, 1 / 3);
+  for (const l of [1, 0.75, 0.5, 0.25, 0.1]) near(upTo(core.cup(l).h) / all, l / 3, 0.003, `level ${l}:`);
+  const depth = (core.cup(1).h - F[0][0]) / (F[F.length - 1][0] - F[0][0]);
+  assert.ok(depth > 0.45 && depth < 0.6, `a third of the cup stands ${depth} of the way up its inside`);
+  let last = -1;
+  for (let i = 0; i <= 100; i++) { const c = core.cup(i / 100); assert.ok(c.h > last || i === 0, `level ${i / 100}`); assert.ok(c.r <= F[F.length - 1][1]); last = c.h; }
+  assert.ok(core.cup(1.5).volume <= 0.5, 'even at its highest, while it settles, far from full');
+});
+
+/* The numbers pour.js and the CSS take from the drawings are the drawings' own. node tools/dallah.mjs --numbers works
+   them out from the dallah's model, without drawing it; tools/art.mjs writes the finjan's into index.html */
+test('the dallah in pour.js, pour-core.js and the CSS is where tools/dallah.mjs drew it', () => {
+  const out = JSON.parse(execFileSync(process.execPath, [path.join(root, 'tools', 'dallah.mjs'), '--numbers'], { encoding: 'utf8' }));
+  const art = JSON.parse(JSON.stringify(pourJs().art)); // out of the sandbox
+  assert.deepEqual(art.VIEW, out.view, 'its box');
+  assert.deepEqual(art.BASE, out.base, 'the middle of its foot');
+  assert.deepEqual(art.TIP, out.tip, 'the beak\'s tip');
+  assert.deepEqual(art.GRIP, out.grip, 'where the hand holds it');
+  assert.deepEqual(art.HULL, out.hull, 'its outline but for the beak');
+  assert.deepEqual(art.CROWN, out.crown, 'its whole outline');
+  for (const k of ['cx', 'cy', 'rx', 'ry']) assert.equal(art.WIN[k], out.window[k], 'its window: ' + k);
+  assert.deepEqual(JSON.parse(JSON.stringify(core.BELLY)), out.belly, 'the belly behind the window (pour-core.js)');
+  assert.deepEqual([out.size[0] / out.view[2], out.size[1] / out.view[3]], [2, 2], 'drawn at two pixels a unit');
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
+  const m = scenes.match(/\n\.dallah-window \{ position: absolute; left: ([\d.]+)%; top: ([\d.]+)%; width: ([\d.]+)%; height: ([\d.]+)%;/);
+  assert.ok(m, '.dallah-window');
+  const w = out.window.css;
+  assert.deepEqual(m.slice(1).map(Number), [w.left, w.top, w.width, w.height], 'the window in the CSS');
+  assert.match(fs.readFileSync(path.join(root, 'pour.js'), 'utf8'), new RegExp(`width="${out.size[0]}" height="${out.size[1]}"`), 'the picture\'s size in its <img>');
+  const webp = fs.readFileSync(path.join(root, 'dallah.webp'));
+  assert.equal(webp.toString('latin1', 0, 4) + webp.toString('latin1', 8, 12), 'RIFFWEBP', 'dallah.webp is a WebP');
+  assert.ok(webp.length < 50 * 1024, `and light: ${webp.length} bytes`);
+});
+
+test('the finjan\'s coffee in pour.js and the CSS is where tools/art.mjs drew the cup', () => {
+  const at = page.indexOf('<!-- numbers for scenes.css and pour.js: ');
+  assert.ok(at > 0, 'the numbers in the art block');
+  const out = JSON.parse(page.slice(at + '<!-- numbers for scenes.css and pour.js: '.length, page.indexOf(' -->', at)));
+  const art = JSON.parse(JSON.stringify(pourJs().art));
+  assert.deepEqual(art.CUP, { floor: out.floor, mouth: out.mouthY, frontRim: out.frontRim }, 'the foot, the mouth and the front of the rim');
+  const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
+  const box = (sel) => { const m = scenes.match(new RegExp('\\n' + sel.replace('.', '\\.') + ' \\{ position: absolute; left: ([\\d.]+)%; top: ([\\d.]+)%; width: ([\\d.]+)%; height: ([\\d.]+)%;')); assert.ok(m, sel); return m.slice(1).map(Number); };
+  for (const [sel, k] of [['.finjan-mouth', 'mouth'], ['.finjan-coffee', 'coffee']]) assert.deepEqual(box(sel), [out[k].left, out[k].top, out[k].width, out[k].height], sel);
+  const sway = scenes.match(/\n\.finjan-sway \{ position: absolute; inset: 0; transform-origin: 50% ([\d.]+)%; \}/);
+  assert.ok(sway, '.finjan-sway');
+  near(+sway[1], out.coffee.top + out.coffee.height / 2, 0.006, 'the coffee sways about the middle of its surface:');
 });

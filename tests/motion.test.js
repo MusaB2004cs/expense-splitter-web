@@ -113,13 +113,14 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   assert.match(run, /if \(!warmed\) \{ warm\(\); return; \}/, 'the first pour warms up first');
   assert.ok(run.indexOf('motion.reduced()') < run.indexOf('warm()'), 'with reduced motion there is no pour, so nothing to warm');
   const warm = pour.slice(pour.indexOf('function warm() {'), pour.indexOf('function run() {'));
-  assert.match(warm, /\[el\.stream, el\.drip, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams\]/, 'every part that is clear at rest');
+  assert.match(warm, /\[el\.stream, el\.drip, el\.drip2, el\.vapour, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams\]/, 'every part that is clear at rest: the stream, its two drops, the steam from the beak, the coffee, its rings and its steam');
   assert.match(warm, /p\.style\.opacity = '0\.001'/, 'drawn, but a thousandth of its colour: nothing changes on the screen');
   assert.match(warm, /if \(p\.style\.opacity === '0\.001'\) p\.style\.opacity = was\[i\]/, 'and given back as it was');
   assert.match(warm, /n\+\+ > 1 && now - last < 25/, 'it pours once the frames come steadily, as the intro starts');
   assert.match(warm, /setTimeout\(go, 300\)/, '300 ms at most');
   assert.match(warm, /if \(state === from && model === of\) run\(\);/, 'a new answer or a redraw meanwhile has the last word');
-  assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-drip, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; will-change: transform, opacity; \}/, 'each on its own layer, as it will be while it pours, and no transition to and from the thousandth');
+  assert.match(scenes, /\.pour\.is-warming :is\(\.pour-stream, \.pour-flow, \.pour-glint, \.pour-drip, \.dallah-steam, \.finjan-sway, \.finjan-coffee, \.finjan-ripple, \.finjan-steam\) \{ transition: none; will-change: transform, opacity; \}/, 'each on its own layer, as it will be while it pours (the stream\'s insides too), and no transition to and from the thousandth');
+  assert.doesNotMatch(pour, /Infinity|infinite/, 'what repeats while it pours (the stream\'s waver, the light down it, the rings) stops with it');
 });
 
 test('the coffee\'s art, which the first screen no longer draws, is drawn once out of sight the first time the page is still', () => {

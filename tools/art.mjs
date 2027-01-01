@@ -1,21 +1,26 @@
-// قطّة / Gatta: the drawings with depth (round 5), made from numbers so their shapes can be tuned and kept exact.
+// قطّة / Gatta: the coffee's drawings in the sprite (rounds 5 and 5.3), made from numbers so their shapes stay exact.
 //
 //   node tools/art.mjs            prints the block
 //   node tools/art.mjs --write    puts it in index.html, between <!-- art: begin --> and <!-- art: end -->
 //
 // The block holds:
-//   - #g-dallah: a Saudi dallah in brass (the long beak, the waisted body, the stepped lid with its crescent, the handle),
-//     with a window in its belly; the coffee in the window is not drawn here: pour.js and the static scenes put it there,
-//     as HTML (.dallah-window), so it can fall cup by cup and stay level when the dallah tips.
-//   - #g-dallah-glass: the window's rim and its reflection, drawn over that coffee.
-//   - #g-finjan: a porcelain finjan, its inside seen through the mouth; #g-finjan-lip: its rim, over the coffee.
-// The band is the hero's cloth since round 5.1 (#g-band: tools/hero-scene.mjs weaves it).
-// The numbers the pages need (the window's place, the beak's tip, the grip) are in pour-core.js and the stylesheets,
-// and are printed at the end of the block as a comment, so a change here shows what to change there.
+//   - #g-dallah-glass: the glass of the dallah's window, drawn over the coffee in it. The dallah itself is a picture
+//     since round 5.3 (dallah.webp, rendered by tools/dallah.mjs), and the coffee in its window is HTML
+//     (.dallah-window: pour.js), so it can fall cup by cup and stay level when the dallah tips.
+//   - #g-finjan: a porcelain finjan, small and handleless, a thin gold line under its rim, its inside seen through the
+//     mouth; #g-finjan-lip: its gold rim, drawn over the coffee.
+// Both are seen from 26° above the floor, as the dallah is (tools/coffee-view.mjs): from there a third of a cup of coffee
+// (the most the host pours) shows over the front of the rim.
+// The numbers the stylesheets need (the finjan's mouth, the coffee's place in it) are printed at the end of the block
+// as a comment, so a change here shows what to change there.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { ELEV, DALLAH_VIEW, DALLAH_WINDOW } from './coffee-view.mjs';
 
+const core = createRequire(import.meta.url)('../pour-core.js');
+const E = ELEV * Math.PI / 180, SE = Math.sin(E), CE = Math.cos(E), TE = Math.tan(E);
 const f = (n) => +(+n).toFixed(2);
 const P = (p) => `${f(p[0])} ${f(p[1])}`;
 function cr(pts) { // Catmull-Rom through the points, as cubic Béziers
@@ -26,117 +31,101 @@ function cr(pts) { // Catmull-Rom through the points, as cubic Béziers
   }
   return d;
 }
-const revolve = (profile, ax) => { // a solid of revolution about x = ax, from [y, r] bottom to top
-  const right = profile.map(([y, r]) => [ax + r, y]), left = profile.slice().reverse().map(([y, r]) => [ax - r, y]);
-  return `M${P(right[0])}${cr(right)} L${P(left[0])}${cr(left)}Z`;
-};
-
-/* ---- The dallah (viewBox -4 30 200 226; it stands on y = 250, its axis at x = 112) ---- */
-const AX = 112;
-const PROFILE = {
-  foot: [[250, 32], [248.2, 33.2], [245.6, 31.6], [243.2, 27.6]],
-  body: [[243.6, 28], [240.5, 33.5], [236, 39.5], [230, 44], [223, 46.4], [216, 46], [208, 43.4], [199, 38], [190, 30.6], [182, 23.4], [174, 18], [166, 15], [159, 14.2], [152, 15], [145, 17.6], [138, 21.4], [132, 25.6], [127.4, 29.8]],
-  collar: [[128.2, 30.4], [126.4, 32.6], [121.8, 32.6], [119.8, 29.2]],
-  lid1: [[120.4, 26.6], [117, 26.1], [112, 24.2], [107, 20.6], [103, 16.6], [101, 14.6]],
-  ring2: [[101.6, 15.4], [100.2, 17.2], [97.4, 17.2], [96, 14]],
-  lid2: [[96.6, 13.4], [93, 12.6], [89.6, 10.2], [86.6, 6.6], [85.2, 5]],
-  neck: [[85.6, 4.6], [82, 3.5], [79, 3.7], [77.6, 4.6]],
-};
-const WINDOW = { cx: AX, cy: 217, rx: 26, ry: 18.6 };
-const bez = (p, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
-const SPINE = [[84, 228], [44, 226], [46, 150], [13, 109]];
-function tube(spine = SPINE, w0 = 26, w1 = 7, n = 14) { // the spout: a tube along its spine, flared into the belly, ending in the beak
-  const a = [], b = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, p = bez(spine, t), q = bez(spine, Math.min(1, t + 0.01)), o = bez(spine, Math.max(0, t - 0.01));
-    const dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy), nx = dy / L, ny = -dx / L;
-    const w = (w1 + (w0 - w1) * Math.exp(-t * 7) + 1.6 * Math.pow(t, 6)) / 2;
-    a.push([p[0] + nx * w, p[1] + ny * w]); b.push([p[0] - nx * w, p[1] - ny * w]);
+function sample(pts, step) { // the same curve through a profile's points, sampled about every `step`
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const n = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
   }
-  const tip = a[n], low = b[n], end = bez(spine, 1), pre = bez(spine, 0.985), dx = end[0] - pre[0], dy = end[1] - pre[1], L = Math.hypot(dx, dy);
-  const beak = [tip[0] + dx / L * 12 - 2.4, tip[1] + dy / L * 12 - 3.4];
-  const d = `M${P(a[0])}${cr(a)} C${P([tip[0] + dx / L * 4, tip[1] + dy / L * 4 - 1.6])} ${P([beak[0] + 2, beak[1] + 0.6])} ${P(beak)} C${P([beak[0] + 1.6, beak[1] + 2.8])} ${P([low[0] - 1, low[1] - 1])} ${P(low)}${cr(b.slice().reverse())}Z`;
-  const mouth = `M${P([tip[0] + dx / L * 1.2, tip[1] + dy / L * 1.2])} C${P([tip[0] + dx / L * 6, tip[1] + dy / L * 6 + 0.8])} ${P([low[0] + dx / L * 3, low[1] + dy / L * 3 + 0.6])} ${P(low)} C${P([low[0] - 2.4, low[1] - 3.6])} ${P([tip[0] + 1.6, tip[1] + 1.4])} ${P([tip[0] + dx / L * 1.2, tip[1] + dy / L * 1.2])}Z`;
-  return { d, mouth, a, b, beak };
-}
-const T = tube();
-const HANDLE = 'M136 124C160 111 187 119 188 148C189 174 173 199 154 215L150 205C165 191 176 170 175 149C174 131 160 124 139 134Z';
-const THUMB = 'M160.6 115.2C162.4 109.6 166 105.6 170.4 104.4C173.6 103.6 175.8 106 174.6 109C173.6 111.4 172.6 114.4 172.6 117.6Z';
-function crescent(cx, cy) {
-  const r1 = 8.6, r2 = 7.4, d = 3.7, y = (r2 * r2 - r1 * r1 - d * d) / (2 * d), x = Math.sqrt(r1 * r1 - y * y);
-  return `M${f(cx - x)} ${f(cy + y)}A${r1} ${r1} 0 1 0 ${f(cx + x)} ${f(cy + y)}A${r2} ${r2} 0 1 1 ${f(cx - x)} ${f(cy + y)}Z`;
+  out.push(pts[pts.length - 1].slice());
+  return out;
 }
 const stops = (list) => list.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a !== undefined ? ` stop-opacity="${a}"` : ''}/>`).join('');
-const BRASS = [[0, '#2c1905'], [0.08, '#5e3a0f'], [0.2, '#a8752a'], [0.29, '#e2bb69'], [0.335, '#fff0c6'], [0.37, '#e7c06a'], [0.46, '#b07a2c'], [0.62, '#7c5017'], [0.76, '#5a380d'], [0.88, '#8a5f22'], [0.95, '#5d3b10'], [1, '#2a1804']];
-const ring = (t) => { const i = Math.round(t * 14); return [T.a[i], T.b[i]]; };
-const spoutRings = [0.3, 0.62].map((t) => {
-  const [a, b] = ring(t), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, ex = (a[0] - b[0]) * 0.62, ey = (a[1] - b[1]) * 0.62;
-  return `<path d="M${P([mx + ex, my + ey])}L${P([mx - ex, my - ey])}" stroke="url(#gd-spout)" stroke-width="3.4" stroke-linecap="round"/><path d="M${P([mx + ex, my + ey])}L${P([mx - ex, my - ey])}" stroke="#fff3cc" stroke-width=".7" stroke-linecap="round" opacity=".7" transform="translate(-.5 -.9)"/>`;
-}).join('');
-const spoutLight = `M${T.a.slice(2, 14).map((p, i) => { const q = T.b[i + 2]; return P([p[0] * 0.72 + q[0] * 0.28, p[1] * 0.72 + q[1] * 0.28]); }).join('L')}`;
-const W = WINDOW;
-const dallahDefs = `<linearGradient id="gd-brass" x1="0" x2="1" y1="0" y2="0">${stops(BRASS)}</linearGradient>`
-  + `<linearGradient id="gd-fall" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff2c8', 0.22], [0.45, '#000', 0], [1, '#1a0f02', 0.42]])}</linearGradient>`
-  + `<linearGradient id="gd-spout" x1="0" y1="0" x2="1" y2=".55">${stops([[0, '#4a300e'], [0.3, '#d8b062'], [0.42, '#fbe9b4'], [0.55, '#c39343'], [0.85, '#6d4815'], [1, '#3a250a']])}</linearGradient>`
-  + `<linearGradient id="gd-handle" x1="0" y1="0" x2="1" y2="0">${stops([[0, '#4b310e'], [0.45, '#a77830'], [0.7, '#e2bd70'], [0.85, '#9b6d27'], [1, '#3f290b']])}</linearGradient>`
-  + `<linearGradient id="gd-inside" x1="0" y1="0" x2="0" y2="1">${stops([[0, '#170d04'], [1, '#382209']])}</linearGradient>`
-  + `<linearGradient id="gd-glass" x1="0" y1="0" x2="1" y2="1">${stops([[0, '#fff', 0], [0.28, '#fff', 0.2], [0.36, '#fff', 0.04], [0.6, '#fff', 0], [0.72, '#fff', 0.09], [0.8, '#fff', 0]])}</linearGradient>`
-  + `<linearGradient id="gd-spec" x1="0" y1="0" x2="0" y2="1">${stops([[0, '#fff', 0], [0.35, '#fff', 0.55], [0.8, '#fff', 0.25], [1, '#fff', 0]])}</linearGradient>`;
-const dallah = `<symbol id="g-dallah" viewBox="-4 30 200 226"><g stroke="none">`
-  + `<path d="${HANDLE}" fill="url(#gd-handle)"/><path d="${THUMB}" fill="url(#gd-handle)"/>`
-  + `<path d="M138 130C158 120 180 126 181.5 148" fill="none" stroke="#fff1c2" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>`
-  + `<path d="${T.d}" fill="url(#gd-spout)"/>`
-  + `<path d="${spoutLight}" fill="none" stroke="#fff4d2" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
-  + `<path d="${T.mouth}" fill="#2a1906"/>${spoutRings}`
-  + `<path d="${revolve(PROFILE.foot, AX)}" fill="url(#gd-brass)"/>`
-  + `<path d="${revolve(PROFILE.body, AX)}" fill="url(#gd-brass)"/><path d="${revolve(PROFILE.body, AX)}" fill="url(#gd-fall)"/>`
-  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx + 2.2}" ry="${W.ry + 2.2}" fill="#3b2609" opacity=".55"/>`
-  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="url(#gd-inside)"/>`
-  + `<path d="M86.5 233C82.5 222 82.6 204 89.6 191" fill="none" stroke="url(#gd-spec)" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>`
-  + `<path d="M103 156C101 148 99.6 140 97.6 133" fill="none" stroke="url(#gd-spec)" stroke-width="2" stroke-linecap="round" opacity=".7"/>`
-  + `<path d="${revolve(PROFILE.collar, AX)}" fill="url(#gd-brass)"/>`
-  + `<path d="M${AX - 31} 124H${AX + 31}" stroke="#3a2508" stroke-opacity=".45" stroke-width=".9" stroke-dasharray="1.2 1.6"/>`
-  + ['lid1', 'ring2', 'lid2', 'neck'].map((k) => `<path d="${revolve(PROFILE[k], AX)}" fill="url(#gd-brass)"/>`).join('')
-  + `<circle cx="${AX}" cy="73.4" r="5.2" fill="url(#gd-brass)"/><rect x="${AX - 1.6}" y="62.4" width="3.2" height="6.6" fill="url(#gd-brass)"/>`
-  + `<path d="${crescent(AX, 54.2)}" fill="url(#gd-brass)"/>`
-  + `<path d="M${AX - 13} 117C${AX - 11} 110 ${AX - 7} 105 ${AX - 3} 102.4" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/>`
-  + `<path d="M${AX - 6.5} 95C${AX - 6} 91 ${AX - 4} 88.6 ${AX - 2} 87.2" fill="none" stroke="#fff6d8" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>`
-  + `<circle cx="${AX - 2}" cy="71.6" r="1.4" fill="#fff6d8" opacity=".7"/>`
+
+/* ---- The finjan (viewBox 0 0 64 54): turned about x = 32, the middle of its foot on the floor at y = 45.1 ---- */
+const AXF = 32, FLOOR = 45.1;
+const Y = (h, z = 0) => FLOOR - (h * CE - z * SE); // a point at height h, z toward the viewer, on the screen
+/* its outside, [height, radius]: the low foot ring, the bowl widening from it, nearly upright at the top, the lip
+   turned out a hair; the inside is pour-core.js's FINJAN (the coffee's arithmetic uses the same), the wall between */
+const OUTER = [[0, 11.4], [0.5, 12.3], [2.1, 12.6], [3.3, 12.0], [3.6, 12.5], [5.4, 15.5], [8.4, 19.3], [12.0, 22.6], [16.0, 25.1], [20.2, 26.8], [24.4, 27.8], [28.4, 28.2], [31.6, 28.3], [33.9, 28.72], [34.8, 28.8]];
+const INNER = core.FINJAN;
+const RIM = { h: OUTER[OUTER.length - 1][0], r: OUTER[OUTER.length - 1][1] }; // the rim's outer edge
+const MOUTH = { h: INNER[INNER.length - 1][0], r: INNER[INNER.length - 1][1] }; // and its inner edge
+const ring = (h, r) => ({ cx: AXF, cy: Y(h), rx: r, ry: r * SE }); // a circle of the cup, as the screen shows it
+const rimE = ring(RIM.h, RIM.r), mouthE = ring(MOUTH.h, MOUTH.r);
+/* the outside's lower edge: for each x across the cup, the lowest point on the screen of any of its circles there
+   (the front of each), so the bowl's side, its foot and the foot's edge make one outline, as they would */
+const prof = sample(OUTER, 0.25);
+const lower = Array.from({ length: 73 }, (_, k) => {
+  const x = -RIM.r * Math.cos(Math.PI * k / 72);
+  let y = -Infinity;
+  for (const [h, r] of prof) if (Math.abs(x) <= r) y = Math.max(y, Y(h, Math.sqrt(r * r - x * x)));
+  return [AXF + x, y];
+});
+/* the outside: along that edge from left to right, and back along the front of the rim */
+const body = `M${P(lower[0])}${cr(lower)}A${f(rimE.rx)} ${f(rimE.ry)} 0 0 1 ${P(lower[0])}Z`;
+const near = (h) => { let i = 0; for (let k = 1; k < prof.length; k++) if (Math.abs(prof[k][0] - h) < Math.abs(prof[i][0] - h)) i = k; return i; };
+const radiusAt = (h) => prof[near(h)][1];
+/* how far round toward the viewer the side stops being seen, at a height: where the line of sight grazes it */
+const grazing = (h) => { const i = near(h), a = prof[Math.max(0, i - 2)], b = prof[Math.min(prof.length - 1, i + 2)]; return Math.asin(Math.max(-0.98, Math.min(0.98, (b[1] - a[1]) / ((b[0] - a[0]) || 1e-6) * TE))); };
+const front = (h, r) => { const e = ring(h, r); return `M${P([AXF - r, e.cy])}A${f(e.rx)} ${f(e.ry)} 0 0 0 ${P([AXF + r, e.cy])}`; };
+/* the glaze's light: a soft streak down the left of the bowl, where the big light at the upper left shows in it */
+const streak = sample([[31, 0.56], [25, 0.56], [19, 0.58], [14, 0.62], [10.5, 0.68]], 1.2).map(([h, d]) => { const r = radiusAt(h), a = Math.PI - grazing(h) - d; return [AXF + r * Math.cos(a), Y(h, r * Math.sin(a))]; }); // always a little inside the side that is seen
+const finjanDefs = `<linearGradient id="gf-por" x1="0" x2="1">${stops([[0, '#cbc1b0'], [0.07, '#e4ddd0'], [0.2, '#f7f3ec'], [0.31, '#fffefb'], [0.44, '#fbf8f2'], [0.63, '#ede7dc'], [0.82, '#dad1c1'], [0.94, '#c8bca8'], [1, '#d2c7b4']])}</linearGradient>`
+  + `<linearGradient id="gf-fall" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff', 0.2], [0.35, '#fff', 0], [0.7, '#5a4630', 0], [1, '#5a4630', 0.26]])}</linearGradient>`
+  + `<linearGradient id="gf-in" x1="0" x2="1">${stops([[0, '#b7ab97'], [0.22, '#d3c9b8'], [0.55, '#ebe4d8'], [0.82, '#f6f1e9'], [1, '#e6dfd2']])}</linearGradient>`
+  + `<linearGradient id="gf-deep" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff', 0.35], [0.3, '#fff', 0], [0.62, '#4e3e2a', 0.1], [1, '#4e3e2a', 0.42]])}</linearGradient>`
+  + `<radialGradient id="gf-hollow" cx=".62" cy=".38" r=".62">${stops([[0.55, '#4e3e2a', 0], [1, '#4e3e2a', 0.34]])}</radialGradient>`
+  + `<linearGradient id="gf-gold" x1="0" x2="1">${stops([[0, '#8d6a26'], [0.2, '#d6b25f'], [0.34, '#fbe7ae'], [0.5, '#c99d46'], [0.78, '#a47d33'], [1, '#7b5b1f']])}</linearGradient>`
+  + `<clipPath id="gf-body"><path d="${body}"/></clipPath>`
+  + `<linearGradient id="gf-glaze" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#fff', 0], [0.2, '#fff', 0.75], [0.65, '#fff', 0.45], [1, '#fff', 0]])}</linearGradient>`;
+const finjan = `<symbol id="g-finjan" viewBox="0 0 64 54"><g stroke="none">`
+  + `<path d="${body}" fill="url(#gf-por)"/><path d="${body}" fill="url(#gf-fall)"/>`
+  + `<path d="${front(3.45, 12.1)}" fill="none" stroke="#6b5840" stroke-opacity=".22" stroke-width=".7"/>` // where the bowl meets its foot
+  + `<path d="M${P(streak[0])}${cr(streak)}" fill="none" stroke="url(#gf-glaze)" stroke-width="2.6" stroke-linecap="round" clip-path="url(#gf-body)"/>`
+  + `<ellipse cx="${AXF}" cy="${f(mouthE.cy)}" rx="${f(mouthE.rx)}" ry="${f(mouthE.ry)}" fill="url(#gf-in)"/>`
+  + `<ellipse cx="${AXF}" cy="${f(mouthE.cy)}" rx="${f(mouthE.rx)}" ry="${f(mouthE.ry)}" fill="url(#gf-deep)"/>`
+  + `<ellipse cx="${AXF}" cy="${f(mouthE.cy)}" rx="${f(mouthE.rx)}" ry="${f(mouthE.ry)}" fill="url(#gf-hollow)"/>`
+  + `<path d="M${P([AXF - mouthE.rx + 0.4, mouthE.cy])}A${f(mouthE.rx - 0.4)} ${f(mouthE.ry - 0.4)} 0 0 1 ${P([AXF + mouthE.rx - 0.4, mouthE.cy])}" fill="none" stroke="#6b5840" stroke-opacity=".16" stroke-width="1.2"/>` // the rim's shadow inside, at the back
   + `</g></symbol>`;
-const glass = `<symbol id="g-dallah-glass" viewBox="-4 30 200 226"><g stroke="none">`
-  + `<path d="M${W.cx - W.rx} ${W.cy}A${W.rx} ${W.ry} 0 0 1 ${W.cx + W.rx} ${W.cy}A${W.rx} ${W.ry * 0.3} 0 0 0 ${W.cx - W.rx} ${W.cy}Z" fill="#000" opacity=".22"/>`
-  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="url(#gd-glass)"/>`
-  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="none" stroke="#f9e4a6" stroke-width="1.5"/>`
-  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx + 1.5}" ry="${W.ry + 1.5}" fill="none" stroke="#2c1c06" stroke-opacity=".5" stroke-width=".8"/>`
+/* the rim: the thin top of the wall between its outer and inner edges, in gold; the light on its front, at the left */
+const lip = `<symbol id="g-finjan-lip" viewBox="0 0 64 54"><g stroke="none">`
+  + `<path d="M${P([AXF - rimE.rx, rimE.cy])}A${f(rimE.rx)} ${f(rimE.ry)} 0 1 0 ${P([AXF + rimE.rx, rimE.cy])}A${f(rimE.rx)} ${f(rimE.ry)} 0 1 0 ${P([AXF - rimE.rx, rimE.cy])}ZM${P([AXF - mouthE.rx, mouthE.cy])}A${f(mouthE.rx)} ${f(mouthE.ry)} 0 1 1 ${P([AXF + mouthE.rx, mouthE.cy])}A${f(mouthE.rx)} ${f(mouthE.ry)} 0 1 1 ${P([AXF - mouthE.rx, mouthE.cy])}Z" fill="url(#gf-gold)" fill-rule="evenodd"/>`
+  + `<path d="M${P([AXF - rimE.rx * 0.8, rimE.cy + rimE.ry * Math.sqrt(1 - 0.64)])}A${f(rimE.rx)} ${f(rimE.ry)} 0 0 0 ${P([AXF - rimE.rx * 0.28, rimE.cy + rimE.ry * 0.96])}" fill="none" stroke="#fffaf0" stroke-opacity=".9" stroke-width=".5" stroke-linecap="round"/>`
   + `</g></symbol>`;
 
-/* ---- The finjan (viewBox 0 0 64 54; its mouth an ellipse about (32, 12), 27 by 7) ---- */
-const finjanDefs = `<linearGradient id="gf-por" x1="0" x2="1">${stops([[0, '#cdbfa6'], [0.16, '#efe7d8'], [0.34, '#fffdf8'], [0.6, '#ede3d2'], [0.86, '#d3c4aa'], [1, '#b9a98d']])}</linearGradient>`
-  + `<linearGradient id="gf-in" x1="0" x2="0" y1="0" y2="1">${stops([[0, '#c2b194'], [0.5, '#e4dacb'], [1, '#f6f0e5']])}</linearGradient>`
-  + `<radialGradient id="gf-floor" cx=".5" cy=".5" r=".5">${stops([[0, '#cbbb9f'], [1, '#e9e0d1', 0]])}</radialGradient>`;
-const finjan = `<symbol id="g-finjan" viewBox="0 0 64 54"><g stroke="none">`
-  + `<path d="M22.4 44.6H41.6L43 48.8C43.2 49.6 42.6 50.2 41.8 50.2H22.2C21.4 50.2 20.8 49.6 21 48.8Z" fill="url(#gf-por)"/>`
-  + `<path d="M5 12A27 7 0 0 0 59 12C59 27 50.4 39.8 41.6 45H22.4C13.6 39.8 5 27 5 12Z" fill="url(#gf-por)"/>`
-  + `<path d="M7.2 18.4A25 6.6 0 0 0 56.8 18.4" fill="none" stroke="#c99a40" stroke-width="1.5"/>`
-  + `<path d="M8.6 21.2A23.6 6.4 0 0 0 55.4 21.2" fill="none" stroke="#c99a40" stroke-width=".6" opacity=".8"/>`
-  + `<ellipse cx="32" cy="12" rx="27" ry="7" fill="url(#gf-in)"/>`
-  + `<ellipse cx="32" cy="16.4" rx="12" ry="2.6" fill="url(#gf-floor)"/>`
-  + `<path d="M14 22C15.6 30 19 36.6 23.4 41" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>`
+/* ---- The dallah's window: its glass, in the picture's units (tools/coffee-view.mjs) ---- */
+const V = DALLAH_VIEW, W = DALLAH_WINDOW;
+const glassDefs = `<linearGradient id="gd-glass" x1="0" y1="0" x2="1" y2="1">${stops([[0, '#fff', 0], [0.2, '#fff', 0.26], [0.3, '#fff', 0.05], [0.58, '#fff', 0], [0.7, '#fff', 0.1], [0.78, '#fff', 0]])}</linearGradient>`
+  + `<radialGradient id="gd-edge" cx=".5" cy=".5" r=".5">${stops([[0.78, '#1a0f04', 0], [1, '#1a0f04', 0.5]])}</radialGradient>`;
+const glass = `<symbol id="g-dallah-glass" viewBox="${V.join(' ')}"><g stroke="none">`
+  + `<path d="M${W.cx - W.rx} ${W.cy}A${W.rx} ${W.ry} 0 0 1 ${W.cx + W.rx} ${W.cy}A${W.rx} ${f(W.ry * 0.42)} 0 0 0 ${W.cx - W.rx} ${W.cy}Z" fill="#140b03" opacity=".3"/>` // the band's shadow over the top of the opening
+  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="url(#gd-edge)"/>` // and all round its edge
+  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="url(#gd-glass)"/>` // the glass: the big light, and a faint one low at the right
+  + `<ellipse cx="${W.cx}" cy="${W.cy}" rx="${W.rx}" ry="${W.ry}" fill="none" stroke="#1a0f04" stroke-opacity=".55" stroke-width=".8"/>`
   + `</g></symbol>`;
-const lip = `<symbol id="g-finjan-lip" viewBox="0 0 64 54"><g fill="none">`
-  + `<ellipse cx="32" cy="12" rx="27" ry="7" stroke="#c99a40" stroke-width="1.2"/>`
-  + `<path d="M5.6 12.8A27 7 0 0 0 58.4 12.8" stroke="#fffaf0" stroke-width=".8" opacity=".85"/>`
-  + `</g></symbol>`;
+
+/* ---- the numbers for the stylesheets (scenes.css) and pour.js ---- */
+const level1 = core.cup(1), s1 = ring(level1.h, level1.r), mouthBox = { left: AXF - mouthE.rx, top: mouthE.cy - mouthE.ry, w: 2 * mouthE.rx, h: 2 * mouthE.ry };
+const pc = (v) => +(v * 100).toFixed(3);
+const numbers = {
+  mouth: { left: pc(mouthBox.left / 64), top: pc(mouthBox.top / 54), width: pc(mouthBox.w / 64), height: pc(mouthBox.h / 54) },
+  coffee: { left: pc((s1.cx - s1.rx - mouthBox.left) / mouthBox.w), top: pc((s1.cy - s1.ry - mouthBox.top) / mouthBox.h), width: pc(2 * s1.rx / mouthBox.w), height: pc(2 * s1.ry / mouthBox.h) },
+  floor: FLOOR, mouthY: f(mouthE.cy), frontRim: f(mouthE.cy + mouthE.ry), top: f(rimE.cy - rimE.ry), foot: f(Math.max(...lower.map((p) => p[1]))),
+};
 
 const block = `<!-- art: begin (made by tools/art.mjs: change it there, then node tools/art.mjs --write) -->
-  <defs>${dallahDefs}${finjanDefs}</defs>
-  <!-- The dallah in brass, a window in its belly (the coffee in it is HTML: .dallah-window), and the window's glass -->
-  ${dallah}
+  <defs>${glassDefs}${finjanDefs}</defs>
+  <!-- The glass of the dallah's window, over the coffee in it (the dallah is a picture, dallah.webp; its coffee is HTML: .dallah-window) -->
   ${glass}
-  <!-- The finjan in porcelain, its inside seen through the mouth, and its rim, drawn over the coffee -->
+  <!-- The finjan in porcelain, its inside seen through the mouth, and its gold rim, drawn over the coffee -->
   ${finjan}
   ${lip}
-  <!-- numbers for pour-core.js and the stylesheets: window ${JSON.stringify(W)}, beak tip ${P(T.beak)}, base ${AX} 250, viewBox -4 30 200 226 -->
+  <!-- numbers for scenes.css and pour.js: ${JSON.stringify(numbers)} -->
   <!-- art: end -->`;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -146,5 +135,5 @@ if (process.argv.includes('--write')) {
   const a = html.indexOf('<!-- art: begin'), b = html.indexOf('<!-- art: end -->');
   if (a < 0 || b < a) throw new Error('index.html has no art: begin / art: end block');
   fs.writeFileSync(file, html.slice(0, a) + block.trimStart() + html.slice(b + '<!-- art: end -->'.length));
-  console.log(`index.html: the art block written (${block.length} characters); beak tip ${P(T.beak)}`);
+  console.log(`index.html: the art block written (${block.length} characters); ${JSON.stringify(numbers)}`);
 } else process.stdout.write(block + '\n');
