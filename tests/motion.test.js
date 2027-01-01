@@ -110,10 +110,11 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   const pour = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
   const scenes = fs.readFileSync(path.join(root, 'scenes.css'), 'utf8');
   const run = pour.slice(pour.indexOf('function run() {'), pour.indexOf("state = 'pouring';"));
-  assert.match(run, /if \(!warmed\) \{ warm\(\); return; \}/, 'the first pour warms up first');
+  assert.match(run, /if \(!warmed \|\| \(framesReady && !framesWarm\)\) \{ warm\(\); return; \}/, 'the first pour warms up first, and so does the first once the tilt frames are in (or drawn anew)');
   assert.ok(run.indexOf('motion.reduced()') < run.indexOf('warm()'), 'with reduced motion there is no pour, so nothing to warm');
   const warm = pour.slice(pour.indexOf('function warm() {'), pour.indexOf('function run() {'));
-  assert.match(warm, /\[el\.stream, el\.drip, el\.drip2, el\.vapour, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams\]/, 'every part that is clear at rest: the stream, its two drops, the steam from the beak, the coffee, its rings and its steam');
+  assert.match(warm, /\[el\.stream, el\.drip, el\.drip2, el\.vapour, \.\.\.el\.coffees, \.\.\.el\.ripples, \.\.\.el\.steams, \.\.\.lit\]/, 'every part that is clear at rest: the stream, its two drops, the steam from the beak, the coffee, its rings and its steam; and the tilt frames once they are in');
+  assert.match(warm, /if \(lit\.length\) framesWarm = true;/, 'and then they are ready to be used');
   assert.match(warm, /p\.style\.opacity = '0\.001'/, 'drawn, but a thousandth of its colour: nothing changes on the screen');
   assert.match(warm, /cups\.forEach\(\(c\) => \{ c\.style\.transform = 'none'; \}\)/, 'the coffee at a full share: an empty cup\'s is not drawn at all');
   assert.match(warm, /if \(p\.style\.opacity === '0\.001'\) p\.style\.opacity = was\[i\]/, 'and given back as it was');
@@ -130,6 +131,8 @@ test('the first pour of a page starts on a picture on the screen: what it will m
   const classOf = { dallah: '.pour-dallah', tilt: '.dallah-tilt', shadow: '.pour-shadow', stream: '.pour-stream', drip: '.pour-drip', drip2: '.pour-drip', flow: '.pour-flow', glint: '.pour-glint', vapour: '.dallah-steam', level: '.dallah-level', coffees: '.finjan-coffee', ripples: '.finjan-ripple', sways: '.finjan-sway', steams: '.finjan-steam' };
   for (const part of new Set(moved)) { assert.ok(classOf[part], `pour.js animates el.${part}: give it its layer in scenes.css`); assert.ok(layered[1].includes(classOf[part]), `${classOf[part]} has its layer in the still picture`); }
   for (const part of ['.finjan-sway', '.finjan-coffee', '.finjan-ripple', '.finjan-steam']) assert.ok(layered[2].includes(part), `${part}, whose animation ends with its cup, keeps its layer to the pour's end: given back mid-pour, what lay under it was drawn again`);
+  assert.ok(layered[1].includes('.dallah-frame') && layered[2].includes('.dallah-frame'), 'the tilt frames: each on its layer in the still picture, and to the end of the pour');
+  assert.match(pour, /img\.animate\(kept\.map\(/, 'one animation of each tilt frame\'s opacity');
   assert.match(pour, /a\.animate\(ROLL_IN/, 'the shares under the cups roll as each cup is poured');
   assert.ok(layered[2].includes('.pour-label > span'), 'so they keep theirs too');
   assert.ok(!/pour-stream|pour-drip/.test(layered[2]), 'not the stream and its drops: they start at no size, and held on a layer they were drawn afresh as they first poured (a frame lost at each first stream)');

@@ -10,15 +10,17 @@
  * more, the others in proportion. The beak comes up, the stream thins and breaks, a last drop or two fall, and the
  * coffee sways and settles; a little steam rises from it. In the window the level falls by what left, its surface
  * staying level as the dallah turns. The dallah comes up a little, moves on and tips again. After the last cup it is
- * carried back to its place and set down without a bump, and a wisp of steam leaves its beak.
+ * carried back to its place and set down without a bump, and a wisp of steam leaves its beak. As it tips, its shine stays
+ * where the room's light is: the same dallah lit at every 8° of tilt is laid over the picture (FRAME_ART), fetched only
+ * as the calculator comes near.
  * It plays by itself once a visit (sessionStorage), the first time an answer appears (when typing has paused and the
  * cups are on screen): the coffee flows a second a cup (0.8 s with eight); 5.25 s for two cups, 8.46 s for four, 10.45 s
  * for eight (pour-core.js); a tap finishes it at once.
  * After that the cups follow the answer in place: the coffee glides to its new level and the changed amounts roll in,
  * within 400 ms. «صبّ مرة ثانية» fills the dallah again and pours again.
  * Reduced motion: the cups are simply poured and the dallah empty. Weak phones (html.is-lite): the cups fill together
- * while the dallah stays where it is and its level falls; no stream, no drops, no steam. Eight cups at most; more people
- * are «+N».
+ * while the dallah stays where it is and its level falls; no stream, no drops, no steam, no tilt frames. Eight cups at
+ * most; more people are «+N».
  *
  * A picture only (aria-hidden): the words under it say all of it. Everything moves by transform and opacity, one
  * animation per element, on HTML boxes, so the compositor runs it even while the page is busy.
@@ -48,6 +50,14 @@
   const VIEW = [-24, 56, 222, 210];
   const BASE = [112, 250], TIP = [-22, 112.48], GRIP = [191.3, 148.62];
   const ART = 'dallah.webp?v=ac55aa733b';
+  /* Tipped, it is lit as the room lights it then (round 5.3): the same dallah at every FRAME_STEP° of tilt, the light held
+     where it stands in the room (tools/dallah.mjs --frames). As the host tips it, the two nearest its angle are laid over
+     the upright picture, the nearer the stronger; their edges fade, so the upright one always draws the outline. They
+     are fetched only as the calculator comes near the screen (NEAR, a screen's height away) and used once decoded and
+     drawn (warm). Until then, and on weak phones or with reduced motion, the upright picture turns as it is */
+  const FRAME_STEP = 8;
+  const FRAME_ART = ['dallah-8.webp?v=fe45ea7d7a', 'dallah-16.webp?v=526fd34359', 'dallah-24.webp?v=9b66d33a8f', 'dallah-32.webp?v=f3241acca7', 'dallah-40.webp?v=aff5df0200', 'dallah-48.webp?v=e8c519bb40', 'dallah-56.webp?v=a69f6b8fa9', 'dallah-64.webp?v=aa27b35147', 'dallah-72.webp?v=664f97f846'];
+  const NEAR = '100% 0px 100% 0px';
   /* Its window (.dallah-window), an ellipse: the coffee's surface stands at core.surfaceY(left), in the drawing's units */
   const WIN = { cx: 112, cy: 230, rx: 22.5, ry: 16.6 };
   const WIN_TOP = WIN.cy - WIN.ry, WIN_H = 2 * WIN.ry;
@@ -120,6 +130,16 @@
   const SPEED = 'cubic-bezier(0.45, 0, 0.7, 0.55)', GLIDE = 'cubic-bezier(0.25, 0.45, 0.35, 1)'; // two halves of one arc
   const LAND = 'cubic-bezier(0.2, 0.5, 0.3, 1)'; // set down without a bump
   const SLOSH = 'cubic-bezier(0.34, 1.32, 0.64, 1)'; // the coffee's surface goes a little past level, and back
+  /* An easing as the browser reads a keyframe's (cubic-bezier, the keywords, linear) at progress p: the tilt frames
+     follow the dallah's turn (run), so they read its keyframes the same way */
+  const KEYWORDS = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], 'ease-in': [0.42, 0, 1, 1], 'ease-out': [0, 0, 0.58, 1], 'ease-in-out': [0.42, 0, 0.58, 1] };
+  function eased(easing, p) {
+    const m = /^cubic-bezier\(([^)]+)\)$/.exec(easing || ''), [x1, y1, x2, y2] = m ? m[1].split(',').map(Number) : KEYWORDS[easing] || KEYWORDS.linear;
+    const bz = (a, b, s) => 3 * a * (1 - s) * (1 - s) * s + 3 * b * (1 - s) * s * s + s * s * s;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 24; k++) { const s = (lo + hi) / 2; if (bz(x1, x2, s) < p) lo = s; else hi = s; }
+    return bz(y1, y2, (lo + hi) / 2);
+  }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const turn = (v, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; };
   const pc = (u, of) => `${(u / of * 100).toFixed(3)}%`;
@@ -176,6 +196,7 @@
     let key = null; // which answer was poured
     let anims = [], timers = [], wait = 0, seen = false, io = null, away = null, wide = 0; // wide: the scene's width as it poured
     let el = {};
+    let frameImgs = null, framesReady = false, framesWarm = false, near = null; // the tilt frames (FRAME_ART)
 
     /* ---- Drawing ---- */
     function draw(n) {
@@ -205,6 +226,43 @@
         row: host.querySelector('.pour-labels'),
       };
       el.scene.addEventListener('pointerdown', () => { if (state === 'pouring') finish(); });
+      if (framesReady) { placeFrames(); framesWarm = false; } // new layers for them: drawn again before they are used
+      watchNear();
+    }
+
+    /* ---- The tilt frames (FRAME_ART): fetched once the calculator is near, decoded, then laid over the picture ---- */
+    function watchNear() {
+      if (near || frameImgs) return;
+      if (typeof IntersectionObserver !== 'function') { loadFrames(); return; }
+      near = new IntersectionObserver((entries) => {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        near.disconnect();
+        near = null;
+        loadFrames();
+      }, { rootMargin: NEAR });
+      near.observe(host);
+    }
+    function loadFrames() {
+      if (frameImgs || motion.lite() || motion.reduced() || !el.scene || !el.scene.animate) return;
+      frameImgs = FRAME_ART.map((src) => {
+        const img = new Image(444, 420);
+        img.className = 'dallah-frame';
+        img.alt = '';
+        img.decoding = 'async';
+        img.draggable = false;
+        img.src = src;
+        return img;
+      });
+      Promise.all(frameImgs.map((img) => img.decode())).then(() => {
+        framesReady = true;
+        host.dataset.frames = 'ready';
+        placeFrames();
+      }, () => { /* one didn't come: the upright picture goes on turning as it is */ });
+    }
+    function placeFrames() {
+      const art = el.dallah && el.dallah.querySelector('.dallah-art');
+      if (art && art.nextElementSibling !== frameImgs[0]) art.after(...frameImgs);
+      el.frames = frameImgs;
     }
 
     const amountOf = (l) => l && l.querySelector(':scope > span'); // a label's amount (its name is a <b>)
@@ -313,7 +371,9 @@
     let warmed = false;
     function warm() {
       warmed = true;
-      const parts = [el.stream, el.drip, el.drip2, el.vapour, ...el.coffees, ...el.ripples, ...el.steams].filter(Boolean);
+      const lit = framesReady && el.frames ? el.frames : []; // the tilt frames too, once in: each drawn once before it is used
+      const parts = [el.stream, el.drip, el.drip2, el.vapour, ...el.coffees, ...el.ripples, ...el.steams, ...lit].filter(Boolean);
+      if (lit.length) framesWarm = true;
       const cups = el.coffees.slice(), was = parts.map((p) => p.style.opacity), shapes = cups.map((c) => c.style.transform), from = state, of = model;
       host.classList.add('is-warming');
       parts.forEach((p) => { p.style.opacity = '0.001'; });
@@ -337,7 +397,7 @@
       clear();
       if (!model || !model.levels) return;
       if (!el.scene.animate || motion.reduced()) { finish(); return; }
-      if (!warmed) { warm(); return; }
+      if (!warmed || (framesReady && !framesWarm)) { warm(); return; }
       state = 'pouring';
       key = model.key;
       remember();
@@ -385,10 +445,11 @@
       const held = (i, deg, h = z.above(deg)) => { const r = reach(deg); return [g.x[i] - r[0], z.mouth - h - r[1]]; };
       const base = (q, deg) => { const b = turn([z.base[0] - z.grip[0], z.base[1] - z.grip[1]], deg); return [q[0] + b[0], q[1] + b[1]]; };
       const tf = (q, r) => `translate(${((q[0] - grip0[0]) * k).toFixed(1)}px, ${((q[1] - grip0[1]) * k).toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;
-      const frames = [], counter = [], shade = [];
+      const frames = [], counter = [], shade = [], turns = [];
       const at = (t, q, r, easing = 'linear') => {
         const offset = Math.min(1, Math.max(0, t / total));
         frames.push({ offset, transform: tf(q, r), easing });
+        turns.push({ t: offset * total, r, easing }); // its angle, for the tilt frames
         counter.push({ offset, transform: `rotate(${(-r).toFixed(2)}deg)`, easing: SLOSH }); // the surface stays level: it turns back as much, a little late
         const b = base(q, r), lift = Math.max(0, z.ground - b[1]); // its shadow stays on the floor: under it, smaller and fainter the higher it is
         shade.push({ offset, transform: `translateX(${((b[0] - g.rest) * k).toFixed(1)}px) scale(${Math.max(0.45, 1 - lift / 150).toFixed(3)})`, opacity: Math.max(0.2, 1 - lift / 100).toFixed(3), easing });
@@ -479,6 +540,33 @@
       drips.forEach((d, j) => drop(j, total, n - 1, sy(n - 1, 0.97), 0.2, 0));
       level.push(levelAt(1, 0));
       anims.push(el.dallah.animate(frames, { duration: total, fill: 'none' }));
+      /* The tilt frames, once in and drawn: each follows the dallah's angle, read off its keyframes every 10 ms. Frame j
+         (tipped (j + 1) × FRAME_STEP°) comes in over the one before as the dallah tips from j × FRAME_STEP°, shows whole
+         while the next comes in over it, and goes half a step after that one is whole, hidden under it (between two
+         readings the browser goes straight from one to the next: a frame going at once would show through for 10 ms).
+         One animation of its opacity each, over the whole pour; the points on a straight line between two others are
+         left out */
+      if (framesReady && framesWarm && el.frames) {
+        const last = el.frames.length - 1;
+        const op = (j, T) => { const lo = j * FRAME_STEP, top = lo + FRAME_STEP; return T <= lo ? 0 : T < top ? (T - lo) / FRAME_STEP : T <= top + 1.5 * FRAME_STEP || j === last ? 1 : 0; };
+        const pts = el.frames.map(() => []);
+        for (let t = 0, k = 0; ; t = Math.min(total, t + 10)) {
+          while (k < turns.length - 2 && turns[k + 1].t <= t) k++;
+          const a = turns[k], b = turns[k + 1], span = b.t - a.t, p = span > 0 ? Math.min(1, Math.max(0, (t - a.t) / span)) : 1;
+          const T = -(a.r + (b.r - a.r) * eased(a.easing, p)); // degrees tipped toward the cups
+          pts.forEach((list, j) => list.push([t, op(j, T)]));
+          if (t >= total) break;
+        }
+        el.frames.forEach((img, j) => {
+          const list = pts[j], kept = [list[0]];
+          for (let q = 1; q < list.length - 1; q++) {
+            const [t0, v0] = kept[kept.length - 1], [t1, v1] = list[q + 1];
+            if (Math.abs(list[q][1] - (v0 + (v1 - v0) * (list[q][0] - t0) / (t1 - t0))) > 0.004) kept.push(list[q]);
+          }
+          kept.push(list[list.length - 1]);
+          if (kept.some(([, v]) => v > 0)) anims.push(img.animate(kept.map(([t, v]) => ({ offset: t / total, opacity: +v.toFixed(3) })), { duration: total, fill: 'none' }));
+        });
+      }
       anims.push(el.tilt.animate(counter, { duration: total, delay: 90, fill: 'both' }));
       anims.push(el.shadow.animate(shade, { duration: total, fill: 'none' }));
       anims.push(el.stream.animate(stream, { duration: total, easing: 'linear' }));
@@ -607,7 +695,7 @@
   Gatta.pour.short = short;
   Gatta.pour.markup = markup;
   Gatta.pour.levels = { full: levelTop(1), empty: levelTop(0) }; // the window's two states, as the CSS has them (tests/pour.test.js)
-  Gatta.pour.art = { VIEW, BASE, TIP, GRIP, WIN, HULL, CROWN, CUP, ART }; // the numbers taken from the drawings (tests/pour.test.js)
+  Gatta.pour.art = { VIEW, BASE, TIP, GRIP, WIN, HULL, CROWN, CUP, ART, FRAME_ART, FRAME_STEP }; // the numbers taken from the drawings (tests/pour.test.js)
   Gatta.pour.seen = { first: FIRST, start: SEEN }; // where a rising coffee would first show, and where it starts (tests/pour.test.js)
 
   /* ---- The coffee's art, drawn once before it is needed (DESIGN_SYSTEM.md, Motion, rule 8) ----

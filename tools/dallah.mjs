@@ -3,6 +3,8 @@
 //   node tools/dallah.mjs [out.png]           renders it (a PNG, the master) and prints the numbers pour.js needs
 //   QUICK=1 node tools/dallah.mjs [out.png]   once a pixel and a coarser light: for trying shapes, in a second
 //   node tools/dallah.mjs --numbers           only the numbers, from the geometry, without drawing (tests/pour.test.js)
+//   node tools/dallah.mjs --frames <folder>   the same dallah tipped 8°, 16° … 72°, lit as the room lights it then: a PNG
+//                                             each (dallah-8.png …), for pour.js to lay over the upright one as it tips
 //
 // A Saudi dallah, built as geometry and lit as polished brass: the flared foot, the round belly with its window, the
 // long waist with its ring, the chest that opens to the rolled rim, the stepped lid, the knob and the crescent; the
@@ -14,11 +16,17 @@
 // blurred a little (polished, not a mirror), rougher in the engraving, darker in the creases.
 // The window's opening is dark: the coffee in it is HTML (pour.js), so it can fall cup by cup and stay level; the glass
 // over it is #g-dallah-glass (tools/art.mjs). The site serves the PNG as WebP (dallah.webp): Chrome's canvas encodes it.
+// Tipped (--frames), the dallah is drawn upright as before, but the room it reflects is turned the other way about the
+// line of sight: pour.js turns the picture by the tilt, and the light comes back to where it stands in the room. With
+// no perspective that is exact. A frame's edge fades out over its outer 1 to 2.5 pixels, so the upright picture under
+// it always draws the outline, and a frame never doubles it.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { ELEV as ELEV_DEG, DALLAH_VIEW, DALLAH_BASE, DALLAH_WINDOW } from './coffee-view.mjs';
 
 const NUMBERS = process.argv.includes('--numbers'), QUICK = !!process.env.QUICK || NUMBERS;
+const FRAMES = process.argv.includes('--frames') ? process.argv[process.argv.indexOf('--frames') + 1] : null;
+export const FRAME_STEP = 8, FRAME_MAX = 72; // pour.js: FRAMES (core.TILT_EMPTY is the furthest it tips)
 const ELEV = ELEV_DEG * Math.PI / 180, S = Math.sin(ELEV), C = Math.cos(ELEV);
 const [AX, Y0] = DALLAH_BASE; // the axis, and where the middle of the foot's base stands on the screen
 /* world: x right, y up, z toward the viewer; the screen: X right, Y down; depth grows toward the viewer */
@@ -300,6 +308,13 @@ function blurred(r, rough) {
   return [s0 / CONE.length, s1 / CONE.length, s2 / CONE.length];
 }
 const F0 = [0.96, 0.72, 0.355]; // brass
+/* the room, turned about the line of sight (V) by TURN: the dallah tipped that far, lit as the room lights it then */
+let TURN = 0;
+function inRoom(r) {
+  if (!TURN) return r;
+  const c = Math.cos(TURN), s = Math.sin(TURN), kv = dot(V, r), x = cross(V, r);
+  return [0, 1, 2].map((j) => r[j] * c + x[j] * s + V[j] * kv * (1 - c));
+}
 
 /* the engraving, in the surface's own terms (the angle round it, the height): a band over the belly above the window,
    two lines with a zigzag between them and a dot in every other triangle; dots between two lines on the chest; two
@@ -366,7 +381,7 @@ function shade(i, X, Y) {
   occl *= 1 - 0.6 * Math.min(1, occ / Math.max(1, cnt) * 2.4);
   const ndv = Math.max(0, dot(n, V));
   const r = norm([2 * ndv * n[0] - V[0], 2 * ndv * n[1] - V[1], 2 * ndv * n[2] - V[2]]);
-  const e = blurred(r, rough * (QUICK ? 1.8 : 1.5));
+  const e = blurred(inRoom(r), rough * (QUICK ? 1.8 : 1.5));
   const fr = Math.pow(1 - ndv, 5);
   return [0, 1, 2].map((k) => { const F = F0[k] + (1 - F0[k]) * fr; return e[k] * F * (1 - dark * 0.8) * occl; });
 }
@@ -394,21 +409,50 @@ function thin(h) {
 
 const t0 = Date.now();
 const spots = build();
-const out = Buffer.alloc(W * H * 4);
-if (!NUMBERS) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-  let r = 0, g = 0, b = 0, a = 0;
-  for (let j = 0; j < SS; j++) for (let k = 0; k < SS; k++) {
-    const X = x * SS + k, Y = y * SS + j, i = Y * SW + X;
-    if (!mat[i]) continue;
-    const c = shade(i, X, Y); r += tone(c[0]); g += tone(c[1]); b += tone(c[2]); a++;
+function render() {
+  const out = Buffer.alloc(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let r = 0, g = 0, b = 0, a = 0;
+    for (let j = 0; j < SS; j++) for (let k = 0; k < SS; k++) {
+      const X = x * SS + k, Y = y * SS + j, i = Y * SW + X;
+      if (!mat[i]) continue;
+      const c = shade(i, X, Y); r += tone(c[0]); g += tone(c[1]); b += tone(c[2]); a++;
+    }
+    const o = (y * W + x) * 4;
+    if (a) {
+      out[o] = Math.round(r / a * 255); out[o + 1] = Math.round(g / a * 255); out[o + 2] = Math.round(b / a * 255); out[o + 3] = Math.round(a / (SS * SS) * 255);
+    }
   }
-  const o = (y * W + x) * 4;
-  if (a) {
-    out[o] = Math.round(r / a * 255); out[o + 1] = Math.round(g / a * 255); out[o + 2] = Math.round(b / a * 255); out[o + 3] = Math.round(a / (SS * SS) * 255);
-  }
+  return out;
 }
-const file = NUMBERS ? null : process.argv.slice(2).find((a) => !a.startsWith('--')) || 'dallah.png';
-if (file) fs.writeFileSync(file, png(W, H, out));
+/* how far each pixel's middle is inside the outline, in pixels (a chamfer distance over the samples: 3 and 4 for a
+   step and a diagonal one) */
+function inside() {
+  const d = new Float32Array(SW * SH), big = 1e9;
+  for (let i = 0; i < SW * SH; i++) d[i] = mat[i] ? big : 0;
+  const at = (x, y) => (x < 0 || y < 0 || x >= SW || y >= SH ? 0 : d[y * SW + x]);
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) { const i = y * SW + x; if (d[i]) d[i] = Math.min(d[i], at(x - 1, y) + 3, at(x, y - 1) + 3, at(x - 1, y - 1) + 4, at(x + 1, y - 1) + 4); }
+  for (let y = SH - 1; y >= 0; y--) for (let x = SW - 1; x >= 0; x--) { const i = y * SW + x; if (d[i]) d[i] = Math.min(d[i], at(x + 1, y) + 3, at(x, y + 1) + 3, at(x + 1, y + 1) + 4, at(x - 1, y + 1) + 4); }
+  const px = new Float32Array(W * H), m = Math.floor(SS / 2);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) px[y * W + x] = d[(y * SS + m) * SW + x * SS + m] / 3 / SS;
+  return px;
+}
+const file = NUMBERS || FRAMES ? null : process.argv.slice(2).find((a) => !a.startsWith('--')) || 'dallah.png';
+if (file) fs.writeFileSync(file, png(W, H, render()));
+const frames = [];
+if (FRAMES) {
+  fs.mkdirSync(FRAMES, { recursive: true });
+  const deep = inside();
+  for (let T = FRAME_STEP; T <= FRAME_MAX; T += FRAME_STEP) {
+    TURN = T * Math.PI / 180;
+    const out = render();
+    for (let i = 0; i < W * H; i++) out[i * 4 + 3] = Math.round(out[i * 4 + 3] * smooth(1, 2.5, deep[i]));
+    const name = `${FRAMES}/dallah-${T}.png`;
+    fs.writeFileSync(name, png(W, H, out));
+    frames.push(name);
+  }
+  TURN = 0;
+}
 const all = hullOf(outline.all), body = hullOf(outline.body);
 const bx0 = Math.min(...all.map((q) => q[0])), by0 = Math.min(...all.map((q) => q[1])), bx1 = Math.max(...all.map((q) => q[0])), by1 = Math.max(...all.map((q) => q[1]));
 const P = (x, y, z = 0) => [+x.toFixed(2), +sy(y, z).toFixed(2)];
@@ -421,7 +465,7 @@ const belly = [];
 for (let h = 8, want = floor; h < 90 && want >= full - 1e-9; h += 0.01) { const yy = frontY(h); if (yy <= want) { belly.push([+yy.toFixed(2), +radiusOf(spots.profile, h).toFixed(2)]); want = want - 2 < full && want > full + 1e-9 ? full : want - 2; } }
 const pc = (v) => +v.toFixed(3);
 console.log(JSON.stringify({
-  file, size: [W, H], ms: Date.now() - t0, view: VIEW, bbox: [+bx0.toFixed(1), +by0.toFixed(1), +bx1.toFixed(1), +by1.toFixed(1)], base: [AX, Y0],
+  file, ...(frames.length ? { frames } : {}), size: [W, H], ms: Date.now() - t0, view: VIEW, bbox: [+bx0.toFixed(1), +by0.toFixed(1), +bx1.toFixed(1), +by1.toFixed(1)], base: [AX, Y0],
   tip: P(spots.tip[0], spots.tip[1]), grip: P(spots.grip[0], spots.grip[1]),
   window: { ...WIN, css: { left: pc((WIN.cx - WIN.rx - VIEW[0]) / VIEW[2] * 100), top: pc((WIN.cy - WIN.ry - VIEW[1]) / VIEW[3] * 100), width: pc(2 * WIN.rx / VIEW[2] * 100), height: pc(2 * WIN.ry / VIEW[3] * 100) } },
   hull: thin(body), crown: thin(all), belly,

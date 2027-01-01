@@ -215,6 +215,31 @@ test('the dallah in pour.js, pour-core.js and the CSS is where tools/dallah.mjs 
   assert.ok(webp.length < 50 * 1024, `and light: ${webp.length} bytes`);
 });
 
+/* Tipped, the dallah is lit as the room lights it (round 5.3): tools/dallah.mjs --frames draws it every FRAME_STEP° to the
+   furthest it tips, and pour.js lays them over the upright picture, fetched only as the calculator comes near */
+test('the dallah tipped: a frame every 8° to the furthest tilt, each the size of the upright picture, fetched only near the calculator', () => {
+  const art = JSON.parse(JSON.stringify(pourJs().art));
+  const tool = fs.readFileSync(path.join(root, 'tools', 'dallah.mjs'), 'utf8').match(/export const FRAME_STEP = (\d+), FRAME_MAX = (\d+);/);
+  assert.ok(tool, 'tools/dallah.mjs says where its frames are');
+  const [step, max] = [+tool[1], +tool[2]];
+  assert.equal(art.FRAME_STEP, step, 'pour.js reads them at the step they were drawn at');
+  assert.equal(max, core.TILT_EMPTY, 'the last is as far as it tips, empty');
+  assert.equal(art.FRAME_ART.length, max / step, 'one for every step');
+  art.FRAME_ART.forEach((name, j) => {
+    const file = name.replace(/\?v=.*$/, '');
+    assert.equal(file, `dallah-${(j + 1) * step}.webp`, 'in order of tilt');
+    const webp = fs.readFileSync(path.join(root, file));
+    assert.equal(webp.toString('latin1', 0, 4) + webp.toString('latin1', 8, 16), 'RIFFWEBPVP8X', `${file} is a WebP with its own transparency`);
+    const w = 1 + webp.readUIntLE(24, 3), h = 1 + webp.readUIntLE(27, 3);
+    assert.deepEqual([w, h], [444, 420], `${file}: the upright picture's size, laid exactly over it`);
+    assert.ok(webp.length < 40 * 1024, `${file} is light: ${webp.length} bytes`);
+  });
+  assert.doesNotMatch(page, /dallah-\d+\.webp/, 'index.html neither draws nor preloads them');
+  const src = fs.readFileSync(path.join(root, 'pour.js'), 'utf8');
+  assert.match(src, /new IntersectionObserver\([\s\S]{0,240}loadFrames\(\);[\s\S]{0,40}\{ rootMargin: NEAR \}\)/, 'fetched as the calculator comes near');
+  assert.match(src, /img\.decode\(\)/, 'and decoded before they are used');
+});
+
 test('the finjan\'s coffee in pour.js and the CSS is where tools/art.mjs drew the cup', () => {
   const at = page.indexOf('<!-- numbers for scenes.css and pour.js: ');
   assert.ok(at > 0, 'the numbers in the art block');
