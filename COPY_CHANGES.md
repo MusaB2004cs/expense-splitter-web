@@ -1,3 +1,25 @@
+# Copy changes, round 5.3's calls
+
+Four strings changed on 2 January 2027, all for the names under the calculator's cups (your call 7 on round 5.3): one went and three are new. All 1108 strings of the translations (565 Arabic, 543 English) were compared with `redesign-v5.2`, along with the text every screen shows and every `aria-label`, `alt`, `title` and `content` in `index.html` and `404.html`. Nothing else differs. Round 5.3 itself changed no string. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5.3's calls, Z7).
+
+| Key | Arabic before | Arabic now | English before → now | Why |
+|---|---|---|---|---|
+| `qcCupShare` | قطّته | (removed) | Pays → (removed) | Each cup now shows its person's name over their amount, so the word over every cup went. |
+| `qcCupsSr` | (new) | قطّة كل واحد: {list}. | (new) → What each one pays: {list}. | The cups are a picture that screen readers skip. This line, read after the answer, gives each name with its amount: «قطّة كل واحد: نور 95.00 ر.س، فهد 95.00 ر.س.» |
+| `qcCupsJoin` | (new) | «، » | (new) → ", " | Joins the names in that line. |
+| `qcCupsMore` | (new) | و{n} غيرهم | (new) → and {n} more | Ends the line past eight people, where the cups show «+N»: «… و1 غيرهم.» |
+
+**The cups' own names** (`CUP_NAMES` in `app.js`; names, not strings of the translations), for a person whose name wasn't typed:
+
+| Set | Arabic | English |
+|---|---|---|
+| The first cup | أنت | You |
+| No names picked | الثاني، الثالث، الرابع، الخامس، السادس، السابع، الثامن | B, C, D, E, F, G, H |
+| «شباب» | فهد، نواف، سعود، خالد، تركي، ماجد، بندر | Fahad, Nawaf, Saud, Khalid, Turki, Majed, Bandar |
+| «بنات» | ريم، سارة، نوف، لمى، هيا، دانة، شهد | Reem, Sara, Nouf, Lama, Haya, Dana, Shahad |
+
+The first three of each set are the example's, as before (`EXAMPLE_NAMES`), and the rest carry it on to the pour's eight cups. A name typed in «مين دفع كم» takes the cup's place, as the calculator shows it (a second «نور» is «نور (2)»). The tests keep the first three the example's and every letter in the font files.
+
 # Copy changes, round 5.1
 
 One string changed in round 5.1 (31 December 2026): the share image's description, because the picture changed. Every other word is round 5's. All 1104 strings of the translations (563 Arabic, 541 English), the text every screen shows, and every `aria-label`, `alt`, `title` and `content` in `index.html` and `404.html` were compared with `redesign-v5`, and nothing else differs. The hero's caption for screen readers stays «380 على أربعة: قطّة كل واحد 95 ر.س.» (`heroSumShare`), which is still true of the new picture. The decisions are in [DECISIONS.md](DECISIONS.md) (round 5.1).

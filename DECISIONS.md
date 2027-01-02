@@ -1,3 +1,100 @@
+# Decisions, round 5.3's calls
+
+Your calls on round 5.3 (2 January 2027) are all in. The engraving was tried and then taken out, as you allowed. Four strings changed, all for the names under the cups ([COPY_CHANGES.md](COPY_CHANGES.md)). Round 5.3's decisions follow below, unchanged; where a call changed one of them, this section says so.
+
+Branch `creative-redesign` and tag `redesign-v5.3` are both on GitHub. Nothing was merged or deployed, and no pull request was opened.
+
+## Check these first
+
+1. **The dallah's shine stays with the room's light as it tips** (Z2). Watch the highlights on its belly and lid while it pours: they should stay put as the brass turns under them. The films show it best; all twelve are on one page, [concept/final-v5.3/index.html](concept/final-v5.3/index.html).
+2. **No name on the dallah** (Z6). The engraved «قطّة» could be read on a laptop but not at 360 to 390 px, so it came out completely, with no «ق» in its place. The trial is in [concept/final-v5.3/engraving-trial.webp](concept/final-v5.3/engraving-trial.webp).
+3. **Names under the cups** (Z7). Eight cups on a 360 px phone is the tightest case: the labels go a size smaller, every other one a line lower, and the amounts drop «ر.س». See `pour-8-phone360-light-names.mp4`.
+4. **Steam by day is now very faint** (Z3). On the paper it is close to invisible: that is what it took for it never to read as smoke. Tell me if you want a little more of it.
+
+## Your calls
+
+**Z1. The coffee flows for about a second a cup, and the moves between cups are tighter.** The stream now runs 1 s a cup up to four cups, then 0.95, 0.9, 0.85 and 0.8 s with eight. To keep the totals, the moves between cups, the first lift and the set-down are shorter, especially with many cups (`pour-core.js`: `TIMES`).
+
+| Cups | Whole pour | Coffee flowing, a cup | Move between cups | Lift to the first cup | Set-down |
+|---|---|---|---|---|---|
+| 1 | 3.4 s (was 3.3) | 1 s | none | 1.05 s | 0.85 s |
+| 2 | 5.25 s (was 5.1) | 1 s | 350 ms | 1.05 s | 0.85 s |
+| 3 | 6.89 s (was 6.47) | 1 s | 320 ms | 1 s | 0.81 s |
+| 4 | 8.46 s (was 7.6) | 1 s | 290 ms | 0.95 s | 0.8 s |
+| 8 | 10.45 s (was 9.9) | 0.8 s | 150 ms | 0.6 s | 0.68 s |
+
+Before, the stream itself ran about 0.55 to 0.8 s, each move took 480 ms down to 200, the lift 1.05 s down to 0.75, and the set-down 0.95 s down to 0.71. Around each stream, the beak tips in over 0.25 s and comes back up over 0.25 s, down to 0.12 and 0.1 s with eight cups. Five, six and seven cups take 9.22, 9.71 and 10.17 s.
+
+**Z2. The dallah, rendered at nine tilts, in a room whose light stays put.** `tools/dallah.mjs --frames` renders the same model at 8°, 16° … 72°, the furthest it tips. It turns the dallah inside the room, so the lights and the table stay where they are and the reflections slide over the brass as a real one would. The nine pictures are 444 × 420 px like the upright one, 22 to 23 KB each, 202 KB in all (`dallah-8.webp` … `dallah-72.webp`).
+- **How they play:** each picture is laid over the upright one and shown only near its own angle, fading in over the 8° before it. The pictures are timed to the dallah's tilt, sampled every 10 ms, so each one has a single opacity animation per pour. At most three show at once, and the mix of them never strays more than 0.28° from the dallah's real angle (median 0.04°).
+- **When they load:** only when the calculator comes within a screen's height (an `IntersectionObserver`). At the top of the page none is fetched. Near the calculator the nine arrive and are decoded in about 0.2 s on the local server. The first pour that uses them draws them once in its still picture, out of sight, with the rest of the moving parts.
+- **The fallback:** the single picture, as before. Weak phones and reduced motion never fetch the frames, and a pour that starts before they arrive uses the single picture too.
+- **The cost:** in a brand-new browser, the still picture before the first pour waits a little longer while the graphics card prepares the nine pictures: 150 to 190 ms on the laptop instead of 116 to 118, and 164 to 250 ms on the phone (4× slower processor) instead of 156 to 166. Nothing moves during that wait, except the answer's figures if a new answer started the pour. On later visits it is unchanged (120 to 161 ms, against 117 to 152). The pour itself is as smooth as before (How I checked).
+
+**Z3. Steam by day: warm white, very faint, two wisps.** The cups' and the beak's steam are now warm white (255, 250, 240) at low opacity (0.26 to 0.3 at the wisp's heart), in two wisps instead of four. At night it stays white, in four wisps, as before.
+
+**Z4. The floor line under the cups stays.**
+
+**Z5. The smoother variant is on the branch** (`921a81c`, brought over from `try-v5.3-layers` unchanged). Every part the pour moves takes its layer in the still picture before the pour, and each cup's parts keep theirs until the pour ends. The stream's shape is cut on a part inside it that doesn't move by itself (`.pour-body`). In round 5.3's measurements this shortened the wait at the start of a brand-new browser's first pour (42.5 ms against 75 on the laptop, 78 against 107.5 on the phone) and stopped the lost frame at the third cup on the phone. The nine tilt pictures follow the same rule: they take their layers in the still picture and keep them until the pour ends.
+
+**Z6. The wordmark on the dallah: tried, and removed.**
+- **The trial:** the exact «قطّة» drawing (`#g-word`), engraved in the 3D model. It was a shallow groove, lit as part of the brass: darker where its walls face away from the light and bright on the edges that catch it. It sat in the shoulder band just above the window, because the front of the belly's widest part is the window.
+- **What it came to:** at the size the dallah is shown, the word was about 23 × 12 CSS px on a laptop with four cups, 18 × 10 on a 390 px phone, and 10 × 5 on a 360 px phone with eight cups. On the laptop it read as a word. On the phones it was a smudge that made the shoulder look dirty.
+- **So it is out:** the model, the nine tilt pictures and the upright picture carry no name, and no «ق» either. The repo's renderer has no engraving code. The trial sheet shows it in both themes, at true size and enlarged: [concept/final-v5.3/engraving-trial.webp](concept/final-v5.3/engraving-trial.webp).
+
+**Z7. Under each finjan, the person's name and their amount** («نور» over «95 ر.س»).
+- **Whose name:** the one typed in «مين دفع كم», as the calculator shows it (a second «نور» is «نور (2)»). If none was typed, the cup's own name: «أنت», then «الثاني، الثالث… الثامن», or the «شباب | بنات» names once the visitor picks one (`app.js`: `CUP_NAMES`). «قسمة بالتساوي» has no names to type, so its cups always have their own.
+- **Long names:** a name wider than its room ends in «…», with the whole name in its `title`.
+- **Crowding:** the labels sit in one line under the cups while they fit. If they don't, they go a size smaller (14 px), then every other one drops a line with two cups' room each, then smaller again, then the amounts lose «ر.س». Labels that still crowd move apart as little as they can, in order, never more than 0.4 of a cup's step from their cup. On a wide screen they may use the room beside the scene. If even that fails, the row hides, and the answer under the cups still says everything. More than eight people keep «+N».
+- **For screen readers:** the cups stay a picture (`aria-hidden`). The answer, which is read out when it changes, ends with a line giving every name and amount: «قطّة كل واحد: نور 95.00 ر.س، فهد 95.00 ر.س.», with «و{n} غيرهم» past eight.
+
+## Found in the checks, and fixed
+
+- **Three people on a laptop went to two lines of labels with room to spare:** the labels were kept within the scene, which is narrower than the calculator. They now use the calculator's width and fit on one line, a size smaller.
+- **Eight cups at 360 px could show no labels at all:** the check measured the row while a narrower try had hidden it, so it saw no room. It now clears the earlier try first.
+- **Labels pushed apart could stop early and still touch.** They are now placed by exact arithmetic that finds the smallest moves (`pour-core.js`: `spread`, with its own test).
+- **In a fast tilt, three pictures could show at once for a moment.** The tilt is now sampled every 10 ms, and each picture stays under the next one for 1.5 steps before it goes.
+
+## How I checked
+
+- **Tests:** 125, all passing, none removed. Five are new and one was replaced: the coffee flows 0.8 to 1 s a cup, four cups take about 8.5 s and eight under 10.5 s (it replaces the timing test); crowded labels move apart as little as they can; the tilt pictures, one every 8°, each the upright picture's size, fetched only near the calculator; the stream's shape is cut on a part that doesn't move by itself; the cups' own names go on from the example's. The warm-up test covers the tilt pictures.
+- **Smoothness**, on mains, with round 5.3's harness: three brand-new and three later visits each on the laptop (1280 px, full speed) and the phone (412 px, the processor 4× slower), four cups. The pour ran at 59 to 60 frames a second in every visit, with 0 to 3 frames dropped out of about 505. Round 5.3 dropped 0 to 5 out of about 457. The longest wait during the pour was 19 to 39 ms on the laptop and 18 to 64 ms on the phone (round 5.3: 17 to 57 and 25 to 76).
+- **Films:** 12 on the final commit, filmed frame by frame at 30 frames a second: 3 people on a phone (390 px), 4 on a desktop (1280 px) and 8 on a 360 px phone, in both themes, with names typed and without. Every pour used the tilt pictures and ended poured, and the console stayed clean. They are in `concept/final-v5.3/`, with a page that shows them side by side (`index.html`).
+- **Lighthouse**, on mains, v5.2 (`redesign-v5.2`) and the final commit in turn, run by run: 5 runs each on the phone profile and 3 on desktop. The phone scored 99 in every run, desktop 100. None of the nine tilt pictures was fetched in any run. With the intro already seen, the page downloads 33 KB more than v5.2: round 5.3's dallah picture (23 KB) and 10 KB more of the pour's code. The middle run of each:
+
+  |  | Score | First paint | Largest paint | Blocking time | Layout shift | Downloaded |
+  |---|---|---|---|---|---|---|
+  | Phone, first visit, the intro plays: v5.2 | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 249 KB |
+  | Phone, first visit, the intro plays: now | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 250 KB |
+  | Phone, first visit from a link: v5.2 | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 249 KB |
+  | Phone, first visit from a link: now | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 250 KB |
+  | Phone, intro already seen: v5.2 | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 325 KB |
+  | Phone, intro already seen: now | 99 | 1.2 s | 2.0 s | 0 ms | 0.000 | 358 KB |
+  | Desktop, first visit: v5.2 | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 249 KB |
+  | Desktop, first visit: now | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 250 KB |
+  | Desktop, intro already seen: v5.2 | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 325 KB |
+  | Desktop, intro already seen: now | 100 | 0.3 s | 0.5 s | 0 ms | 0.000 | 358 KB |
+- **Accessibility:** axe on every screen and dialog, as a guest and as a member, in Arabic and English, light and dark, at 390 and 1280 px: 248 screens, no violation. Two calculator states are new, three people and eight with names, and the calculator's states now wait for the longer pour to end.
+- **Contrast, on the pixels** (round 5.1's method: every text against the pixels behind its glyphs, the worst 5% deciding), on the calculator's screens, where the labels and the steam changed: 3, 4, 5 and 8 people, and 10 with «+2», in equal, paid and settled answers, in Arabic and English, light and dark, at 390, 360 and 1280 px: 2,360 text runs on 72 screens (806 at 390 px, 742 at 360, 812 at 1280), none under AA. The rest of the site hasn't changed since round 5.1's full check.
+- **The labels:** 54 cases at 360, 390 and 1280 px, both themes: 3, 4, 8 and 9 people, equal and paid, typed names long and short, «شباب» and «بنات». No label overlapped another, left the calculator, or lost part of its amount.
+- **The tilt pictures:** a sheet of all nine beside the upright picture, the highlights staying in the room. Requests: none at the top of the page, nine near the calculator, none with reduced motion or on a weak phone. The console stayed clean.
+- **Played with, at 390 and 1280 px,** on the virtual clock:
+  - a tap finishes the pour;
+  - «صبّ مرة ثانية» fills the dallah and pours again, with the tilt pictures;
+  - a new total glides;
+  - a third person redraws the cups, and the next pour draws the tilt pictures again before it uses them;
+  - in «مين دفع كم», split «مو بالتساوي» with weights 2, 1, 1, the cups get سارة 200, ريم 100 and فهد 100, and a screen reader hears «قطّة كل واحد: سارة 200.00 ر.س، ريم 100.00 ر.س، فهد 100.00 ر.س.».
+
+  During a pour at most three tilt pictures show, and none once it ends. The console stayed clean.
+- **Reduced motion and the lighter version:** no tilt picture is fetched, and the cups show poured. With full motion, all nine are fetched and the pour plays.
+
+## Not sure: your call
+
+- **Day steam is close to invisible** on the paper (Z3). I can raise it a little if you want to see it.
+- **The first pour in a brand-new browser starts 0.03 to 0.08 s later** (Z2), while the nine tilt pictures are prepared. Nothing moves meanwhile.
+- **An untyped row in «مين دفع كم»** shows the cup's own name on its cup («الثالث»), while the calculator's list calls it «شخص 3», as before. Tell me if the list should use the cups' names too.
+- **Three people splitting 500 on a phone** need two lines of labels: 166.67 ر.س is too wide for one.
+
 # Decisions, round 5.3: the coffee pour, as Saudi coffee is served
 
 Your answers to round 5.2 (1 January 2027): the wait of about 0.25 s during the burst, in a brand-new browser's first visit, is acceptable, so W15 stays. The pauses in the pour were not to be chased on their own; the new pour had to be smooth instead. Then one last design task: the calculator's coffee pour, which was too fast, didn't read as Arabic coffee, and had a dallah that could look better. No string changed. Round 5.2's decisions follow below, unchanged.
